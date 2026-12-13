@@ -36,7 +36,7 @@ POST /mcp                     MCP (streamable HTTP, stateless): read_guestbook, 
 | Injection into moderation | No model reads an entry. A person approves from a terminal. | by construction |
 | Spam | Nothing appears until approved. 3 per address per day, 200 a day in total, 2 KB body, 280-character message, daily challenge. | `test_three_per_address_...`, `test_daily_total_caps_writes`, `test_http_refusals` |
 | Links and markup | Control and invisible characters are stripped on the way in. The page writes entries with `textContent`: no HTML, no links. | `test_text_is_cleaned_to_one_plain_line`, `site/src/lib/guestbook.test.ts` |
-| Cost | No model call on the write path. Public reads are cached for 60 s per instance. Counters cap writes. | `core.py` |
+| Cost | No model call on the write path. Public reads are cached for 60 s per instance. Each instance stops calling Firestore after 600 signing attempts in a day, and at once when the daily total is reached, so a flood of refused requests costs nothing more. | `test_a_flood_stops_reaching_the_store`, `test_once_the_daily_total_...` |
 | Privacy | No address is stored with an entry. Rate limits use a salted daily hash in a separate counter that Firestore deletes after 30 days. Rejected entries are deleted 30 days after rejection. | `test_three_per_address_...` |
 | Impersonation | Every entry is labeled Self-reported or Via MCP, and the page says at the top that nothing was verified. | page copy |
 
@@ -84,6 +84,30 @@ Optional: `GUESTBOOK_SALT` (an environment variable on the service) keeps the
 per-address limit stable across instances and restarts. Without it each
 instance uses a random salt, and the 200-a-day total is still enforced in
 Firestore.
+
+## Spending
+
+Google Cloud has no hard spending cap; a budget only sends email. The limits
+that hold are in code: 200 entries a day, at most 3,000 Firestore operations a
+day per instance from signing (600 attempts times 5), one cached read query a
+minute per instance, and Cloud Run's 2-instance maximum. To be told when the
+project's bill moves:
+
+```bash
+gcloud billing projects describe bearden-portfolio --account=YOUR_ACCOUNT   # billing account id
+gcloud billing budgets create --billing-account=BILLING_ACCOUNT_ID \
+  --display-name="bearden-portfolio monthly" --budget-amount=20USD \
+  --filter-projects=projects/bearden-portfolio \
+  --threshold-rule=percent=0.5 --threshold-rule=percent=0.9 --threshold-rule=percent=1.0 \
+  --account=YOUR_ACCOUNT
+```
+
+To close the guestbook at once, without a deploy:
+
+```bash
+gcloud run services update portfolio-guide-beta --update-env-vars=GUESTBOOK_STORE=off \
+  --region=us-central1 --project=bearden-portfolio --account=YOUR_ACCOUNT
+```
 
 ## Approve entries
 
