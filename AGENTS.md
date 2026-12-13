@@ -176,6 +176,29 @@ Phase 2 of the overhaul rebuilds the site in Astro with React islands under `sit
 | (no entry, leave as default `WARN`) | Accepted policy trade-offs where the warning is itself the audit trail. | `style-src 'unsafe-inline'` for animation libraries |
 | `FAIL` | Anything we'd want to **break the scan** on. Reserved for the future when we want hard gates. | — |
 
+### Accepted findings (triaged 2026-12-13)
+
+Every one of these fires on every scan and is expected. A scan report that lists only these needs no action.
+
+| Rule | Alert | Why it stays |
+|---|---|---|
+| 10055 | CSP: style-src unsafe-inline | Animation libraries set inline `style` attributes. `script-src` stays strict. Rationale in `frontend/nginx.conf.template`. |
+| 90004 | Cross-Origin-Embedder-Policy missing or invalid | We send `unsafe-none` on purpose. `require-corp` blocks GCS images; `credentialless` is not in Safari and would block the YouTube embeds the Astro cutover adds. |
+| 10049 | Non-Storable / Storable and Cacheable / Storable but Non-Cacheable Content | Informational. HTML is `no-cache`, hashed assets are immutable, both by design. |
+| 10015 | Re-examine Cache-control Directives | `robots.txt` and `sitemap.xml` are public and cached for one hour by design. |
+| 40025 | Proxy Disclosure (full scan only) | Google Front End answers the TRACE/OPTIONS probes before nginx sees them. Not controllable from this repo. |
+| 10094, 10110, 10027 on `/assets/*` (full scan only) | Base64 Disclosure, Dangerous JS Functions, Suspicious Comments | Already `OUTOFSCOPE` in `rules.tsv`. The baseline applies that to its JSON report (count shows 0). `zap-full-scan.py` applies it only to console output, so the full-scan issue still lists them. |
+
+Anything **not** in this table is new and needs triage.
+
+### How the scan issues behave
+
+- The scan actions open a GitHub issue per scan type (`ZAP Scan Baseline Report`, `ZAP Full Scan Report`) and close it only when a scan has **zero** non-ignored alerts. Because the accepted findings above always fire, expect **one standing open issue per scan type**. That is the designed steady state, not a backlog.
+- The action comments on the standing issue only when findings **change** against the previous run. A new comment is the signal to look.
+- The action finds the previous run through its report artifact, by name. Keep `artifact_name` identical between `zap-baseline.yml` and the `zap-scan` job in `deploy.yml`. Artifacts expire after 90 days on a public repo, after which the action opens a fresh issue; `.github/scripts/zap-issue-housekeeping.sh` then closes the older one.
+- `fail_action: false` means the scan never fails the job. If a ZAP job is red, read the failing **step**: from Aug to Dec 2026 it was the labelling step (expired PAT), not ZAP.
+- Don't hand the standing issue to an autonomous agent to "fix". The usual result is a PR that silences rules (see closed PR #122).
+
 ### Required PR checklist when modifying `.zap/rules.tsv`
 
 A PR that adds or changes a rule entry must include:
