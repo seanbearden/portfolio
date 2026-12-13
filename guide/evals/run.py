@@ -75,9 +75,9 @@ def retrieval(corpus: Corpus, cases: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def live(corpus: Corpus, cases: list[dict[str, Any]]) -> dict[str, Any]:
-    from guide_service.model import MODEL, VertexAnswerer
+    from guide_service.model import MODEL, ClaudeAnswerer
 
-    graph = build_graph(corpus, VertexAnswerer(), k=K)
+    graph = build_graph(corpus, ClaudeAnswerer(), k=K)
     rows = []
     for c in cases:
         t0 = time.perf_counter()

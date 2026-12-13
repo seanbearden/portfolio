@@ -1,4 +1,4 @@
-"""The one model call: Claude Haiku 5.5 on Vertex AI, with a JSON-schema output.
+"""The one model call: Claude Haiku 5.5 with a JSON-schema output, through Vertex AI or the Anthropic API.
 
 The model drafts; it does not get the last word. ``graph.verify`` checks every
 draft (citations, numbers, tool calls) before anything reaches a reader.
@@ -101,20 +101,40 @@ class GuideBusy(Exception):
     """The model turned the request away for now (quota or overload). Not a fault in the question."""
 
 
-class VertexAnswerer:
-    """Claude Haiku 5.5 through Vertex AI. Auth is the Cloud Run service account (ADC)."""
+BACKENDS = ("vertex", "anthropic")
 
-    def __init__(self, project_id: str | None = None, region: str | None = None) -> None:
-        from anthropic import AnthropicVertex  # imported here so tests need no GCP setup
 
-        self.client = AnthropicVertex(
-            project_id=project_id or os.environ["GUIDE_GCP_PROJECT"],
-            region=region or os.environ.get("GUIDE_VERTEX_REGION", "global"),
-            # One retry, short timeout: a visitor should hear "busy" in seconds, not after the
-            # SDK's default two retries. nginx gives the whole request 60 s.
-            timeout=20.0,
-            max_retries=1,
-        )
+def backend_name() -> str:
+    """Which API serves the model: GUIDE_BACKEND, default vertex. Same model and same checks either way."""
+    name = os.environ.get("GUIDE_BACKEND", "vertex").strip().lower() or "vertex"
+    if name not in BACKENDS:
+        raise ValueError(f"GUIDE_BACKEND must be one of {', '.join(BACKENDS)}, not {name!r}")
+    return name
+
+
+def make_client(backend: str) -> Any:
+    """One retry, short timeout: a visitor should hear "busy" in seconds, not after the SDK's
+    default two retries. nginx gives the whole request 60 s."""
+    import anthropic  # imported here so tests need no credentials
+
+    opts: dict[str, Any] = {"timeout": 20.0, "max_retries": 1}
+    if backend == "anthropic":
+        # Reads ANTHROPIC_API_KEY, which Cloud Run mounts from Secret Manager. Never logged.
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            raise RuntimeError("GUIDE_BACKEND=anthropic needs ANTHROPIC_API_KEY")
+        return anthropic.Anthropic(**opts)
+    # Vertex: auth is the Cloud Run service account (ADC).
+    return anthropic.AnthropicVertex(
+        project_id=os.environ["GUIDE_GCP_PROJECT"], region=os.environ.get("GUIDE_VERTEX_REGION", "global"), **opts
+    )
+
+
+class ClaudeAnswerer:
+    """Claude Haiku 5.5 through whichever backend GUIDE_BACKEND names."""
+
+    def __init__(self, backend: str | None = None) -> None:
+        self.backend = backend or backend_name()
+        self.client = make_client(self.backend)
 
     def draft(
         self, question: str, history: list[dict[str, str]], passages: list[Passage], tools: list[ToolSpec], page: str
@@ -129,13 +149,14 @@ class VertexAnswerer:
                 output_config={"effort": "low", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
                 messages=[{"role": "user", "content": render_request(question, history, passages, tools, page)}],
             )
-        except anthropic.RateLimitError as e:  # 429: Vertex quota for the project or the model
+        except anthropic.RateLimitError as e:  # 429: quota or rate limit at the backend
             raise GuideBusy("rate limited") from e
         except anthropic.APIStatusError as e:
             if e.status_code in (503, 529):  # upstream overloaded
                 raise GuideBusy(f"upstream {e.status_code}") from e
             raise
         meta = {
+            "backend": getattr(self, "backend", "vertex"),
             "model": response.model,
             "stop_reason": response.stop_reason,
             "input_tokens": response.usage.input_tokens,
