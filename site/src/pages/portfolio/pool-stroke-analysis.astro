@@ -1,0 +1,135 @@
+---
+// Featured case study: the pool stroke film. Facts come from the film's
+// YouTube listing and its subtitle file (src/data/pool-stroke); every number
+// on this page is said in the film. F29 (stroke explorer) comes later.
+import Base from "@/layouts/Base.astro";
+import Cite from "@/components/Cite.astro";
+import Tag from "@/components/Tag.astro";
+import YouTubeEmbed from "@/components/YouTubeEmbed.astro";
+import { youtubeThumbnail } from "@/lib/content";
+import { CHAPTERS, FILM, TRANSCRIPT, clock } from "@/data/pool-stroke/film";
+
+const findings = [
+  { stat: "19 / 13 / 4", text: "Of Dr. Dave's 46 stroke fundamentals: 19 done, 13 partly, 4 need work." },
+  { stat: "6.6%", text: "Speed repeats: the cue ball leaves at about 4.1 m/s on the long stop, with a spread of 6.6%." },
+  { stat: "0.1–0.3 mm", text: "The bridge is a fixed pivot: every cue line of a stroke passes within 0.1 to 0.3 mm of one point." },
+  { stat: "10 of 15", text: "What costs the most: on the long stop the tip arrives 0.6 of a tip higher than it was set, and 10 of 15 rolled forward." },
+];
+const measured = ["tip height at contact", "cue speed", "forearm angle", "bridge", "grip", "head movement"];
+const skills = ["computer vision", "signal processing", "Python", "video analysis", "statistics"];
+---
+<Base
+  title="Pool stroke analysis"
+  description="180 pool shots filmed in slow motion on a phone and measured frame by frame: what the camera found, how sure it is, and what to test next."
+  image={youtubeThumbnail(FILM.youtubeId)}
+  type="article"
+>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <a href="/portfolio" class="text-sm text-muted-foreground hover:text-foreground">&larr; All work</a>
+    <header class="mt-6">
+      <p class="text-sm font-medium text-primary">Case study · film and open code</p>
+      <h1 class="mt-1 text-4xl font-bold tracking-tight">Pool stroke analysis: 180 shots, measured</h1>
+      <p class="mt-4 text-lg text-muted-foreground">
+        I filmed 180 of my own pool shots in slow motion on a phone and measured each one frame by frame: {measured.join(", ")}.
+        Every drill shot is scored, so each stroke has a result.
+        <Cite id="pool-stroke-analysis" />
+      </p>
+      <div class="mt-4 flex flex-wrap gap-1.5">{skills.map((s) => <Tag>{s}</Tag>)}</div>
+    </header>
+
+    <section class="mt-8" aria-label="The film">
+      <YouTubeEmbed id={FILM.youtubeId} title={FILM.title} />
+      <nav aria-label="Chapters" class="mt-4">
+        <h2 class="text-sm font-semibold">Chapters <span class="font-normal text-muted-foreground">· {FILM.duration}</span></h2>
+        <ol class="mt-2 flex flex-wrap gap-2">
+          {CHAPTERS.map((c) => (
+            <li>
+              <a href={`${FILM.url}&t=${c.start}s`} data-yt-seek={c.start}
+                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-3 text-sm hover:border-gold">
+                <span class="font-mono text-xs text-muted-foreground">{clock(c.start)}</span>{c.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </section>
+
+    <section class="mt-12" aria-labelledby="found">
+      <h2 id="found" class="text-2xl font-bold tracking-tight">What the camera found</h2>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+        {findings.map((f) => (
+          <div class="rounded-xl border border-border bg-card/50 p-4">
+            <dt class="font-mono text-2xl font-semibold text-primary">{f.stat}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-12" aria-labelledby="method">
+      <h2 id="method" class="text-2xl font-bold tracking-tight">Two sessions, two questions</h2>
+      <ul class="mt-4 space-y-2">
+        {FILM.sessions.map((s) => <li><strong>{s.date}.</strong> {s.what}.</li>)}
+      </ul>
+      <p class="mt-4 leading-relaxed">
+        The first session asks how the stroke compares with a published standard. The second asks which parts of the
+        stroke separate good shots from bad ones inside real drills, where each shot is scored as it is played.
+      </p>
+    </section>
+
+    <section class="mt-12" aria-labelledby="sure">
+      <h2 id="sure" class="text-2xl font-bold tracking-tight">How sure is any of this?</h2>
+      <div class="prose prose-neutral mt-4 max-w-none dark:prose-invert">
+        <p>
+          Less sure than a polished chart suggests, and the film says so where it matters. The strongest result, that long
+          stops which rolled forward met the ball higher (0.13 of a tip low against 0.3), rests on 13 shots from one
+          session: a one-sided exact test gives p = 0.03, which is a reason to test again, not a finding to lean on.
+        </p>
+        <p>
+          The stop-shot "band" (every good stop from position 4 was set 0.6 to 0.8 of a tip low; 6 of 12 inside it were
+          good, 0 of 10 outside) was drawn <em>after</em> looking at the data. A band chosen that way will always fit the
+          data it was chosen on, so the next session is the real test. Each recommendation at the end is framed the same
+          way: a test, not a rule.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="next">
+      <h2 id="next" class="text-2xl font-bold tracking-tight">What to test next</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5">
+        <li><strong>Stop shot drill, position 3:</strong> finish the stroke at the height you set.</li>
+        <li><strong>Stop shot drill, position 4:</strong> park the tip at the same spot, 0.7 of a tip low, every time.</li>
+        <li><strong>Draw shot drill, position 3:</strong> position 2's low tip, at position 3's speed.</li>
+      </ul>
+    </section>
+
+    <section class="mt-12 flex flex-wrap gap-3">
+      <a href={FILM.repo} target="_blank" rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 font-medium text-primary-foreground hover:opacity-90">Code and data on GitHub &nearr;</a>
+      <a href={FILM.url} target="_blank" rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center rounded-lg border border-border px-4 font-medium hover:border-gold">Watch on YouTube &nearr;</a>
+    </section>
+
+    <section class="mt-12" aria-labelledby="transcript">
+      <details class="rounded-xl border border-border p-4">
+        <summary class="cursor-pointer font-semibold" id="transcript">Transcript</summary>
+        <div class="mt-4 space-y-6 text-sm leading-relaxed">
+          {TRANSCRIPT.map(({ chapter, text }) => (
+            <section>
+              <h3 class="font-semibold">
+                <a href={`${FILM.url}&t=${chapter.start}s`} data-yt-seek={chapter.start} class="hover:underline">
+                  <span class="mr-2 font-mono text-xs text-muted-foreground">{clock(chapter.start)}</span>{chapter.title}
+                </a>
+              </h3>
+              <p class="mt-1 text-muted-foreground">{text}</p>
+            </section>
+          ))}
+        </div>
+      </details>
+      <p class="mt-3 text-xs text-muted-foreground">
+        The narration speaks to the player ("you"). It is a synthetic voice; the music was generated in code. Other people in
+        the room are blurred.
+      </p>
+    </section>
+  </article>
+</Base>

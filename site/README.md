@@ -51,5 +51,9 @@ npm run preview   # serve dist/
   employer number can render (`frontend/plugins/ledger.ts` lacks this rule; `site/` adds it).
 - **Resume PDF.** PR 278 moves the resume to `/resume/Sean_Bearden_Resume.pdf`, built from
   `home.json` into `frontend/public`. At cutover, carry that build over and point Resume links there.
+- **YouTube.** The pool stroke page shows a poster from `img.youtube.com` and makes the player
+  iframe (`www.youtube-nocookie.com`) only on click. The live header already allows
+  `img.youtube.com`; at cutover add `frame-src https://www.youtube-nocookie.com`, since
+  `default-src 'self'` blocks the player today.
 - **URLs.** `build.format: "file"` writes `about.html` for `/about`. nginx will need
   `try_files $uri $uri.html $uri/ =404` and a real 404 at cutover.

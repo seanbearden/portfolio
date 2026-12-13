@@ -27,6 +27,15 @@ describe.skipIf(!built)("built site", () => {
     expect(existsSync(path.join(DIST, "rss.xml"))).toBe(true);
   });
 
+  it("builds the pool stroke case study with chapters, transcript and a click-to-load player", () => {
+    const html = read("portfolio/pool-stroke-analysis.html");
+    expect(html).toContain("What the camera found");
+    expect(html.match(/data-yt-seek=/g)?.length).toBe(10); // 5 chapter links + 5 transcript headings
+    expect(html).toContain("This is your stroke, measured.");
+    expect(html).not.toContain("<iframe"); // nothing loads from YouTube until the reader clicks
+    expect(read("index.html")).toContain('href="/portfolio/pool-stroke-analysis"');
+  });
+
   it("renders the page text as HTML, with no client-side rendering needed", () => {
     const about = read("about.html");
     expect(about).toContain("<h1");
