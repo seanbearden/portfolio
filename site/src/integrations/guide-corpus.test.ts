@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { pagePassages, routeOf } from "./guide-corpus";
+import { decode, pagePassages, routeOf } from "./guide-corpus";
 
 const page = (main: string) =>
   `<html><head><title>Work | Sean Bearden, Ph.D.</title><meta name="description" content="Projects &amp; films."></head>` +
   `<body><nav><h2>Menu</h2></nav><main id="main">${main}</main></body></html>`;
 
 describe("guide corpus", () => {
+  it("decodes entities once, never twice", () => {
+    expect(decode("a &amp; b &#39;c&#x27; &lt;d&gt; &quot;e&quot; &rarr;")).toBe("a & b 'c' <d> \"e\"");
+    expect(decode("&amp;lt;script&amp;gt;")).toBe("&lt;script&gt;");
+    expect(decode("&unknown; <b>x</b>")).toBe("&unknown; x");
+  });
+
   it("maps dist files to routes", () => {
     expect(routeOf("/d", "/d/index.html")).toBe("/");
     expect(routeOf("/d", "/d/blog/some-post.html")).toBe("/blog/some-post");

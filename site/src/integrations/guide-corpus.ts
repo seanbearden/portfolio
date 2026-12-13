@@ -24,12 +24,15 @@ export interface CorpusPassage {
 
 const BODY_CAP = 1500;
 
-const decode = (s: string) =>
+const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', nearr: "", rarr: "", larr: "" };
+
+/** Strips tags, then decodes entities in ONE pass, so "&amp;lt;" stays "&lt;" and is never unescaped twice. */
+export const decode = (s: string) =>
   s.replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&nearr;|&rarr;|&larr;/g, "").replace(/\s+/g, " ").trim();
+    .replace(/&(?:#x([0-9a-f]+)|#(\d+)|([a-z]+));/gi, (m, hex, dec, name) =>
+      hex ? String.fromCodePoint(parseInt(hex, 16)) : dec ? String.fromCodePoint(Number(dec)) : (NAMED[name.toLowerCase()] ?? m),
+    )
+    .replace(/\s+/g, " ").trim();
 
 function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
