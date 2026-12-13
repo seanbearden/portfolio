@@ -73,4 +73,5 @@ ignore:
   - "**/__mocks__/**"
   - "frontend/dist/**"
   - "frontend/src/main.tsx"
+  - "frontend/src/components/flow/preview/**"  # dev-only harness, not in the build
   - "frontend/src/vite-env.d.ts"
