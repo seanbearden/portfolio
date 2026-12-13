@@ -7,17 +7,10 @@ export function AboutSynthesisIllustration({ className }: Props) {
     <svg
       viewBox="0 0 400 400"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={["about-synthesis", className].filter(Boolean).join(" ")}
       role="img"
       aria-label="Isometric synthesis of physics wave equations, financial growth charts, and neural network nodes."
     >
-      <style>
-        {`.line { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-          .muted { stroke-opacity: 0.3; }
-          .accent { stroke: currentColor; stroke-width: 2; }
-          .text { fill: currentColor; font-family: 'Geist Variable', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }`}
-      </style>
-
       <path className="line muted" d="M200 80 L360 160 L200 240 L40 160 Z" />
       <path className="line muted" d="M40 160 L40 180 L200 260 L360 180 L360 160" />
       <path className="line muted" d="M200 240 L200 260" />

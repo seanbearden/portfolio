@@ -16,3 +16,4 @@
 # Global IGNOREs:
 90005	IGNORE		Sec-Fetch-* are request headers; not response-controllable.
 10109	IGNORE		Informational alert noting that the site is an SPA.
+10049	IGNORE		Cacheability classifier: raises an informational alert on every response whatever the headers.
