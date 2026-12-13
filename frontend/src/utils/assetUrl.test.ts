@@ -19,6 +19,11 @@ describe("assetUrl / pdfUrl", () => {
     expect(assetUrl("http://example.com/img.png")).toBe("http://example.com/img.png");
   });
 
+  it("assetUrl returns site-local paths unchanged", async () => {
+    const { assetUrl } = await import("./content");
+    expect(assetUrl("/images/sean_hero.webp")).toBe("/images/sean_hero.webp");
+  });
+
   it("assetUrl returns empty string for empty input", async () => {
     const { assetUrl } = await import("./content");
     expect(assetUrl("")).toBe("");
