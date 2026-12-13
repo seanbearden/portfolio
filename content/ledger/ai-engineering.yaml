@@ -10,7 +10,7 @@ claims:
     notes: GAIA Scrum is Sean's own creation. Any link between GAIA Scrum and Gas Town is Sean's to state.
 
   - id: gaia-scrum-bayview-article
-    claim: Created GAIA Scrum (Generative AI Augmented Scrum) and brought it to Bayview Solutions, whose engineering team adopted it and published his account of it in November 2026.
+    claim: Created GAIA Scrum (Generative AI Augmented Scrum) and brought it to Bayview Solutions, whose development team adopted it. Bayview published his account of it in November 2026.
     period: { start: 2026-11, end: 2026-11 }
     skills: [GAIA Scrum, AI adoption]
     strength: production
