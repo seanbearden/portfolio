@@ -106,7 +106,7 @@ describe("HomePage with reduced motion", () => {
     expect(link).toHaveAttribute("target", "_blank");
   });
 
-  it("renders a raster hero image as a single round photo without svg-derived sources", () => {
+  it("renders a raster hero image as a single arched photo without svg-derived sources", () => {
     const original = { ...mockHomeData.hero };
     mockHomeData.hero.illustration = "dr_bearden_celebration.webp";
     mockHomeData.hero.illustrationAlt = "Sean Bearden";
@@ -114,7 +114,7 @@ describe("HomePage with reduced motion", () => {
       const { container } = renderWithRouter(<HomePage />);
       const img = screen.getByAltText("Sean Bearden");
       expect(img).toHaveAttribute("src", expect.stringContaining("dr_bearden_celebration.webp"));
-      expect(img.className).toContain("rounded-full");
+      expect(img.className).toContain("rounded-t-full"); // arch crop with gold keyline (theme A)
       expect(container.querySelector("picture")).toBeNull();
     } finally {
       Object.assign(mockHomeData.hero, original);

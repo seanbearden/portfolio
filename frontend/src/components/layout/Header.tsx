@@ -2,6 +2,7 @@ import { Link, NavLink } from "react-router";
 import { SocialIcon, hasSocialIcon } from "@/components/common/SocialIcons";
 import { getHomeData } from "@/utils/content";
 import { motion, useReducedMotion } from "framer-motion";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -30,7 +31,7 @@ export function Header() {
       className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60"
     >
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
-        <Link to="/" className="text-lg font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity">
+        <Link to="/" className="font-heading text-xl font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity">
           Sean Bearden
         </Link>
 
@@ -83,6 +84,7 @@ export function Header() {
               </motion.a>
             );
           })}
+          <ThemeToggle />
         </div>
       </div>
     </motion.header>

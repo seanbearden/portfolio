@@ -1,20 +1,21 @@
 /*
- * Flow figure tokens. Light and dark values via light-dark(), so the figure
- * follows whatever color-scheme its host sets (the Astro rebuild's theme
- * toggle, or the OS). `data-theme` on the figure forces one side.
+ * Flow figure tokens, theme A ("Aubergine and gold", from the hero photo).
+ * Light and dark values via light-dark(). The figure inherits the host's
+ * color-scheme (the site sets it from the header toggle via .dark on <html>,
+ * defaulting to the OS); `data-theme` on the figure forces one side.
  * Measured against --flow-bg: ink, mute, accent, hot and ok are all at least
  * 5:1 in both schemes (text needs 4.5:1, marks 3:1). --flow-line is decorative only.
+ * Accent (moving items and the approval gate) is the jacket purple, ok is the pines.
  */
 .flow-figure {
-  color-scheme: light dark;
-  --flow-bg: light-dark(oklch(0.985 0.002 250), oklch(0.19 0.006 250));
-  --flow-ink: light-dark(oklch(0.22 0.01 250), oklch(0.95 0.005 250));
-  --flow-mute: light-dark(oklch(0.48 0.01 250), oklch(0.72 0.01 250));
-  --flow-line: light-dark(oklch(0.88 0.006 250), oklch(0.32 0.008 250));
-  --flow-surface: light-dark(oklch(1 0 0), oklch(0.24 0.008 250));
-  --flow-accent: light-dark(oklch(0.5 0.16 255), oklch(0.74 0.13 245));
-  --flow-hot: light-dark(oklch(0.55 0.19 30), oklch(0.72 0.16 35));
-  --flow-ok: light-dark(oklch(0.52 0.12 155), oklch(0.76 0.14 155));
+  --flow-bg: light-dark(oklch(0.975 0.008 300), oklch(0.17 0.035 300));
+  --flow-ink: light-dark(oklch(0.22 0.045 300), oklch(0.96 0.01 300));
+  --flow-mute: light-dark(oklch(0.47 0.04 300), oklch(0.74 0.03 300));
+  --flow-line: light-dark(oklch(0.88 0.02 300), oklch(0.32 0.04 300));
+  --flow-surface: light-dark(oklch(1 0 0), oklch(0.22 0.04 300));
+  --flow-accent: light-dark(oklch(0.43 0.17 300), oklch(0.76 0.12 300));
+  --flow-hot: light-dark(oklch(0.53 0.18 30), oklch(0.73 0.15 35));
+  --flow-ok: light-dark(oklch(0.47 0.09 160), oklch(0.77 0.12 160));
 
   position: relative;
   margin: 0;
