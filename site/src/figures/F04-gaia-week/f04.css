@@ -1,0 +1,28 @@
+.f04 { display: grid; gap: 1rem; font-size: 0.9rem; }
+@media (min-width: 48rem) { .f04 { grid-template-columns: 11rem 1fr; align-items: start; } }
+.f04-rail { display: flex; gap: 0.4rem; overflow-x: auto; }
+@media (min-width: 48rem) { .f04-rail { flex-direction: column; position: sticky; top: 5rem; } }
+.f04-rail button {
+  display: grid; text-align: left; min-height: 44px; padding: 0.35rem 0.7rem; border-radius: 0.6rem;
+  border: 1px solid var(--border); background: transparent; color: var(--foreground); cursor: pointer; white-space: nowrap;
+}
+.f04-rail button[aria-current="step"] { border-color: var(--gold); background: color-mix(in oklch, var(--gold-fill) 20%, transparent); }
+.f04-day { font-size: 0.72rem; color: var(--muted-foreground); }
+.f04-events { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; border-left: 2px solid var(--border); padding-left: 1rem; }
+.f04-events > li { scroll-margin: 6rem; padding: 0.75rem; border-radius: 0.75rem; transition: background-color 0.25s; position: relative; }
+.f04-events > li::before {
+  content: ""; position: absolute; left: calc(-1rem - 7px); top: 1.1rem; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--background); border: 2px solid var(--border);
+}
+.f04-events > li.f04-on { background: var(--muted); }
+.f04-events > li.f04-on::before { border-color: var(--gold); background: var(--gold-fill); }
+.f04-events h4 { font-weight: 600; margin-bottom: 0.5rem; }
+.f04-events h4 .f04-day { margin-right: 0.35rem; }
+.f04-cols { display: grid; gap: 0.75rem; }
+@media (min-width: 40rem) { .f04-cols { grid-template-columns: repeat(3, 1fr); } }
+.f04-cols h5 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+.f04-before h5, .f04-after h5 { color: var(--chart-3); }
+.f04-decide h5 { color: var(--chart-1); }
+.f04-cols ul { padding-left: 1rem; list-style: disc; line-height: 1.45; color: var(--muted-foreground); }
+.f04-decide ul { color: var(--foreground); }
+@media (prefers-reduced-motion: reduce) { .f04-events > li { transition: none; } }

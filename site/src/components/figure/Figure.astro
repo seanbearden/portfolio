@@ -9,10 +9,12 @@ interface Props {
   title: string;
   summary: string;       // the finding, in words; always rendered as text
   synthetic?: { generator: string }; // repo path of the committed generator
+  /** Content not yet confirmed by Sean; the badge stays until he corrects it. */
+  draft?: boolean;
   wide?: boolean;
   class?: string;
 }
-const { id, title, summary, synthetic, wide = false, class: cls } = Astro.props;
+const { id, title, summary, synthetic, draft = false, wide = false, class: cls } = Astro.props;
 const repo = "https://github.com/seanbearden/portfolio/blob/main/";
 ---
 <figure class:list={["figure-frame rounded-2xl border border-border bg-card/50 p-4 sm:p-6", wide && "md:-mx-8", cls]} data-figure={id} aria-labelledby={`${id}-title`}>
@@ -20,6 +22,10 @@ const repo = "https://github.com/seanbearden/portfolio/blob/main/";
     <h3 id={`${id}-title`} class="text-base font-semibold" style="font-family: var(--font-sans)">
       <span class="mr-2 font-mono text-xs text-muted-foreground">{id}</span>{title}
     </h3>
+    {draft && (
+      <span class="rounded-full border border-dashed border-gold px-2.5 py-0.5 text-xs font-medium text-gold"
+        title="Drafted from the plan and Sean's interview answers; not yet confirmed by Sean">Draft: awaiting Sean's review</span>
+    )}
     {synthetic && (
       <a href={`${repo}${synthetic.generator}`} target="_blank" rel="noopener noreferrer"
         class="rounded-full bg-gold-fill px-2.5 py-0.5 text-xs font-medium text-gold-fill-foreground hover:underline"
