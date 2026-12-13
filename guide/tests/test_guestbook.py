@@ -6,6 +6,7 @@ No network and no Firestore: a MemoryStore stands in.
 from __future__ import annotations
 
 import ast
+import contextlib
 import io
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -19,6 +20,7 @@ from guide_service import app as app_module
 from guide_service.corpus import load_corpus
 from guide_service.guestbook import moderate
 from guide_service.guestbook.core import (
+    ATTEMPTS_PER_INSTANCE_PER_DAY,
     PER_ADDRESS_PER_DAY,
     TOTAL_PER_DAY,
     Closed,
@@ -126,6 +128,52 @@ def test_daily_total_caps_writes() -> None:
     with pytest.raises(TooMany):
         b.sign(req(b), "10.9.9.9", now=NOW)
     assert len(store.entries) == TOTAL_PER_DAY
+
+
+class CountingStore(MemoryStore):
+    def __init__(self) -> None:
+        super().__init__()
+        self.ops = 0
+
+    def hit(self, key, limit, expire_at) -> bool:
+        self.ops += 1
+        return super().hit(key, limit, expire_at)
+
+    def add(self, entry) -> None:
+        self.ops += 1
+        super().add(entry)
+
+
+def test_a_flood_stops_reaching_the_store() -> None:
+    """Spend ceiling: refused requests must not keep costing store operations."""
+    store = CountingStore()
+    b = book(store)
+    for _i in range(5000):  # one address, correct challenge every time
+        with contextlib.suppress(TooMany):
+            b.sign(req(b), "203.0.113.7", now=NOW)
+    assert len(store.entries) == PER_ADDRESS_PER_DAY
+    assert store.ops <= 3 * ATTEMPTS_PER_INSTANCE_PER_DAY
+    at_ceiling = store.ops
+    with pytest.raises(TooMany):
+        b.sign(req(b), "198.51.100.77", now=NOW)  # even a new address waits for tomorrow
+    assert store.ops == at_ceiling
+    tomorrow = NOW + timedelta(days=1)
+    b.sign(req(b, when=tomorrow), "198.51.100.77", now=tomorrow)
+    assert store.ops > at_ceiling
+
+
+def test_once_the_daily_total_is_reached_the_store_is_not_asked_again() -> None:
+    store = CountingStore()
+    b = book(store)
+    for i in range(TOTAL_PER_DAY):
+        b.sign(req(b), f"10.0.{i // 250}.{i % 250}", now=NOW)
+    with pytest.raises(TooMany):
+        b.sign(req(b), "10.9.9.1", now=NOW)
+    seen = store.ops
+    for i in range(50):
+        with pytest.raises(TooMany):
+            b.sign(req(b), f"10.9.8.{i}", now=NOW)
+    assert store.ops == seen
 
 
 def test_entries_are_hidden_until_approved_and_rejection_sets_an_expiry() -> None:
