@@ -16,7 +16,7 @@ export default defineConfig({
   build: { format: "file" },
   integrations: [
     react(),
-    sitemap({ filter: (page) => !page.includes("/news/") }),
+    sitemap({ filter: (page) => !page.includes("/news/") && !page.endsWith("/figures") }),
     // Fails the build on a ledger error or a private claim in dist/.
     evidenceLedger(),
   ],
