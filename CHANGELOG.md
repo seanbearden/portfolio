@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.6.1
+
+### Patch Changes
+
+- [#285](https://github.com/seanbearden/portfolio/pull/285) [`1f719f2`](https://github.com/seanbearden/portfolio/commit/1f719f20b5edfa29048d97daa1e0dcca812e0c2a) Thanks [@seanbearden](https://github.com/seanbearden)! - Tighten the Content Security Policy so inline style blocks are no longer allowed, and stop caching robots.txt and sitemap.xml.
+
 ## 0.6.0
 
 ### Minor Changes
