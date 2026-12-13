@@ -3,9 +3,9 @@ import SocialLinks from "./SocialLinks.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 // Paths stay as they are (no inbound link breaks); the labels follow plan v3.
-const nav = [
+const nav: { href: string; label: string; title?: string }[] = [
   { href: "/about", label: "About" },
-  { href: "/gaia-scrum", label: "GAIA Scrum" },
+  { href: "/gaia-scrum", label: "GAIA Scrum", title: "Generative AI Augmented Scrum" },
   { href: "/portfolio", label: "Work" },
   { href: "/blog", label: "Writing" },
   { href: "/publications", label: "Research" },
@@ -24,6 +24,7 @@ const active = (href: string) => path === href || path.startsWith(`${href}/`);
           <li>
             <a
               href={item.href}
+              title={item.title}
               aria-current={active(item.href) ? "page" : undefined}
               class:list={[
                 "relative py-5 text-sm font-medium transition-colors hover:text-primary",
