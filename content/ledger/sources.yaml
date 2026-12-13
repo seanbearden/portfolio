@@ -21,6 +21,17 @@ sources:
     title: GAIA Scrum is Sean's own creation and his to publish
     ref: project memory overhaul-plan.md
     retrieved: 2026-12-12
+  bayview-gaia-scrum-article:
+    kind: url
+    title: "AI Made Our Team Faster. Aligning Our People Is What Made It Count. (Bayview Solutions on LinkedIn, by Sean Bearden, November 30, 2026)"
+    ref: https://www.linkedin.com/pulse/ai-made-our-team-faster-aligning-people-what-count-vlxre/
+    retrieved: 2026-12-13
+    note: Public, employer-published. Text supplied by Sean. Link to it, never republish it. Its numbers are anecdotes from single meetings, not measured effects, so no claim quotes them.
+  sean-gaia-scrum-provenance:
+    kind: sean-statement
+    title: Sean created GAIA Scrum and proposed it to Bayview, which adopted it
+    ref: project chat, 2026-12-13
+    retrieved: 2026-12-13
   gh-gastown-prs:
     kind: github-search
     title: "GitHub search: author:seanbearden repo:gastownhall/gastown is:pr"

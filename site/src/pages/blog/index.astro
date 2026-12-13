@@ -1,13 +1,33 @@
 ---
 import Base from "@/layouts/Base.astro";
 import PostItem from "@/components/PostItem.astro";
-import { blogPosts } from "@/lib/content";
+import { blogPosts, formatDate } from "@/lib/content";
+import { ELSEWHERE } from "@/data/elsewhere";
 const posts = await blogPosts();
 ---
 <Base title="Writing" description="Posts by Sean Bearden on data science, AI agents, physics and talks.">
   <div class="mx-auto max-w-3xl px-4 py-12">
     <h1 class="text-4xl font-bold tracking-tight">Writing</h1>
     <p class="mt-2 text-muted-foreground">Data science, AI, cloud architecture, and the path from physics to industry. <a class="underline hover:text-primary" href="/rss.xml">RSS</a></p>
-    <div class="mt-8 space-y-6">{posts.map((post) => <PostItem post={post} />)}</div>
+    <section class="mt-10" aria-labelledby="elsewhere">
+      <h2 id="elsewhere" class="text-2xl font-semibold">Published elsewhere</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Pieces I wrote that live on someone else's site. The links leave this one.</p>
+      <ul class="mt-6 space-y-6">
+        {ELSEWHERE.map((item) => (
+          <li class="rounded-xl border border-border bg-card/40 p-5">
+            <p class="text-xs text-muted-foreground">
+              <time datetime={item.date}>{formatDate(new Date(`${item.date}T12:00:00Z`))}</time> · {item.publisher}
+            </p>
+            <h3 class="mt-1 font-semibold leading-snug">
+              <a href={item.url} rel="noopener" class="underline-offset-4 hover:text-primary hover:underline">{item.title}</a>
+            </h3>
+            <p class="mt-1 text-sm text-muted-foreground">{item.blurb}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <h2 class="mt-14 text-2xl font-semibold">On this site</h2>
+    <div class="mt-6 space-y-6">{posts.map((post) => <PostItem post={post} headingLevel={3} />)}</div>
   </div>
 </Base>

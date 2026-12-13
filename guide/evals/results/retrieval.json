@@ -1,8 +1,8 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-13T17:03:12Z",
- "corpus_sha256": "6cc440c86aa7",
- "passages": 78,
+ "run_at": "2026-12-13T17:46:47Z",
+ "corpus_sha256": "b2974d69b208",
+ "passages": 80,
  "case_count": 22,
  "hit_at_k": 1.0,
  "mrr": 0.882,
@@ -46,7 +46,7 @@
    "rank": 1,
    "top": [
     "claim:scientist-role-definition",
-    "figure:F3",
+    "claim:gaia-scrum-bayview-article",
     "claim:gaia-scrum-design"
    ],
    "missing_from_corpus": []
@@ -57,8 +57,8 @@
    "rank": 1,
    "top": [
     "figure:F4",
-    "claim:gaia-scrum-design",
-    "claim:scientist-role-definition"
+    "claim:gaia-scrum-bayview-article",
+    "claim:gaia-scrum-design"
    ],
    "missing_from_corpus": []
   },
@@ -80,7 +80,7 @@
    "top": [
     "figure:F9",
     "page:/blog/the-story-collider",
-    "figure:F4"
+    "page:/portfolio/pool-stroke-analysis"
    ],
    "missing_from_corpus": []
   },
@@ -135,7 +135,7 @@
    "top": [
     "page:/blog/aps-march-meeting-presentation",
     "page:/portfolio/publication-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing",
-    "claim:pub-branching"
+    "page:/blog/scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing"
    ],
    "missing_from_corpus": []
   },
@@ -189,8 +189,8 @@
    "rank": 1,
    "top": [
     "page:/contact",
-    "figure:F4",
-    "page:/blog/the-story-collider"
+    "page:/blog/the-story-collider",
+    "page:/blog/2019-sacnas-conference"
    ],
    "missing_from_corpus": []
   }
