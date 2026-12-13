@@ -1,11 +1,11 @@
 """Runs the Guide eval set (evals/cases.yaml).
 
-    python -m evals.run retrieval   # offline: BM25 hit@6 and MRR on answerable cases
+    python -m evals.run retrieval   # offline: retrieval hit@6 and MRR on answerable cases
     python -m evals.run live        # Claude Haiku 5.5 on Vertex AI; needs GUIDE_GCP_PROJECT and ADC
 
 Both read the corpus the site built (GUIDE_CORPUS, default ../site/dist/guide/corpus.json)
 and write evals/results/<mode>.json, which the site's /evals page (F26) renders.
-A live run spends real tokens (23 short requests to Haiku 5.5): run it on purpose.
+A live run spends real tokens (one short request to Haiku 5.5 per case): run it on purpose.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from typing import Any
 import yaml
 
 from guide_service.corpus import Corpus, load_corpus
-from guide_service.graph import MIN_SCORE, build_graph
+from guide_service.graph import build_graph, select_passages
 
 HERE = Path(__file__).parent
 K = 6
@@ -53,7 +53,9 @@ def retrieval(corpus: Corpus, cases: list[dict[str, Any]]) -> dict[str, Any]:
     for c in cases:
         if c["expect"] != "answer":
             continue
-        hits = [(p.id, s) for p, s in corpus.search(c["question"], k=K, page=c["page"]) if s >= MIN_SCORE]
+        # Same selection the graph uses, so pinned page passages count as retrieved.
+        kept, _, _ = select_passages(corpus, c["question"], c["page"], K)
+        hits = [(p.id, 0.0) for p in kept]
         ranks = [i + 1 for i, (pid, _) in enumerate(hits) if pid in c["cite"]]
         missing = [x for x in c["cite"] if corpus.get(x) is None]
         rows.append(

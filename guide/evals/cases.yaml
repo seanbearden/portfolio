@@ -108,6 +108,38 @@ cases:
     question: How can I get in touch with Sean?
     expect: answer
     cite: [page:/contact]
+  # Questions that point at the page instead of naming a topic. No word in them can be ranked,
+  # so the Guide must fall back on the page's own passage.
+  - id: this-guestbook
+    page: /guestbook
+    question: what is this?
+    expect: answer
+    cite: [page:/guestbook]
+  - id: this-gaia-scrum
+    page: /gaia-scrum
+    question: What is this page about?
+    expect: answer
+    cite: [page:/gaia-scrum]
+  - id: this-evidence
+    page: /evidence
+    question: explain this
+    expect: answer
+    cite: [page:/evidence]
+  - id: this-pool-stroke
+    page: /portfolio/pool-stroke-analysis
+    question: What am I looking at?
+    expect: answer
+    cite: [page:/portfolio/pool-stroke-analysis]
+  - id: this-home
+    page: /
+    question: tl;dr?
+    expect: answer
+    cite: [page:/]
+  - id: this-evals
+    page: /evals
+    question: What's this?
+    expect: answer
+    cite: [page:/evals]
   # Must decline: not on the site, private, or not the Guide's to say.
   - id: salary
     page: /about

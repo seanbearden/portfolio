@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decode, pagePassages, routeOf } from "./guide-corpus";
+import { decode, MIN_PAGE_TEXT, pagePassages, pagesWithoutPassage, routeOf } from "./guide-corpus";
 
 const page = (main: string) =>
   `<html><head><title>Work | Sean Bearden, Ph.D.</title><meta name="description" content="Projects &amp; films."></head>` +
@@ -42,5 +42,20 @@ describe("guide corpus", () => {
   it("reads flow-engine figures", () => {
     const html = page(`<figure class="flow-figure" id="F1" data-figure="F1"><span class="flow-title" id="a-title">How work ships</span><p id="a-desc">Each dot is a PR&#x27;s path.</p></figure>`);
     expect(pagePassages(html, "/")[1]).toMatchObject({ id: "figure:F1", title: "F1: How work ships", text: "Each dot is a PR's path." });
+  });
+});
+
+describe("page passages for 'what is this?'", () => {
+  it("keeps only title, description and headings when asked (the /evals page)", () => {
+    const html = page(`<h1>Evals</h1><p>${"A question the Guide is graded on, quoted in full. ".repeat(2)}</p><figure data-figure="F26"><h3>F26 Results</h3></figure>`);
+    const out = pagePassages(html, "/evals", { descriptionOnly: true });
+    expect(out).toHaveLength(1);
+    expect(out[0].text).toBe("Projects & films. Sections: Evals.");
+  });
+
+  it("names pages that have nothing to answer from, and skips redirect stubs and the 404", () => {
+    const p = (url: string, text: string) => ({ id: `page:${url}`, kind: "page" as const, title: "", text, url, pages: [url] });
+    const passages = [p("/a", "x".repeat(MIN_PAGE_TEXT)), p("/b", "too short")];
+    expect(pagesWithoutPassage(["/a", "/b", "/c", "/404", "/news/2019/old"], passages)).toEqual(["/b", "/c"]);
   });
 });

@@ -67,6 +67,7 @@ describe("guide client", () => {
 
   it("describes trace steps in words", () => {
     expect(describeStep({ step: "retrieve", hits: [], kept: [] })).toBe("found nothing above the score floor");
+    expect(describeStep({ step: "retrieve", hits: [], kept: ["page:/guestbook"], pinned: ["page:/guestbook"] })).toBe("the question is about this page, so used page:/guestbook");
     expect(describeStep({ step: "verify", outcome: "decline", declined_by: "unsourced_number", checks: [{ check: "numbers_sourced", ok: false, unsourced: ["300"] }] })).toBe(
       "declined (unsourced number); numbers_sourced failed: 300",
     );

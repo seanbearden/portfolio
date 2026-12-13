@@ -139,7 +139,11 @@ export function describeStep(s: TraceStep): string {
   if (s.step === "retrieve") {
     const hits = (s.hits as { id: string; score: number }[]) ?? [];
     const kept = (s.kept as string[]) ?? [];
-    return hits.length ? `found ${hits.map((h) => `${h.id} (${h.score})`).join(", ")}; kept ${kept.length}` : "found nothing above the score floor";
+    const pinned = (s.pinned as string[]) ?? [];
+    const found = hits.length ? `found ${hits.map((h) => `${h.id} (${h.score})`).join(", ")}; kept ${kept.length}` : "";
+    // A question about the page itself ("what is this?") has no words to rank, so the page's own passages are used.
+    const here = pinned.length ? `the question is about this page, so used ${pinned.join(", ")}` : "";
+    return [here, found].filter(Boolean).join("; ") || "found nothing above the score floor";
   }
   if (s.step === "draft") {
     const cites = (s.cites as string[]) ?? [];
