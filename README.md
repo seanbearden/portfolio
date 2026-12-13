@@ -45,7 +45,7 @@ npm run build     # typecheck + production build
 ## Release Flow
 
 ```
-Feature PR (add changeset via `cd frontend && npx changeset`)
+Feature PR (add changeset via `npx changeset` from the repo root)
   → merge to main
     → Release action opens "Version Packages" PR
       → merge → creates v* tag → Deploy action → Cloud Run
