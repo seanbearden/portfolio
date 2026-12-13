@@ -6,8 +6,31 @@ claims:
     skills: [GAIA Scrum, Scrum, Claude Code, AI coding agents, guardrails]
     strength: production
     visibility: public
-    evidence: [linkedin-experience, sean-gaia-scrum-ownership]
+    evidence: [linkedin-experience, sean-gaia-scrum-ownership, bayview-gaia-scrum-article]
     notes: GAIA Scrum is Sean's own creation. Any link between GAIA Scrum and Gas Town is Sean's to state.
+
+  - id: gaia-scrum-bayview-article
+    claim: Created GAIA Scrum (Generative AI Augmented Scrum) and brought it to Bayview Solutions, whose engineering team adopted it and published his account of it in November 2026.
+    period: { start: 2026-11, end: 2026-11 }
+    skills: [GAIA Scrum, AI adoption]
+    strength: production
+    visibility: public
+    evidence: [bayview-gaia-scrum-article, sean-gaia-scrum-provenance]
+    notes: >
+      The article says "we've developed an approach"; Sean's statement is that he created it and proposed it
+      to Bayview. Copy says both: created by Sean, adopted by the team. Link to the article, never republish it.
+
+  - id: gaia-scrum-practices
+    claim: In GAIA Scrum, AI prepares the daily meeting so that decisions come first, files each decision on the task it concerns, and people are expected to question and reject AI suggestions.
+    period: { start: 2026-01, end: present }
+    skills: [GAIA Scrum, process design, AI adoption]
+    strength: production
+    visibility: public
+    evidence: [bayview-gaia-scrum-article]
+    notes: >
+      Paraphrase of the public article, not a quote. Period start is "this year" in the article; the month is
+      not stated. The article's counts (decisions settled in one meeting, recheck time limit) are anecdotes
+      and stay out of claims.
 
   - id: scientist-role-definition
     claim: Defines the Scientist role in GAIA Scrum, which merges AI with human workflows by finding the issues that cause the most friction and either adding AI or improving the AI already there.

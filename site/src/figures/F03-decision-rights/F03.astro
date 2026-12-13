@@ -1,5 +1,6 @@
 ---
 import Figure from "@/components/figure/Figure.astro";
+import { GAIA_SCRUM_ARTICLE } from "@/data/elsewhere";
 import { DecisionRights } from "./DecisionRights";
 import { ROLES, describeRole } from "./rights";
 
@@ -12,6 +13,9 @@ const summary = "Decision rights on a GAIA Scrum team. " + ROLES.map((r) => desc
       Agents do real work here: they write code and do first-pass reviews. The three columns on the right cannot be undone,
       so each needs a named human and none is open to an agent, however it is asked. The Scientist owns the seam where
       AI output meets human work: the team picks what to fix, the Scientist picks how.
+    </p>
+    <p>
+      Public write-up: <a href={GAIA_SCRUM_ARTICLE.url} rel="noopener">{GAIA_SCRUM_ARTICLE.title}</a> ({GAIA_SCRUM_ARTICLE.publisher}).
     </p>
   </Fragment>
 </Figure>

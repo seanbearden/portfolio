@@ -3,7 +3,8 @@
  * what humans decide in the room, what AI files after. DRAFT: written from
  * plan v3 and Sean's Scientist interview answers (Dec 13 2026), including his
  * worked example (team-reported harness friction, confirmed by a dip in PRs
- * opened and issues closed). Sean corrects it on beta.
+ * opened and issues closed). The daily meeting follows the public Bayview article.
+ * Sean corrects the rest on beta.
  */
 export interface GaiaEvent {
   id: string;
@@ -30,12 +31,16 @@ export const WEEK: GaiaEvent[] = [
     after: ["Tickets with acceptance criteria.", "Task specs for the work agents will take."],
   },
   {
+    // From the public Bayview article (ledger source bayview-gaia-scrum-article), not a guess.
     id: "huddle",
     day: "Every day",
-    name: "Daily huddle",
-    before: ["What agents opened overnight, what CI failed, and what is blocked or waiting on review."],
-    decide: ["Who unblocks what. Which agent pull requests get a human review today."],
-    after: ["Huddle notes and an updated board."],
+    name: "Daily meeting",
+    before: [
+      "Yesterday's activity, the open questions, and the decisions that need a lead, organized before anyone sits down.",
+      "Each open question arrives written up by the person who hit it: the options, and the one they recommend.",
+    ],
+    decide: ["Decisions go first on the agenda, not status.", "Leads answer the queued questions; nobody waited on them to keep working."],
+    after: ["Each decision is filed on the task it concerns, in the one record the whole team reads."],
   },
   {
     id: "routing",
