@@ -7,7 +7,7 @@ import PostItem from "@/components/PostItem.astro";
 import { F1Hero } from "@/components/flow/figures/F1Hero";
 import ProofCounters from "@/figures/F02-proof-counters/ProofCounters.astro";
 import SkillTrajectory from "@/figures/F23-skill-trajectory/SkillTrajectory.astro";
-import { blogPosts, home, pdfUrl, projects } from "@/lib/content";
+import { blogPosts, home, projects, RESUME_URL } from "@/lib/content";
 
 const featured = (await projects()).slice(0, 3);
 const recent = (await blogPosts()).slice(0, 3);
@@ -24,7 +24,7 @@ const recent = (await blogPosts()).slice(0, 3);
         <p class="mt-4 text-xl font-medium text-muted-foreground">{home.hero.headline}</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
           <Button href="/portfolio">See the work</Button>
-          <Button href={pdfUrl("Bearden_Resume_Online.pdf")} variant="outline" target="_blank" rel="noopener noreferrer">Resume</Button>
+          <Button href={RESUME_URL} variant="outline" target="_blank" rel="noopener noreferrer">Resume</Button>
           <Button href="/contact" variant="outline">Contact</Button>
         </div>
       </div>

@@ -24,6 +24,7 @@ export function F1Hero({ theme = "auto", autoplay = true, ref }: F1HeroProps) {
     `Agents implement, CI guardrails send failing changes back, and Sean merges by hand before anything is released.`;
   return (
     <FlowFigure
+      figureId="F1"
       ref={ref}
       spec={spec}
       title="How work ships here"

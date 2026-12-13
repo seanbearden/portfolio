@@ -43,6 +43,7 @@ export function F11Tree() {
 
   return (
     <FlowFigure
+      figureId="F11"
       ref={ref}
       spec={spec}
       title="Staged underwriting"

@@ -1,0 +1,11 @@
+anthropic[vertex]==2.20.0
+langgraph==1.3.3
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+pyyaml==6.0.3
+
+[dev]
+pytest==9.2.0
+httpx==0.29.0
+ruff

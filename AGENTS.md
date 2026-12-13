@@ -134,6 +134,14 @@ Managed by Terraform in `infrastructure/`. Project: `bearden-portfolio`, region:
 
 Phase 2 of the overhaul rebuilds the site in Astro with React islands under `site/` (see `site/README.md`). It reads the same `content/` folder. `frontend/` keeps serving the live site until one cutover release switches the Dockerfile to `site/` and deletes `frontend/`; until then nothing in `site/` ships, so a PR that touches only `site/` needs no changeset. Its CI job runs `npm run build` (astro check + build) and `npm test` in `site/`. Don't add `<ClientRouter />`: Astro's CSP doesn't support it.
 
+The Guide (`guide/`, see `guide/README.md`) is the Python service behind the site's "Ask the Guide" panel: FastAPI + LangGraph, Claude Haiku 5.5 on Vertex AI, cite-or-decline enforced in code. It reads `site/dist/guide/corpus.json`, which the site build writes from public content only. Like `site/`, it ships nowhere until cutover and needs no changeset. `agent/`, `backend/` and `evals/` are the old chatbot and are deleted at cutover: don't build on them. The **Deploy beta** workflow (manual) puts `site/` and `guide/` on their own Cloud Run services; `docs/phase2-cutover.md` has the setup, the beta review list and the cutover steps.
+
+```bash
+cd site && npm run build && npm test          # also writes the Guide corpus
+site/scripts/nginx-smoke.sh                   # production nginx config against dist/ (needs nginx)
+cd guide && pip install -e ".[dev]" && ruff check . && pytest
+```
+
 ### Phases
 
 - **Phase 1** (live, as of 2026-05-03): Static portfolio site on Cloud Run, served at `seanbearden.com` and `www.seanbearden.com`

@@ -1,0 +1,111 @@
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { registerFigureTool } from "@/lib/figure-tools";
+import { ask, GuideError, historyFor, loadState, runTools, saveState, type Turn } from "./client";
+import { describeStep, GuidePanel } from "./GuidePanel";
+
+const reply = (over: Record<string, unknown> = {}) => ({
+  kind: "answer",
+  text: "125 of 211 pull requests were merged.",
+  citations: [{ id: "claim:gastown-contributor", title: "Gas Town", url: "/evidence#gastown-contributor" }],
+  tool_calls: [],
+  trace: [
+    { step: "retrieve", hits: [{ id: "claim:gastown-contributor", score: 7.1 }], kept: ["claim:gastown-contributor"] },
+    { step: "draft", model: "claude-haiku-5-5", kind: "answer", cites: ["claim:gastown-contributor"], input_tokens: 900, output_tokens: 60 },
+    { step: "verify", checks: [{ check: "numbers_sourced", ok: true }], outcome: "answer" },
+  ],
+  ms: 840,
+  ...over,
+});
+const okFetch = (body: unknown, status = 200) =>
+  vi.fn(async () => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }));
+
+beforeEach(() => sessionStorage.clear());
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("guide client", () => {
+  it("persists the conversation in sessionStorage and survives corrupt data", () => {
+    saveState({ open: true, turns: [{ role: "visitor", text: "hi", page: "/" }] });
+    expect(loadState()).toEqual({ open: true, turns: [{ role: "visitor", text: "hi", page: "/" }] });
+    sessionStorage.setItem("guide:v1", "{not json");
+    expect(loadState()).toEqual({ open: false, turns: [] });
+  });
+
+  it("sends the last six turns, without errors, as history", () => {
+    const turns: Turn[] = Array.from({ length: 9 }, (_, i) => ({ role: i % 2 ? "guide" : "visitor", text: `t${i}`, page: "/" }));
+    turns.push({ role: "guide", text: "offline", page: "/", kind: "error" });
+    expect(historyFor(turns).map((t) => t.text)).toEqual(["t3", "t4", "t5", "t6", "t7", "t8"]);
+  });
+
+  it("posts the page's figure tools with the question", async () => {
+    const off = registerFigureTool({ figure: "F9", name: "set_months_on_book", description: "d", parameters: { n: { type: "integer", description: "m", minimum: 1, maximum: 24 } }, run: () => "ok" });
+    const f = okFetch(reply());
+    await ask("q", "/figures", [], f as unknown as typeof fetch);
+    const body = JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body).toMatchObject({ question: "q", page: "/figures", history: [] });
+    expect(body.tools[0]).toMatchObject({ name: "set_months_on_book", figure: "F9" });
+    expect(body.tools[0].run).toBeUndefined();
+    off();
+  });
+
+  it("turns 429 and outages into readable errors", async () => {
+    await expect(ask("q", "/", [], okFetch({}, 429) as unknown as typeof fetch)).rejects.toThrow(/resting/);
+    await expect(ask("q", "/", [], okFetch({}, 404) as unknown as typeof fetch)).rejects.toBeInstanceOf(GuideError);
+  });
+
+  it("runs approved tool calls and reports failures instead of throwing", () => {
+    const off = registerFigureTool({ figure: "F9", name: "set_months_on_book", description: "d", parameters: { n: { type: "integer", description: "m", minimum: 1, maximum: 24 } }, run: ({ n }) => `At ${n} months.` });
+    const runs = runTools([{ name: "set_months_on_book", args: { n: 18 } }, { name: "set_months_on_book", args: { n: 99 } }, { name: "gone", args: {} }]);
+    expect(runs.map((r) => r.ok)).toEqual([true, false, false]);
+    expect(runs[0].result).toBe("At 18 months.");
+    off();
+  });
+
+  it("describes trace steps in words", () => {
+    expect(describeStep({ step: "retrieve", hits: [], kept: [] })).toBe("found nothing above the score floor");
+    expect(describeStep({ step: "verify", outcome: "decline", declined_by: "unsourced_number", checks: [{ check: "numbers_sourced", ok: false, unsourced: ["300"] }] })).toBe(
+      "declined (unsourced number); numbers_sourced failed: 300",
+    );
+  });
+});
+
+describe("GuidePanel", () => {
+  it("shows chips first, answers with sources and a trace, and remembers the turn", async () => {
+    vi.stubGlobal("fetch", okFetch(reply()));
+    render(<GuidePanel onClose={() => {}} />);
+    const chip = screen.getByRole("button", { name: "How does work ship on this site?" });
+    await userEvent.click(chip);
+    await screen.findByText("125 of 211 pull requests were merged.");
+    expect(screen.getByRole("link", { name: "gastown contributor" })).toHaveAttribute("href", "/evidence#gastown-contributor");
+    expect(screen.getByText(/How this answer was made · 840 ms/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "How does work ship on this site?" })).toBeNull();
+    expect(loadState().turns).toHaveLength(2);
+  });
+
+  it("shows a decline plainly, with no sources", async () => {
+    vi.stubGlobal("fetch", okFetch(reply({ kind: "decline", text: "I can't answer that from what's on this site.", citations: [] })));
+    render(<GuidePanel onClose={() => {}} />);
+    await userEvent.type(screen.getByRole("textbox"), "What is his salary?{Enter}");
+    await screen.findByText("I can't answer that from what's on this site.");
+    expect(screen.queryByRole("list", { name: "Sources" })).toBeNull();
+  });
+
+  it("says when the service is offline", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("network"); }));
+    render(<GuidePanel onClose={() => {}} />);
+    await userEvent.type(screen.getByRole("textbox"), "hello{Enter}");
+    await waitFor(() => expect(screen.getByText(/offline right now/)).toBeInTheDocument());
+  });
+
+  it("closes on Escape and records that it is closed", async () => {
+    const onClose = vi.fn();
+    render(<GuidePanel onClose={onClose} />);
+    await userEvent.keyboard("{Escape}");
+    expect(onClose).toHaveBeenCalled();
+    expect(loadState().open).toBe(false);
+  });
+});

@@ -114,6 +114,24 @@ resource "google_project_iam_member" "deploy_roles" {
 }
 
 # -----------------------------------------------------------
+# Guide runtime service account (Phase 2)
+# The Guide service (guide/) runs as this account, not as the deploy account:
+# a public endpoint should hold only the one permission it uses, calling
+# Claude on Vertex AI.
+# -----------------------------------------------------------
+resource "google_service_account" "guide" {
+  account_id   = "portfolio-guide"
+  display_name = "Portfolio Guide runtime"
+  description  = "Runtime identity of the Guide service; may call Vertex AI and nothing else"
+}
+
+resource "google_project_iam_member" "guide_vertex" {
+  project = var.project_id
+  role    = "roles/aiplatform.user"
+  member  = "serviceAccount:${google_service_account.guide.email}"
+}
+
+# -----------------------------------------------------------
 # Workload Identity Federation (GitHub Actions OIDC)
 # -----------------------------------------------------------
 resource "google_iam_workload_identity_pool" "github" {

@@ -21,14 +21,15 @@ output "wif_provider" {
 output "github_actions_vars" {
   description = "Variables to set in GitHub repo settings (Settings > Secrets and variables > Actions > Variables)"
   value = {
-    GCP_PROJECT_ID      = var.project_id
-    GCP_PROJECT_NUMBER  = data.google_project.current.number
-    GCP_SERVICE_ACCOUNT = google_service_account.deploy.email
-    GCP_REGION          = var.region
-    GAR_REPO            = "${var.region}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.portfolio.repository_id}"
-    WIF_POOL            = google_iam_workload_identity_pool.github.workload_identity_pool_id
-    WIF_PROVIDER        = google_iam_workload_identity_pool_provider.github_oidc.workload_identity_pool_provider_id
-    ASSETS_BUCKET_URL   = "https://storage.googleapis.com/${google_storage_bucket.assets.name}"
+    GCP_PROJECT_ID        = var.project_id
+    GCP_PROJECT_NUMBER    = data.google_project.current.number
+    GCP_SERVICE_ACCOUNT   = google_service_account.deploy.email
+    GCP_REGION            = var.region
+    GAR_REPO              = "${var.region}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.portfolio.repository_id}"
+    WIF_POOL              = google_iam_workload_identity_pool.github.workload_identity_pool_id
+    WIF_PROVIDER          = google_iam_workload_identity_pool_provider.github_oidc.workload_identity_pool_provider_id
+    ASSETS_BUCKET_URL     = "https://storage.googleapis.com/${google_storage_bucket.assets.name}"
+    GUIDE_SERVICE_ACCOUNT = google_service_account.guide.email
   }
 }
 

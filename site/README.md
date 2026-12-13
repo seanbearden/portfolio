@@ -49,8 +49,14 @@ npm run preview   # serve dist/
 - **Ledger in pages.** Write `{claim:some-id}` in a post or `<Claim id="some-id" />` in a page.
   `notes` never leaves the ledger. A `synthetic-only` claim may not carry figures, so no
   employer number can render (`frontend/plugins/ledger.ts` lacks this rule; `site/` adds it).
-- **Resume PDF.** PR 278 moves the resume to `/resume/Sean_Bearden_Resume.pdf`, built from
-  `home.json` into `frontend/public`. At cutover, carry that build over and point Resume links there.
+- **Resume PDF.** Served at `/resume/Sean_Bearden_Resume.pdf` (`RESUME_URL`). `scripts/resume/build_resume.mjs`
+  writes it into `frontend/public/resume/`; `site/public/resume/` holds a copy and `src/lib/resume.test.ts`
+  fails if they differ. At cutover, point the script at `site/public/resume/` and drop the test.
+- **Guide.** `GuideLauncher.astro` is a plain button on every page; the React panel (`components/guide/`) loads
+  only when opened. It posts to `/api/guide` (the `guide/` service), keeps the conversation in `sessionStorage`,
+  and runs approved figure tools through `lib/figure-tools.ts`. The build writes `dist/guide/corpus.json`
+  (`integrations/guide-corpus.ts`); `/evals` (F26) renders `guide/evals`. Until the service is deployed the panel
+  says the Guide is offline.
 - **YouTube.** The pool stroke page shows a poster from `img.youtube.com` and makes the player
   iframe (`www.youtube-nocookie.com`) only on click. The live header already allows
   `img.youtube.com`; at cutover add `frame-src https://www.youtube-nocookie.com`, since

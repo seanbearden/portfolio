@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Serves dist/ through the production nginx config on :8099 and checks the
+# routing rules a static build depends on. Needs nginx and a built dist/.
+#   GUIDE_API_URL=http://127.0.0.1:8081 site/scripts/nginx-smoke.sh
+set -euo pipefail
+here="$(cd "$(dirname "$0")/.." && pwd)"
+work="$(mktemp -d)"
+trap 'kill "$(cat "$work/nginx.pid" 2>/dev/null)" 2>/dev/null || true; rm -rf "$work"' EXIT
+export GUIDE_API_URL="${GUIDE_API_URL:-http://127.0.0.1:8081}"
+
+mkdir -p "$work/snippets"
+sed -e "s|/etc/nginx/snippets/security-headers.conf|$work/snippets/security-headers.conf|g" \
+    -e "s|/usr/share/nginx/html|$here/dist|" -e 's|listen 8080;|listen 8099;|' \
+    -e "s|\${GUIDE_API_URL}|$GUIDE_API_URL|" "$here/nginx.conf.template" > "$work/site.conf"
+cp "$here/nginx-security-headers.conf" "$work/snippets/security-headers.conf"
+cat > "$work/nginx.conf" <<CONF
+pid $work/nginx.pid; error_log $work/error.log; daemon on;
+events {}
+http { include /etc/nginx/mime.types; access_log off; client_body_temp_path $work/b; proxy_temp_path $work/p;
+       fastcgi_temp_path $work/f; uwsgi_temp_path $work/u; scgi_temp_path $work/s; include $work/site.conf; }
+CONF
+nginx -c "$work/nginx.conf"
+sleep 0.5
+
+fail=0
+check() { # check <path> <expected status> [header regex]
+  local out status
+  out="$(curl -s -o /dev/null -D - "http://127.0.0.1:8099$1")"
+  status="$(printf '%s' "$out" | head -1 | tr -d '\r' | cut -d' ' -f2)"
+  if [[ "$status" != "$2" ]] || { [[ -n "${3:-}" ]] && ! printf '%s' "$out" | grep -qiE "$3"; }; then
+    echo "FAIL $1: got $status, wanted $2 ${3:-}"; fail=1
+  else echo "ok   $1 -> $status ${3:-}"; fi
+}
+check /                                 200 "content-security-policy: img-src"
+check /about                            200 "cache-control: no-cache"
+check /blog                             200
+check /portfolio/pool-stroke-analysis   200 "x-frame-options: DENY"
+check /about.html                       301 "location: /about"
+check /index.html                       301 "location: /"
+check /about/                           301 "location: /about"
+news="$(cd "$here/dist" && find news -name '*.html' | head -1)"
+check "/${news%.html}"                  200
+check /no-such-page                     404 "content-type: text/html"
+check /portfolio/no-such-project        404
+check /favicon.svg                      200 "max-age=3600"
+check /resume/Sean_Bearden_Resume.pdf   200 "application/pdf"
+check /rss.xml                          200
+check /guide/corpus.json                200 "application/json"
+asset="$(cd "$here/dist" && ls _astro/*.css | head -1)"
+check "/$asset"                         200 "immutable"
+check /_astro/nope.js                   404
+if curl -s "http://127.0.0.1:8099/" | grep -q "script-src"; then :; else echo "FAIL: page has no meta CSP"; fail=1; fi
+if curl -s -D - -o /dev/null "http://127.0.0.1:8099/" | grep -i "^content-security-policy" | grep -qE "script-src|default-src"; then
+  echo "FAIL: header CSP must not carry script-src or default-src (it would block island scripts)"; fail=1
+fi
+if [[ -n "${CHECK_GUIDE:-}" ]]; then
+  check /api/guide/health 200 "application/json"
+  # A question nothing in the corpus matches: declined before any model call.
+  got="$(curl -s -X POST -H 'content-type: application/json' -d '{"question":"zzzz qqqq","page":"/"}' http://127.0.0.1:8099/api/guide)"
+  if [[ "$got" == *'"declined_by":"no_passages"'* ]]; then echo "ok   POST /api/guide -> decline (no passages)"; else echo "FAIL POST /api/guide: $got"; fail=1; fi
+fi
+exit $fail

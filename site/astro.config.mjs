@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { satteri } from "@astrojs/markdown-satteri";
 import { squarespaceRedirects } from "./src/lib/redirects.mjs";
 import { evidenceLedger } from "./src/integrations/ledger";
+import { guideCorpus } from "./src/integrations/guide-corpus";
 import { claimMarkers } from "./src/lib/ledger/claim-markers";
 
 // Phase 2 rebuild of seanbearden.com. Content still lives in ../content,
@@ -17,6 +18,8 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({ filter: (page) => !page.includes("/news/") && !page.endsWith("/figures") }),
+    // Writes dist/guide/corpus.json for the Guide service; runs before the leak scan so the scan covers it.
+    guideCorpus(),
     // Fails the build on a ledger error or a private claim in dist/.
     evidenceLedger(),
   ],
@@ -33,6 +36,19 @@ export default defineConfig({
   // transitions (global.css), and nothing relies on transition:persist.
   security: {
     csp: {
+      // Everything a meta CSP can carry lives here, so preview and production
+      // agree and tests/build.test.ts can check it. nginx adds frame-ancestors
+      // (ignored in meta) and repeats these without script-src/style-src.
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https://storage.googleapis.com https://img.youtube.com",
+        "font-src 'self' data:",
+        "connect-src 'self'",
+        "frame-src https://www.youtube-nocookie.com",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
       styleDirective: {
         resources: [
           { resource: "'self'", kind: "element" },

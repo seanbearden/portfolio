@@ -1,0 +1,85 @@
+{
+ "version": 1,
+ "passages": [
+  {
+   "id": "claim:gastown-contributor",
+   "kind": "claim",
+   "title": "Early user and contributor to Gas Town, Steve Yegge's multi-agent orchestration harness, with 125 merged pull requests out of 211 opened.",
+   "text": "Early user and contributor to Gas Town, Steve Yegge's multi-agent orchestration harness, with 125 merged pull requests out of 211 opened. Period: Feb 2026 \u2013 present. Strength: Public artifact. Skills: agent orchestration, Go, open source. Figures: 125 (as of 2026-12-13); 211 (as of 2026-12-13). Sources: GitHub search: author:seanbearden repo:gastownhall/gastown is:pr.",
+   "url": "/evidence#gastown-contributor",
+   "pages": [
+    "/evidence",
+    "/about",
+    "/figures",
+    "/"
+   ]
+  },
+  {
+   "id": "claim:pool-stroke-analysis",
+   "kind": "claim",
+   "title": "Measured 180 pool shots from slow-motion phone video and published the analysis as a film with open code.",
+   "text": "Measured 180 pool shots from slow-motion phone video and published the analysis as a film with open code. Period: Jan 2026 \u2013 Dec 2026. Strength: Public artifact. Skills: computer vision, signal processing, Python, video analysis. Figures: 180 (as of 2026-12-12). Sources: Pool Stroke Analysis from Slow-Motion Phone Video: 180 Shots Measured; seanbearden/billiards-ai-coach.",
+   "url": "/evidence#pool-stroke-analysis",
+   "pages": [
+    "/evidence",
+    "/about",
+    "/figures",
+    "/",
+    "/portfolio/pool-stroke-analysis"
+   ]
+  },
+  {
+   "id": "claim:kaggle-gold",
+   "kind": "claim",
+   "title": "Won a first Kaggle gold medal after shifting to notebooks and discussions, with the Santa 2023 competition as the turning point.",
+   "text": "Won a first Kaggle gold medal after shifting to notebooks and discussions, with the Santa 2023 competition as the turning point. Period: Dec 2023. Strength: Studied. Skills: optimization, Kaggle. Sources: Blog: My Journey to the First Gold Medal (2023-12-28); Kaggle profile.",
+   "url": "/evidence#kaggle-gold",
+   "pages": [
+    "/evidence",
+    "/about",
+    "/figures",
+    "/"
+   ]
+  },
+  {
+   "id": "figure:F3",
+   "kind": "figure",
+   "title": "F3: Who decides what",
+   "text": "Decision rights on a GAIA Scrum team. Stakeholder: does propose; prepares review for others to decide. Product owner: does propose and review; signs off on deploy and delete. Engineer: does propose, implement and review; signs off on merge, deploy and delete. Scientist: does propose, implement and review. AI agent: does implement; prepares propose and review for others to decide; is locked out of merge, deploy and delete. Agents do real work here: they write code and do first-pass reviews. The three columns on the right cannot be undone, so each needs a named human and none is open to an agent, however it is asked. The Scientist owns the seam where AI output meets human work: the team picks what to fix, the Scientist picks how.",
+   "url": "/figures#F3",
+   "pages": [
+    "/figures"
+   ]
+  },
+  {
+   "id": "figure:F9",
+   "kind": "figure",
+   "title": "F9: Cohort maturation: judging a rule too early",
+   "text": "At 4 months on book, rule-change cohorts have lost 2.8% against 5.4% for the baseline, so the rule change looks better. 21 rule cohorts have reached this age. At 18 months on book, rule-change cohorts have lost 15.0% against 11.7% for the baseline, so the rule change is worse. 7 rule cohorts have reached this age. The pooled curves cross at 10 months on book. Each thin line is one monthly cohort of loans: its cumulative default rate by months on book, ending at its age today. The rule change admits loans that default later but more often, so at young ages it looks safer than the baseline. The pooled curves cross at 10 months. A rule judged before then is judged on the part of the curve that flatters it. Synthetic data from a seeded generator; the shape illustrates the method, not any lender's results.",
+   "url": "/figures#F9",
+   "pages": [
+    "/figures"
+   ]
+  },
+  {
+   "id": "page:/about",
+   "kind": "page",
+   "title": "About",
+   "text": "Director of Data Science & Strategy at Bayview Solutions and Cash Lane, two lending companies under common ownership. I build the decision models behind bidding, underwriting and budgeting, and the AI agents that run in production on Google Cloud. Before that: Chief Analytics Officer at Valmar Holdings, and a Ph.D. in physics from UC San Diego. Sections: About; How the work has moved; Experience; Education; Awards; Press and media; Skills; Beyond work.",
+   "url": "/about",
+   "pages": [
+    "/about"
+   ]
+  },
+  {
+   "id": "page:/portfolio/pool-stroke-analysis",
+   "kind": "page",
+   "title": "Pool stroke analysis",
+   "text": "180 pool shots filmed in slow motion on a phone and measured frame by frame: what the camera found, how sure it is, and what to test next. Sections: Pool stroke analysis: 180 shots, measured; Chapters \u00b7 9 min 23 s; What the camera found; Two sessions, two questions; How sure is any of this?; What to test next.",
+   "url": "/portfolio/pool-stroke-analysis",
+   "pages": [
+    "/portfolio/pool-stroke-analysis"
+   ]
+  }
+ ]
+}

@@ -1,15 +1,16 @@
 ---
 import SocialLinks from "./SocialLinks.astro";
-import { pdfUrl } from "@/lib/content";
+import { pdfUrl, RESUME_URL } from "@/lib/content";
 const year = new Date().getUTCFullYear();
 ---
 <footer class="mt-auto border-t border-border/50 bg-card/30 py-8">
   <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between">
     <p class="text-sm text-muted-foreground">&copy; {year} Sean Bearden</p>
     <ul class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-      <li><a class="hover:text-primary" href={pdfUrl("Bearden_Resume_Online.pdf")} target="_blank" rel="noopener noreferrer">Resume</a></li>
+      <li><a class="hover:text-primary" href={RESUME_URL} target="_blank" rel="noopener noreferrer">Resume</a></li>
       <li><a class="hover:text-primary" href={pdfUrl("Bearden_CV.pdf")} target="_blank" rel="noopener noreferrer">CV</a></li>
       <li><a class="hover:text-primary" href="/evidence">Evidence</a></li>
+      <li><a class="hover:text-primary" href="/evals">Guide evals</a></li>
       <li><a class="hover:text-primary" href="/rss.xml">RSS</a></li>
       <li><a class="hover:text-primary" href="https://github.com/seanbearden/portfolio" target="_blank" rel="noopener noreferrer">Source</a></li>
     </ul>

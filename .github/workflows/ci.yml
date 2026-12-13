@@ -79,3 +79,19 @@ jobs:
       - run: npm run build
       - run: npm test
 
+      # The production nginx config against this build: clean URLs, real 404s,
+      # redirects, cache headers, and a header CSP that leaves scripts to the page.
+      - name: nginx routing smoke test
+        run: |
+          sudo apt-get install -y -q nginx-light > /dev/null
+          scripts/nginx-smoke.sh
+
+      # The Guide service (guide/): unit tests, lint, and the retrieval gate on
+      # the corpus this build just wrote to dist/guide/corpus.json. No model calls.
+      - name: Guide service tests
+        working-directory: guide
+        run: |
+          pip install -e ".[dev]"
+          ruff check .
+          python -m pytest -q
+

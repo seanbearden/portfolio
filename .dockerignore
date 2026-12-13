@@ -9,3 +9,6 @@ infrastructure/.terraform
 site/node_modules
 site/dist
 site/.astro
+guide/.venv
+guide/corpus.json
+**/__pycache__

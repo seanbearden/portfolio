@@ -9,7 +9,7 @@ function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
     const p = path.join(dir, n);
     if (statSync(p).isDirectory()) return htmlFiles(p);
-    return n.endsWith(".html") || n.endsWith(".xml") || n.endsWith(".txt") ? [p] : [];
+    return /\.(html|xml|txt|json)$/.test(n) ? [p] : [];
   });
 }
 

@@ -13,7 +13,7 @@ const W = 720, H = 380, M = { t: 16, r: 20, b: 44, l: 52 };
 const x = scaleLinear().domain([0, MAX]).range([M.l, W - M.r]);
 const yMax = Math.ceil(Math.max(...data.cohorts.flatMap((c) => c.cumulative_default_rate)) * 50) / 50 + 0.02;
 const y = scaleLinear().domain([0, yMax]).range([H - M.b, M.t]);
-const path = line<number>((v, i) => x(i + 1), (v) => y(v));
+const path = line<number>((_v, i) => x(i + 1), (v) => y(v));
 const pooledPath = line<{ mob: number; rate: number }>((d) => x(d.mob), (d) => y(d.rate));
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 

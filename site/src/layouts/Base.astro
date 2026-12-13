@@ -1,6 +1,7 @@
 ---
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import GuideLauncher from "@/components/guide/GuideLauncher.astro";
 import { home } from "@/lib/content";
 import "@/styles/global.css";
 
@@ -44,5 +45,6 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
       <slot />
     </main>
     <Footer />
+    <GuideLauncher />
   </body>
 </html>

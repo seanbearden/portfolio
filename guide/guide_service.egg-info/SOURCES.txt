@@ -1,0 +1,12 @@
+pyproject.toml
+guide_service/__init__.py
+guide_service/app.py
+guide_service/corpus.py
+guide_service/graph.py
+guide_service/model.py
+guide_service.egg-info/PKG-INFO
+guide_service.egg-info/SOURCES.txt
+guide_service.egg-info/dependency_links.txt
+guide_service.egg-info/requires.txt
+guide_service.egg-info/top_level.txt
+tests/test_guide.py

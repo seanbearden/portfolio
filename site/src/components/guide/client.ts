@@ -1,0 +1,87 @@
+/**
+ * Guide client: talks to /api/guide, keeps the conversation in
+ * sessionStorage (so it follows the reader across pages without
+ * <ClientRouter />), and runs the figure tool calls the service approved.
+ */
+import { callFigureTool, listFigureTools, ToolError } from "@/lib/figure-tools";
+
+export interface Citation { id: string; title: string; url: string }
+export interface TraceStep { step: string; [k: string]: unknown }
+export interface ToolRun { name: string; args: Record<string, unknown>; result: string; ok: boolean }
+
+export interface Turn {
+  role: "visitor" | "guide";
+  text: string;
+  page: string;
+  kind?: "answer" | "decline" | "error";
+  citations?: Citation[];
+  tools?: ToolRun[];
+  trace?: TraceStep[];
+  ms?: number;
+}
+
+export interface GuideState { open: boolean; turns: Turn[] }
+
+const KEY = "guide:v1";
+const MAX_TURNS = 40;
+
+export function loadState(store: Storage | undefined = globalThis.sessionStorage): GuideState {
+  try {
+    const raw = store?.getItem(KEY);
+    const s = raw ? (JSON.parse(raw) as GuideState) : null;
+    if (s && Array.isArray(s.turns)) return { open: !!s.open, turns: s.turns.slice(-MAX_TURNS) };
+  } catch {
+    /* corrupt or unavailable storage: start fresh */
+  }
+  return { open: false, turns: [] };
+}
+
+export function saveState(s: GuideState, store: Storage | undefined = globalThis.sessionStorage): void {
+  try {
+    store?.setItem(KEY, JSON.stringify({ open: s.open, turns: s.turns.slice(-MAX_TURNS) }));
+  } catch {
+    /* private mode or full: the conversation just won't persist */
+  }
+}
+
+/** The last few turns, as the service accepts them. Errors are not history. */
+export function historyFor(turns: Turn[]): { role: "visitor" | "guide"; text: string }[] {
+  return turns.filter((t) => t.kind !== "error").slice(-6).map((t) => ({ role: t.role, text: t.text.slice(0, 1200) }));
+}
+
+export interface GuideReply {
+  kind: "answer" | "decline";
+  text: string;
+  citations: Citation[];
+  tool_calls: { name: string; args: Record<string, unknown> }[];
+  trace: TraceStep[];
+  ms: number;
+}
+
+export async function ask(question: string, page: string, turns: Turn[], fetcher: typeof fetch = fetch): Promise<GuideReply> {
+  const tools = listFigureTools().map((t) => ({ name: t.name, figure: t.figure, description: t.description, parameters: t.parameters }));
+  const res = await fetcher("/api/guide", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ question, page, history: historyFor(turns), tools }),
+  });
+  if (res.status === 429) throw new GuideError("The Guide is resting. Try again in a few minutes.");
+  if (!res.ok) throw new GuideError("The Guide is offline right now. Everything it knows is on the evidence page.");
+  return (await res.json()) as GuideReply;
+}
+
+export class GuideError extends Error {}
+
+/** Runs approved tool calls on this page's figures and brings the figure into view. */
+export function runTools(calls: GuideReply["tool_calls"]): ToolRun[] {
+  return calls.map(({ name, args }) => {
+    try {
+      const result = callFigureTool(name, args);
+      const figure = listFigureTools().find((t) => t.name === name)?.figure;
+      if (figure) document.getElementById(figure)?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      return { name, args, result, ok: true };
+    } catch (e) {
+      return { name, args, result: e instanceof ToolError ? e.message : "The figure did not respond.", ok: false };
+    }
+  });
+}
