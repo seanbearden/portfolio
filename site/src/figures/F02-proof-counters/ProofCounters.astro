@@ -8,10 +8,12 @@
 import Cite from "@/components/Cite.astro";
 import { citable } from "@/lib/ledger";
 import { PROOF } from "./data";
+import { HOME_HIDDEN_CLAIMS } from "@/data/home-hidden";
 import { parseFigure } from "./parse";
 
 const items = PROOF.map((p) => {
   const c = citable(p.claim);
+  if (HOME_HIDDEN_CLAIMS.includes(p.claim)) throw new Error(`[F2] ${p.claim} is kept off the home page (src/data/home-hidden.ts)`);
   if (c.visibility !== "public") throw new Error(`[F2] ${p.claim} is ${c.visibility}; the proof strip shows public figures only`);
   if (!c.figures?.some((f) => f.value === p.value)) throw new Error(`[F2] ${p.value} is not a ledger figure of ${p.claim}`);
   const parsed = parseFigure(p.value);
@@ -20,7 +22,7 @@ const items = PROOF.map((p) => {
   return { ...p, ...parsed };
 });
 ---
-<ul class="proof-strip grid gap-4 sm:grid-cols-3" data-figure="F2" aria-label="Proof numbers, each sourced in the evidence ledger">
+<ul class:list={["proof-strip grid gap-4", items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"]} data-figure="F2" aria-label="Proof numbers, each sourced in the evidence ledger">
   {items.map((it) => (
     <li class="rounded-2xl border border-border bg-card/50 p-5">
       <p class="font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
