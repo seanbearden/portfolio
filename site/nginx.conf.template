@@ -1,0 +1,85 @@
+# nginx for the Astro build (site/). Replaces frontend/nginx.conf.template at
+# cutover. Differences from the SPA config, and why:
+# - Pages are real files (about.html for /about), so there is no SPA fallback:
+#   try_files ends in =404 and unknown URLs get 404.html with a 404 status.
+# - script-src and style-src are NOT in this header. Astro writes a per-page
+#   CSP <meta> with a hash for every inline script and style (islands hydrate
+#   through small inline scripts); a header script-src 'self' would block them,
+#   because a browser enforces both policies. For the same reason this header
+#   has no default-src: without script-src, scripts would fall back to it.
+#   The meta carries default-src 'self'; tests/build.test.ts checks the hashes.
+# - frame-ancestors only works as a header, so it stays here.
+# - frame-src allows the click-to-load YouTube player (privacy-enhanced host).
+# ZAP notes carried over from the SPA config still apply (Server banner 10009,
+# cache rules 10049/10015, COEP 90004-2: accepted, not silenced).
+
+map $http_x_forwarded_for $guide_client {
+    # The last address is the one Google Front End appended: the visitor.
+    "~(?<last>[^,\s]+)\s*$" $last;
+    default $remote_addr;
+}
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    absolute_redirect off;
+
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_min_length 1024;
+    gzip_types text/css text/plain text/xml text/javascript application/javascript application/json application/xml application/rss+xml application/manifest+json image/svg+xml;
+
+    # nginx add_header does not inherit into a block that declares its own, so
+    # every location includes the same file.
+    include /etc/nginx/snippets/security-headers.conf;
+
+    # /about/ -> /about (the site never uses trailing slashes).
+    rewrite ^/(.+)/$ /$1 permanent;
+
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+
+    # The Guide service. Same origin, so the page CSP's connect-src 'self' covers it.
+    location /api/guide {
+        proxy_pass ${GUIDE_API_URL};
+        proxy_http_version 1.1;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header Connection "";
+        proxy_set_header X-Guide-Client $guide_client;
+        proxy_read_timeout 60s;
+        client_max_body_size 32k;
+    }
+
+    # Hashed build output: immutable.
+    location /_astro/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        include /etc/nginx/snippets/security-headers.conf;
+        try_files $uri =404;
+    }
+
+    location ~* \.(ico|svg|txt|xml|webp|png|jpg|pdf|json|js)$ {
+        add_header Cache-Control "public, max-age=3600" always;
+        include /etc/nginx/snippets/security-headers.conf;
+        try_files $uri =404;
+    }
+
+    # Pages. /about -> about.html; /blog -> blog.html (the blog/ folder holds the posts).
+    location / {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/snippets/security-headers.conf;
+        try_files $uri $uri.html $uri/index.html =404;
+    }
+
+    # /about.html and /index.html would be duplicate URLs: send them to the clean one.
+    location ~ ^(?<clean>.*)/index\.html$ { return 301 $clean/; }
+    location ~ ^(?<clean>.+)\.html$ { return 301 $clean; }
+}

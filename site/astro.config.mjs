@@ -36,6 +36,19 @@ export default defineConfig({
   // transitions (global.css), and nothing relies on transition:persist.
   security: {
     csp: {
+      // Everything a meta CSP can carry lives here, so preview and production
+      // agree and tests/build.test.ts can check it. nginx adds frame-ancestors
+      // (ignored in meta) and repeats these without script-src/style-src.
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https://storage.googleapis.com https://img.youtube.com",
+        "font-src 'self' data:",
+        "connect-src 'self'",
+        "frame-src https://www.youtube-nocookie.com",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
       styleDirective: {
         resources: [
           { resource: "'self'", kind: "element" },

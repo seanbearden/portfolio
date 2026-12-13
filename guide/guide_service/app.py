@@ -98,9 +98,11 @@ app = FastAPI(title="seanbearden.com Guide", docs_url=None, redoc_url=None, open
 
 
 def client_key(request: Request) -> str:
-    # Cloud Run sets X-Forwarded-For; the first hop is the visitor.
-    fwd = request.headers.get("x-forwarded-for", "")
-    return fwd.split(",")[0].strip() or (request.client.host if request.client else "unknown")
+    # The site's nginx sends the visitor's address (the one Google Front End
+    # appended) as X-Guide-Client. A caller that skips nginx can set this header
+    # to dodge the per-visitor window; the daily cap and max instances still bound spend.
+    seen = request.headers.get("x-guide-client") or request.headers.get("x-forwarded-for", "").split(",")[-1]
+    return seen.strip() or (request.client.host if request.client else "unknown")
 
 
 @app.get("/api/guide/health")

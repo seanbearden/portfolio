@@ -74,6 +74,9 @@ describe.skipIf(!built)("built site", () => {
       if (f.includes(`${path.sep}news${path.sep}`)) continue; // redirect stubs carry no scripts
       expect(csp, f).toBeTruthy();
       expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+      expect(csp).toContain("default-src 'self'");
+      expect(csp).toContain("frame-src https://www.youtube-nocookie.com");
+      expect(csp).toContain("connect-src 'self'");
       for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
         const hash = createHash("sha256").update(m[1]).digest("base64");
         expect(csp, `${f}: inline script not hashed`).toContain(`sha256-${hash}`);
