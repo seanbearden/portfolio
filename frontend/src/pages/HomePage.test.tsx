@@ -106,6 +106,21 @@ describe("HomePage with reduced motion", () => {
     expect(link).toHaveAttribute("target", "_blank");
   });
 
+  it("renders a raster hero image as a single round photo without svg-derived sources", () => {
+    const original = { ...mockHomeData.hero };
+    mockHomeData.hero.illustration = "dr_bearden_celebration.webp";
+    mockHomeData.hero.illustrationAlt = "Sean Bearden";
+    try {
+      const { container } = renderWithRouter(<HomePage />);
+      const img = screen.getByAltText("Sean Bearden");
+      expect(img).toHaveAttribute("src", expect.stringContaining("dr_bearden_celebration.webp"));
+      expect(img.className).toContain("rounded-full");
+      expect(container.querySelector("picture")).toBeNull();
+    } finally {
+      Object.assign(mockHomeData.hero, original);
+    }
+  });
+
   it("renders the hero illustration with correct alt text", () => {
     renderWithRouter(<HomePage />);
     const illustration = screen.getByAltText(mockHomeData.hero.illustrationAlt);
