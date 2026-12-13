@@ -4,9 +4,17 @@ import path from "path"
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { sitemapPlugin } from './plugins/sitemap'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    sitemapPlugin({
+      origin: "https://seanbearden.com",
+      blogDir: path.resolve(__dirname, "../content/blog"),
+    }),
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

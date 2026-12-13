@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { usePageMeta } from "@/utils/usePageMeta";
 import { useLocation, useNavigate, Link } from "react-router";
 import { resolveOldUrl } from "@/utils/redirects";
 import { motion, useReducedMotion } from "framer-motion";
@@ -9,6 +10,7 @@ export function NotFoundPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const shouldReduce = useReducedMotion();
+  usePageMeta({ title: "Page not found" });
 
   useEffect(() => {
     const redirect = resolveOldUrl(location.pathname);

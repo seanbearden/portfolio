@@ -1,13 +1,29 @@
 import { useParams, Link, Navigate } from "react-router";
+import { usePageMeta } from "@/utils/usePageMeta";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Badge } from "@/components/ui/badge";
 import { getBlogPost, assetUrl } from "@/utils/content";
 import { ArrowLeft } from "lucide-react";
 
+/** First ~160 characters of a post's markdown body, as plain text. */
+function summarize(markdown: string): string {
+  const text = markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#*_>`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length > 160 ? `${text.slice(0, 157).trimEnd()}...` : text;
+}
+
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getBlogPost(slug) : undefined;
+  usePageMeta({
+    title: post?.title,
+    description: post ? summarize(post.body) : undefined,
+  });
 
   if (!post) {
     return <Navigate to="/blog" replace />;

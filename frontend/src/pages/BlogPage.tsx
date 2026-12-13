@@ -1,10 +1,12 @@
 import { Link } from "react-router";
+import { usePageMeta } from "@/utils/usePageMeta";
 import { Badge } from "@/components/ui/badge";
 import { getBlogPosts, assetUrl } from "@/utils/content";
 import { SectionDivider } from "@/components/ui/section-divider";
 
 export function BlogPage() {
   const posts = getBlogPosts();
+  usePageMeta({ title: "Blog", description: "Posts by Sean Bearden on data science, AI agents, physics and talks." });
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">

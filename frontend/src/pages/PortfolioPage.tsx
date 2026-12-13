@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { usePageMeta } from "@/utils/usePageMeta";
 import { Badge } from "@/components/ui/badge";
 import {
   getProjects,
@@ -13,6 +14,7 @@ const MotionCard = motion.create(Card);
 
 export function PortfolioPage() {
   const projects = getProjects();
+  usePageMeta({ title: "Portfolio", description: "Projects by Sean Bearden: decision science, AI assistants, Kaggle competitions and physics research." });
   const shouldReduce = useReducedMotion();
 
   return (

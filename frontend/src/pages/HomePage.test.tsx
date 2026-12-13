@@ -99,6 +99,13 @@ describe("HomePage with reduced motion", () => {
     expect(screen.getByText("Test Post")).toBeInTheDocument();
   });
 
+  it("links the resume chat button to the standalone chatbot, not the undeployed widget", () => {
+    renderWithRouter(<HomePage />);
+    const link = screen.getByRole("link", { name: /Chat with My Resume/i });
+    expect(link).toHaveAttribute("href", "https://bearden-resume-chatbot.com");
+    expect(link).toHaveAttribute("target", "_blank");
+  });
+
   it("renders the hero illustration with correct alt text", () => {
     renderWithRouter(<HomePage />);
     const illustration = screen.getByAltText(mockHomeData.hero.illustrationAlt);

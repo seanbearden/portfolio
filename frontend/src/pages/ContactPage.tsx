@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePageMeta } from "@/utils/usePageMeta";
 import { getHomeData } from "@/utils/content";
 import { buttonVariants } from "@/components/ui/button";
 import { Mail } from "lucide-react";
@@ -7,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function ContactPage() {
   const home = getHomeData();
+  usePageMeta({ title: "Contact" });
   const [copied, setCopied] = useState(false);
 
   // mailto: links silently fail for users whose browser/OS has no default
