@@ -1,0 +1,24 @@
+---
+import { home } from "@/lib/content";
+import { SOCIAL_LABELS, SOCIAL_PATHS } from "@/lib/social";
+
+interface Props { size?: "sm" | "lg" }
+const { size = "sm" } = Astro.props;
+const links = Object.entries(home.social).filter(([p]) => p in SOCIAL_PATHS);
+const box = size === "lg" ? "h-12 w-12 border" : "h-11 w-11";
+---
+<ul class:list={["flex items-center", size === "lg" ? "gap-4" : "gap-1"]}>
+  {links.map(([platform, url]) => (
+    <li>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={SOCIAL_LABELS[platform]}
+        class:list={["inline-flex items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary", box]}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true"><path d={SOCIAL_PATHS[platform]} /></svg>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,8 @@
+---
+interface Props { variant?: "solid" | "outline" }
+const { variant = "solid" } = Astro.props;
+---
+<span class:list={[
+  "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium",
+  variant === "solid" ? "bg-secondary text-secondary-foreground" : "border border-border text-muted-foreground",
+]}><slot /></span>

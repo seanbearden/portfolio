@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"a"> { variant?: "primary" | "outline"; size?: "md" | "lg" }
+const { variant = "primary", size = "md", class: cls, ...rest } = Astro.props;
+---
+<a
+  {...rest}
+  class:list={[
+    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    size === "lg" ? "h-12 px-6 text-base" : "h-10 px-4 text-sm",
+    variant === "primary" ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90" : "border border-border bg-background hover:bg-accent hover:text-accent-foreground",
+    cls,
+  ]}
+><slot /></a>

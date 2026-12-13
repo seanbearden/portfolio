@@ -1,0 +1,75 @@
+---
+import Base from "@/layouts/Base.astro";
+import Button from "@/components/Button.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import PostItem from "@/components/PostItem.astro";
+import { F1Hero } from "@/components/flow/figures/F1Hero";
+import { blogPosts, home, pdfUrl, projects } from "@/lib/content";
+
+const featured = (await projects()).slice(0, 3);
+const recent = (await blogPosts()).slice(0, 3);
+---
+<Base description={home.about}>
+  <div class="relative mx-auto max-w-5xl overflow-hidden px-4">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]">
+      <div class="hero-damask h-full w-full"></div>
+    </div>
+
+    <section class="grid items-center gap-12 py-16 md:grid-cols-[1fr_auto] md:py-20">
+      <div class="order-2 text-center md:order-1 md:text-left">
+        <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">{home.hero.name}</h1>
+        <p class="mt-4 text-xl font-medium text-muted-foreground">{home.hero.headline}</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          <Button href="/portfolio">See the work</Button>
+          <Button href={pdfUrl("Bearden_Resume_Online.pdf")} variant="outline" target="_blank" rel="noopener noreferrer">Resume</Button>
+          <Button href="/contact" variant="outline">Contact</Button>
+        </div>
+      </div>
+      {home.hero.illustration && (
+        <div class="order-1 flex justify-center md:order-2">
+          <img
+            src={home.hero.illustration}
+            alt={home.hero.illustrationAlt}
+            width="800"
+            height="1000"
+            fetchpriority="high"
+            class="aspect-[4/5] h-auto w-48 rounded-t-full rounded-b-2xl object-cover object-[50%_30%] shadow-xl outline-3 outline-offset-8 outline-gold-fill md:w-72"
+          />
+        </div>
+      )}
+    </section>
+
+    <section aria-labelledby="flow-heading" class="pb-12">
+      <h2 id="flow-heading" class="sr-only">How work ships on this site</h2>
+      <F1Hero client:visible />
+    </section>
+
+    <section class="py-12" aria-labelledby="work-heading">
+      <div class="mb-8 flex items-center justify-between">
+        <h2 id="work-heading" class="text-2xl font-bold tracking-tight">Featured work</h2>
+        <a href="/portfolio" class="text-sm font-medium text-muted-foreground hover:text-foreground">All work &rarr;</a>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+
+    <section class="py-12" aria-labelledby="writing-heading">
+      <div class="mb-8 flex items-center justify-between">
+        <h2 id="writing-heading" class="text-2xl font-bold tracking-tight">Recent writing</h2>
+        <a href="/blog" class="text-sm font-medium text-muted-foreground hover:text-foreground">All writing &rarr;</a>
+      </div>
+      <div class="space-y-4">
+        {recent.map((post) => <PostItem post={post} showImage={false} showTags={false} headingLevel={3} />)}
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="rounded-2xl border border-border bg-card/40 p-8 text-center md:p-12">
+        <h2 class="mb-6 text-3xl font-bold tracking-tight">About me</h2>
+        <p class="mx-auto max-w-3xl text-lg leading-relaxed text-muted-foreground">{home.about}</p>
+        <Button href="/about" size="lg" class="mt-8">Read the full background &rarr;</Button>
+      </div>
+    </section>
+  </div>
+</Base>

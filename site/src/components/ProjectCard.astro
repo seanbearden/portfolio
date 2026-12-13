@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { projectImage, summarize } from "@/lib/content";
+import Tag from "./Tag.astro";
+
+interface Props { project: CollectionEntry<"portfolio">; excerpt?: boolean; headingLevel?: 2 | 3 }
+const { project, excerpt = false, headingLevel = 3 } = Astro.props;
+const img = projectImage(project);
+const H = headingLevel === 2 ? "h2" : "h3";
+---
+<article class="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card/60 transition-shadow hover:shadow-lg">
+  {img && (
+    <div class="aspect-video shrink-0 overflow-hidden bg-muted">
+      <img src={img} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+    </div>
+  )}
+  <div class="flex flex-1 flex-col p-5">
+    <H class="text-lg font-semibold leading-snug">
+      <a href={`/portfolio/${project.data.slug}`} class="after:absolute after:inset-0 hover:text-primary">{project.data.title}</a>
+    </H>
+    {project.data.subtitle && <p class="mt-2 text-sm font-medium text-primary">{project.data.subtitle}</p>}
+    {excerpt && project.body && <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{summarize(project.body, 200)}</p>}
+    <div class="mt-4 flex flex-wrap gap-1.5">
+      {project.data.skills.map((s) => <Tag>{s}</Tag>)}
+    </div>
+  </div>
+</article>

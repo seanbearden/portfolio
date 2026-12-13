@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/fraunces/wght.css";
+
+/* Dark mode follows the .dark class on <html> (set by /theme-init.js before
+   first paint and by the header toggle), not the OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --font-heading: 'Fraunces Variable', Georgia, serif;
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-gold: var(--gold);
+    --color-gold-fill: var(--gold-fill);
+    --color-gold-fill-foreground: var(--gold-fill-foreground);
+    --color-success: var(--success);
+    --color-surface-2: var(--surface-2);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Theme A, "Aubergine and gold", taken from the hero photo: the purple
+ * paisley jacket leads, the black-eyed Susans give the gold accent, the pines
+ * give "success". Light is drape white with a violet tint; dark is the same
+ * aubergine at night. Contrast against --background, measured (WCAG 2.x):
+ *                      light    dark
+ *   foreground         16.2     17.0
+ *   muted-foreground    6.4      8.2
+ *   primary             8.2      8.6   (primary-foreground on primary 8.5 / 8.2)
+ *   gold (text)         5.0     11.6
+ *   success             6.1      9.8
+ *   destructive         5.4      7.6
+ * --gold-fill is for fills under dark text only (pills, keylines), never text
+ * on the background. --border and --input are decorative.
+ * The guard in src/theme.test.ts recomputes these and fails below 4.5:1.
+ */
+:root {
+    color-scheme: light;
+    --background: oklch(0.975 0.008 300);
+    --foreground: oklch(0.22 0.045 300);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.22 0.045 300);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.22 0.045 300);
+    --primary: oklch(0.43 0.17 300);
+    --primary-foreground: oklch(0.985 0.005 300);
+    --secondary: oklch(0.945 0.018 300);
+    --secondary-foreground: oklch(0.22 0.045 300);
+    --muted: oklch(0.945 0.018 300);
+    --muted-foreground: oklch(0.47 0.04 300);
+    --accent: oklch(0.93 0.03 300);
+    --accent-foreground: oklch(0.22 0.045 300);
+    --destructive: oklch(0.53 0.18 30);
+    --border: oklch(0.88 0.02 300);
+    --input: oklch(0.88 0.02 300);
+    --ring: oklch(0.43 0.17 300);
+    --surface-2: oklch(0.945 0.018 300);
+    --gold: oklch(0.53 0.11 75);
+    --gold-fill: oklch(0.83 0.15 85);
+    --gold-fill-foreground: oklch(0.22 0.04 80);
+    --success: oklch(0.47 0.09 160);
+    --chart-1: oklch(0.43 0.17 300);
+    --chart-2: oklch(0.53 0.11 75);
+    --chart-3: oklch(0.47 0.09 160);
+    --chart-4: oklch(0.53 0.18 30);
+    --chart-5: oklch(0.47 0.04 300);
+    --radius: 0.75rem;
+    --sidebar: oklch(1 0 0);
+    --sidebar-foreground: oklch(0.22 0.045 300);
+    --sidebar-primary: oklch(0.43 0.17 300);
+    --sidebar-primary-foreground: oklch(0.985 0.005 300);
+    --sidebar-accent: oklch(0.93 0.03 300);
+    --sidebar-accent-foreground: oklch(0.22 0.045 300);
+    --sidebar-border: oklch(0.88 0.02 300);
+    --sidebar-ring: oklch(0.43 0.17 300);
+}
+
+.dark {
+    color-scheme: dark;
+    --background: oklch(0.17 0.035 300);
+    --foreground: oklch(0.96 0.01 300);
+    --card: oklch(0.22 0.04 300);
+    --card-foreground: oklch(0.96 0.01 300);
+    --popover: oklch(0.22 0.04 300);
+    --popover-foreground: oklch(0.96 0.01 300);
+    --primary: oklch(0.76 0.12 300);
+    --primary-foreground: oklch(0.2 0.05 300);
+    --secondary: oklch(0.21 0.045 300);
+    --secondary-foreground: oklch(0.96 0.01 300);
+    --muted: oklch(0.21 0.045 300);
+    --muted-foreground: oklch(0.74 0.03 300);
+    --accent: oklch(0.27 0.05 300);
+    --accent-foreground: oklch(0.96 0.01 300);
+    --destructive: oklch(0.73 0.15 35);
+    --border: oklch(0.32 0.04 300);
+    --input: oklch(0.36 0.04 300);
+    --ring: oklch(0.76 0.12 300);
+    --surface-2: oklch(0.21 0.045 300);
+    --gold: oklch(0.84 0.15 85);
+    --gold-fill: oklch(0.83 0.15 85);
+    --gold-fill-foreground: oklch(0.22 0.04 80);
+    --success: oklch(0.77 0.12 160);
+    --chart-1: oklch(0.76 0.12 300);
+    --chart-2: oklch(0.84 0.15 85);
+    --chart-3: oklch(0.77 0.12 160);
+    --chart-4: oklch(0.73 0.15 35);
+    --chart-5: oklch(0.74 0.03 300);
+    --sidebar: oklch(0.22 0.04 300);
+    --sidebar-foreground: oklch(0.96 0.01 300);
+    --sidebar-primary: oklch(0.76 0.12 300);
+    --sidebar-primary-foreground: oklch(0.2 0.05 300);
+    --sidebar-accent: oklch(0.27 0.05 300);
+    --sidebar-accent-foreground: oklch(0.96 0.01 300);
+    --sidebar-border: oklch(0.32 0.04 300);
+    --sidebar-ring: oklch(0.76 0.12 300);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+  h1, h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    }
+}
+
+/* Jacket damask behind the home hero: static, 7% of the primary colour. */
+.hero-damask {
+  color: var(--primary);
+  opacity: 0.07;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M38 20c22-6 40 10 34 32-5 18-28 26-40 14-9-9-4-24 8-24 9 0 13 9 8 15'/%3E%3Cpath d='M92 100c-22 6-40-10-34-32'/%3E%3Ccircle cx='60' cy='96' r='4'/%3E%3Ccircle cx='12' cy='100' r='2.5'/%3E%3Cpath d='M96 14c6 4 6 12 0 16-6-4-6-12 0-16z'/%3E%3C/svg%3E") repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M38 20c22-6 40 10 34 32-5 18-28 26-40 14-9-9-4-24 8-24 9 0 13 9 8 15'/%3E%3Cpath d='M92 100c-22 6-40-10-34-32'/%3E%3Ccircle cx='60' cy='96' r='4'/%3E%3Ccircle cx='12' cy='100' r='2.5'/%3E%3Cpath d='M96 14c6 4 6 12 0 16-6-4-6-12 0-16z'/%3E%3C/svg%3E") repeat;
+}
+
+/* Page-to-page transitions: the browser's native cross-document view
+   transition (a short cross-fade), not Astro's ClientRouter, which Astro's
+   CSP does not support. Browsers without it simply navigate. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

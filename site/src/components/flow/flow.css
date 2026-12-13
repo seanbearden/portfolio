@@ -1,0 +1,117 @@
+/*
+ * Flow figure tokens, theme A ("Aubergine and gold", from the hero photo).
+ * Light and dark values via light-dark(). The figure inherits the host's
+ * color-scheme (the site sets it from the header toggle via .dark on <html>,
+ * defaulting to the OS); `data-theme` on the figure forces one side.
+ * Measured against --flow-bg: ink, mute, accent, hot and ok are all at least
+ * 5:1 in both schemes (text needs 4.5:1, marks 3:1). --flow-line is decorative only.
+ * Accent (moving items and the approval gate) is the jacket purple, ok is the pines.
+ */
+.flow-figure {
+  --flow-bg: light-dark(oklch(0.975 0.008 300), oklch(0.17 0.035 300));
+  --flow-ink: light-dark(oklch(0.22 0.045 300), oklch(0.96 0.01 300));
+  --flow-mute: light-dark(oklch(0.47 0.04 300), oklch(0.74 0.03 300));
+  --flow-line: light-dark(oklch(0.88 0.02 300), oklch(0.32 0.04 300));
+  --flow-surface: light-dark(oklch(1 0 0), oklch(0.22 0.04 300));
+  --flow-accent: light-dark(oklch(0.43 0.17 300), oklch(0.76 0.12 300));
+  --flow-hot: light-dark(oklch(0.53 0.18 30), oklch(0.73 0.15 35));
+  --flow-ok: light-dark(oklch(0.47 0.09 160), oklch(0.77 0.12 160));
+
+  position: relative;
+  margin: 0;
+  background: var(--flow-bg);
+  color: var(--flow-ink);
+  border: 1px solid var(--flow-line);
+  border-radius: 14px;
+  overflow: hidden;
+  font: inherit;
+}
+.flow-figure[data-theme="light"] { color-scheme: light; }
+.flow-figure[data-theme="dark"] { color-scheme: dark; }
+
+.flow-figure [data-flow-color] { position: absolute; width: 0; height: 0; overflow: hidden; }
+.flow-figure [data-flow-color="ink"] { color: var(--flow-ink); }
+.flow-figure [data-flow-color="mute"] { color: var(--flow-mute); }
+.flow-figure [data-flow-color="line"] { color: var(--flow-line); }
+.flow-figure [data-flow-color="surface"] { color: var(--flow-surface); }
+.flow-figure [data-flow-color="accent"] { color: var(--flow-accent); }
+.flow-figure [data-flow-color="hot"] { color: var(--flow-hot); }
+.flow-figure [data-flow-color="ok"] { color: var(--flow-ok); }
+
+.flow-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--flow-line);
+}
+.flow-title { font-weight: 600; font-size: 14px; margin-right: auto; }
+.flow-title span { font-weight: 400; color: var(--flow-mute); }
+.flow-btn {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--flow-line);
+  background: var(--flow-surface);
+  color: var(--flow-ink);
+  cursor: pointer;
+}
+.flow-btn:focus-visible, .flow-scrub:focus-visible, .flow-show:focus-visible, .flow-summary:focus-visible {
+  outline: 2px solid var(--flow-accent);
+  outline-offset: 2px;
+}
+.flow-scrub { width: 100%; accent-color: var(--flow-accent); margin: 0; }
+.flow-scrubrow { display: flex; align-items: center; gap: 10px; padding: 6px 14px 0; font-size: 12.5px; color: var(--flow-mute); }
+.flow-scrubrow label { white-space: nowrap; }
+.flow-now { min-height: 1.4em; padding: 2px 14px 0; font-size: 12.5px; color: var(--flow-mute); font-variant-numeric: tabular-nums; }
+
+/* The stage reserves its box before any script runs (no layout shift). */
+.flow-stage { position: relative; height: var(--flow-h, 400px); }
+@media (max-width: 559px) { .flow-stage { height: var(--flow-h-narrow, 560px); } }
+.flow-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
+.flow-label { position: absolute; pointer-events: none; line-height: 1.25; }
+.flow-label[data-align="center"] { transform: translateX(-50%); text-align: center; width: 150px; }
+.flow-label[data-align="left"] { transform: translateY(-50%); text-align: left; max-width: 40%; }
+.flow-label b { display: block; font-size: 13.5px; font-weight: 600; }
+.flow-label span { display: block; font-size: 12px; color: var(--flow-mute); }
+
+.flow-tip {
+  position: absolute;
+  z-index: 2;
+  max-width: 260px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--flow-ink);
+  color: var(--flow-bg);
+  font-size: 13px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.flow-tip em { display: block; font-style: normal; opacity: 0.8; }
+
+.flow-totals { display: grid; grid-template-columns: repeat(var(--flow-cols, 4), minmax(0, 1fr)); border-top: 1px solid var(--flow-line); }
+.flow-totals > div { padding: 10px 14px; }
+.flow-totals > div + div { border-left: 1px solid var(--flow-line); }
+.flow-totals strong { display: block; font-size: 24px; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.flow-totals span { font-size: 12.5px; color: var(--flow-mute); }
+.flow-totals [data-tone="ok"] strong { color: var(--flow-ok); }
+.flow-totals [data-tone="hot"] strong { color: var(--flow-hot); }
+.flow-totals [data-tone="accent"] strong { color: var(--flow-accent); }
+.flow-totals [data-tone="mute"] strong { color: var(--flow-mute); }
+@media (max-width: 559px) {
+  .flow-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow-totals > div:nth-child(3) { border-left: 0; }
+  .flow-totals > div:nth-child(n + 3) { border-top: 1px solid var(--flow-line); }
+}
+
+.flow-caption { padding: 10px 14px 12px; font-size: 13.5px; line-height: 1.5; color: var(--flow-mute); border-top: 1px solid var(--flow-line); }
+.flow-caption p { margin: 0 0 6px; }
+.flow-summary { cursor: pointer; color: var(--flow-ink); font-size: 13px; }
+.flow-tablewrap { max-height: 320px; overflow: auto; margin-top: 8px; }
+.flow-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.flow-table th, .flow-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--flow-line); vertical-align: top; }
+.flow-table th { position: sticky; top: 0; background: var(--flow-bg); color: var(--flow-ink); }
+.flow-show { font: inherit; font-size: 12px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--flow-line); background: transparent; color: var(--flow-accent); cursor: pointer; }
+.flow-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

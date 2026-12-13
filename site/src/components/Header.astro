@@ -1,0 +1,51 @@
+---
+import SocialLinks from "./SocialLinks.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+// Paths stay as they are (no inbound link breaks); the labels follow plan v3.
+const nav = [
+  { href: "/about", label: "About" },
+  { href: "/portfolio", label: "Work" },
+  { href: "/blog", label: "Writing" },
+  { href: "/publications", label: "Research" },
+  { href: "/contact", label: "Contact" },
+];
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+const active = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+<header class="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-card focus:px-3 focus:py-2">Skip to content</a>
+  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
+    <a href="/" class="font-heading text-xl font-semibold tracking-tight text-foreground hover:opacity-80">Sean Bearden</a>
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-6">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active(item.href) ? "page" : undefined}
+              class:list={[
+                "relative py-5 text-sm font-medium transition-colors hover:text-primary",
+                active(item.href) ? "text-primary after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-primary" : "text-muted-foreground",
+              ]}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="hidden sm:block"><SocialLinks /></div>
+      <ThemeToggle />
+      <details class="relative md:hidden" data-mobile-nav>
+        <summary class="inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-border text-muted-foreground" aria-label="Menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </summary>
+        <ul class="absolute right-0 mt-2 w-48 rounded-xl border border-border bg-popover p-2 shadow-xl">
+          {[{ href: "/", label: "Home" }, ...nav].map((item) => (
+            <li><a href={item.href} aria-current={(item.href === "/" ? path === "/" : active(item.href)) ? "page" : undefined} class="block rounded-lg px-3 py-2.5 text-sm hover:bg-accent aria-[current=page]:text-primary">{item.label}</a></li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </div>
+</header>

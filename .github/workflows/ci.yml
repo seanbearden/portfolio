@@ -50,3 +50,25 @@ jobs:
           report-type: test_results
           flags: frontend
           fail_ci_if_error: false
+
+  site:
+    name: Astro site (Phase 2 rebuild)
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v6.0.2
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci
+      # astro check (types) then astro build; the tests below read dist/.
+      - run: npm run build
+      - run: npm test
+

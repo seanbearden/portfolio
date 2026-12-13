@@ -1,5 +1,7 @@
 # Flow engine
 
+> **Moving to the Astro rebuild.** A copy of this engine now lives in `site/src/components/flow/`, which becomes the only copy at the Phase 2 cutover. Make engine changes in both places until then, or only in `site/` if the change is for the new site alone.
+
 Animated "items moving through a graph" figures: F1 (the home hero), F5 (context mining Sankey) and F11 (staged underwriting tree) in the overhaul plan's figure catalog.
 
 ```

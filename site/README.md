@@ -1,0 +1,46 @@
+# site/: the Astro rebuild of seanbearden.com
+
+Phase 2 of the overhaul plan (v3). Astro renders every route to static HTML;
+React loads only for the figures on a page (islands). Content still lives in the
+repo-level `content/` folder, shared with the current React app in `frontend/`,
+which keeps serving the live site until one cutover release switches the
+Dockerfile to this folder and deletes `frontend/`.
+
+```bash
+cd site
+npm ci
+npm run dev       # http://localhost:4321
+npm run build     # astro check, then astro build -> dist/
+npm test          # vitest: unit tests, then checks on dist/ (build first)
+npm run preview   # serve dist/
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/content.config.ts` | Typed collections over `../content/blog` and `../content/portfolio`; a malformed post fails the build |
+| `src/lib/content.ts` | `home.json`, `publications.json`, asset URLs, sorting helpers |
+| `src/lib/redirects.mjs` | Old Squarespace `/news/...` URLs to `/blog/:slug`, read from each post's `oldUrl` |
+| `src/layouts/Base.astro` | Head, meta, header, footer |
+| `src/components/flow/` | The flow engine and F1 hero (copied from `frontend/`; this becomes the only copy) |
+| `src/pages/` | One file per route. Paths match the live site; nav labels follow the plan (Work, Writing, Research) |
+| `tests/build.test.ts` | Checks the built output: routes, titles, canonicals, CSP hashes, redirects, islands |
+
+## Decisions worth knowing
+
+- **CSP.** The live nginx header allows `script-src 'self'` only. Astro islands
+  hydrate through small inline scripts, so `security.csp` emits a per-page CSP
+  `<meta>` with a SHA-256 hash for every inline script and `<style>`.
+  `tests/build.test.ts` recomputes the hashes and fails if one is missing. At
+  cutover the nginx header must drop `script-src` (or it will block the islands),
+  keeping the other directives.
+- **No `<ClientRouter />`.** Astro's CSP does not support it: a meta CSP is fixed
+  by the first document, so islands on the next page would be blocked. Pages use
+  the browser's native cross-document view transition instead. The Guide will
+  keep its conversation across pages in `sessionStorage`, not `transition:persist`.
+- **No Shiki.** It writes inline styles the CSP blocks; code blocks render plain.
+- **Theme.** Same aubergine and gold tokens as the live site (`src/styles/global.css`),
+  same `theme` localStorage key, set before first paint by `public/theme-init.js`.
+- **URLs.** `build.format: "file"` writes `about.html` for `/about`. nginx will need
+  `try_files $uri $uri.html $uri/ =404` and a real 404 at cutover.

@@ -1,0 +1,90 @@
+---
+import Base from "@/layouts/Base.astro";
+import Button from "@/components/Button.astro";
+import Tag from "@/components/Tag.astro";
+import { home, pdfUrl } from "@/lib/content";
+---
+<Base title="About" description={home.about}>
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="text-4xl font-bold tracking-tight">About</h1>
+    <div class="mt-8 grid items-start gap-8 md:grid-cols-[1fr_220px]">
+      <div class="space-y-4 leading-relaxed text-muted-foreground">
+        {home.bio.map((p) => <p>{p}</p>)}
+      </div>
+      {home.hero.illustration && (
+        <img src={home.hero.illustration} alt={home.hero.illustrationAlt} width="800" height="1000" loading="lazy"
+          class="mx-auto aspect-[4/5] w-44 rounded-t-full rounded-b-2xl object-cover object-[50%_30%] outline-2 outline-offset-6 outline-gold-fill md:w-full" />
+      )}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <Button variant="outline" href={pdfUrl("Bearden_Resume_Online.pdf")} target="_blank" rel="noopener noreferrer">Resume (PDF)</Button>
+      <Button variant="outline" href={pdfUrl("Bearden_CV.pdf")} target="_blank" rel="noopener noreferrer">CV (PDF)</Button>
+      <Button variant="outline" href={pdfUrl("DissertationSynopsis.pdf")} target="_blank" rel="noopener noreferrer">Dissertation synopsis (PDF)</Button>
+    </div>
+
+    <section class="mt-14" aria-labelledby="exp">
+      <h2 id="exp" class="mb-6 text-2xl font-semibold">Experience</h2>
+      <ol class="space-y-6 border-l border-border pl-6">
+        {home.experience.map((e) => (
+          <li class="relative">
+            <span aria-hidden="true" class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-background bg-gold-fill"></span>
+            <h3 class="text-lg font-semibold">{e.role}</h3>
+            <p class="text-sm text-muted-foreground">{e.company} &middot; {e.period}</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+              {e.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mt-14" aria-labelledby="edu">
+      <h2 id="edu" class="mb-6 text-2xl font-semibold">Education</h2>
+      <dl class="space-y-4">
+        {home.education.map((e) => (
+          <div class="flex items-baseline justify-between gap-4">
+            <dt><span class="font-medium">{e.degree}</span><span class="block text-sm text-muted-foreground">{e.school}</span></dt>
+            <dd class="text-sm text-muted-foreground">{e.year}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-14" aria-labelledby="awards">
+      <h2 id="awards" class="mb-6 text-2xl font-semibold">Awards</h2>
+      <ul class="list-disc space-y-2 pl-5 text-muted-foreground">{home.awards.map((a) => <li>{a}</li>)}</ul>
+    </section>
+
+    <section class="mt-14" aria-labelledby="press">
+      <h2 id="press" class="mb-6 text-2xl font-semibold">Press and media</h2>
+      <ul class="space-y-3">
+        {home.press.map((p) => (
+          <li>
+            <a href={p.url} target="_blank" rel="noopener noreferrer" class="block rounded-lg border border-border p-3 transition-colors hover:bg-muted/60">
+              <span class="font-medium leading-snug">{p.title}</span>
+              <span class="mt-1 block text-sm text-muted-foreground">{p.source} &middot; {p.date}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-14" aria-labelledby="skills">
+      <h2 id="skills" class="mb-6 text-2xl font-semibold">Skills</h2>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {Object.entries(home.skills).map(([cat, items]) => (
+          <div>
+            <h3 class="mb-2 text-sm font-medium uppercase tracking-wider text-muted-foreground">{cat}</h3>
+            <div class="flex flex-wrap gap-1.5">{items.map((s) => <Tag>{s}</Tag>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="beyond">
+      <h2 id="beyond" class="mb-6 text-2xl font-semibold">Beyond work</h2>
+      <ul class="list-disc space-y-2 pl-5 text-muted-foreground">{home.interests.map((i) => <li>{i}</li>)}</ul>
+    </section>
+  </div>
+</Base>
