@@ -7,6 +7,7 @@
  */
 import Figure from "@/components/figure/Figure.astro";
 import { home } from "@/lib/content";
+import { HOME_HIDDEN_CLAIMS } from "@/data/home-hidden";
 import { ledger, publicClaims, STRENGTH_LABEL } from "@/lib/ledger";
 import { buildBands, STRENGTH_WEIGHT, toMonth } from "./model";
 
@@ -14,7 +15,9 @@ interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 
 const today = new Date();
-const bands = buildBands(publicClaims(ledger()), today);
+// compact is the home page version: it leaves out the claims Sean keeps off the home page.
+const claims = publicClaims(ledger()).filter((c) => !compact || !HOME_HIDDEN_CLAIMS.includes(c.id));
+const bands = buildBands(claims, today);
 const now = toMonth("present", today);
 const x0 = 0; // Jan 2010
 const W = 960, LABEL = 230, PAD_R = 16, ROW = compact ? 26 : 34, TOP = 44;
