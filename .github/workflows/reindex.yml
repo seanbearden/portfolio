@@ -1,7 +1,10 @@
 name: Re-index Portfolio Content
 
 on:
+  # main only: a push to a PR branch would overwrite the live index with
+  # unmerged content.
   push:
+    branches: [main]
     paths:
       - 'content/**'
       - 'scripts/ingest_portfolio.py'

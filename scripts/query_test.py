@@ -2,11 +2,11 @@ import os
 import json
 
 if not os.environ.get("SIMULATE") and os.environ.get("GCP_PROJECT_ID"):
-    from google.cloud import aiplatform
     from google.cloud.sql.connector import Connector
     import psycopg2
     from pgvector.psycopg2 import register_vector
-    from vertexai.language_models import TextEmbeddingInput, TextEmbeddingModel
+    from google import genai
+    from google.genai import types
 
 # Configuration
 PROJECT_ID = os.environ.get("GCP_PROJECT_ID")
@@ -17,11 +17,15 @@ DB_USER = os.environ.get("GCP_SQL_USER")
 
 def get_query_embedding(query):
     """Generate embedding for the query."""
-    aiplatform.init(project=PROJECT_ID, location=REGION)
-    model = TextEmbeddingModel.from_pretrained("gemini-embedding-001")
-    inputs = [TextEmbeddingInput(query, "RETRIEVAL_QUERY")]
-    embeddings = model.get_embeddings(inputs)
-    return embeddings[0].values
+    client = genai.Client(vertexai=True, project=PROJECT_ID, location=REGION)
+    response = client.models.embed_content(
+        model="gemini-embedding-001",
+        contents=query,
+        config=types.EmbedContentConfig(
+            task_type="RETRIEVAL_QUERY", output_dimensionality=768
+        ),
+    )
+    return response.embeddings[0].values
 
 def query_vector_store(query_text, limit=3):
     if not PROJECT_ID or os.environ.get("SIMULATE"):
