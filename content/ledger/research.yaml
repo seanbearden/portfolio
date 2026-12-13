@@ -1,0 +1,58 @@
+version: 1
+claims:
+  - id: phd-memcomputing
+    claim: Earned a Ph.D. in theoretical physics at UC San Diego designing memcomputing dynamical systems for hard optimization problems, in a DARPA-funded project.
+    period: { start: 2016-09, end: 2020-10 }
+    skills: [dynamical systems, optimization, Boolean satisfiability, scientific computing]
+    strength: production
+    visibility: public
+    evidence: [linkedin-experience, pub-sat-2020]
+
+  - id: pub-sat
+    claim: Showed digital memcomputing machines solving hard Boolean satisfiability instances efficiently, published in Scientific Reports.
+    period: { start: 2020-11, end: 2020-11 }
+    skills: [Boolean satisfiability, dynamical systems, numerical simulation]
+    strength: production
+    visibility: public
+    evidence: [pub-sat-2020]
+
+  - id: pub-rbm
+    claim: Introduced mode-assisted training of restricted Boltzmann machines, published in Communications Physics.
+    period: { start: "2020", end: "2020" }
+    skills: [machine learning, restricted Boltzmann machines, QUBO, MAX-2-SAT]
+    strength: production
+    visibility: public
+    evidence: [pub-rbm-2020, linkedin-experience]
+
+  - id: pub-branching
+    claim: Identified critical branching behavior in digital memcomputing machines, published in Europhysics Letters.
+    period: { start: "2019", end: "2019" }
+    skills: [stochastic processes, statistical physics]
+    strength: production
+    visibility: public
+    evidence: [pub-branching-2019]
+
+  - id: pub-instantons
+    claim: Analyzed instantons in self-organizing logic gates, published in Physical Review Applied.
+    period: { start: 2018-03, end: 2018-03 }
+    skills: [non-equilibrium dynamics, topology, dynamical systems]
+    strength: production
+    visibility: public
+    evidence: [pub-instantons-2018]
+
+  - id: spin-laser-research
+    claim: Simulated spin-laser operation as an undergraduate and co-authored two Applied Physics Letters papers on threshold reduction and digital operation.
+    period: { start: 2012-12, end: 2015-06 }
+    skills: [nonlinear dynamics, Mathematica, simulation]
+    strength: production
+    visibility: public
+    evidence: [pub-spinlaser-2014, pub-spinlaser-2015, linkedin-experience]
+
+  - id: fellowships
+    claim: Held the NSF Graduate Research Fellowship, the UC President's Dissertation Year Fellowship, a Sloan University Center Fellowship and a Barry Goldwater Scholarship.
+    period: { start: 2014-01, end: 2020-06 }
+    skills: [research]
+    strength: production
+    visibility: public
+    evidence: [site-home-awards]
+    notes: Periods are approximate; award years not in the ledger yet.

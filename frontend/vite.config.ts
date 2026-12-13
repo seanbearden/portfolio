@@ -5,6 +5,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { sitemapPlugin } from './plugins/sitemap'
+import { ledgerPlugin } from './plugins/ledger'
 
 export default defineConfig({
   plugins: [
@@ -14,6 +15,7 @@ export default defineConfig({
       origin: "https://seanbearden.com",
       blogDir: path.resolve(__dirname, "../content/blog"),
     }),
+    ledgerPlugin({ dir: path.resolve(__dirname, "../content/ledger") }),
   ],
   resolve: {
     alias: {
