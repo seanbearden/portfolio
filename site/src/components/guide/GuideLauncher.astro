@@ -1,0 +1,48 @@
+---
+// The Guide's button, on every page. It is plain HTML and a few lines of
+// script; the React panel is fetched only when the reader opens it (or when
+// it was open on the previous page of this visit).
+---
+<div class="guide-dock">
+  <div id="guide-host"></div>
+  <button type="button" id="guide-open" class="guide-launch" aria-expanded="false" aria-controls="guide-host">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>Ask the Guide</span>
+  </button>
+</div>
+
+<script>
+  import { loadState } from "./client";
+
+  const host = document.getElementById("guide-host")!;
+  const btn = document.getElementById("guide-open") as HTMLButtonElement;
+  let close: (() => void) | null = null;
+
+  async function open() {
+    if (close) return;
+    btn.hidden = true;
+    btn.setAttribute("aria-expanded", "true");
+    const { mount } = await import("./mount");
+    close = mount(host, () => {
+      close = null;
+      btn.hidden = false;
+      btn.setAttribute("aria-expanded", "false");
+      btn.focus();
+    });
+  }
+
+  btn.addEventListener("click", open);
+  if (loadState().open) open();
+</script>
+
+<style is:global>
+  .guide-dock { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+  .guide-launch {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card); color: var(--foreground); box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+    font-size: 0.9rem; cursor: pointer;
+  }
+  .guide-launch:hover { border-color: var(--gold); }
+  .guide-launch svg { width: 1.1rem; height: 1.1rem; color: var(--gold); }
+  @media print { .guide-dock { display: none; } }
+</style>

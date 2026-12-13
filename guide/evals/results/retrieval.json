@@ -1,7 +1,7 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-13T16:56:40Z",
- "corpus_sha256": "063825c6ed73",
+ "run_at": "2026-12-13T17:03:12Z",
+ "corpus_sha256": "6cc440c86aa7",
  "passages": 78,
  "case_count": 22,
  "hit_at_k": 1.0,

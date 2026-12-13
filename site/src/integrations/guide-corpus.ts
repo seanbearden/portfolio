@@ -91,7 +91,8 @@ export function buildCorpus(distDir: string, l: Ledger = ledger()): { version: 1
   const byId = new Map<string, CorpusPassage>();
   for (const f of htmlFiles(distDir)) {
     const route = routeOf(distDir, f);
-    if (route.startsWith("/news/") || route === "/404") continue;
+    // /evals quotes the eval questions themselves; letting the Guide retrieve it would grade the test with its own answer key.
+    if (route.startsWith("/news/") || route === "/404" || route === "/evals") continue;
     for (const p of pagePassages(readFileSync(f, "utf8"), route)) {
       const seen = byId.get(p.id);
       if (!seen) byId.set(p.id, p);

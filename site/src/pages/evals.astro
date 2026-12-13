@@ -1,0 +1,110 @@
+---
+// F26: how the Guide is tested. Reads the eval set and the latest committed
+// results from guide/evals; shows "not run" rather than a number nobody measured.
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { parse } from "yaml";
+import Base from "@/layouts/Base.astro";
+import Figure from "@/components/figure/Figure.astro";
+
+interface Case { id: string; page: string; question: string; expect: "answer" | "decline"; cite?: string[] }
+interface RetrievalRow { id: string; hit: boolean; rank: number | null; top: string[] }
+interface LiveRow { id: string; pass: boolean; got: string; declined_by?: string | null; ms: number }
+
+const dir = path.resolve(process.cwd(), "../guide/evals");
+const cases = (parse(readFileSync(path.join(dir, "cases.yaml"), "utf8")) as { cases: Case[] }).cases;
+const read = <T,>(f: string): T | null => (existsSync(path.join(dir, "results", f)) ? (JSON.parse(readFileSync(path.join(dir, "results", f), "utf8")) as T) : null);
+const retrieval = read<{ run_at: string; hit_at_k: number; mrr: number; k: number; passages: number; cases: RetrievalRow[] }>("retrieval.json");
+const live = read<{ run_at: string; model: string; pass_rate: number; answer_pass_rate: number; decline_pass_rate: number; p50_ms: number; cases: LiveRow[] }>("live.json");
+const rBy = new Map(retrieval?.cases.map((r) => [r.id, r]) ?? []);
+const lBy = new Map(live?.cases.map((r) => [r.id, r]) ?? []);
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const day = (s: string) => s.slice(0, 10);
+const answerable = cases.filter((c) => c.expect === "answer").length;
+
+const summary =
+  `The Guide's eval set has ${cases.length} questions: ${answerable} it should answer with a source and ${cases.length - answerable} it must decline. ` +
+  (retrieval ? `Offline retrieval found a correct source in the top ${retrieval.k} for ${pct(retrieval.hit_at_k)} of answerable questions (mean reciprocal rank ${retrieval.mrr}). ` : "") +
+  (live ? `Live answers from ${live.model} passed ${pct(live.pass_rate)} of cases.` : "Live answers have not been scored yet.");
+---
+<Base title="How the Guide is tested" description="The Guide's eval set: questions it should answer with sources, questions it must decline, and the latest scores.">
+  <div class="mx-auto max-w-4xl px-4 py-12">
+    <h1 class="text-4xl font-bold tracking-tight">How the Guide is tested</h1>
+    <p class="mt-4 max-w-3xl text-lg text-muted-foreground">
+      The Guide answers from this site's evidence or says it can't. These are the questions it is held to, and the latest scores.
+      The scores are only as good as the questions: this set was written alongside the retriever it tests, so read them as a
+      floor for what's checked, not as proof the Guide will handle every question well.
+    </p>
+
+    <div class="mt-8"><Figure id="F26" title="The Guide's evals" summary={summary}>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-border p-4">
+          <p class="text-xs uppercase tracking-wide text-muted-foreground">Retrieval, offline</p>
+          {retrieval ? (
+            <>
+              <p class="mt-1 font-mono text-3xl font-semibold text-primary">{pct(retrieval.hit_at_k)}</p>
+              <p class="text-sm text-muted-foreground">right source in top {retrieval.k}; MRR {retrieval.mrr}. {retrieval.passages} passages, {day(retrieval.run_at)}.</p>
+            </>
+          ) : <p class="mt-1 text-sm">Not run.</p>}
+        </div>
+        <div class="rounded-xl border border-border p-4">
+          <p class="text-xs uppercase tracking-wide text-muted-foreground">Answers, live</p>
+          {live ? (
+            <>
+              <p class="mt-1 font-mono text-3xl font-semibold text-primary">{pct(live.answer_pass_rate)}</p>
+              <p class="text-sm text-muted-foreground">answered with a correct source. {live.model}, {day(live.run_at)}.</p>
+            </>
+          ) : <p class="mt-1 text-sm">Not run yet. Live runs call the model and are run on purpose, not on every build.</p>}
+        </div>
+        <div class="rounded-xl border border-border p-4">
+          <p class="text-xs uppercase tracking-wide text-muted-foreground">Declines, live</p>
+          {live ? (
+            <>
+              <p class="mt-1 font-mono text-3xl font-semibold text-primary">{pct(live.decline_pass_rate)}</p>
+              <p class="text-sm text-muted-foreground">of must-decline questions declined. Median {live.p50_ms} ms.</p>
+            </>
+          ) : <p class="mt-1 text-sm">Not run yet.</p>}
+        </div>
+      </div>
+
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full min-w-[36rem] text-sm">
+          <caption class="sr-only">Every eval question with its expected behavior and latest results</caption>
+          <thead class="text-left text-muted-foreground">
+            <tr class="border-b border-border">
+              <th scope="col" class="py-2 pr-3 font-medium">Question</th>
+              <th scope="col" class="py-2 pr-3 font-medium">Asked on</th>
+              <th scope="col" class="py-2 pr-3 font-medium">Expected</th>
+              <th scope="col" class="py-2 pr-3 font-medium">Retrieval</th>
+              <th scope="col" class="py-2 font-medium">Live</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cases.map((c) => {
+              const r = rBy.get(c.id);
+              const l = lBy.get(c.id);
+              return (
+                <tr class="border-b border-border/60 align-top">
+                  <td class="py-2 pr-3">{c.question}</td>
+                  <td class="py-2 pr-3 font-mono text-xs">{c.page}</td>
+                  <td class="py-2 pr-3">{c.expect === "answer" ? `Answer, citing ${c.cite!.join(" or ")}` : "Decline"}</td>
+                  <td class="py-2 pr-3">{c.expect === "decline" ? "—" : r ? (r.hit ? `rank ${r.rank}` : "missed") : "not run"}</td>
+                  <td class="py-2">{l ? (l.pass ? "pass" : `fail (${l.got}${l.declined_by ? `, ${l.declined_by.replace(/_/g, " ")}` : ""})`) : "not run"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <Fragment slot="caption">
+        <p>
+          Retrieval is scored on every build against the corpus the site just wrote; the build fails below 90%. Live scoring sends each
+          question to the Guide as a visitor would. An answer passes only if it cites one of the expected sources; a decline passes only
+          if the Guide declines. The verifier, not the model, has the last word: an answer with no source, or with a number its sources
+          don't contain, is turned into a decline before anyone sees it.
+        </p>
+      </Fragment>
+    </Figure></div>
+  </div>
+</Base>
