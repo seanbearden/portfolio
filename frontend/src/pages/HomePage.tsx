@@ -15,11 +15,16 @@ import {
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionDivider } from "@/components/ui/section-divider";
+import { usePageMeta } from "@/utils/usePageMeta";
 
 const MotionCard = motion.create(Card);
 
+// The standalone resume chatbot (seanbearden/resume-chatbot), now on Claude.
+const RESUME_CHATBOT_URL = "https://bearden-resume-chatbot.com";
+
 export function HomePage() {
   const home = getHomeData();
+  usePageMeta({ description: home.about });
   const projects = getProjects().slice(0, 3);
   const recentPosts = getBlogPosts().slice(0, 3);
   const shouldReduce = useReducedMotion();
@@ -76,7 +81,9 @@ export function HomePage() {
             </motion.p>
             <motion.div variants={itemVariants} className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
               <a
-                href="#chat"
+                href={RESUME_CHATBOT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={cn(buttonVariants(), "shadow-lg hover:shadow-primary/20 transition-all duration-300")}
               >
                 <MessageSquare className="mr-2 h-4 w-4" /> Chat with My Resume
