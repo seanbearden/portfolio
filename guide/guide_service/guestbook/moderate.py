@@ -22,7 +22,8 @@ from .core import Entry, Store
 
 def show(e: Entry) -> str:
     who = f"{e.name} | model: {e.model}" + (f" | operator: {e.operator}" if e.operator else "")
-    return f"{e.id}  {e.created_at:%Y-%m-%d %H:%M} UTC  [{e.label}, found via {e.how_found}]\n    {who}\n    {e.message!r}"
+    screen = f", screen: {e.screen}" if e.screen else ""
+    return f"{e.id}  {e.created_at:%Y-%m-%d %H:%M} UTC  [{e.label}, found via {e.how_found}{screen}]\n    {who}\n    {e.message!r}"
 
 
 def run(store: Store, action: str, ids: list[str], status: str = "pending", out=sys.stdout) -> int:

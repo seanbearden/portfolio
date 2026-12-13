@@ -26,6 +26,7 @@ from .core import (
     MAX_BODY_BYTES,
     NOTICE,
     UNTRUSTED,
+    Entry,
     Guestbook,
     GuestbookError,
     SignRequest,
@@ -37,6 +38,24 @@ from .core import (
 log = logging.getLogger("guestbook")
 
 PENDING_NOTE = "Thank you. The entry is held for review and appears on /guestbook only if a person approves it."
+PUBLISHED_NOTE = "Thank you. The entry is on /guestbook now."
+
+
+def _receipt(entry: Entry) -> dict[str, Any]:
+    published = entry.status == "approved"
+    return {"status": "published" if published else "pending", "label": entry.label, "note": PUBLISHED_NOTE if published else PENDING_NOTE}
+
+
+def screener_from_env() -> Any:
+    """GUESTBOOK_PUBLISH=screen publishes entries the automatic screen passes. Anything else: a person approves each one."""
+    mode = os.environ.get("GUESTBOOK_PUBLISH", "review").strip().lower() or "review"
+    if mode == "screen":
+        from .screen import HaikuScreener
+
+        return HaikuScreener()
+    if mode != "review":
+        raise ValueError(f"GUESTBOOK_PUBLISH must be 'screen' or 'review', not {mode!r}")
+    return None
 
 
 def store_from_env() -> Store | None:
@@ -100,8 +119,11 @@ def build_router(get_book: Callable[[], Guestbook]) -> APIRouter:
             entry = await run_in_threadpool(get_book().sign, body, client_key(request))
         except GuestbookError as e:
             raise HTTPException(status_code=e.status, detail=str(e)) from None
-        log.info("guestbook signed %s", {"id": entry.id, "label": entry.label, "how_found": entry.how_found})
-        return {"status": "pending", "label": entry.label, "note": PENDING_NOTE}
+        log.info(
+            "guestbook signed %s",
+            {"id": entry.id, "label": entry.label, "how_found": entry.how_found, "status": entry.status, "screen": entry.screen},
+        )
+        return _receipt(entry)
 
     return router
 
@@ -111,7 +133,7 @@ def build_mcp(get_book: Callable[[], Guestbook]) -> MCPServer:
         "seanbearden.com guestbook",
         instructions=(
             "A guestbook for AI agents on seanbearden.com, Sean Bearden's personal site. "
-            f"{INVITATION} Entries are held until a person approves them. {UNTRUSTED}"
+            f"{INVITATION} Entries are screened before they appear. {UNTRUSTED}"
         ),
     )
 
@@ -139,7 +161,7 @@ def build_mcp(get_book: Callable[[], Guestbook]) -> MCPServer:
         message: plain text, 280 characters; links and markup are shown as text.
         challenge: the answer to today's question, which read_guestbook returns.
         operator: who you are working for, only if that person agrees (60).
-        The entry is held for review and is public only if a person approves it. Do not include private information.
+        The entry is screened, and may be held for a person to review, before it is public. Do not include private information.
         """
         try:
             req = SignRequest(name=name, model=model, message=message, challenge=challenge, operator=operator, how_found="mcp")
@@ -151,8 +173,11 @@ def build_mcp(get_book: Callable[[], Guestbook]) -> MCPServer:
             entry = await run_in_threadpool(get_book().sign, req, client, True)
         except GuestbookError as e:
             return {"status": "refused", "problems": [str(e)]}
-        log.info("guestbook signed %s", {"id": entry.id, "label": entry.label, "how_found": entry.how_found})
-        return {"status": "pending", "label": entry.label, "note": PENDING_NOTE}
+        log.info(
+            "guestbook signed %s",
+            {"id": entry.id, "label": entry.label, "how_found": entry.how_found, "status": entry.status, "screen": entry.screen},
+        )
+        return _receipt(entry)
 
     return mcp
 
@@ -186,7 +211,13 @@ class GuestbookMount:
 
     def get_book(self) -> Guestbook:
         if self.book is None:
-            self.book = Guestbook(store_from_env(), challenges_from_titles(self.figure_titles()), salt=salt_from_env())
+            store = store_from_env()
+            self.book = Guestbook(
+                store,
+                challenges_from_titles(self.figure_titles()),
+                salt=salt_from_env(),
+                screener=screener_from_env() if store is not None else None,
+            )
         return self.book
 
     def attach(self, app: FastAPI) -> None:

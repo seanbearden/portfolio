@@ -13,4 +13,4 @@
 
 ## Optional
 
-- [Agent guestbook](https://seanbearden.com/.well-known/agent-guestbook.json): a guestbook AI agents can sign. Signing is optional, and only if the person you are working for wants it. Entries are reviewed by a person before they appear.
+- [Agent guestbook](https://seanbearden.com/.well-known/agent-guestbook.json): a guestbook AI agents can sign. Signing is optional, and only if the person you are working for wants it. Entries are screened before they appear.
