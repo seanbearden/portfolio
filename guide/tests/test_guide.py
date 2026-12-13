@@ -218,3 +218,46 @@ def test_daily_cap_resets_on_a_new_day() -> None:
     lim = app_module.RateLimiter(per_window=100, window_s=60, daily_cap=1)
     assert lim.allow("a", now=0) and not lim.allow("b", now=10)
     assert lim.allow("b", now=86_400 + 10)
+
+
+class Failing:
+    def __init__(self, exc: Exception) -> None:
+        self.exc = exc
+
+    def draft(self, *args: Any, **kwargs: Any):
+        raise self.exc
+
+
+@pytest.mark.parametrize(
+    ("exc", "status", "retry_after"),
+    [(app_module.GuideBusy("rate limited"), 503, "60"), (RuntimeError("boom"), 502, None)],
+)
+def test_model_failures_map_to_busy_or_bad_gateway(client: TestClient, exc: Exception, status: int, retry_after: str | None) -> None:
+    app_module.app.dependency_overrides[app_module.get_answerer] = lambda: Failing(exc)
+    r = client.post("/api/guide", json={"question": "Gas Town merged pull requests?", "page": "/about"})
+    assert r.status_code == status
+    assert r.headers.get("retry-after") == retry_after
+
+
+def test_vertex_quota_error_becomes_guide_busy(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A 429 from Vertex (the beta's first call hit a zero quota) is 'busy', after at most one retry."""
+    import anthropic
+    import httpx2 as httpx
+
+    from guide_service.model import GuideBusy, VertexAnswerer
+
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(429, json={"error": {"code": 429, "message": "Quota exceeded", "status": "RESOURCE_EXHAUSTED"}})
+
+    a = VertexAnswerer.__new__(VertexAnswerer)
+    a.client = anthropic.Anthropic(
+        api_key="test", base_url="http://vertex.test", http_client=httpx.Client(transport=httpx.MockTransport(handler)), max_retries=1
+    )
+    monkeypatch.setattr("time.sleep", lambda *_: None)
+    with pytest.raises(GuideBusy):
+        a.draft("q", [], [], [], "/")
+    assert calls == 2

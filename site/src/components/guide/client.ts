@@ -66,6 +66,7 @@ export async function ask(question: string, page: string, turns: Turn[], fetcher
     body: JSON.stringify({ question, page, history: historyFor(turns), tools }),
   });
   if (res.status === 429) throw new GuideError("The Guide is resting. Try again in a few minutes.");
+  if (res.status === 503) throw new GuideError("The Guide is busy just now. Try again in a minute.");
   if (!res.ok) throw new GuideError("The Guide is offline right now. Everything it knows is on the evidence page.");
   return (await res.json()) as GuideReply;
 }

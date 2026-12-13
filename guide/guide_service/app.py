@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 
 from .corpus import Corpus, load_corpus
 from .graph import build_graph
-from .model import Answerer, ToolSpec, VertexAnswerer
+from .model import Answerer, GuideBusy, ToolSpec, VertexAnswerer
 
 log = logging.getLogger("guide")
 
@@ -140,6 +140,13 @@ def guide(
                 "trace": [],
             }
         )
+    except GuideBusy as e:
+        # Quota or overload upstream. 503 (not 429): the visitor did nothing wrong, and 429 is
+        # this service's own rate limit, which the panel words differently.
+        log.warning("guide busy: %s (cause: %r)", e, e.__cause__)
+        raise HTTPException(
+            status_code=503, detail="The Guide is busy just now. Try again in a minute.", headers={"Retry-After": "60"}
+        ) from None
     except Exception:
         log.exception("guide failed")
         raise HTTPException(status_code=502, detail="The Guide could not answer just now.") from None
