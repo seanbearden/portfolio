@@ -1,0 +1,31 @@
+version: 1
+claims:
+  - id: pool-stroke-analysis
+    claim: Measured 180 pool shots from slow-motion phone video and published the analysis as a film with open code.
+    period: { start: 2026-01, end: 2026-12 }
+    skills: [computer vision, signal processing, Python, video analysis]
+    strength: shipped-demo
+    visibility: public
+    evidence: [yt-pool-stroke, repo-billiards-ai-coach]
+    figures:
+      - { value: "180", source: yt-pool-stroke, as_of: 2026-12-12 }
+    notes: Period is a placeholder; confirm with Sean. Repo access not checked from this session (Sean says public).
+
+  - id: kaggle-gold
+    claim: Won a first Kaggle gold medal after shifting to notebooks and discussions, with the Santa 2023 competition as the turning point.
+    period: { start: 2023-12, end: 2023-12 }
+    skills: [optimization, Kaggle]
+    strength: studied
+    visibility: public
+    evidence: [blog-kaggle-gold, kaggle-profile]
+    notes: Medal category (notebook, discussion or competition) not stated in the post. Check the Kaggle profile.
+
+  - id: kaggle-expert
+    claim: Reached Kaggle Discussions Expert and Notebooks Expert, each within the top 500 at the time.
+    period: { start: 2024-02, end: 2024-02 }
+    skills: [Kaggle, technical writing]
+    strength: studied
+    visibility: public
+    evidence: [blog-kaggle-discussions, blog-kaggle-notebooks]
+    figures:
+      - { value: "500", source: blog-kaggle-discussions, as_of: 2024-02-14 }

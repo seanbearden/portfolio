@@ -1,0 +1,132 @@
+version: 1
+# Employment since 2020. Employer boundary (decided Dec 2026): general methods and
+# synthetic data only. No employer figures, client names, or private repo names.
+claims:
+  - id: bayview-director-portfolio-analytics
+    claim: Owns the analytics behind debt-portfolio purchasing, placement, recall and agency-performance decisions, including bid and ROI models and leadership dashboards.
+    period: { start: 2025-04, end: present }
+    skills: [decision science, bid modeling, ROI modeling, KPI design, dashboards]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience, sean-employer-boundary]
+
+  - id: bayview-platform-lead
+    claim: Technical lead and product owner for a debt-management platform replacing a legacy collections system, setting scope, data model and migration rules with executives.
+    period: { start: 2025-04, end: present }
+    skills: [technical leadership, product ownership, data modeling, system migration]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience]
+
+  - id: bayview-ops-automation
+    claim: Built and runs the in-house automation behind daily operations, including reporting, remittance workflows and an internal chat agent, deployed on Google Cloud with CI/CD.
+    period: { start: 2024-05, end: present }
+    skills: [Google Cloud, CI/CD, workflow automation, AI agents]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience]
+
+  - id: bayview-ceo-partner
+    claim: Partners with the CEO on budgeting, forecasting and financing analysis.
+    period: { start: 2025-04, end: present }
+    skills: [forecasting, financial modeling, executive communication]
+    strength: production
+    visibility: public
+    evidence: [linkedin-experience]
+
+  - id: cashlane-underwriting-strategy
+    claim: Sets lending and underwriting strategy for a consumer installment lender, with underwriting rules validated on matured cohorts and credit-policy studies on write-offs and refinancing.
+    period: { start: 2025-04, end: present }
+    skills: [underwriting, cohort analysis, credit policy, causal reasoning]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience]
+
+  - id: cashlane-planning-models
+    claim: Owns the annual budget model, net-income outlook and unit-economics analysis such as cost per funded loan and collections liquidation.
+    period: { start: 2025-04, end: present }
+    skills: [budget modeling, forecasting, unit economics]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience]
+
+  - id: cashlane-reporting-infra
+    claim: Runs automated daily, weekly and monthly reporting and KPI feeds on Google Cloud, with CI/CD and shared data libraries.
+    period: { start: 2024-05, end: present }
+    skills: [BigQuery, Google Cloud, CI/CD, data engineering]
+    strength: production
+    visibility: public
+    evidence: [linkedin-experience]
+
+  - id: cashlane-ai-tools
+    claim: Builds AI tools in production, including a retrieval-based assistant for internal procedures and a customer-service agent, and designs controlled pilots for underwriting and funding automation.
+    period: { start: 2024-05, end: present }
+    skills: [AI agents, RAG, LangGraph, experiment design]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience]
+
+  - id: cashlane-infosec-policy
+    claim: Built the financial model for a new product line and owns information-security and data-handling policies.
+    period: { start: 2025-04, end: present }
+    skills: [financial modeling, information security, data governance]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience]
+
+  - id: valmar-decision-tree-underwriting
+    claim: Redesigned underwriting as a consolidated system of integrated decision trees, which cut lead cost per funding to a record low.
+    period: { start: 2020-11, end: 2023-10 }
+    skills: [decision trees, underwriting, adverse-action reasons]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience]
+
+  - id: valmar-lead-forecast
+    claim: Built a lead-volume forecast tied to funding goals, call-center metrics, attendance, financing and refinancing estimates.
+    period: { start: 2020-11, end: 2023-10 }
+    skills: [forecasting, capacity planning]
+    strength: production
+    visibility: synthetic-only
+    evidence: [linkedin-experience]
+
+  - id: valmar-write-off-policy
+    claim: Designed a data-informed write-off strategy that cut collection effort by 50% while holding collected revenue level.
+    period: { start: 2020-11, end: 2023-10 }
+    skills: [credit policy, decision science]
+    strength: production
+    visibility: public
+    evidence: [linkedin-experience]
+    figures:
+      - { value: "50%", source: linkedin-experience, as_of: 2026-12-13 }
+    notes: Already public on the live site (content/home.json) and on LinkedIn.
+
+  - id: valmar-investment-portfolio
+    claim: Helped manage a multi-million-dollar investment portfolio with an outside brokerage, applying risk-management techniques.
+    period: { start: 2020-11, end: 2023-10 }
+    skills: [risk management, portfolio analytics]
+    strength: production
+    visibility: private
+    evidence: [linkedin-experience]
+    notes: Private until Sean says this former-employer detail can render.
+
+  - id: wyzant-tutoring
+    claim: Tutored over 100 high-school and college students in physics and mathematics, mostly learners who did not do well in classroom settings.
+    period: { start: 2015-06, end: 2019-09 }
+    skills: [teaching, physics, mathematics]
+    strength: production
+    visibility: public
+    evidence: [linkedin-experience]
+    figures:
+      - { value: "100", source: linkedin-experience, as_of: 2026-12-13 }
+
+  - id: wyzant-futures-consult
+    claim: Consulted for a futures trader and produced results that contradicted a contracted developer's, saving more than $10,000.
+    period: { start: 2015-06, end: 2019-09 }
+    skills: [quantitative analysis, model review]
+    strength: production
+    visibility: private
+    evidence: [linkedin-experience]
+    figures:
+      - { value: "$10,000", source: linkedin-experience, as_of: 2026-12-13 }
+    notes: Private until Sean confirms he wants it shown.
