@@ -1,5 +1,19 @@
 # portfolio
 
+## 0.4.2
+
+### Patch Changes
+
+- [#269](https://github.com/seanbearden/portfolio/pull/269) [`10f530a`](https://github.com/seanbearden/portfolio/commit/10f530abc9c2515f08797ba60a388fdccc144539) Thanks [@seanbearden](https://github.com/seanbearden)! - Keep the release check passing when there are no pending release notes.
+
+- [#268](https://github.com/seanbearden/portfolio/pull/268) [`5e3d726`](https://github.com/seanbearden/portfolio/commit/5e3d726d98c93d398371a943d28a0f9008be365c) Thanks [@seanbearden](https://github.com/seanbearden)! - Fix a release-notes entry that blocked publishing and guard against the same mistake.
+
+- [#266](https://github.com/seanbearden/portfolio/pull/266) [`edff93a`](https://github.com/seanbearden/portfolio/commit/edff93a3610169807aaceb7cb091ba46fff185f3) Thanks [@seanbearden](https://github.com/seanbearden)! - Add an evidence ledger of dated, sourced claims about Sean's work, and fail the build when a claim quotes a number without a source.
+
+- [#270](https://github.com/seanbearden/portfolio/pull/270) [`cdd6462`](https://github.com/seanbearden/portfolio/commit/cdd6462c987f38f2a6ade0548ceb5d4de75fadc0) Thanks [@seanbearden](https://github.com/seanbearden)! - Add the flow figure engine and the home page hero built on this site's own pull request and CI history, ready for the redesign but not yet shown on the site.
+
+- [#265](https://github.com/seanbearden/portfolio/pull/265) [`c7632bb`](https://github.com/seanbearden/portfolio/commit/c7632bbbd32e4b8df36ac4af7fbf9ba5a7ea1e9e) Thanks [@seanbearden](https://github.com/seanbearden)! - Use a real photo of Sean in the home page hero instead of the teddy-bear placeholder.
+
 ## 0.4.1
 
 ### Patch Changes
