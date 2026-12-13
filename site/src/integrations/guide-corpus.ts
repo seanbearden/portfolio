@@ -1,0 +1,128 @@
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { AstroIntegration } from "astro";
+import { formatPeriod, ledger, publicClaims, sourceLabel, STRENGTH_LABEL, type Ledger } from "../lib/ledger/index";
+
+/**
+ * The Guide's corpus, written to dist/guide/corpus.json after the build and
+ * read by the Guide service (guide/). Built from what the site actually
+ * renders, so the Guide can only say what a reader could already find:
+ * - every public ledger claim (synthetic-only claims say so);
+ * - every page's title, description and headings;
+ * - every figure's text summary (the same text screen readers get).
+ * The evidence-ledger integration scans this file for private claims too.
+ */
+export interface CorpusPassage {
+  id: string;
+  kind: "claim" | "page" | "figure";
+  title: string;
+  text: string;
+  url: string;
+  pages: string[];
+}
+
+const BODY_CAP = 1500;
+
+const decode = (s: string) =>
+  s.replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&nearr;|&rarr;|&larr;/g, "").replace(/\s+/g, " ").trim();
+
+function htmlFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((n) => {
+    const p = path.join(dir, n);
+    if (statSync(p).isDirectory()) return htmlFiles(p);
+    return n.endsWith(".html") ? [p] : [];
+  });
+}
+
+/** "/about" for dist/about.html, "/" for dist/index.html. */
+export function routeOf(distDir: string, file: string): string {
+  const rel = path.relative(distDir, file).split(path.sep).join("/").replace(/\.html$/, "");
+  return rel === "index" ? "/" : `/${rel}`;
+}
+
+export function claimPassages(l: Ledger): CorpusPassage[] {
+  return publicClaims(l).map((c) => {
+    const sources = c.evidence.map((id) => l.sources.get(id)).filter((s) => s !== undefined).map((s) => sourceLabel(s).text);
+    const figures = (c.figures ?? []).map((f) => `${f.value} (as of ${f.as_of})`);
+    const text = [
+      c.claim,
+      c.visibility === "synthetic-only" ? "Shown on the site with synthetic data only; the method is real, the numbers are not company data." : "",
+      `Period: ${formatPeriod(c.period)}.`,
+      `Strength: ${STRENGTH_LABEL[c.strength]}.`,
+      c.skills.length ? `Skills: ${c.skills.join(", ")}.` : "",
+      figures.length ? `Figures: ${figures.join("; ")}.` : "",
+      sources.length ? `Sources: ${sources.join("; ")}.` : "",
+    ].filter(Boolean).join(" ");
+    return { id: `claim:${c.id}`, kind: "claim", title: c.claim, text, url: `/evidence#${c.id}`, pages: ["/evidence"] };
+  });
+}
+
+/** Page and figure passages from one built page. */
+export function pagePassages(html: string, route: string): CorpusPassage[] {
+  const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? route).replace(/ \| Sean Bearden, Ph\.D\.$/, "");
+  const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
+  const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? html;
+  const headings = [...main.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/g)].map((m) => decode(m[1])).filter(Boolean);
+  // Body paragraphs outside figures, capped: enough for retrieval and a short answer, not a copy of the site.
+  const prose = main.replace(/<figure[\s\S]*?<\/figure>/g, " ").replace(/<(script|style|nav|details)[\s\S]*?<\/\1>/g, " ");
+  let body = [...prose.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => decode(m[1])).filter((t) => t.length > 30).join(" ");
+  if (body.length > BODY_CAP) body = `${body.slice(0, body.lastIndexOf(" ", BODY_CAP))} …`;
+  const text = [description, headings.length ? `Sections: ${headings.join("; ")}.` : "", body].filter(Boolean).join(" ");
+  const out: CorpusPassage[] = [{ id: `page:${route}`, kind: "page", title, text, url: route, pages: [route] }];
+  for (const m of main.matchAll(/<figure([^>]*data-figure="(F\d+)"[^>]*)>([\s\S]*?)<\/figure>/g)) {
+    const [, attrs, fid, body] = m;
+    const captionOnly = attrs.includes('data-guide="caption"');
+    // Figure frames carry an h3 and an sr-only summary; flow-engine figures a .flow-title and a -desc paragraph.
+    const ftitle = decode(body.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1] ?? body.match(/<span class="flow-title"[^>]*>([^<]*)/)?.[1] ?? fid).replace(new RegExp(`^${fid}\\s*`), "");
+    const summary = decode(body.match(/<p class="sr-only">([\s\S]*?)<\/p>/)?.[1] ?? body.match(/<p id="[^"]*-desc">([\s\S]*?)<\/p>/)?.[1] ?? "");
+    const caption = decode(body.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)?.[1] ?? "");
+    out.push({ id: `figure:${fid}`, kind: "figure", title: `${fid}: ${ftitle}`, text: [captionOnly || caption.startsWith(summary.slice(0, 60)) ? "" : summary, caption].filter(Boolean).join(" "), url: `${route}#${fid}`, pages: [route] });
+  }
+  return out;
+}
+
+/** Merges figure passages that appear on several pages (home and /figures). */
+export function buildCorpus(distDir: string, l: Ledger = ledger()): { version: 1; passages: CorpusPassage[] } {
+  const byId = new Map<string, CorpusPassage>();
+  for (const f of htmlFiles(distDir)) {
+    const route = routeOf(distDir, f);
+    if (route.startsWith("/news/") || route === "/404") continue;
+    for (const p of pagePassages(readFileSync(f, "utf8"), route)) {
+      const seen = byId.get(p.id);
+      if (!seen) byId.set(p.id, p);
+      else if (!seen.pages.includes(route)) {
+        seen.pages.push(route);
+        if (seen.url.startsWith("/figures") && route !== "/figures") seen.url = p.url; // prefer the figure's real home
+      }
+    }
+  }
+  const claims = claimPassages(l);
+  // Which pages cite each claim, so a claim gets the page boost where it is shown.
+  for (const f of htmlFiles(distDir)) {
+    const route = routeOf(distDir, f);
+    const html = readFileSync(f, "utf8");
+    for (const c of claims) if (route !== "/evidence" && html.includes(`/evidence#${c.id.slice(6)}"`)) c.pages.push(route);
+  }
+  const passages = [...claims, ...[...byId.values()].sort((a, b) => a.id.localeCompare(b.id))];
+  return { version: 1, passages };
+}
+
+export function guideCorpus(): AstroIntegration {
+  return {
+    name: "guide-corpus",
+    hooks: {
+      "astro:build:done": ({ dir, logger }) => {
+        const out = fileURLToPath(dir);
+        const corpus = buildCorpus(out);
+        mkdirSync(path.join(out, "guide"), { recursive: true });
+        writeFileSync(path.join(out, "guide", "corpus.json"), JSON.stringify(corpus, null, 1));
+        logger.info(`${corpus.passages.length} passages written to guide/corpus.json`);
+      },
+    },
+  };
+}

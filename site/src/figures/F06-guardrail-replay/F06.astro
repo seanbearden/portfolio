@@ -9,7 +9,7 @@ const summary =
   "Guardrail replay. " +
   scenarios.map((s) => `${s.title}: ${s.attempt.join(" ")} Guard output: ${s.output.join(" ")}`).join(" ");
 ---
-<Figure id="F6" title="Guardrail replay" summary={summary}>
+<Figure id="F6" title="Guardrail replay" summary={summary} guide="caption">
   <GuardReplay client:visible scenarios={scenarios} repo={repo} />
   <Fragment slot="caption">
     <p>

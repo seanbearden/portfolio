@@ -1,0 +1,198 @@
+{
+ "mode": "retrieval",
+ "run_at": "2026-12-13T16:56:40Z",
+ "corpus_sha256": "063825c6ed73",
+ "passages": 78,
+ "case_count": 22,
+ "hit_at_k": 1.0,
+ "mrr": 0.882,
+ "k": 6,
+ "cases": [
+  {
+   "id": "gastown-merged",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "claim:beads-contributor",
+    "claim:gastown-contributor",
+    "page:/figures"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gastown-credit",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "claim:beads-contributor",
+    "claim:gastown-contributor",
+    "page:/figures"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "beads",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:beads-contributor",
+    "page:/evidence"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "scientist-role",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:scientist-role-definition",
+    "figure:F3",
+    "claim:gaia-scrum-design"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gaia-week-retro",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F4",
+    "claim:gaia-scrum-design",
+    "claim:scientist-role-definition"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "agent-merge",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F3",
+    "claim:gaia-scrum-design",
+    "claim:claude-code-daily"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "cohort-early",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F9",
+    "page:/blog/the-story-collider",
+    "figure:F4"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "underwriting-stages",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F11",
+    "page:/figures",
+    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "pool-shots",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/pool-stroke-analysis",
+    "claim:pool-stroke-analysis",
+    "page:/figures"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "pool-caveat",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/pool-stroke-analysis",
+    "claim:scientist-role-definition",
+    "page:/evidence"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "phd",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/understanding-my-phd-research-the-search-for-king-turings-stolen-treasure",
+    "page:/blog/the-story-collider",
+    "page:/portfolio"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "sat-paper",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "page:/blog/aps-march-meeting-presentation",
+    "page:/portfolio/publication-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing",
+    "claim:pub-branching"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "kaggle-gold",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:kaggle-gold",
+    "page:/blog/my-journey-to-the-first-gold-medal-strategies-and-insights",
+    "page:/blog"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "fellowships",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:fellowships",
+    "page:/figures",
+    "page:/"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "write-off",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:valmar-write-off-policy",
+    "claim:cashlane-underwriting-strategy",
+    "figure:F3"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "site-build",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "claim:bayview-ops-automation",
+    "claim:portfolio-site-agentic-build",
+    "claim:cashlane-infosec-policy"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "contact",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/contact",
+    "figure:F4",
+    "page:/blog/the-story-collider"
+   ],
+   "missing_from_corpus": []
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { ledger, publicClaims } from "../src/lib/ledger/index";
 
 const DIST = path.resolve(__dirname, "../dist");
 const built = existsSync(path.join(DIST, "index.html"));
@@ -34,6 +35,16 @@ describe.skipIf(!built)("built site", () => {
     expect(html).toContain("This is your stroke, measured.");
     expect(html).not.toContain("<iframe"); // nothing loads from YouTube until the reader clicks
     expect(read("index.html")).toContain('href="/portfolio/pool-stroke-analysis"');
+  });
+
+  it("writes the Guide corpus: every public claim, no private ones, every launch figure", () => {
+    const corpus = JSON.parse(read("guide/corpus.json")) as { version: number; passages: { id: string; kind: string; text: string }[] };
+    expect(corpus.version).toBe(1);
+    const ids = new Set(corpus.passages.map((p) => p.id));
+    for (const c of publicClaims()) expect(ids.has(`claim:${c.id}`), c.id).toBe(true);
+    for (const c of ledger().claims.values()) if (c.visibility === "private") expect(ids.has(`claim:${c.id}`)).toBe(false);
+    for (const f of ["F1", "F3", "F4", "F6", "F9", "F11", "F23"]) expect(ids.has(`figure:${f}`), f).toBe(true);
+    for (const p of corpus.passages) expect(p.text.length, p.id).toBeGreaterThan(20);
   });
 
   it("renders the page text as HTML, with no client-side rendering needed", () => {

@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { satteri } from "@astrojs/markdown-satteri";
 import { squarespaceRedirects } from "./src/lib/redirects.mjs";
 import { evidenceLedger } from "./src/integrations/ledger";
+import { guideCorpus } from "./src/integrations/guide-corpus";
 import { claimMarkers } from "./src/lib/ledger/claim-markers";
 
 // Phase 2 rebuild of seanbearden.com. Content still lives in ../content,
@@ -17,6 +18,8 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({ filter: (page) => !page.includes("/news/") && !page.endsWith("/figures") }),
+    // Writes dist/guide/corpus.json for the Guide service; runs before the leak scan so the scan covers it.
+    guideCorpus(),
     // Fails the build on a ledger error or a private claim in dist/.
     evidenceLedger(),
   ],

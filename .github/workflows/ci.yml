@@ -79,3 +79,12 @@ jobs:
       - run: npm run build
       - run: npm test
 
+      # The Guide service (guide/): unit tests, lint, and the retrieval gate on
+      # the corpus this build just wrote to dist/guide/corpus.json. No model calls.
+      - name: Guide service tests
+        working-directory: guide
+        run: |
+          pip install -e ".[dev]"
+          ruff check .
+          python -m pytest -q
+

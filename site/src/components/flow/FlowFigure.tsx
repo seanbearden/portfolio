@@ -53,6 +53,8 @@ export interface FlowFigureProps {
   /** Called after a user clicks a dot, so a host Guide can follow along. */
   onSelect?: (item: FlowItem | null) => void;
   ref?: Ref<FlowHandle>;
+  /** Catalog number ("F1"); sets the element id and data-figure the Guide's corpus reads. */
+  figureId?: string;
 }
 
 const TAIL = 600; // ms after the last arrival before the run counts as finished
@@ -67,6 +69,7 @@ export function FlowFigure({
   columns = [],
   nowLabel,
   theme = "auto",
+  figureId,
   height = 400,
   narrowHeight = 560,
   autoplay = true,
@@ -329,6 +332,8 @@ export function FlowFigure({
   return (
     <figure
       className="flow-figure"
+      id={figureId}
+      data-figure={figureId}
       data-theme={theme === "auto" ? undefined : theme}
       aria-labelledby={`${uid}-title`}
       aria-describedby={totals.length ? `${descId} ${uid}-totals` : descId}

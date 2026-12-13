@@ -12,12 +12,14 @@ interface Props {
   /** Content not yet confirmed by Sean; the badge stays until he corrects it. */
   draft?: boolean;
   wide?: boolean;
+  /** "caption": the Guide reads only the caption, e.g. when the summary quotes a deliberate mistake (F6). */
+  guide?: "full" | "caption";
   class?: string;
 }
-const { id, title, summary, synthetic, draft = false, wide = false, class: cls } = Astro.props;
+const { id, title, summary, synthetic, draft = false, wide = false, guide = "full", class: cls } = Astro.props;
 const repo = "https://github.com/seanbearden/portfolio/blob/main/";
 ---
-<figure class:list={["figure-frame rounded-2xl border border-border bg-card/50 p-4 sm:p-6", wide && "md:-mx-8", cls]} data-figure={id} aria-labelledby={`${id}-title`}>
+<figure id={id} class:list={["figure-frame rounded-2xl border border-border bg-card/50 p-4 sm:p-6", wide && "md:-mx-8", cls]} data-figure={id} data-guide={guide === "caption" ? "caption" : undefined} aria-labelledby={`${id}-title`}>
   <header class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
     <h3 id={`${id}-title`} class="text-base font-semibold" style="font-family: var(--font-sans)">
       <span class="mr-2 font-mono text-xs text-muted-foreground">{id}</span>{title}
