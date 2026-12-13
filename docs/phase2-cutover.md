@@ -64,6 +64,9 @@ immediately and is enough for review.
 
 ## 3. Review on beta
 
+- [ ] `/gaia-scrum` is a draft written from the Bayview article, your Scientist definition and your
+  interview answers. Correct it, then remove the draft badge in `site/src/pages/gaia-scrum.astro`.
+  Check the worked example (the verify step) and the ledger start date for GAIA Scrum.
 - [ ] F3 (who decides what) and F4 (a GAIA week) are drafts. Correct them, then
       remove `draft` from `F03.astro` and `F04.astro`.
 - [ ] Ask the Guide a few questions of your own, including ones it should

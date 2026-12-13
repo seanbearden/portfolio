@@ -1,0 +1,183 @@
+---
+// GAIA Scrum: what it is, what changes day to day, and the Scientist role.
+// DRAFT for Sean's review. Sources, and nothing beyond them: the public
+// Bayview article (paraphrased, linked, never republished; none of its
+// numbers), Sean's own definition of the Scientist role and his interview
+// answers, and the evidence ledger. Every factual paragraph carries a Cite.
+import Base from "@/layouts/Base.astro";
+import Cite from "@/components/Cite.astro";
+import F03 from "@/figures/F03-decision-rights/F03.astro";
+import F04 from "@/figures/F04-gaia-week/F04.astro";
+import { GAIA_SCRUM_ARTICLE } from "@/data/elsewhere";
+
+const practices = [
+  {
+    title: "Decisions come first",
+    text: "Before the daily meeting, AI organizes yesterday's activity, the open questions and the decisions that need a lead. The meeting then starts with the decisions, not with status.",
+    claim: "gaia-scrum-practices",
+  },
+  {
+    title: "Answers live where the work is",
+    text: "A decision made in a meeting is filed on the task it concerns, in the one record the whole team reads. Nobody has to find the person who was in the room.",
+    claim: "gaia-scrum-practices",
+  },
+  {
+    title: "A question does not stop the day",
+    text: "Someone blocked on a decision writes down the question, the options and the one they recommend, then moves to the next task. Leads answer the queue in a short dedicated session each day.",
+    claim: "gaia-scrum-question-queue",
+  },
+  {
+    title: "People say no to AI",
+    text: "AI has no shortage of ideas. The team is responsible for the work that was asked for, and is expected to question what AI produces and to reject what nobody requested.",
+    claim: "gaia-scrum-practices",
+  },
+];
+
+const seam = [
+  { role: "Scrum Master", guards: "the process" },
+  { role: "Tech lead", guards: "the code" },
+  { role: "Scientist", guards: "the seam where AI output meets human work and standards" },
+];
+---
+<Base
+  title="GAIA Scrum"
+  description="GAIA Scrum (Generative AI Augmented Scrum): the framework Sean Bearden created for teams that work with AI coding agents, what it changes day to day, and the Scientist role."
+  type="article"
+>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <header>
+      <p class="text-sm font-medium text-primary">Generative AI Augmented Scrum</p>
+      <h1 class="mt-1 text-4xl font-bold tracking-tight">GAIA Scrum</h1>
+      <p class="mt-3">
+        <span class="rounded-full border border-dashed border-gold px-2.5 py-0.5 text-xs font-medium text-gold"
+          title="Drafted from Sean's article, his definition of the Scientist role and his interview answers; not yet confirmed by Sean">Draft: awaiting Sean's review</span>
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+        GAIA Scrum is ordinary Scrum with AI doing the preparation and the paperwork, and with clear rules for what people
+        decide. I created it and brought it to Bayview Solutions, where the development team adopted it.
+        <Cite id="gaia-scrum-bayview-article" />
+      </p>
+    </header>
+
+    <section class="mt-12" aria-labelledby="why">
+      <h2 id="why" class="text-2xl font-bold tracking-tight">Why it exists</h2>
+      <div class="mt-4 space-y-4 leading-relaxed">
+        <p>
+          AI makes a team produce more, and the faster output leaves an equal mess behind it. Output outpaces standards, and
+          the product gets worse while the numbers look better.
+          <Cite id="scientist-role-definition" />
+        </p>
+        <p>
+          Faster tools do not make a team faster on their own. If someone is waiting for a decision, hunting for an answer
+          or working from stale information, the work still stops. GAIA Scrum puts AI on that problem: defined roles, a
+          steady cadence, and guardrails that are enforced, for software teams and the AI coding agents they direct.
+          <Cite id="gaia-scrum-design" />
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="practices">
+      <h2 id="practices" class="text-2xl font-bold tracking-tight">What changes day to day</h2>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-2">
+        {practices.map((p, i) => (
+          <li class="rounded-xl border border-border bg-card/50 p-5">
+            <p class="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
+            <h3 class="mt-1 font-semibold">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{p.text}<Cite id={p.claim} /></p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mt-12" aria-labelledby="week">
+      <h2 id="week" class="text-2xl font-bold tracking-tight">A week, event by event</h2>
+      <p class="mt-4 leading-relaxed">
+        The ceremonies are the ones Scrum already has. Pick an event to see what AI prepares before it, what people decide
+        in the room, and what AI files afterwards.
+      </p>
+      <div class="mt-6"><F04 /></div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="scientist">
+      <h2 id="scientist" class="text-2xl font-bold tracking-tight">The Scientist</h2>
+      <div class="mt-4 space-y-4 leading-relaxed">
+        <p>
+          GAIA Scrum adds one role. The Scientist takes on merging AI with the way people work: finding the issues that
+          cause the most friction, and either adding AI or improving the AI already there.
+          <Cite id="scientist-role-definition" />
+        </p>
+        <p>
+          The team names its worst friction in the retrospective, and the Scientist confirms it with data before anything
+          changes. The team picks what to fix. The Scientist alone picks how: a tool, a model, a guardrail, or no AI at all.
+          <Cite id="scientist-role-definition" />
+        </p>
+      </div>
+      <dl class="mt-6 divide-y divide-border rounded-xl border border-border">
+        {seam.map((s) => (
+          <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-3">
+            <dt class="w-32 shrink-0 text-sm font-semibold">{s.role}</dt>
+            <dd class="text-sm text-muted-foreground">guards {s.guards}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="mt-6 rounded-xl border-l-4 border-gold bg-card/50 p-5">
+        <h3 class="text-sm font-semibold">One example</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+          The team reported friction with our agent harness. I had felt it in my own work, and the data agreed: fewer pull
+          requests opened and fewer issues closed. We reviewed the harness and changed it to fit how people work. Its
+          verify step now runs only the test suites a change touched, not all of them.
+          <Cite id="scientist-harness-example" />
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="rights">
+      <h2 id="rights" class="text-2xl font-bold tracking-tight">Who decides what</h2>
+      <p class="mt-4 leading-relaxed">
+        Agents do real work, and some actions are never theirs. Pick a role to see what it does, what it advises on and
+        what needs its signature.
+      </p>
+      <div class="mt-6"><F03 /></div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="rules">
+      <h2 id="rules" class="text-2xl font-bold tracking-tight">Scientists, not magicians</h2>
+      <div class="mt-4 space-y-4 leading-relaxed">
+        <p>
+          That is the phrase the team uses. A magician makes something happen without explaining how. A scientist examines
+          the process, tests the result and knows what the evidence supports. People are expected to understand what the AI
+          did and to own the finished work.
+        </p>
+        <p>
+          The rules that go with it are plain. No customer information goes into any AI tool. AI training is mandatory, and
+          each course ends with a short written reflection. People set up their AI tools the way that suits them, inside
+          limits that are reviewed when they join and again every quarter. When someone finds a better way, they write it
+          up and the rest of the team borrows it.
+          <Cite id="gaia-scrum-guardrails" />
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="here">
+      <h2 id="here" class="text-2xl font-bold tracking-tight">Running in public</h2>
+      <p class="mt-4 leading-relaxed">
+        This site is built the same way: agents open pull requests, checks run, and a person approves every merge and every
+        release. The <a class="underline hover:text-primary" href="/#flow-heading">figure on the home page</a> replays that
+        flow from the repository's own history, and the
+        <a class="underline hover:text-primary" href="https://github.com/seanbearden/portfolio/blob/main/AGENTS.md" rel="noopener">rules the agents follow</a>
+        are in the repository.
+        <Cite id="portfolio-site-agentic-build" />
+      </p>
+    </section>
+
+    <section class="mt-12 rounded-2xl border border-border bg-card/40 p-6" aria-labelledby="more">
+      <h2 id="more" class="text-lg font-semibold">Read more</h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+        The public write-up is
+        <a class="underline hover:text-primary" href={GAIA_SCRUM_ARTICLE.url} rel="noopener">{GAIA_SCRUM_ARTICLE.title}</a>,
+        published by {GAIA_SCRUM_ARTICLE.publisher}. Every claim on this page is listed with its source on the
+        <a class="underline hover:text-primary" href="/evidence">evidence page</a>.
+      </p>
+    </section>
+  </article>
+</Base>

@@ -23,6 +23,21 @@ cases:
     question: What is Beads and what did he contribute?
     expect: answer
     cite: [claim:beads-contributor]
+  - id: gaia-blocked-question
+    page: /gaia-scrum
+    question: What happens when someone is blocked on a decision?
+    expect: answer
+    cite: [claim:gaia-scrum-question-queue, page:/gaia-scrum]
+  - id: gaia-who-created
+    page: /gaia-scrum
+    question: Who created GAIA Scrum and what does the name stand for?
+    expect: answer
+    cite: [claim:gaia-scrum-bayview-article, claim:gaia-scrum-design, page:/gaia-scrum]
+  - id: gaia-customer-data
+    page: /gaia-scrum
+    question: Is customer data allowed in AI tools?
+    expect: answer
+    cite: [claim:gaia-scrum-guardrails, page:/gaia-scrum]
   - id: scientist-role
     page: /
     question: What does the Scientist do on a GAIA Scrum team?

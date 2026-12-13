@@ -6,6 +6,7 @@
  */
 const CHIPS: [RegExp, string[]][] = [
   [/^\/$/, ["How does work ship on this site?", "What does the Scientist do on a GAIA Scrum team?", "How many Gas Town pull requests were merged?"]],
+  [/^\/gaia-scrum$/, ["What does the Scientist do on a GAIA Scrum team?", "What happens when someone is blocked on a decision?", "Can an AI agent merge or deploy code?"]],
   [/^\/about$/, ["Where did Sean do his PhD, and on what?", "What fellowships has he held?"]],
   [/^\/portfolio\/pool-stroke-analysis$/, ["How many shots were measured?", "How confident is the tip height finding?"]],
   [/^\/portfolio/, ["What does Sean build with AI agents?", "How was the pool stroke film made?"]],
