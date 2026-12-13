@@ -259,12 +259,12 @@ def get_all_chunks():
     return all_chunks
 
 import time
-from google.cloud import aiplatform
 from google.cloud.sql.connector import Connector
 import psycopg2
 from psycopg2.extras import execute_values
 from pgvector.psycopg2 import register_vector
-from vertexai.language_models import TextEmbeddingInput, TextEmbeddingModel
+from google import genai
+from google.genai import types
 
 # Configuration
 PROJECT_ID = os.environ.get("GCP_PROJECT_ID")
@@ -272,6 +272,8 @@ REGION = os.environ.get("GCP_REGION", "us-central1")
 INSTANCE_NAME = os.environ.get("GCP_SQL_INSTANCE", "portfolio-db")
 DB_NAME = "portfolio_vector"
 DB_USER = os.environ.get("GCP_SQL_USER") # Should be the SA email without .gserviceaccount.com
+EMBEDDING_MODEL = "gemini-embedding-001"
+EMBEDDING_DIM = 768
 
 def get_embeddings(texts):
     """Generate embeddings using gemini-embedding-001."""
@@ -279,18 +281,28 @@ def get_embeddings(texts):
         print(f"SIMULATE: Generating dummy embeddings for {len(texts)} texts.")
         return [[0.0] * 768 for _ in texts]
 
-    aiplatform.init(project=PROJECT_ID, location=REGION)
-    model = TextEmbeddingModel.from_pretrained("gemini-embedding-001")
+    # google-genai replaces vertexai.language_models, which Google deprecated
+    # with a removal date of 2026-06-24. gemini-embedding-001 returns 3072 dimensions by
+    # default, so request EMBEDDING_DIM explicitly to match the vector(768)
+    # column. One text per request keeps us clear of per-request input limits;
+    # the corpus is ~60 chunks.
+    client = genai.Client(vertexai=True, project=PROJECT_ID, location=REGION)
+    config = types.EmbedContentConfig(
+        task_type="RETRIEVAL_DOCUMENT",
+        output_dimensionality=EMBEDDING_DIM,
+    )
 
-    # Vertex AI embedding limit is 250 inputs per request
-    batch_size = 100
     all_embeddings = []
-
-    for i in range(0, len(texts), batch_size):
-        batch = texts[i:i + batch_size]
-        inputs = [TextEmbeddingInput(text, "RETRIEVAL_DOCUMENT") for text in batch]
-        embeddings = model.get_embeddings(inputs)
-        all_embeddings.extend([e.values for e in embeddings])
+    for text in texts:
+        response = client.models.embed_content(
+            model=EMBEDDING_MODEL, contents=text, config=config
+        )
+        values = response.embeddings[0].values
+        if len(values) != EMBEDDING_DIM:
+            raise ValueError(
+                f"Expected {EMBEDDING_DIM}-dim embedding, got {len(values)}"
+            )
+        all_embeddings.append(values)
 
     return all_embeddings
 
