@@ -66,7 +66,7 @@ export function claimPassages(l: Ledger): CorpusPassage[] {
 }
 
 /** Page and figure passages from one built page. */
-export function pagePassages(html: string, route: string): CorpusPassage[] {
+export function pagePassages(html: string, route: string, opts: { descriptionOnly?: boolean } = {}): CorpusPassage[] {
   const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? route).replace(/ \| Sean Bearden, Ph\.D\.$/, "");
   const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
   const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? html;
@@ -75,8 +75,9 @@ export function pagePassages(html: string, route: string): CorpusPassage[] {
   const prose = main.replace(/<figure[\s\S]*?<\/figure>/g, " ").replace(/<(script|style|nav|details)[\s\S]*?<\/\1>/g, " ");
   let body = [...prose.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => decode(m[1])).filter((t) => t.length > 30).join(" ");
   if (body.length > BODY_CAP) body = `${body.slice(0, body.lastIndexOf(" ", BODY_CAP))} …`;
-  const text = [description, headings.length ? `Sections: ${headings.join("; ")}.` : "", body].filter(Boolean).join(" ");
+  const text = [description, headings.length ? `Sections: ${headings.join("; ")}.` : "", opts.descriptionOnly ? "" : body].filter(Boolean).join(" ");
   const out: CorpusPassage[] = [{ id: `page:${route}`, kind: "page", title, text, url: route, pages: [route] }];
+  if (opts.descriptionOnly) return out;
   for (const m of main.matchAll(/<figure([^>]*data-figure="(F\d+)"[^>]*)>([\s\S]*?)<\/figure>/g)) {
     const [, attrs, fid, body] = m;
     const captionOnly = attrs.includes('data-guide="caption"');
@@ -89,14 +90,30 @@ export function pagePassages(html: string, route: string): CorpusPassage[] {
   return out;
 }
 
+/** Old /news/ redirect stubs and the 404 page say nothing a reader could ask about. */
+export const hasGuidePassage = (route: string) => !route.startsWith("/news/") && route !== "/404";
+
+export const MIN_PAGE_TEXT = 80;
+
+/**
+ * Pages a visitor could ask "what is this?" on with nothing for the Guide to answer from.
+ * A page passage is its meta description, headings and opening prose; under MIN_PAGE_TEXT
+ * characters means the page was added without a description.
+ */
+export function pagesWithoutPassage(routes: string[], passages: CorpusPassage[]): string[] {
+  const text = new Map(passages.filter((p) => p.kind === "page").map((p) => [p.url, p.text]));
+  return routes.filter((r) => hasGuidePassage(r) && (text.get(r)?.length ?? 0) < MIN_PAGE_TEXT).sort();
+}
+
 /** Merges figure passages that appear on several pages (home and /figures). */
 export function buildCorpus(distDir: string, l: Ledger = ledger()): { version: 1; passages: CorpusPassage[] } {
   const byId = new Map<string, CorpusPassage>();
   for (const f of htmlFiles(distDir)) {
     const route = routeOf(distDir, f);
-    // /evals quotes the eval questions themselves; letting the Guide retrieve it would grade the test with its own answer key.
-    if (route.startsWith("/news/") || route === "/404" || route === "/evals") continue;
-    for (const p of pagePassages(readFileSync(f, "utf8"), route)) {
+    if (!hasGuidePassage(route)) continue;
+    // /evals quotes the eval questions themselves; letting the Guide retrieve them would grade the test with its own
+    // answer key. It still gets its title, description and headings, so "what is this?" has an answer there.
+    for (const p of pagePassages(readFileSync(f, "utf8"), route, { descriptionOnly: route === "/evals" })) {
       const seen = byId.get(p.id);
       if (!seen) byId.set(p.id, p);
       else if (!seen.pages.includes(route)) {
@@ -123,6 +140,8 @@ export function guideCorpus(): AstroIntegration {
       "astro:build:done": ({ dir, logger }) => {
         const out = fileURLToPath(dir);
         const corpus = buildCorpus(out);
+        const bare = pagesWithoutPassage(htmlFiles(out).map((f) => routeOf(out, f)), corpus.passages);
+        if (bare.length) throw new Error(`guide-corpus: no usable page passage for ${bare.join(", ")}. Give each page a meta description (Base "description" prop) so the Guide can answer "what is this?" there.`);
         mkdirSync(path.join(out, "guide"), { recursive: true });
         writeFileSync(path.join(out, "guide", "corpus.json"), JSON.stringify(corpus, null, 1));
         logger.info(`${corpus.passages.length} passages written to guide/corpus.json`);

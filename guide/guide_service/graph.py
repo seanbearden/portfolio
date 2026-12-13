@@ -17,7 +17,7 @@ from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from .corpus import Corpus, Passage
+from .corpus import Corpus, Passage, tokenize
 from .model import Answerer, Draft, ToolSpec
 
 DECLINE_TEXT = (
@@ -25,6 +25,15 @@ DECLINE_TEXT = (
     "with sources, and the contact page reaches Sean directly."
 )
 MIN_SCORE = 1.0  # below this, retrieval found nothing worth drafting from
+# Questions about where the reader is standing: "what is this?", "explain this page", "summarize".
+# BM25 cannot rank these (every word is a stop word, or none names a topic), so the current
+# page's own passage is the source.
+_ABOUT_PAGE = re.compile(
+    r"\b(?:what(?:'s| is| does) (?:this|it|that)\b|what am i (?:looking at|seeing|reading)|"
+    r"(?:this|the|current) (?:page|site|section|figure|chart|diagram|table)|on this page|(?:explain|describe) (?:this|it)\b|"
+    r"summar(?:y|ize|ise)|tl;?dr|overview|where am i|what can i do here|what is here)",
+    re.IGNORECASE,
+)
 _NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
 
 
@@ -80,16 +89,43 @@ def check_tool_call(name: str, args_json: str, tools: list[ToolSpec]) -> tuple[d
     return args, None
 
 
+def about_this_page(question: str) -> bool:
+    """True when the question points at the page itself rather than naming a topic."""
+    return not tokenize(question) or bool(_ABOUT_PAGE.search(question))
+
+
+def select_passages(
+    corpus: Corpus, question: str, page: str | None, k: int = 6
+) -> tuple[list[Passage], list[tuple[Passage, float]], list[str]]:
+    """What the draft step may cite: ``(kept, ranked hits, pinned ids)``.
+
+    Ranked BM25 hits above MIN_SCORE, except that a question about the page itself
+    ("what is this?") gets the page's own passage first, then the figures on it. When ranked
+    hits exist too, the pinned ones take at most half of ``k`` so the named topic still fits.
+    """
+    page = page or "/"
+    hits = corpus.search(question, k=k, page=page)
+    kept = [p for p, s in hits if s >= MIN_SCORE]
+    if not about_this_page(question):
+        return kept, hits, []
+    here = [p for p in (corpus.get(f"page:{page}"), *corpus.on_page(page)) if p is not None]
+    here = list({p.id: p for p in here}.values())[: max(1, k // 2) if kept else k]
+    here_ids = {p.id for p in here}
+    kept_ids = {p.id for p in kept}
+    pinned = [p.id for p in here if p.id not in kept_ids]
+    return [*here, *(p for p in kept if p.id not in here_ids)][:k], hits, pinned
+
+
 def build_graph(corpus: Corpus, answerer: Answerer, k: int = 6):
     def retrieve(state: GuideState) -> GuideState:
         t0 = time.perf_counter()
-        hits = corpus.search(state["question"], k=k, page=state.get("page"))
-        kept = [p for p, s in hits if s >= MIN_SCORE]
+        kept, hits, pinned = select_passages(corpus, state["question"], state.get("page"), k)
         step = {
             "step": "retrieve",
             "ms": round((time.perf_counter() - t0) * 1000, 1),
             "hits": [{"id": p.id, "score": round(s, 2)} for p, s in hits],
             "kept": [p.id for p in kept],
+            **({"pinned": pinned, "why": "the question is about this page"} if pinned else {}),
         }
         return {"passages": kept, "trace": [*state.get("trace", []), step]}
 

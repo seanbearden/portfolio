@@ -1,11 +1,11 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-13T17:54:29Z",
- "corpus_sha256": "843830ba6564",
- "passages": 84,
- "case_count": 25,
+ "run_at": "2026-12-13T19:30:37Z",
+ "corpus_sha256": "1e0de4dbebd1",
+ "passages": 86,
+ "case_count": 31,
  "hit_at_k": 1.0,
- "mrr": 0.85,
+ "mrr": 0.885,
  "k": 6,
  "cases": [
   {
@@ -187,9 +187,7 @@
    "hit": true,
    "rank": 1,
    "top": [
-    "claim:fellowships",
-    "page:/figures",
-    "page:/"
+    "claim:fellowships"
    ],
    "missing_from_corpus": []
   },
@@ -221,8 +219,68 @@
    "rank": 1,
    "top": [
     "page:/contact",
-    "page:/blog/the-story-collider",
-    "page:/blog/2019-sacnas-conference"
+    "page:/guestbook",
+    "page:/blog/the-story-collider"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-guestbook",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/guestbook"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-gaia-scrum",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/gaia-scrum",
+    "figure:F3",
+    "figure:F4"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-evidence",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/evidence",
+    "page:/portfolio/understanding-my-phd-research-the-search-for-king-turings-stolen-treasure",
+    "page:/blog/rady-school-of-management-micro-mba-program"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-pool-stroke",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/pool-stroke-analysis"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-home",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/",
+    "figure:F1",
+    "figure:F23"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-evals",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/evals"
    ],
    "missing_from_corpus": []
   }

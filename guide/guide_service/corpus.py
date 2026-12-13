@@ -105,6 +105,10 @@ class Corpus:
     def get(self, pid: str) -> Passage | None:
         return next((p for p in self.passages if p.id == pid), None)
 
+    def on_page(self, page: str) -> list[Passage]:
+        """Figure passages shown on ``page`` (not the claims it cites), in corpus order."""
+        return [p for p in self.passages if p.kind == "figure" and page in p.pages]
+
     def search(self, query: str, k: int = 6, page: str | None = None, page_boost: float = 1.25) -> list[tuple[Passage, float]]:
         """Top-k passages by BM25; passages that belong to ``page`` get a multiplicative boost."""
         q = tokenize(query)

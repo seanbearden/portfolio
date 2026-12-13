@@ -5,7 +5,7 @@
 }
 .guide-head { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1rem 0.6rem; border-bottom: 1px solid var(--border); }
 .guide-head h2 { font-size: 1rem; font-weight: 600; }
-.guide-head p { font-size: 0.78rem; color: var(--muted-foreground); }
+.guide-head p { font-size: 0.8rem; color: var(--muted-foreground); }
 .guide-head-actions { display: flex; align-items: start; gap: 0.25rem; }
 .guide-icon-btn, .guide-text-btn { min-width: 44px; min-height: 44px; border-radius: 0.5rem; background: transparent; color: var(--muted-foreground); cursor: pointer; border: 0; }
 .guide-icon-btn { font-size: 1.4rem; line-height: 1; }
@@ -14,15 +14,18 @@
 .guide-turn { line-height: 1.5; }
 .guide-visitor { align-self: flex-end; max-width: 85%; background: var(--primary); color: var(--primary-foreground); padding: 0.45rem 0.75rem; border-radius: 0.9rem 0.9rem 0.2rem 0.9rem; }
 .guide-guide { max-width: 95%; }
-.guide-decline > p:first-child, .guide-error > p:first-child { color: var(--muted-foreground); font-style: italic; }
+/* A decline or an error is still the answer the visitor reads: full-strength text, marked by a rule, not by fading it. */
+.guide-decline > p:first-child, .guide-error > p:first-child { color: var(--foreground); border-left: 3px solid var(--gold); padding-left: 0.65rem; }
+.guide-error > p:first-child { border-left-color: var(--destructive); }
 .guide-pending { color: var(--muted-foreground); }
-.guide-where { font-size: 0.72rem; opacity: 0.8; }
+.guide-visitor .guide-where { font-size: 0.75rem; color: var(--primary-foreground); }
 .guide-cites { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; list-style: none; padding: 0; }
 .guide-cites a { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); font-size: 0.75rem; color: var(--primary); text-decoration: none; }
 .guide-cites a:hover { border-color: var(--gold); }
 .guide-tool { margin-top: 0.35rem; font-size: 0.8rem; color: var(--gold); }
 .guide-tool-failed { color: var(--muted-foreground); }
-.guide-trace { margin-top: 0.4rem; font-size: 0.75rem; color: var(--muted-foreground); }
+.guide-trace { margin-top: 0.4rem; font-size: 0.8rem; color: var(--foreground); }
+.guide-trace summary { color: var(--muted-foreground); }
 .guide-trace summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
 .guide-trace ol { list-style: decimal; padding-left: 1.2rem; display: grid; gap: 0.25rem; word-break: break-word; }
 .guide-trace strong { color: var(--foreground); font-weight: 600; }
@@ -37,5 +40,6 @@
 .guide-form textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .guide-form button { min-width: 44px; min-height: 44px; padding: 0 0.9rem; border-radius: 0.6rem; border: 0; background: var(--primary); color: var(--primary-foreground); cursor: pointer; font-weight: 500; }
 .guide-form button:disabled { opacity: 0.45; cursor: default; }
-.guide-foot { padding: 0 1rem 0.75rem; font-size: 0.7rem; color: var(--muted-foreground); }
+.guide-foot { padding: 0 1rem 0.75rem; font-size: 0.75rem; color: var(--muted-foreground); }
 .guide-foot a { text-decoration: underline; }
+.guide-form textarea::placeholder { color: var(--muted-foreground); opacity: 1; }

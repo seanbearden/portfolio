@@ -17,6 +17,9 @@ A LangGraph with three steps (`guide_service/graph.py`):
 1. **retrieve**: BM25 over `corpus.json`, with a boost for passages on the
    reader's current page. Nothing above the score floor means decline, with no
    model call.
+   A question about the page itself ("what is this?", "explain this page") has
+   no words to rank, so the page's own passage (`page:<route>`) and the figures
+   on it are used instead. The site build fails if a page has no such passage.
 2. **draft**: one call to Claude Haiku 5.5 (`claude-haiku-5-5`, effort `low`),
    through Vertex AI (region `global`) or the Anthropic API, whichever
    `GUIDE_BACKEND` names, with a JSON-schema output: kind, text,
@@ -38,7 +41,7 @@ cd site && npm run build && cd ../guide
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest                     # unit tests + retrieval gate on the real corpus
 .venv/bin/python -m evals.run retrieval
-# live eval: real Haiku 5.5 calls (about 23 short requests)
+# live eval: real Haiku 5.5 calls (one short request per case)
 GUIDE_GCP_PROJECT=bearden-portfolio .venv/bin/python -m evals.run live
 # local server
 GUIDE_GCP_PROJECT=bearden-portfolio GUIDE_CORPUS=../site/dist/guide/corpus.json \

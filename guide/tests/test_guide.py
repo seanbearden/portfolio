@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from guide_service import app as app_module
 from guide_service.corpus import Corpus, Passage, load_corpus, tokenize
-from guide_service.graph import DECLINE_TEXT, build_graph, check_tool_call, unsourced_numbers
+from guide_service.graph import DECLINE_TEXT, about_this_page, build_graph, check_tool_call, select_passages, unsourced_numbers
 from guide_service.model import Draft, ToolCallDraft, ToolSpec, render_request
 
 FIXTURE = Path(__file__).parent / "fixtures" / "corpus.json"
@@ -123,6 +123,58 @@ def test_no_passages_declines_without_calling_the_model(corpus: Corpus) -> None:
     out = build_graph(corpus, answerer).invoke({"question": "zzz qqq", "page": "/", "trace": []})
     assert out["result"]["declined_by"] == "no_passages"
     assert answerer.seen == []
+
+
+# Questions about the page itself ---------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "what is this?",
+        "What is this page?",
+        "explain this",
+        "what am I looking at",
+        "tl;dr",
+        "Summarize",
+        "???",
+        "What's this figure?",
+        "where am i",
+    ],
+)
+def test_questions_about_the_page_are_recognised(question: str) -> None:
+    assert about_this_page(question)
+
+
+@pytest.mark.parametrize("question", ["How many Gas Town PRs were merged?", "Who is Steve Yegge?", "Did this happen at Kaggle?", "zzz qqq"])
+def test_topic_questions_are_not(question: str) -> None:
+    assert not about_this_page(question)
+
+
+def test_what_is_this_gets_the_page_passage_and_its_figures(corpus: Corpus) -> None:
+    kept, hits, pinned = select_passages(corpus, "what is this?", "/about")
+    assert [p.id for p in kept] == ["page:/about"] and pinned == ["page:/about"] and hits == []
+    kept, _, _ = select_passages(corpus, "what is this?", "/figures")
+    assert [p.id for p in kept] == ["figure:F3", "figure:F9"]  # no page passage in the fixture: figures only
+
+
+def test_what_is_this_reaches_the_model_and_cites_the_page(corpus: Corpus) -> None:
+    d = Draft(kind="answer", text="This page is about Sean.", cites=["page:/about"], tool_calls=[])
+    out = run(corpus, d, "what is this?", page="/about")
+    assert out["result"]["kind"] == "answer"
+    assert out["result"]["citations"][0]["id"] == "page:/about"
+    assert out["trace"][0]["pinned"] == ["page:/about"]
+
+
+def test_pinned_passages_leave_room_for_the_named_topic(corpus: Corpus) -> None:
+    kept, _, _ = select_passages(corpus, "does this page mention Gas Town pull requests?", "/about", k=2)
+    assert [p.id for p in kept] == ["page:/about", "claim:gastown-contributor"]
+
+
+def test_what_is_this_on_an_unknown_page_still_declines_without_the_model(corpus: Corpus) -> None:
+    answerer = Scripted(Draft(kind="answer", text="x", cites=[], tool_calls=[]))
+    out = build_graph(corpus, answerer).invoke({"question": "what is this?", "page": "/no-such-page", "trace": []})
+    assert out["result"]["declined_by"] == "no_passages" and answerer.seen == []
 
 
 # Tool calls -----------------------------------------------------------------
