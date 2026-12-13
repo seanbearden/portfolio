@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
 import { buildLedger, LEDGER_DIR } from "../lib/ledger/index";
 import { loadLedger, validateLedger } from "../lib/ledger/validate";
+import { HOME_HIDDEN_CLAIMS } from "../data/home-hidden";
 
 function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
@@ -31,6 +32,15 @@ export function findPrivateLeaks(distDir: string, ledgerDir = LEDGER_DIR): strin
   return leaks;
 }
 
+/** Claims kept off the home page that the built home page still shows, by id. */
+export function findHomeHidden(homeHtml: string, ledgerDir = LEDGER_DIR, hidden = HOME_HIDDEN_CLAIMS): string[] {
+  const { claims } = buildLedger(loadLedger(ledgerDir));
+  return hidden.filter((id) => {
+    const c = claims.get(id);
+    return homeHtml.includes(`#${id}`) || (c !== undefined && homeHtml.includes(c.claim.slice(0, 40)));
+  });
+}
+
 /**
  * The evidence ledger's two build gates:
  * - before the build: the ledger validates (no unsourced number, no bad source);
@@ -56,6 +66,8 @@ export function evidenceLedger(options: { dir?: string } = {}): AstroIntegration
       "astro:build:done": ({ dir: out, logger }) => {
         const leaks = findPrivateLeaks(fileURLToPath(out), dir);
         if (leaks.length) throw new Error(`[ledger] private or unresolved claims in the build:\n  ${leaks.join("\n  ")}`);
+        const shown = findHomeHidden(readFileSync(path.join(fileURLToPath(out), "index.html"), "utf8"), dir);
+        if (shown.length) throw new Error(`[ledger] the home page shows claims kept off it (src/data/home-hidden.ts): ${shown.join(", ")}`);
         logger.info("no private claims in the build");
       },
     },
