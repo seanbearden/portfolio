@@ -260,9 +260,6 @@ def get_all_chunks():
 
 import time
 from google.cloud.sql.connector import Connector
-import psycopg2
-from psycopg2.extras import execute_values
-from pgvector.psycopg2 import register_vector
 from google import genai
 from google.genai import types
 
@@ -306,42 +303,55 @@ def get_embeddings(texts):
 
     return all_embeddings
 
+def to_vector_literal(values):
+    """Format a list of floats as a pgvector text literal, e.g. '[0.1,0.2]'."""
+    return "[" + ",".join(repr(float(v)) for v in values) + "]"
+
 def init_db(conn):
     """Initialize the database with pgvector and table."""
-    with conn.cursor() as cur:
+    cur = conn.cursor()
+    try:
         cur.execute("CREATE EXTENSION IF NOT EXISTS vector")
-        cur.execute("""
+        cur.execute(f"""
             CREATE TABLE IF NOT EXISTS portfolio_chunks (
                 id SERIAL PRIMARY KEY,
                 content TEXT NOT NULL,
                 metadata JSONB NOT NULL,
-                embedding vector(768)
+                embedding vector({EMBEDDING_DIM})
             )
         """)
         # Create index for faster search
         cur.execute("CREATE INDEX IF NOT EXISTS portfolio_chunks_embedding_idx ON portfolio_chunks USING hnsw (embedding vector_cosine_ops)")
         conn.commit()
+    finally:
+        cur.close()
 
 def upsert_chunks(conn, chunks, embeddings):
-    """Clear existing rows and bulk-insert the new chunks.
+    """Replace all rows with the new chunks in one transaction.
 
-    Uses TRUNCATE (faster than DELETE for full-table refresh) plus
-    psycopg2.extras.execute_values for a single round-trip bulk insert,
-    avoiding O(N) network round-trips that DELETE + per-row INSERT incurs.
+    The Cloud SQL Python Connector supports pg8000 (not psycopg2), and
+    pg8000 has no pgvector adapter, so embeddings are sent as text literals
+    and cast with ::vector. TRUNCATE and the inserts commit together, so a
+    failed run leaves the previous index in place.
     """
-    with conn.cursor() as cur:
+    rows = [
+        (chunk['content'], json.dumps(chunk['metadata']), to_vector_literal(embedding))
+        for chunk, embedding in zip(chunks, embeddings)
+    ]
+    cur = conn.cursor()
+    try:
         cur.execute("TRUNCATE TABLE portfolio_chunks RESTART IDENTITY")
-
-        rows = [
-            (chunk['content'], json.dumps(chunk['metadata']), embedding)
-            for chunk, embedding in zip(chunks, embeddings)
-        ]
-        execute_values(
-            cur,
-            "INSERT INTO portfolio_chunks (content, metadata, embedding) VALUES %s",
+        cur.executemany(
+            "INSERT INTO portfolio_chunks (content, metadata, embedding) "
+            "VALUES (%s, %s::jsonb, %s::vector)",
             rows,
         )
         conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
 
 def run_ingestion():
     if not PROJECT_ID and not os.environ.get("SIMULATE"):
@@ -373,7 +383,7 @@ def run_ingestion():
     def getconn():
         conn = connector.connect(
             f"{PROJECT_ID}:{REGION}:{INSTANCE_NAME}",
-            "psycopg2",
+            "pg8000",
             user=DB_USER,
             db=DB_NAME,
             enable_iam_auth=True
@@ -381,12 +391,7 @@ def run_ingestion():
         return conn
 
     conn = getconn()
-    # Register the pgvector type with the connection so psycopg2 can serialize
-    # Python lists into the PostgreSQL `vector` column natively. Must run
-    # after CREATE EXTENSION (which init_db does), so we re-register below
-    # if init_db creates the extension on a fresh DB.
     init_db(conn)
-    register_vector(conn)
 
     print("Upserting chunks...")
     upsert_chunks(conn, chunks, embeddings)
