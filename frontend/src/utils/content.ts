@@ -23,6 +23,8 @@ const ASSETS_BASE = import.meta.env.VITE_ASSETS_BASE_URL ?? "";
 export function assetUrl(filename: string): string {
   if (!filename) return "";
   if (filename.startsWith("http")) return filename;
+  // Leading slash: an image served from the site itself (frontend/public/).
+  if (filename.startsWith("/")) return filename;
   return `${ASSETS_BASE}/images/${filename}`;
 }
 

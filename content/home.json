@@ -2,7 +2,9 @@
   "hero": {
     "name": "Sean Bearden Ph.D.",
     "headline": "Director of Data Science & Strategy, Bayview Solutions and Cash Lane",
-    "email": "seanbearden@seanbearden.com"
+    "email": "seanbearden@seanbearden.com",
+    "illustration": "/images/sean_hero.webp",
+    "illustrationAlt": "Sean Bearden"
   },
   "social": {
     "linkedin": "https://www.linkedin.com/in/sean-bearden/",
