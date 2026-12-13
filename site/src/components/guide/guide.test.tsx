@@ -101,6 +101,14 @@ describe("GuidePanel", () => {
     await waitFor(() => expect(screen.getByText(/offline right now/)).toBeInTheDocument());
   });
 
+  it("says busy, not offline, when the model is out of quota", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 503 })));
+    render(<GuidePanel onClose={() => {}} />);
+    await userEvent.type(screen.getByRole("textbox"), "hello{Enter}");
+    await waitFor(() => expect(screen.getByText(/busy just now/)).toBeInTheDocument());
+    expect(screen.queryByText(/offline right now/)).toBeNull();
+  });
+
   it("closes on Escape and records that it is closed", async () => {
     const onClose = vi.fn();
     render(<GuidePanel onClose={onClose} />);

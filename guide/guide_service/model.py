@@ -97,6 +97,10 @@ def render_request(question: str, history: list[dict[str, str]], passages: list[
     return "\n".join(parts)
 
 
+class GuideBusy(Exception):
+    """The model turned the request away for now (quota or overload). Not a fault in the question."""
+
+
 class VertexAnswerer:
     """Claude Haiku 5.5 through Vertex AI. Auth is the Cloud Run service account (ADC)."""
 
@@ -106,19 +110,31 @@ class VertexAnswerer:
         self.client = AnthropicVertex(
             project_id=project_id or os.environ["GUIDE_GCP_PROJECT"],
             region=region or os.environ.get("GUIDE_VERTEX_REGION", "global"),
-            timeout=30.0,
+            # One retry, short timeout: a visitor should hear "busy" in seconds, not after the
+            # SDK's default two retries. nginx gives the whole request 60 s.
+            timeout=20.0,
+            max_retries=1,
         )
 
     def draft(
         self, question: str, history: list[dict[str, str]], passages: list[Passage], tools: list[ToolSpec], page: str
     ) -> tuple[Draft, dict[str, Any]]:
-        response = self.client.messages.create(
-            model=MODEL,
-            max_tokens=4000,
-            system=SYSTEM,
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
-            messages=[{"role": "user", "content": render_request(question, history, passages, tools, page)}],
-        )
+        import anthropic
+
+        try:
+            response = self.client.messages.create(
+                model=MODEL,
+                max_tokens=4000,
+                system=SYSTEM,
+                output_config={"effort": "low", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
+                messages=[{"role": "user", "content": render_request(question, history, passages, tools, page)}],
+            )
+        except anthropic.RateLimitError as e:  # 429: Vertex quota for the project or the model
+            raise GuideBusy("rate limited") from e
+        except anthropic.APIStatusError as e:
+            if e.status_code in (503, 529):  # upstream overloaded
+                raise GuideBusy(f"upstream {e.status_code}") from e
+            raise
         meta = {
             "model": response.model,
             "stop_reason": response.stop_reason,
