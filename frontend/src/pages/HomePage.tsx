@@ -127,16 +127,25 @@ export function HomePage() {
             >
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-primary/0 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                <picture className="relative">
-                  <source srcSet={assetUrl(home.hero.illustration.replace(".svg", ".avif"))} type="image/avif" />
-                  <source srcSet={assetUrl(home.hero.illustration.replace(".svg", ".webp"))} type="image/webp" />
+                {home.hero.illustration.endsWith(".svg") ? (
+                  <picture className="relative">
+                    <source srcSet={assetUrl(home.hero.illustration.replace(".svg", ".avif"))} type="image/avif" />
+                    <source srcSet={assetUrl(home.hero.illustration.replace(".svg", ".webp"))} type="image/webp" />
+                    <img
+                      src={assetUrl(home.hero.illustration)}
+                      alt={home.hero.illustrationAlt}
+                      className="w-full max-w-[320px] md:max-w-[400px] aspect-square object-contain drop-shadow-2xl"
+                      loading="eager"
+                    />
+                  </picture>
+                ) : (
                   <img
                     src={assetUrl(home.hero.illustration)}
                     alt={home.hero.illustrationAlt}
-                    className="w-full max-w-[320px] md:max-w-[400px] aspect-square object-contain drop-shadow-2xl"
+                    className="relative h-40 w-40 rounded-full object-cover ring-4 ring-border shadow-xl md:h-64 md:w-64"
                     loading="eager"
                   />
-                </picture>
+                )}
               </div>
             </motion.div>
           )}
