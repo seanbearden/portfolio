@@ -178,3 +178,29 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M38 20c22-6 40 10 34 32-5 18-28 26-40 14-9-9-4-24 8-24 9 0 13 9 8 15'/%3E%3Cpath d='M92 100c-22 6-40-10-34-32'/%3E%3Ccircle cx='60' cy='96' r='4'/%3E%3Ccircle cx='12' cy='100' r='2.5'/%3E%3Cpath d='M96 14c6 4 6 12 0 16-6-4-6-12 0-16z'/%3E%3C/svg%3E") repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M38 20c22-6 40 10 34 32-5 18-28 26-40 14-9-9-4-24 8-24 9 0 13 9 8 15'/%3E%3Cpath d='M92 100c-22 6-40-10-34-32'/%3E%3Ccircle cx='60' cy='96' r='4'/%3E%3Ccircle cx='12' cy='100' r='2.5'/%3E%3Cpath d='M96 14c6 4 6 12 0 16-6-4-6-12 0-16z'/%3E%3C/svg%3E") repeat;
 }
+
+/* AboutSynthesisIllustration. These rules used to be an inline <style> inside
+   the SVG; the CSP (style-src 'self') blocks inline <style> elements, so they
+   live here, scoped to the illustration. */
+.about-synthesis .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-synthesis .muted {
+  stroke-opacity: 0.3;
+}
+.about-synthesis .accent {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.about-synthesis .text {
+  fill: currentColor;
+  font-family: "Geist Variable", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

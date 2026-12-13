@@ -36,31 +36,38 @@ server {
     add_header X-Frame-Options "DENY" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" always;
-    # CSP: style-src 'unsafe-inline' is required because framer-motion injects inline
-    # style attributes for animations (transform/opacity). We accept this trade-off and
-    # let ZAP rule 10055-6 keep firing as an audit trail. Do NOT silence rule 10055 —
-    # it also covers script-src 'unsafe-inline' (10055-5) and 'unsafe-eval' (10055-10),
-    # which we DO want to be alerted on.
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://storage.googleapis.com https://img.youtube.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+    # CSP: inline styles are split in two. style-src 'self' blocks inline <style>
+    # elements (the injection vector worth blocking), and style-src-attr
+    # 'unsafe-inline' allows style="" attributes only, which framer-motion and
+    # React set for animations (transform/opacity). ZAP rule 10055 reads this as
+    # no unsafe-inline style and stays quiet. Do NOT add 'unsafe-inline' back to
+    # style-src: put CSS in a stylesheet instead. Do NOT silence rule 10055; it
+    # also covers script-src 'unsafe-inline' and 'unsafe-eval'.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://storage.googleapis.com https://img.youtube.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
     add_header Cross-Origin-Opener-Policy "same-origin" always;
     # COEP: 'unsafe-none' is the deliberate value (default-permissive). Tightening to
     # 'require-corp' would block GCS-hosted images and any other cross-origin asset
-    # that doesn't set Cross-Origin-Resource-Policy. ZAP rule 90004-2 reports this
+    # that doesn't set Cross-Origin-Resource-Policy. 'credentialless' would pass
+    # ZAP and works for our images, but it blocks cross-origin iframes that do not
+    # send COEP themselves (YouTube embeds, which the Astro site uses) in Chrome
+    # and Firefox. The site does not need cross-origin isolation, so embeds win.
+    # ZAP rule 90004-2 reports this
     # header as 'invalid' on every scan — accepted as audit trail. Do NOT silence
     # rule 90004 — it also covers COOP (90004-3) and CORP (90004-1) which we DO
     # want to be alerted on.
     add_header Cross-Origin-Embedder-Policy "unsafe-none" always;
     add_header Cross-Origin-Resource-Policy "same-origin" always;
 
-    # Caching strategy — accepted ZAP alerts:
-    # Two rules fire on our deliberate caching choices:
-    # - 10049 covers both sub-alerts: "Non-Storable Content" (for HTML with
-    #   no-store/no-cache, intentional so deploys are picked up immediately)
-    #   and "Storable and Cacheable Content" (for `public` caching on hashed
-    #   assets, intentional so they're long-term immutable).
-    # - 10015 ("Re-examine Cache-control Directives") is the generic
-    #   meta-alert that fires alongside 10049 on the same responses.
-    # Both are accepted as audit trails — do NOT silence.
+    # Caching strategy and ZAP:
+    # - HTML is no-store so deploys are picked up at once; hashed assets are
+    #   public and immutable. Both are deliberate.
+    # - robots.txt and sitemap.xml are no-store too (block below). They are
+    #   tiny and only crawlers fetch them, and it keeps rule 10015
+    #   ("Re-examine Cache-control Directives") quiet, so a 10015 alert now
+    #   means a NEW text response is being served without cache directives.
+    # - Rule 10049 (cacheability) is IGNOREd in .zap/rules.tsv: it classifies
+    #   every response as storable or not and raises an informational alert
+    #   either way, so it can never be clean.
 
     # Phase 2: proxy portfolio-agent API.
     # SSE-aware config: streamed token-by-token responses break under nginx's
@@ -89,7 +96,7 @@ server {
         add_header X-Frame-Options "DENY" always;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
         add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" always;
-        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://storage.googleapis.com https://img.youtube.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://storage.googleapis.com https://img.youtube.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
         add_header Cross-Origin-Opener-Policy "same-origin" always;
         add_header Cross-Origin-Embedder-Policy "unsafe-none" always;
         add_header Cross-Origin-Resource-Policy "same-origin" always;
@@ -106,7 +113,7 @@ server {
         add_header X-Frame-Options "DENY" always;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
         add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" always;
-        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://storage.googleapis.com https://img.youtube.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://storage.googleapis.com https://img.youtube.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
         add_header Cross-Origin-Opener-Policy "same-origin" always;
         add_header Cross-Origin-Embedder-Policy "unsafe-none" always;
         add_header Cross-Origin-Resource-Policy "same-origin" always;
@@ -128,7 +135,34 @@ server {
         add_header Cross-Origin-Resource-Policy "same-origin" always;
     }
 
-    # 4. Non-hashed static files (favicon.svg, robots.txt, sitemap.xml)
+    # 3. Crawler files: no-store (see "Caching strategy and ZAP" above).
+    # Exact-match locations win over the regex location below.
+    location = /robots.txt {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        # security headers
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" always;
+        add_header Cross-Origin-Opener-Policy "same-origin" always;
+        add_header Cross-Origin-Embedder-Policy "unsafe-none" always;
+        add_header Cross-Origin-Resource-Policy "same-origin" always;
+    }
+    location = /sitemap.xml {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        # security headers
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" always;
+        add_header Cross-Origin-Opener-Policy "same-origin" always;
+        add_header Cross-Origin-Embedder-Policy "unsafe-none" always;
+        add_header Cross-Origin-Resource-Policy "same-origin" always;
+    }
+
+    # 4. Non-hashed static files (favicon.svg and other svg/ico/txt/xml)
     location ~* \.(ico|svg|txt|xml)$ {
         expires 1h;
         add_header Cache-Control "public, max-age=3600" always;

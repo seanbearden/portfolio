@@ -186,18 +186,28 @@ cd guide && pip install -e ".[dev]" && ruff check . && pytest
 
 ### Accepted findings (triaged 2026-12-13)
 
-Every one of these fires on every scan and is expected. A scan report that lists only these needs no action.
+These fire on every scan and are expected. A scan report that lists only these needs no action.
 
 | Rule | Alert | Why it stays |
 |---|---|---|
-| 10055 | CSP: style-src unsafe-inline | Animation libraries set inline `style` attributes. `script-src` stays strict. Rationale in `frontend/nginx.conf.template`. |
-| 90004 | Cross-Origin-Embedder-Policy missing or invalid | We send `unsafe-none` on purpose. `require-corp` blocks GCS images; `credentialless` is not in Safari and would block the YouTube embeds the Astro cutover adds. |
-| 10049 | Non-Storable / Storable and Cacheable / Storable but Non-Cacheable Content | Informational. HTML is `no-cache`, hashed assets are immutable, both by design. |
-| 10015 | Re-examine Cache-control Directives | `robots.txt` and `sitemap.xml` are public and cached for one hour by design. |
+| 90004 | Cross-Origin-Embedder-Policy missing or invalid | We send `unsafe-none` on purpose. `require-corp` blocks GCS images. `credentialless` would pass ZAP, but it blocks cross-origin iframes that send no COEP (the YouTube embeds in `site/`) in Chrome and Firefox. The site has no use for cross-origin isolation. |
 | 40025 | Proxy Disclosure (full scan only) | Google Front End answers the TRACE/OPTIONS probes before nginx sees them. Not controllable from this repo. |
-| 10094, 10110, 10027 on `/assets/*` (full scan only) | Base64 Disclosure, Dangerous JS Functions, Suspicious Comments | Already `OUTOFSCOPE` in `rules.tsv`. The baseline applies that to its JSON report (count shows 0). `zap-full-scan.py` applies it only to console output, so the full-scan issue still lists them. |
+| 10094, 10110, 10027 on `/assets/*` (full scan only) | Base64 Disclosure, Dangerous JS Functions, Suspicious Comments | Already `OUTOFSCOPE` in `rules.tsv`. The baseline applies that to its JSON report (count shows 0). `zap-full-scan.py` applies it only to console output, so the full-scan issue still lists them. The 10110 hit is `eval(str)` in gray-matter's unused `---js` front-matter engine, which the CSP blocks at runtime; it leaves with `frontend/` at the Astro cutover. |
 
-Anything **not** in this table is new and needs triage.
+Ignored in `rules.tsv`, reviewed the same day, none fixable from the server:
+
+| Rule | Alert | Why it cannot be fixed |
+|---|---|---|
+| 90005 | Sec-Fetch-* Header is Missing | These are **request** headers a browser sends. ZAP's own requests lack them. |
+| 10109 | Modern Web Application | Informational: the page is a script-rendered SPA shell. Re-check after the Astro cutover, when pages are real HTML, and drop the entry if it stops firing. |
+| 10049 | Non-Storable / Storable but Non-Cacheable / Storable and Cacheable Content | The rule classifies **every** response into one of the three and raises an informational alert for whichever it is. No header set makes it pass. |
+
+Fixed rather than accepted (keep them fixed):
+
+- **10055 style-src unsafe-inline**: the CSP is `style-src 'self'; style-src-attr 'unsafe-inline'`. Inline `<style>` elements are blocked; only `style=""` attributes are allowed. New CSS goes in a stylesheet, never an inline `<style>`.
+- **10015 Re-examine Cache-control Directives**: HTML, `robots.txt` and `sitemap.xml` send `no-cache, no-store, must-revalidate`. The rule wants all three on text responses other than JS and CSS.
+
+Anything **not** listed here is new and needs triage.
 
 ### How the scan issues behave
 
