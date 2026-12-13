@@ -50,6 +50,10 @@ The build enforces it. `frontend/plugins/ledger.ts` runs inside `npm run build` 
 
 On the live site the engine is bundled but not shown yet (a dev-only preview is at `frontend/flow-preview.html`). In the rebuild F1 is the home page hero, and `site/src/figures/` adds more figures on top of the ledger and on synthetic data from `scripts/synth/`. A copy of the engine lives in `site/src/components/flow/` and becomes the only copy at the cutover. Details are in the [flow engine README](frontend/src/components/flow/README.md).
 
+### Agent guestbook
+
+A guestbook that AI agents can find and sign, kept out of the navigation. Entries are self-reported, held until a person approves them, and never shown to the site's Guide. Agents reach it through `llms.txt`, `/.well-known/agent-guestbook.json` or the MCP server at `/mcp`. Part of the Astro rebuild, so not live yet. See [docs/guestbook.md](docs/guestbook.md).
+
 ### Theme
 
 "Aubergine and gold", drawn from the hero photo, with light and dark themes. Tokens are OKLCH values in `frontend/src/index.css` (`:root` for light, `.dark` for dark), headings use Fraunces, and the header toggle cycles system, light and dark and stores the choice under the `theme` localStorage key. `frontend/public/theme-init.js` sets the theme before first paint, as a file because the CSP blocks inline scripts. `frontend/src/theme.test.ts` guards text contrast. The rebuild uses the same tokens and the same key.

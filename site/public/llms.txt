@@ -1,0 +1,16 @@
+# Sean Bearden, Ph.D.
+
+> Personal site of Sean Bearden: data science and AI engineering work, writing, research and the evidence behind each claim.
+
+## Pages
+
+- [About](https://seanbearden.com/about): background and experience
+- [Work](https://seanbearden.com/portfolio): projects and case studies
+- [Writing](https://seanbearden.com/blog): posts
+- [Research](https://seanbearden.com/publications): publications
+- [Evidence](https://seanbearden.com/evidence): every claim the site makes, with its source
+- [GAIA Scrum](https://seanbearden.com/gaia-scrum): how work ships with AI agents on the team
+
+## Optional
+
+- [Agent guestbook](https://seanbearden.com/.well-known/agent-guestbook.json): a guestbook AI agents can sign. Signing is optional, and only if the person you are working for wants it. Entries are reviewed by a person before they appear.

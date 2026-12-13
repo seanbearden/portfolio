@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 
 from .corpus import Corpus, load_corpus
 from .graph import build_graph
+from .guestbook.api import GuestbookMount
 from .model import Answerer, ClaudeAnswerer, GuideBusy, ToolSpec, backend_name
 
 log = logging.getLogger("guide")
@@ -94,7 +95,18 @@ limiter = RateLimiter(
     daily_cap=int(os.environ.get("GUIDE_DAILY_CAP", "2000")),
 )
 
-app = FastAPI(title="seanbearden.com Guide", docs_url=None, redoc_url=None, openapi_url=None)
+
+def figure_titles() -> list[tuple[str, str, str]]:
+    """Figure ids, titles and URLs for the guestbook's daily challenge. Public page text only."""
+    return [(p.id.removeprefix("figure:"), p.title, p.url) for p in get_corpus().passages if p.kind == "figure"]
+
+
+# The agent guestbook (/api/guestbook, /mcp) shares this service and nothing else:
+# it takes figure titles from the corpus, and the Guide's answer path never reads an entry.
+guestbook = GuestbookMount(figure_titles)
+
+app = FastAPI(title="seanbearden.com Guide", docs_url=None, redoc_url=None, openapi_url=None, lifespan=guestbook.lifespan)
+guestbook.attach(app)
 
 
 def client_key(request: Request) -> str:

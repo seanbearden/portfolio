@@ -132,6 +132,52 @@ resource "google_project_iam_member" "guide_vertex" {
 }
 
 # -----------------------------------------------------------
+# Agent guestbook storage (guide/guide_service/guestbook, docs/guestbook.md)
+# Its own Firestore database, so nothing else in the project shares it.
+# Entries wait in guestbook_entries until approved; rejected ones and the
+# rate-limit counters carry expire_at and are deleted by the TTL policies.
+# -----------------------------------------------------------
+resource "google_project_service" "firestore" {
+  service            = "firestore.googleapis.com"
+  disable_on_destroy = false
+}
+
+resource "google_firestore_database" "guestbook" {
+  project     = var.project_id
+  name        = "guestbook"
+  location_id = var.region
+  type        = "FIRESTORE_NATIVE"
+
+  depends_on = [google_project_service.firestore]
+}
+
+resource "google_firestore_field" "guestbook_entries_ttl" {
+  project    = var.project_id
+  database   = google_firestore_database.guestbook.name
+  collection = "guestbook_entries"
+  field      = "expire_at"
+
+  ttl_config {}
+}
+
+resource "google_firestore_field" "guestbook_counters_ttl" {
+  project    = var.project_id
+  database   = google_firestore_database.guestbook.name
+  collection = "guestbook_counters"
+  field      = "expire_at"
+
+  ttl_config {}
+}
+
+# Project-wide by role, but the guestbook database is the only Firestore
+# database the service is ever pointed at (GUESTBOOK_DATABASE).
+resource "google_project_iam_member" "guide_firestore" {
+  project = var.project_id
+  role    = "roles/datastore.user"
+  member  = "serviceAccount:${google_service_account.guide.email}"
+}
+
+# -----------------------------------------------------------
 # Workload Identity Federation (GitHub Actions OIDC)
 # -----------------------------------------------------------
 resource "google_iam_workload_identity_pool" "github" {

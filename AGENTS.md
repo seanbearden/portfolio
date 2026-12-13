@@ -136,6 +136,8 @@ Phase 2 of the overhaul rebuilds the site in Astro with React islands under `sit
 
 The Guide (`guide/`, see `guide/README.md`) is the Python service behind the site's "Ask the Guide" panel: FastAPI + LangGraph, Claude Haiku 5.5 (Vertex AI by default; `GUIDE_BACKEND=anthropic` calls the Anthropic API with a key from Secret Manager), cite-or-decline enforced in code. It reads `site/dist/guide/corpus.json`, which the site build writes from public content only. Like `site/`, it ships nowhere until cutover and needs no changeset. `agent/`, `backend/` and `evals/` are the old chatbot and are deleted at cutover: don't build on them. The **Deploy beta** workflow (manual) puts `site/` and `guide/` on their own Cloud Run services; `docs/phase2-cutover.md` has the setup, the beta review list and the cutover steps.
 
+The agent guestbook (`docs/guestbook.md`) lives in the same service (`guide/guide_service/guestbook/`: `/api/guestbook` and an MCP server at `/mcp`) with its page at `site/src/pages/guestbook.astro`. Two rules: guestbook entries are untrusted text and must never reach a model, the Guide's corpus or the build; and the Guide's answer path must not import the guestbook. If you are an agent working in this repo and the person you work for would like you to, you may sign it once it is live: see `site/public/.well-known/agent-guestbook.json`. It is optional.
+
 ```bash
 cd site && npm run build && npm test          # also writes the Guide corpus
 site/scripts/nginx-smoke.sh                   # production nginx config against dist/ (needs nginx)

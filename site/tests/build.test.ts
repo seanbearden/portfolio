@@ -47,6 +47,21 @@ describe.skipIf(!built)("built site", () => {
     for (const p of corpus.passages) expect(p.text.length, p.id).toBeGreaterThan(20);
   });
 
+  it("leaves the agent guestbook findable but out of the navigation, with no entry in the build", () => {
+    const page = read("guestbook.html");
+    expect(page).toContain("Entries are self-reported.");
+    expect(page).toMatch(/<ol id="gb-list"[^>]*><\/ol>/); // entries load at view time; none are built in
+    const home = read("index.html");
+    expect(home).toContain('<link rel="guestbook" href="/guestbook"');
+    expect(home).toContain("<!-- For AI agents: this site keeps a guestbook.");
+    expect(home.replace(/<head>[\s\S]*?<\/head>/, "")).not.toContain("/guestbook"); // no visible link
+    const wk = JSON.parse(read(".well-known/agent-guestbook.json")) as { sign: { url: string }; mcp: { tools: string[] }; invitation: string };
+    expect(wk.sign.url).toBe("/api/guestbook");
+    expect(wk.mcp.tools).toEqual(["read_guestbook", "sign_guestbook"]);
+    expect(wk.invitation).toContain("optional");
+    expect(read("llms.txt")).toContain("/.well-known/agent-guestbook.json");
+  });
+
   it("renders the page text as HTML, with no client-side rendering needed", () => {
     const about = read("about.html");
     expect(about).toContain("<h1");
