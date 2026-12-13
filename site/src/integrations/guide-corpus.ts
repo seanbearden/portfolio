@@ -26,9 +26,10 @@ const BODY_CAP = 1500;
 
 const decode = (s: string) =>
   s.replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&amp;/g, "&")
     .replace(/&nearr;|&rarr;|&larr;/g, "").replace(/\s+/g, " ").trim();
 
 function htmlFiles(dir: string): string[] {
