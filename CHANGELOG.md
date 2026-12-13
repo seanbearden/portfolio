@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.5.0
+
+### Minor Changes
+
+- [#274](https://github.com/seanbearden/portfolio/pull/274) [`468e0c4`](https://github.com/seanbearden/portfolio/commit/468e0c4ddd0c11bcb93c74a22ad4cd103012629c) Thanks [@seanbearden](https://github.com/seanbearden)! - New "Aubergine and gold" look drawn from the hero photo, with light and dark themes and a theme toggle in the header.
+
 ## 0.4.2
 
 ### Patch Changes
