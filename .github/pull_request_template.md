@@ -5,7 +5,7 @@
 ## Changeset
 
 <!-- Per AGENTS.md, every PR that ships code needs a changeset.
-Run `cd frontend && npx changeset` and commit the generated file.
+Run `npx changeset` from the repo root (not `frontend/`; that names the wrong package) and commit the generated file.
 Skip rules: workflows-only, infra-only, scripts-only, docs-only changes don't need one. -->
 
 - [ ] Added `.changeset/*.md`, OR

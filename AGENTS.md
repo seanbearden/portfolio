@@ -17,9 +17,11 @@ This repo uses [Changesets](https://github.com/changesets/changesets) (`@changes
 To add a changeset:
 
 ```bash
-cd frontend
+# from the repo root: the only package is "portfolio"
 npx changeset
 ```
+
+Run it from the repo root, never from `frontend/`. A changeset that names `"frontend"` breaks the `Release` workflow ("package frontend which is not in the workspace"), and the release PR stops updating. `frontend/src/utils/changesets.test.ts` fails CI on that.
 
 - Bump type: `patch` (bugfix, perf, refactor, test, code-health), `minor` (user-visible feature or content addition), `major` (breaking change — unlikely on this site).
 - Summary: one sentence in user-facing language. Describe the change, not the implementation.
