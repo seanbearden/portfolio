@@ -6,10 +6,11 @@ import { AboutSynthesisIllustration } from "@/components/illustrations/AboutSynt
 import { getHomeData, pdfUrl } from "@/utils/content";
 import { Award, Briefcase, GraduationCap, Download, Heart, Newspaper, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { EvalSuite } from "@/components/EvalSuite";
+import { usePageMeta } from "@/utils/usePageMeta";
 
 export function AboutPage() {
   const home = getHomeData();
+  usePageMeta({ title: "About", description: home.about });
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
@@ -56,11 +57,6 @@ export function AboutPage() {
 
       <SectionDivider variant="lines" className="my-4 opacity-50" />
 
-      {/* LLM Evaluation Suite */}
-      <EvalSuite />
-
-      <SectionDivider variant="lines" className="my-4 opacity-50" />
-
       {/* Experience */}
       <section>
         <h2 className="flex items-center gap-2 text-2xl font-semibold mb-6">
@@ -68,7 +64,7 @@ export function AboutPage() {
         </h2>
         <div className="space-y-6">
           {home.experience.map((exp) => (
-            <Card key={exp.company}>
+            <Card key={`${exp.company}-${exp.period}`}>
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg">{exp.role}</CardTitle>
                 <p className="text-sm text-muted-foreground">

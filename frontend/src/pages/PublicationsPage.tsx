@@ -1,8 +1,10 @@
 import { getPublications } from "@/utils/content";
+import { usePageMeta } from "@/utils/usePageMeta";
 import { ExternalLink, FileText } from "lucide-react";
 
 export function PublicationsPage() {
   const pubs = getPublications();
+  usePageMeta({ title: "Publications", description: "Peer-reviewed publications by Sean Bearden on memcomputing, dynamical systems and optimization." });
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">

@@ -1,24 +1,50 @@
 {
   "hero": {
     "name": "Sean Bearden Ph.D.",
-    "headline": "Data Scientist and Researcher",
-    "email": "seanbearden@seanbearden.com"
+    "headline": "Director of Data Science & Strategy, Bayview Solutions and Cash Lane",
+    "email": "seanbearden@seanbearden.com",
+    "illustration": "hero_v1_bleed.svg",
+    "illustrationAlt": "Sean Bearden - Scientist, Builder, Leader. An abstract illustration showing neural connections, architectural blocks, and upward growth vectors."
   },
   "social": {
-    "linkedin": "https://www.linkedin.com/in/sean-bearden-730aa189/",
+    "linkedin": "https://www.linkedin.com/in/sean-bearden/",
     "twitter": "https://twitter.com/Dr_Bearden",
     "github": "https://github.com/seanbearden",
     "kaggle": "https://www.kaggle.com/seanbearden"
   },
   "experience": [
     {
+      "company": "Bayview Solutions & Cash Lane",
+      "role": "Director of Data Science & Strategy",
+      "period": "Apr 2025 – present",
+      "highlights": [
+        "Bid and ROI models",
+        "Underwriting rules validated on matured cohorts",
+        "Budget and net-income models",
+        "AI agents in production: an internal chat agent, a retrieval assistant for procedures, and a customer-service agent",
+        "Technical lead on a servicing-platform replacement"
+      ]
+    },
+    {
+      "company": "Bayview Solutions & Cash Lane",
+      "role": "Data Scientist",
+      "period": "May 2024 – Apr 2025",
+      "highlights": [
+        "Debt portfolio analytics and COGS modeling in BigQuery",
+        "ETL pipelines and forecasting",
+        "LangGraph-powered AI assistants on Google Cloud"
+      ]
+    },
+    {
       "company": "Valmar Holdings LLC",
       "role": "Data Scientist / Chief Analytics Officer",
-      "period": "2020-2023",
+      "period": "Nov 2020 – Oct 2023",
       "highlights": [
-        "Underwriting systems design",
-        "Lead forecasting models",
-        "Fraud detection evaluation"
+        "Decision-tree underwriting built to produce adverse-action reasons",
+        "Lead-volume forecasting tied to call-center capacity",
+        "Used-vehicle auction bidding model with isotonic regression",
+        "Regulation Z APR calculator",
+        "Write-off policy that cut collection effort 50% at level revenue"
       ]
     },
     {
@@ -80,20 +106,29 @@
     "UCSD Summer Research Fellowship"
   ],
   "skills": {
+    "ai": [
+      "LangGraph",
+      "LangChain",
+      "Claude Code",
+      "Model Context Protocol",
+      "RAG"
+    ],
     "programming": [
-      "MATLAB",
       "Python",
-      "JavaScript"
+      "SQL",
+      "JavaScript",
+      "MATLAB"
     ],
     "datascience": [
       "Machine Learning",
-      "LLMs",
       "Forecasting",
+      "Decision Science",
       "scikit-learn",
-      "LangChain"
+      "BigQuery"
     ],
     "cloud": [
-      "Google Cloud Platform",
+      "Google Cloud (BigQuery, Vertex AI, Cloud Run)",
+      "Terraform",
       "AWS"
     ],
     "research": [
@@ -102,11 +137,12 @@
       "Computational Physics"
     ]
   },
-  "about": "Physicist turned data scientist. Ph.D. from UC San Diego in memcomputing — a non-quantum alternative computing paradigm. Now applying that research mindset to financial services, AI assistants, and platform engineering.",
+  "about": "Director of Data Science & Strategy at Bayview Solutions and Cash Lane, two lending companies under common ownership. I build the decision models behind bidding, underwriting and budgeting, and the AI agents that run in production on Google Cloud. Before that: Chief Analytics Officer at Valmar Holdings, and a Ph.D. in physics from UC San Diego.",
   "bio": [
     "I earned my Ph.D. in Physics from UC San Diego under Dr. Massimiliano Di Ventra, designing dynamical-systems algorithms for constraint satisfaction problems. The work was published in Nature Scientific Reports, Communications Physics, and Physical Review Applied, and built an independent memcomputing implementation separate from MemComputing, Inc.",
     "My path here wasn't linear. I started with a GED while incarcerated, transferred from Ohio University to SUNY Buffalo for a B.S. in Physics and Applied Mathematics, then to UCSD for graduate work. The Story Collider podcast captured part of that story. I've talked about it more openly because the path I took shouldn't be unusual — it should be possible.",
-    "Today I work as a data scientist across two companies under common ownership: Bayview Solutions LLC (debt portfolio management, COGS modeling, BigQuery analytics) and Cash Lane Holdings (consumer lending, LangGraph-powered AI assistants on Google Cloud). I'm also Product Owner for an enterprise platform migration at BV-Tech-Solutions. The work spans ETL pipelines, RAG systems, conversational AI, and forecasting — building things that actually run in production."
+    "From 2020 to 2023 I was Chief Analytics Officer at Valmar Holdings, where I built decision-tree underwriting, lead-volume forecasting tied to call-center capacity, an auction bidding model, and a write-off policy that cut collection effort in half at level revenue.",
+    "Since April 2025 I've been Director of Data Science & Strategy for Bayview Solutions and Cash Lane, two lending companies under common ownership, after joining both as a data scientist in May 2024. The work spans bid and ROI models, underwriting rules validated on matured cohorts, budget and net-income models, and AI agents in production on Google Cloud: an internal chat agent, a retrieval assistant for procedures, and a customer-service agent. I'm also technical lead on a servicing-platform replacement."
   ],
   "interests": [
     "Brazilian Jiu-Jitsu at P5 Academy in San Diego",

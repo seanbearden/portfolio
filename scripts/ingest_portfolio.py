@@ -1,17 +1,64 @@
+import ast
 import json
+import logging
 import os
 import re
 from pathlib import Path
+from typing import Any, Dict
+
 import frontmatter
 from langchain_text_splitters import MarkdownHeaderTextSplitter
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 
+logger = logging.getLogger(__name__)
+
+def parse_md_defensive(content: str) -> Dict[str, Any]:
+    """Manually parse frontmatter to handle unescaped quotes and JSON-like lists."""
+    fm_match = re.match(r'^---\s*\n(.*?)\n---\s*\n(.*)', content, re.DOTALL)
+    if not fm_match:
+        return {"content": content}
+
+    fm_text = fm_match.group(1)
+    body_text = fm_match.group(2)
+
+    metadata = {}
+    for line in fm_text.split('\n'):
+        if ':' in line:
+            key, val = line.split(':', 1)
+            key = key.strip()
+            val = val.strip()
+            # Use ast.literal_eval for both quoted scalars ("...", '...') and
+            # list literals (["A", "B"]). It correctly handles either quote
+            # style and won't corrupt apostrophes inside strings the way
+            # manual `val[1:-1]` slicing or `val.replace("'", '"')` would.
+            if (val.startswith('"') and val.endswith('"')) or \
+               (val.startswith("'") and val.endswith("'")) or \
+               (val.startswith('[') and val.endswith(']')):
+                try:
+                    val = ast.literal_eval(val)
+                except (ValueError, SyntaxError):
+                    pass
+            metadata[key] = val
+
+    metadata["content"] = body_text
+    return metadata
+
 def chunk_markdown(file_path, content_type):
     """Parse MD file and split by headers."""
+    file_path = Path(file_path).resolve()
     with open(file_path, 'r', encoding='utf-8') as f:
-        post = frontmatter.load(f)
+        content = f.read()
+
+    try:
+        post = frontmatter.loads(content)
+        metadata = post.metadata
+        body = post.content
+    except Exception as exc:
+        logger.warning("Failed to parse frontmatter for %s: %s. Falling back to defensive parser.", file_path, exc)
+        metadata = parse_md_defensive(content)
+        body = metadata.pop("content", "")
 
     headers_to_split_on = [
         ("#", "Header 1"),
@@ -20,13 +67,13 @@ def chunk_markdown(file_path, content_type):
     ]
 
     markdown_splitter = MarkdownHeaderTextSplitter(headers_to_split_on=headers_to_split_on)
-    chunks = markdown_splitter.split_text(post.content)
+    chunks = markdown_splitter.split_text(body)
 
     results = []
     for i, chunk in enumerate(chunks):
         # Combine headers into a single title for context if needed
         header_context = " > ".join([v for k, v in chunk.metadata.items() if k.startswith("Header")])
-        title = post.get('title', file_path.stem)
+        title = metadata.get('title', file_path.stem)
         if header_context:
             chunk_title = f"{title}: {header_context}"
         else:
@@ -37,7 +84,7 @@ def chunk_markdown(file_path, content_type):
             "metadata": {
                 "source": str(file_path.relative_to(ROOT)),
                 "title": chunk_title,
-                "slug": post.get('slug', slugify(title)),
+                "slug": metadata.get('slug', slugify(title)),
                 "type": content_type,
                 "chunk_index": i
             }
@@ -212,12 +259,12 @@ def get_all_chunks():
     return all_chunks
 
 import time
-from google.cloud import aiplatform
 from google.cloud.sql.connector import Connector
 import psycopg2
 from psycopg2.extras import execute_values
 from pgvector.psycopg2 import register_vector
-from vertexai.language_models import TextEmbeddingInput, TextEmbeddingModel
+from google import genai
+from google.genai import types
 
 # Configuration
 PROJECT_ID = os.environ.get("GCP_PROJECT_ID")
@@ -225,21 +272,37 @@ REGION = os.environ.get("GCP_REGION", "us-central1")
 INSTANCE_NAME = os.environ.get("GCP_SQL_INSTANCE", "portfolio-db")
 DB_NAME = "portfolio_vector"
 DB_USER = os.environ.get("GCP_SQL_USER") # Should be the SA email without .gserviceaccount.com
+EMBEDDING_MODEL = "gemini-embedding-001"
+EMBEDDING_DIM = 768
 
 def get_embeddings(texts):
     """Generate embeddings using gemini-embedding-001."""
-    aiplatform.init(project=PROJECT_ID, location=REGION)
-    model = TextEmbeddingModel.from_pretrained("gemini-embedding-001")
+    if os.environ.get("SIMULATE"):
+        print(f"SIMULATE: Generating dummy embeddings for {len(texts)} texts.")
+        return [[0.0] * 768 for _ in texts]
 
-    # Vertex AI embedding limit is 250 inputs per request
-    batch_size = 100
+    # google-genai replaces vertexai.language_models, which Google deprecated
+    # with a removal date of 2026-06-24. gemini-embedding-001 returns 3072 dimensions by
+    # default, so request EMBEDDING_DIM explicitly to match the vector(768)
+    # column. One text per request keeps us clear of per-request input limits;
+    # the corpus is ~60 chunks.
+    client = genai.Client(vertexai=True, project=PROJECT_ID, location=REGION)
+    config = types.EmbedContentConfig(
+        task_type="RETRIEVAL_DOCUMENT",
+        output_dimensionality=EMBEDDING_DIM,
+    )
+
     all_embeddings = []
-
-    for i in range(0, len(texts), batch_size):
-        batch = texts[i:i + batch_size]
-        inputs = [TextEmbeddingInput(text, "RETRIEVAL_DOCUMENT") for text in batch]
-        embeddings = model.get_embeddings(inputs)
-        all_embeddings.extend([e.values for e in embeddings])
+    for text in texts:
+        response = client.models.embed_content(
+            model=EMBEDDING_MODEL, contents=text, config=config
+        )
+        values = response.embeddings[0].values
+        if len(values) != EMBEDDING_DIM:
+            raise ValueError(
+                f"Expected {EMBEDDING_DIM}-dim embedding, got {len(values)}"
+            )
+        all_embeddings.append(values)
 
     return all_embeddings
 
@@ -281,7 +344,7 @@ def upsert_chunks(conn, chunks, embeddings):
         conn.commit()
 
 def run_ingestion():
-    if not PROJECT_ID:
+    if not PROJECT_ID and not os.environ.get("SIMULATE"):
         print("GCP_PROJECT_ID not set. Skipping ingestion.")
         return
 
@@ -290,7 +353,19 @@ def run_ingestion():
     texts = [c['content'] for c in chunks]
 
     print(f"Generating embeddings for {len(chunks)} chunks...")
-    embeddings = get_embeddings(texts)
+    try:
+        embeddings = get_embeddings(texts)
+    except Exception as e:
+        print(f"Error generating embeddings: {e}")
+        if os.environ.get("SIMULATE") or not PROJECT_ID:
+            print("SIMULATE or Missing Project ID: Falling back to dummy embeddings.")
+            embeddings = [[0.0] * 768 for _ in chunks]
+        else:
+            raise
+
+    if os.environ.get("SIMULATE") or not PROJECT_ID:
+        print(f"SIMULATE or Missing Project ID: Successfully chunked {len(chunks)} items. Skipping Cloud SQL upload.")
+        return
 
     print("Connecting to Cloud SQL...")
     connector = Connector()
