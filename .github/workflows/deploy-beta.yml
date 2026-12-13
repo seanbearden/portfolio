@@ -89,6 +89,10 @@ jobs:
             GUIDE_GCP_PROJECT=${{ vars.GCP_PROJECT_ID }}
             GUIDE_VERTEX_REGION=global
             GUIDE_DAILY_CAP=500
+            GUIDE_BACKEND=${{ vars.GUIDE_BACKEND || 'vertex' }}
+          # Repo variable GUIDE_BACKEND=anthropic calls the Anthropic API with a key from Secret
+          # Manager (docs/phase2-cutover.md). Unset or "vertex" uses Vertex AI and needs no key.
+          secrets: ${{ vars.GUIDE_BACKEND == 'anthropic' && 'ANTHROPIC_API_KEY=guide-anthropic-api-key:latest' || '' }}
           flags: "--service-account=${{ vars.GUIDE_SERVICE_ACCOUNT }} --allow-unauthenticated --min-instances=0 --max-instances=2 --memory=512Mi --concurrency=20"
 
       - name: Deploy site (beta)
@@ -119,4 +123,5 @@ jobs:
           echo "## Beta deployed" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Site**: ${{ steps.deploy-site.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Guide**: ${{ steps.deploy-guide.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Guide backend**: \`${{ vars.GUIDE_BACKEND || 'vertex' }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Images**: \`${{ steps.version.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"

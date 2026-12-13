@@ -38,6 +38,40 @@ with the account that owns the `bearden-portfolio` project.
    Settings, Secrets and variables, Actions, Variables, add
    `GUIDE_SERVICE_ACCOUNT = portfolio-guide@bearden-portfolio.iam.gserviceaccount.com`.
 
+### Running the Guide on the Anthropic API instead (until Vertex quota arrives)
+
+A new Google Cloud billing account can start with zero quota for Claude on
+Vertex, and the first quota request may be refused for 48 hours. Until it is
+granted, the Guide can call the Anthropic API directly. Same model, same checks.
+
+1. In the Anthropic Console, create a workspace for the Guide with a monthly
+   spend limit, and an API key in it. A separate key means it can be revoked
+   without touching anything else that uses the account.
+2. Store the key in Secret Manager. The first command asks for the key without
+   echoing it, so it never lands in shell history:
+
+   ```bash
+   gcloud services enable secretmanager.googleapis.com \
+     --project=bearden-portfolio --account=YOU@EXAMPLE.COM
+
+   read -rs KEY && printf '%s' "$KEY" | gcloud secrets create guide-anthropic-api-key \
+     --data-file=- --replication-policy=automatic \
+     --project=bearden-portfolio --account=YOU@EXAMPLE.COM; unset KEY
+
+   gcloud secrets add-iam-policy-binding guide-anthropic-api-key \
+     --member="serviceAccount:portfolio-guide@bearden-portfolio.iam.gserviceaccount.com" \
+     --role="roles/secretmanager.secretAccessor" \
+     --project=bearden-portfolio --account=YOU@EXAMPLE.COM
+   ```
+
+3. In the repo: Settings, Secrets and variables, Actions, Variables, add
+   `GUIDE_BACKEND = anthropic`. Run **Deploy beta**.
+
+To go back to Vertex, set `GUIDE_BACKEND` to `vertex` (or delete the variable)
+and run **Deploy beta** again. To rotate the key, add a new secret version
+(`gcloud secrets versions add guide-anthropic-api-key --data-file=-`) and
+redeploy.
+
 ## 2. Deploy beta
 
 Run the **Deploy beta (Astro site + Guide)** workflow (Actions tab, Run

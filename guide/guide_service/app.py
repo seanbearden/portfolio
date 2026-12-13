@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 
 from .corpus import Corpus, load_corpus
 from .graph import build_graph
-from .model import Answerer, GuideBusy, ToolSpec, VertexAnswerer
+from .model import Answerer, ClaudeAnswerer, GuideBusy, ToolSpec, backend_name
 
 log = logging.getLogger("guide")
 
@@ -85,7 +85,7 @@ def get_corpus() -> Corpus:
 
 @lru_cache(maxsize=1)
 def get_answerer() -> Answerer:
-    return VertexAnswerer()
+    return ClaudeAnswerer()
 
 
 limiter = RateLimiter(
@@ -107,7 +107,7 @@ def client_key(request: Request) -> str:
 
 @app.get("/api/guide/health")
 def health() -> dict[str, Any]:
-    return {"status": "ok", "passages": len(get_corpus().passages)}
+    return {"status": "ok", "passages": len(get_corpus().passages), "backend": backend_name()}
 
 
 @app.post("/api/guide")

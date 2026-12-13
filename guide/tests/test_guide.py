@@ -244,7 +244,7 @@ def test_vertex_quota_error_becomes_guide_busy(monkeypatch: pytest.MonkeyPatch) 
     import anthropic
     import httpx2 as httpx
 
-    from guide_service.model import GuideBusy, VertexAnswerer
+    from guide_service.model import ClaudeAnswerer, GuideBusy
 
     calls = 0
 
@@ -253,7 +253,7 @@ def test_vertex_quota_error_becomes_guide_busy(monkeypatch: pytest.MonkeyPatch) 
         calls += 1
         return httpx.Response(429, json={"error": {"code": 429, "message": "Quota exceeded", "status": "RESOURCE_EXHAUSTED"}})
 
-    a = VertexAnswerer.__new__(VertexAnswerer)
+    a = ClaudeAnswerer.__new__(ClaudeAnswerer)
     a.client = anthropic.Anthropic(
         api_key="test", base_url="http://vertex.test", http_client=httpx.Client(transport=httpx.MockTransport(handler)), max_retries=1
     )
@@ -261,3 +261,35 @@ def test_vertex_quota_error_becomes_guide_busy(monkeypatch: pytest.MonkeyPatch) 
     with pytest.raises(GuideBusy):
         a.draft("q", [], [], [], "/")
     assert calls == 2
+
+
+def test_backend_switch(monkeypatch: pytest.MonkeyPatch) -> None:
+    """GUIDE_BACKEND picks the API; the model id and everything after the call stay the same."""
+    import anthropic
+
+    from guide_service import model
+
+    monkeypatch.delenv("GUIDE_BACKEND", raising=False)
+    assert model.backend_name() == "vertex"
+    monkeypatch.setenv("GUIDE_BACKEND", "Anthropic ")
+    assert model.backend_name() == "anthropic"
+    monkeypatch.setenv("GUIDE_BACKEND", "openai")
+    with pytest.raises(ValueError, match="GUIDE_BACKEND"):
+        model.backend_name()
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
+        model.make_client("anthropic")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    direct = model.ClaudeAnswerer("anthropic")
+    assert type(direct.client) is anthropic.Anthropic and direct.client.max_retries == 1
+
+    monkeypatch.setenv("GUIDE_GCP_PROJECT", "p")
+    monkeypatch.setattr("google.auth.default", lambda **_: (None, "p"), raising=False)
+    assert type(model.make_client("vertex")) is anthropic.AnthropicVertex
+
+
+def test_health_names_the_backend(client: TestClient, corpus: Corpus, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(app_module, "get_corpus", lambda: corpus)
+    monkeypatch.setenv("GUIDE_BACKEND", "anthropic")
+    assert client.get("/api/guide/health").json()["backend"] == "anthropic"
