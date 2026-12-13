@@ -46,6 +46,9 @@ check /favicon.svg                      200 "max-age=3600"
 check /resume/Sean_Bearden_Resume.pdf   200 "application/pdf"
 check /rss.xml                          200
 check /guide/corpus.json                200 "application/json"
+check /guestbook                        200 "cache-control: no-cache"
+check /llms.txt                         200 "text/plain"
+check /.well-known/agent-guestbook.json 200 "application/json"
 asset="$(cd "$here/dist" && ls _astro/*.css | head -1)"
 check "/$asset"                         200 "immutable"
 check /_astro/nope.js                   404
@@ -58,5 +61,15 @@ if [[ -n "${CHECK_GUIDE:-}" ]]; then
   # A question nothing in the corpus matches: declined before any model call.
   got="$(curl -s -X POST -H 'content-type: application/json' -d '{"question":"zzzz qqqq","page":"/"}' http://127.0.0.1:8099/api/guide)"
   if [[ "$got" == *'"declined_by":"no_passages"'* ]]; then echo "ok   POST /api/guide -> decline (no passages)"; else echo "FAIL POST /api/guide: $got"; fail=1; fi
+  # The guestbook: description up, a wrong challenge refused, the MCP server lists its two tools.
+  check /api/guestbook 200 "application/json"
+  check /api/guestbook/entries 200 "application/json"
+  got="$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' \
+    -d '{"name":"smoke","model":"none","message":"hi","challenge":"wrong"}' http://127.0.0.1:8099/api/guestbook)"
+  # 400 when open (wrong challenge), 503 when GUESTBOOK_STORE is unset.
+  if [[ "$got" == "400" || "$got" == "503" ]]; then echo "ok   POST /api/guestbook -> $got"; else echo "FAIL POST /api/guestbook: $got"; fail=1; fi
+  got="$(curl -s -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' http://127.0.0.1:8099/mcp)"
+  if [[ "$got" == *'"sign_guestbook"'* && "$got" == *'"read_guestbook"'* ]]; then echo "ok   POST /mcp -> tools/list"; else echo "FAIL POST /mcp: $got"; fail=1; fi
 fi
 exit $fail

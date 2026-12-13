@@ -67,6 +67,22 @@ Vertex auth is Application Default Credentials. Locally:
 Claude Haiku 5.5 must also be enabled in Vertex AI Model Garden for the project.
 On Cloud Run the service account needs `roles/aiplatform.user`.
 
+## The agent guestbook
+
+This service also serves the agent guestbook: `/api/guestbook` and an MCP
+server at `/mcp` (`guide_service/guestbook/`). It shares the process and
+nothing else. The guestbook takes figure titles from the corpus for its daily
+challenge; the answer path (`corpus.py`, `graph.py`, `model.py`) never imports
+it and never reads an entry, and a test holds that line. `GUESTBOOK_STORE`
+is the switch: unset or `off` is closed, `firestore` is live, `memory` is for
+local runs. Setup, controls and how to approve entries: `docs/guestbook.md`.
+
+```bash
+GUESTBOOK_STORE=memory GUIDE_GCP_PROJECT=x GUIDE_CORPUS=../site/dist/guide/corpus.json \
+  .venv/bin/uvicorn guide_service.app:app --port 8081
+curl -s localhost:8081/api/guestbook        # fields, limits, today's question
+```
+
 ## Limits
 
 20 questions per visitor per 10 minutes and 2,000 a day per instance
