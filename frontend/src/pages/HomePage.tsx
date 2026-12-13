@@ -52,10 +52,9 @@ export function HomePage() {
 
   return (
     <div className="relative mx-auto max-w-5xl px-4 overflow-hidden">
-      {/* Subtle Background Glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px] mix-blend-screen" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px] mix-blend-screen" />
+      {/* Jacket damask texture, faded out toward the bottom */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]">
+        <div className="hero-damask h-full w-full" />
       </div>
 
       {/* Hero */}
@@ -142,7 +141,9 @@ export function HomePage() {
                   <img
                     src={assetUrl(home.hero.illustration)}
                     alt={home.hero.illustrationAlt}
-                    className="relative h-40 w-40 rounded-full object-cover ring-4 ring-border shadow-xl md:h-64 md:w-64"
+                    width={800}
+                    height={800}
+                    className="relative h-auto w-48 aspect-[4/5] rounded-t-full rounded-b-2xl object-cover object-[50%_30%] outline-3 outline-offset-8 outline-gold-fill shadow-xl md:w-72"
                     loading="eager"
                   />
                 )}
