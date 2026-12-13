@@ -2,7 +2,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { registerFigureTool } from "@/lib/figure-tools";
-import { ask, GuideError, historyFor, loadState, runTools, saveState, type Turn } from "./client";
+import { ask, GuideError, historyFor, loadState, resetWarmUp, runTools, saveState, warmUp, type Turn } from "./client";
 import { describeStep, GuidePanel } from "./GuidePanel";
 
 const reply = (over: Record<string, unknown> = {}) => ({
@@ -74,7 +74,34 @@ describe("guide client", () => {
   });
 });
 
+describe("warm-up", () => {
+  beforeEach(resetWarmUp);
+
+  it("asks the service for its health once per page view and returns the model's name", async () => {
+    const f = okFetch({ status: "ok", model_label: "Claude Haiku 5.5" });
+    expect(await warmUp(f as unknown as typeof fetch)).toBe("Claude Haiku 5.5");
+    expect(await warmUp(f as unknown as typeof fetch)).toBe("Claude Haiku 5.5");
+    expect(f).toHaveBeenCalledTimes(1);
+    expect(f).toHaveBeenCalledWith("/api/guide/health", expect.anything());
+  });
+
+  it("is quiet when the service is down", async () => {
+    expect(await warmUp((async () => { throw new TypeError("network"); }) as unknown as typeof fetch)).toBeNull();
+    resetWarmUp();
+    expect(await warmUp(okFetch({}, 502) as unknown as typeof fetch)).toBeNull();
+  });
+});
+
 describe("GuidePanel", () => {
+  beforeEach(resetWarmUp);
+
+  it("names the model the service says is drafting, and no model when it cannot say", async () => {
+    vi.stubGlobal("fetch", okFetch({ status: "ok", model_label: "Some Other Model 2" }));
+    render(<GuidePanel onClose={() => {}} />);
+    expect(screen.getByText(/A language model drafts/)).toBeInTheDocument();
+    await screen.findByText(/Some Other Model 2 drafts; code checks every citation/);
+  });
+
   it("shows chips first, answers with sources and a trace, and remembers the turn", async () => {
     vi.stubGlobal("fetch", okFetch(reply()));
     render(<GuidePanel onClose={() => {}} />);

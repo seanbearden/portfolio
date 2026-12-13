@@ -1,7 +1,7 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-13T19:30:37Z",
- "corpus_sha256": "1e0de4dbebd1",
+ "run_at": "2026-12-13T19:39:12Z",
+ "corpus_sha256": "be70f9bdaa59",
  "passages": 86,
  "case_count": 31,
  "hit_at_k": 1.0,
@@ -101,7 +101,7 @@
    "top": [
     "figure:F3",
     "claim:gaia-scrum-design",
-    "claim:claude-code-daily"
+    "page:/guestbook"
    ],
    "missing_from_corpus": []
   },

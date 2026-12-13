@@ -8,7 +8,8 @@ RUN adduser --system --no-create-home --group --disabled-password appuser
 
 COPY pyproject.toml .
 COPY guide_service/ guide_service/
-RUN pip install --no-cache-dir .
+# The gemini extra is in the image so switching backend is a variable, not a rebuild. It is imported only if selected.
+RUN pip install --no-cache-dir ".[gemini]"
 
 COPY corpus.json .
 USER appuser

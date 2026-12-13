@@ -5,6 +5,7 @@ No network: the model is replaced by a scripted answerer.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -291,54 +292,185 @@ def test_model_failures_map_to_busy_or_bad_gateway(client: TestClient, exc: Exce
     assert r.headers.get("retry-after") == retry_after
 
 
-def test_vertex_quota_error_becomes_guide_busy(monkeypatch: pytest.MonkeyPatch) -> None:
-    """A 429 from Vertex (the beta's first call hit a zero quota) is 'busy', after at most one retry."""
-    import anthropic
-    import httpx2 as httpx
+def mock_chat(handler: Any, **kw: Any) -> Any:
+    """LangChain's Anthropic chat model over a mock transport, so tests see the real request and error path."""
+    import httpx2
+    from langchain_anthropic import ChatAnthropic
 
-    from guide_service.model import ClaudeAnswerer, GuideBusy
+    http = httpx2.Client(transport=httpx2.MockTransport(handler))
+    return ChatAnthropic(model="claude-haiku-5-5", api_key="test", max_tokens=4000, max_retries=1, http_client=http, **kw)
+
+
+def message(text: str, stop: str = "end_turn") -> dict[str, Any]:
+    return {
+        "id": "msg_1",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "stop_reason": stop,
+        "stop_sequence": None,
+        # Thinking is on by default on Haiku 5.5: the draft is the text block after it.
+        "content": [{"type": "thinking", "thinking": "", "signature": "s"}, {"type": "text", "text": text}],
+        "usage": {"input_tokens": 120, "output_tokens": 30},
+    }
+
+
+@pytest.mark.parametrize("status", [429, 503, 529])
+def test_quota_and_overload_become_guide_busy_after_one_retry(monkeypatch: pytest.MonkeyPatch, status: int) -> None:
+    """A 429 from the provider (the beta's first call hit a zero Vertex quota) is 'busy', after at most one retry."""
+    import httpx2
+
+    from guide_service.model import ChatAnswerer, GuideBusy
 
     calls = 0
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(request: httpx2.Request) -> httpx2.Response:
         nonlocal calls
         calls += 1
-        return httpx.Response(429, json={"error": {"code": 429, "message": "Quota exceeded", "status": "RESOURCE_EXHAUSTED"}})
+        return httpx2.Response(status, json={"error": {"code": status, "message": "Quota exceeded", "status": "RESOURCE_EXHAUSTED"}})
 
-    a = ClaudeAnswerer.__new__(ClaudeAnswerer)
-    a.client = anthropic.Anthropic(
-        api_key="test", base_url="http://vertex.test", http_client=httpx.Client(transport=httpx.MockTransport(handler)), max_retries=1
-    )
     monkeypatch.setattr("time.sleep", lambda *_: None)
     with pytest.raises(GuideBusy):
-        a.draft("q", [], [], [], "/")
+        ChatAnswerer("anthropic", mock_chat(handler)).draft("q", [], [], [], "/")
     assert calls == 2
 
 
-def test_backend_switch(monkeypatch: pytest.MonkeyPatch) -> None:
-    """GUIDE_BACKEND picks the API; the model id and everything after the call stay the same."""
+def test_other_provider_errors_are_not_busy() -> None:
     import anthropic
+    import httpx2
+
+    from guide_service.model import ChatAnswerer, busy
+
+    a = ChatAnswerer(
+        "anthropic", mock_chat(lambda r: httpx2.Response(400, json={"error": {"type": "invalid_request_error", "message": "no"}}))
+    )
+    with pytest.raises(anthropic.BadRequestError):
+        a.draft("q", [], [], [], "/")
+    # Gemini's SDK reports the status as ``code``.
+    assert busy(type("APIError", (Exception,), {"code": 429})()) and not busy(type("APIError", (Exception,), {"code": 400})())
+
+
+def test_the_request_asks_for_the_draft_schema_and_the_reply_is_parsed() -> None:
+    """Through LangChain the wire request is what the SDK call sent before: schema-bound output, low effort, no sampling knobs."""
+    import httpx2
+
+    from guide_service.model import ChatAnswerer
+
+    seen: list[dict[str, Any]] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        seen.append(json.loads(request.content))
+        return httpx2.Response(200, json=message(json.dumps({"kind": "answer", "text": "hi", "cites": ["page:/"], "tool_calls": []})))
+
+    d, meta = ChatAnswerer("anthropic", mock_chat(handler, output_config={"effort": "low"})).draft("q", [], [], [], "/about")
+    assert d == Draft(kind="answer", text="hi", cites=["page:/"], tool_calls=[])
+    assert meta == {
+        "backend": "anthropic",
+        "model": "claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "input_tokens": 120,
+        "output_tokens": 30,
+    }
+    (body,) = seen
+    assert body["model"] == "claude-haiku-5-5" and body["output_config"]["effort"] == "low"
+    fmt = body["output_config"]["format"]
+    assert fmt["type"] == "json_schema" and fmt["schema"]["required"] == ["kind", "text", "cites", "tool_calls"]
+    assert fmt["schema"]["additionalProperties"] is False
+    assert not {"temperature", "top_p", "top_k", "tools", "tool_choice"} & body.keys()
+    assert body["system"].startswith("You are the Guide") and "<page>/about</page>" in body["messages"][0]["content"]
+
+
+@pytest.mark.parametrize(
+    ("text", "stop"),
+    [
+        ('{"kind": "answer", "text": "x", "cites": [], "tool_calls": []}', "refusal"),
+        ('{"kind": "answer", "text": "cut', "max_tokens"),
+        ("not json", "end_turn"),
+    ],
+)
+def test_refusals_cut_off_and_malformed_output_become_a_decline(text: str, stop: str) -> None:
+    import httpx2
+
+    from guide_service.model import ChatAnswerer
+
+    d, meta = ChatAnswerer("anthropic", mock_chat(lambda r: httpx2.Response(200, json=message(text, stop)))).draft("q", [], [], [], "/")
+    assert d.kind == "decline" and meta["stop_reason"] == stop
+
+
+def test_backend_and_model_are_configuration(monkeypatch: pytest.MonkeyPatch) -> None:
+    """GUIDE_BACKEND picks the provider and GUIDE_MODEL the model; everything after the call stays the same."""
+    import anthropic
+    from langchain_anthropic import ChatAnthropic
 
     from guide_service import model
 
-    monkeypatch.delenv("GUIDE_BACKEND", raising=False)
-    assert model.backend_name() == "vertex"
+    for var in ("GUIDE_BACKEND", "GUIDE_MODEL", "GUIDE_EFFORT"):
+        monkeypatch.delenv(var, raising=False)
+    assert model.backend_name() == "vertex" and model.model_name() == "claude-haiku-5-5"
     monkeypatch.setenv("GUIDE_BACKEND", "Anthropic ")
     assert model.backend_name() == "anthropic"
-    monkeypatch.setenv("GUIDE_BACKEND", "openai")
+    monkeypatch.setenv("GUIDE_BACKEND", "openai")  # Sean's rule: no OpenAI models. Not a backend.
     with pytest.raises(ValueError, match="GUIDE_BACKEND"):
         model.backend_name()
 
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
-        model.make_client("anthropic")
+        model.make_chat_model("anthropic")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
-    direct = model.ClaudeAnswerer("anthropic")
-    assert type(direct.client) is anthropic.Anthropic and direct.client.max_retries == 1
+    direct = model.make_chat_model("anthropic")
+    assert type(direct) is ChatAnthropic and direct.max_retries == 1 and direct.default_request_timeout == 20
+    assert direct.model == "claude-haiku-5-5" and direct.output_config == {"effort": "low"}
 
     monkeypatch.setenv("GUIDE_GCP_PROJECT", "p")
     monkeypatch.setattr("google.auth.default", lambda **_: (None, "p"), raising=False)
-    assert type(model.make_client("vertex")) is anthropic.AnthropicVertex
+    vertex = model.make_chat_model("vertex")
+    assert type(vertex) is ChatAnthropic and type(vertex.client) is anthropic.AnthropicVertex
+    assert vertex.client.max_retries == 1 and vertex.client.timeout == 20
+
+    monkeypatch.setenv("GUIDE_MODEL", "claude-sonnet-5-5")
+    monkeypatch.setenv("GUIDE_EFFORT", "")
+    other = model.ChatAnswerer("anthropic")
+    assert other.model == "claude-sonnet-5-5" and model.make_chat_model("anthropic").output_config is None
+
+    monkeypatch.delenv("GUIDE_MODEL")
+    with pytest.raises(RuntimeError, match="GUIDE_MODEL"):
+        model.model_name("gemini")
+
+
+def test_gemini_backend_builds_a_vertex_chat_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("langchain_google_genai")
+    from guide_service import model
+
+    monkeypatch.setenv("GUIDE_GCP_PROJECT", "p")
+    monkeypatch.setenv("GUIDE_MODEL", "gemini-test-model")
+    monkeypatch.setattr("google.auth.default", lambda **_: (None, "p"), raising=False)
+    chat = model.make_chat_model("gemini")
+    assert type(chat).__name__ == "ChatGoogleGenerativeAI" and chat.model.endswith("gemini-test-model")
+    model.ChatAnswerer("gemini", chat)  # the Draft schema binds as structured output
+
+
+@pytest.mark.parametrize(
+    ("model_id", "label"),
+    [("claude-haiku-5-5", "Claude Haiku 5.5"), ("claude-opus-5", "Claude Opus 5"), ("gemini-test-model", "gemini-test-model")],
+)
+def test_model_label(model_id: str, label: str) -> None:
+    from guide_service.model import model_label
+
+    assert model_label(model_id) == label
+
+
+def test_startup_loads_the_corpus_and_the_model_and_survives_a_failure(monkeypatch: pytest.MonkeyPatch, corpus: Corpus) -> None:
+    monkeypatch.setattr(app_module, "get_corpus", lambda: corpus)
+    monkeypatch.setattr(app_module, "get_answerer", lambda: (_ for _ in ()).throw(RuntimeError("no key")))
+    steps = app_module.warm()
+    assert set(steps) == {"corpus_ms", "model_ms"}
+    assert app_module._ready["corpus"] is True and app_module._ready["model"] is False
+
+
+def test_the_timer_covers_the_whole_request(client: TestClient) -> None:
+    r = client.post("/api/guide", json={"question": "Gas Town merged pull requests?", "page": "/about"})
+    assert r.headers["server-timing"].startswith("app;dur=")
+    assert float(r.headers["server-timing"].split("=")[1]) >= r.json()["ms"] - 1
 
 
 def test_health_names_the_backend(client: TestClient, corpus: Corpus, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -73,6 +73,26 @@ export async function ask(question: string, page: string, turns: Turn[], fetcher
 
 export class GuideError extends Error {}
 
+let warm: Promise<string | null> | null = null;
+
+/**
+ * Wakes the Guide service before the first question and learns which model is drafting.
+ * The service scales to zero, so a cold instance takes seconds to start; asking for its
+ * health when the reader reaches for the Guide spends that time while they type.
+ * One request per page view, however often it is called. Resolves to the model's name, or null.
+ */
+export function warmUp(fetcher: typeof fetch = fetch): Promise<string | null> {
+  warm ??= fetcher("/api/guide/health", { headers: { accept: "application/json" } })
+    .then(async (res) => (res.ok ? (((await res.json()) as { model_label?: string }).model_label ?? null) : null))
+    .catch(() => null);
+  return warm;
+}
+
+/** For tests: forget the page view's warm-up. */
+export function resetWarmUp(): void {
+  warm = null;
+}
+
 /** Runs approved tool calls on this page's figures and brings the figure into view. */
 export function runTools(calls: GuideReply["tool_calls"]): ToolRun[] {
   return calls.map(({ name, args }) => {
