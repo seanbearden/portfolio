@@ -4,6 +4,8 @@ import Button from "@/components/Button.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import PostItem from "@/components/PostItem.astro";
 import { F1Hero } from "@/components/flow/figures/F1Hero";
+import ProofCounters from "@/figures/F02-proof-counters/ProofCounters.astro";
+import SkillTrajectory from "@/figures/F23-skill-trajectory/SkillTrajectory.astro";
 import { blogPosts, home, pdfUrl, projects } from "@/lib/content";
 
 const featured = (await projects()).slice(0, 3);
@@ -39,6 +41,10 @@ const recent = (await blogPosts()).slice(0, 3);
       )}
     </section>
 
+    <section aria-label="Proof" class="pb-12">
+      <ProofCounters />
+    </section>
+
     <section aria-labelledby="flow-heading" class="pb-12">
       <h2 id="flow-heading" class="sr-only">How work ships on this site</h2>
       <F1Hero client:visible />
@@ -52,6 +58,11 @@ const recent = (await blogPosts()).slice(0, 3);
       <div class="grid gap-6 md:grid-cols-3">
         {featured.map((p) => <ProjectCard project={p} />)}
       </div>
+    </section>
+
+    <section class="py-12" aria-labelledby="path-heading">
+      <h2 id="path-heading" class="mb-6 text-2xl font-bold tracking-tight">The path, as evidence</h2>
+      <SkillTrajectory compact />
     </section>
 
     <section class="py-12" aria-labelledby="writing-heading">

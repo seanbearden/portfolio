@@ -3,6 +3,7 @@ import Base from "@/layouts/Base.astro";
 import Button from "@/components/Button.astro";
 import Tag from "@/components/Tag.astro";
 import { home, pdfUrl } from "@/lib/content";
+import SkillTrajectory from "@/figures/F23-skill-trajectory/SkillTrajectory.astro";
 ---
 <Base title="About" description={home.about}>
   <div class="mx-auto max-w-3xl px-4 py-12">
@@ -22,6 +23,11 @@ import { home, pdfUrl } from "@/lib/content";
       <Button variant="outline" href={pdfUrl("Bearden_CV.pdf")} target="_blank" rel="noopener noreferrer">CV (PDF)</Button>
       <Button variant="outline" href={pdfUrl("DissertationSynopsis.pdf")} target="_blank" rel="noopener noreferrer">Dissertation synopsis (PDF)</Button>
     </div>
+
+    <section class="mt-14" aria-labelledby="traj">
+      <h2 id="traj" class="mb-6 text-2xl font-semibold">How the work has moved</h2>
+      <SkillTrajectory />
+    </section>
 
     <section class="mt-14" aria-labelledby="exp">
       <h2 id="exp" class="mb-6 text-2xl font-semibold">Experience</h2>

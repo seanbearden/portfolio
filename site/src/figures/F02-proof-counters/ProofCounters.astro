@@ -1,0 +1,60 @@
+---
+/**
+ * F2: numbers that count up once as they scroll into view. Pure CSS: the
+ * number is real text for readers and search; the animated digits are a
+ * decorative layer driven by a registered custom property. Browsers without
+ * scroll-driven animations, and reduced motion, show the final value.
+ */
+import Cite from "@/components/Cite.astro";
+import { citable } from "@/lib/ledger";
+import { PROOF } from "./data";
+import { parseFigure } from "./parse";
+
+const items = PROOF.map((p) => {
+  const c = citable(p.claim);
+  if (c.visibility !== "public") throw new Error(`[F2] ${p.claim} is ${c.visibility}; the proof strip shows public figures only`);
+  if (!c.figures?.some((f) => f.value === p.value)) throw new Error(`[F2] ${p.value} is not a ledger figure of ${p.claim}`);
+  const parsed = parseFigure(p.value);
+  // CSS counters print no thousands separator, so "$10,000" would count to "10000".
+  if (parsed.grouped) throw new Error(`[F2] ${p.value}: grouped numbers need a JS counter`);
+  return { ...p, ...parsed };
+});
+---
+<ul class="proof-strip grid gap-4 sm:grid-cols-3" data-figure="F2" aria-label="Proof numbers, each sourced in the evidence ledger">
+  {items.map((it) => (
+    <li class="rounded-2xl border border-border bg-card/50 p-5">
+      <p class="font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        <span class="sr-only">{it.value}</span>
+        <span aria-hidden="true">{it.prefix}<span class="proof-count" style={`--to:${it.n}`}></span>{it.suffix}</span>
+      </p>
+      <p class="mt-2 text-sm leading-snug text-muted-foreground">{it.label}<Cite id={it.claim} /></p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  @property --n {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+  }
+  .proof-count {
+    --n: var(--to);
+    counter-reset: n var(--n);
+  }
+  .proof-count::after {
+    content: counter(n);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .proof-count {
+        animation: count-up linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+    }
+  }
+  @keyframes count-up {
+    from { --n: 0; }
+  }
+</style>
