@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.6.0
+
+### Minor Changes
+
+- [#278](https://github.com/seanbearden/portfolio/pull/278) [`7891693`](https://github.com/seanbearden/portfolio/commit/78916934873f4ac0e877b197c09a3ecebff416df) Thanks [@seanbearden](https://github.com/seanbearden)! - Bring the resume up to date with LinkedIn: About page experience, education and skills now cover both director roles and GAIA Scrum, and the Resume links serve a new December 2026 PDF built from the same content.
+
 ## 0.5.0
 
 ### Minor Changes
