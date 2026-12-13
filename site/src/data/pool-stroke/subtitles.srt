@@ -1,0 +1,696 @@
+1
+00:00:05,050 --> 00:00:07,343
+This is your stroke, measured.
+
+2
+00:00:09,217 --> 00:00:12,158
+A hundred and eighty shots,
+over two sessions.
+
+3
+00:00:12,268 --> 00:00:15,501
+November 28th: Dr. Dave's stroke procedure.
+
+4
+00:00:15,521 --> 00:00:20,061
+90 shots at 240 frames a second,
+from four camera positions.
+
+5
+00:00:20,171 --> 00:00:23,058
+November 30th: the stop and draw drills.
+
+6
+00:00:23,078 --> 00:00:25,856
+90 more, in 4K at 120.
+
+7
+00:00:27,717 --> 00:00:29,230
+Here is what the camera found.
+
+8
+00:00:29,340 --> 00:00:29,877
+Of Dr.
+
+9
+00:00:29,897 --> 00:00:35,647
+Dave's 46 stroke fundamentals, you do nineteen,
+thirteen partly, and four need work.
+
+10
+00:00:36,057 --> 00:00:38,456
+What you do well, you do every time.
+
+11
+00:00:38,566 --> 00:00:40,571
+A bridge that does not move.
+
+12
+00:00:40,681 --> 00:00:42,933
+A forearm square to the cue.
+
+13
+00:00:43,043 --> 00:00:45,406
+A speed that varies by 6.6 percent.
+
+14
+00:00:45,516 --> 00:00:48,176
+And an aim centred to a tenth of a degree.
+
+15
+00:00:48,686 --> 00:00:51,648
+What costs the most is the
+height of the tip.
+
+16
+00:00:51,758 --> 00:00:55,890
+On the long stop it arrives 0.6 of a
+tip higher than you set it,
+
+17
+00:00:55,910 --> 00:00:58,284
+and ten of fifteen rolled forward.
+
+18
+00:00:58,794 --> 00:01:01,551
+Two days later, inside the stop shot drill,
+
+19
+00:01:01,571 --> 00:01:05,364
+tip height again separates the
+good shots from the rest.
+
+20
+00:01:07,417 --> 00:01:09,354
+The film has four parts.
+
+21
+00:01:09,464 --> 00:01:12,192
+What you do correctly: six things.
+
+22
+00:01:12,302 --> 00:01:13,377
+What to improve:
+
+23
+00:01:13,397 --> 00:01:15,722
+five, in order of what they cost.
+
+24
+00:01:15,832 --> 00:01:16,825
+Inside the drills:
+
+25
+00:01:16,845 --> 00:01:19,171
+ninety shots, scored as you played them.
+
+26
+00:01:19,281 --> 00:01:21,151
+And what to test next.
+
+27
+00:01:23,417 --> 00:01:26,276
+First, what you do correctly. Six things.
+
+28
+00:01:27,617 --> 00:01:29,964
+One. Your bridge is a fixed pivot.
+
+29
+00:01:30,074 --> 00:01:32,129
+Here is every cue line of one stroke,
+
+30
+00:01:32,149 --> 00:01:35,351
+through the backswing and into
+the forward stroke.
+
+31
+00:01:35,461 --> 00:01:39,690
+They all pass within 0.1 to 0.3
+millimetres of one point.
+
+32
+00:01:41,550 --> 00:01:42,100
+Two.
+
+33
+00:01:42,120 --> 00:01:46,717
+On the long shots your forearm is
+square to the cue at contact.
+
+34
+00:01:46,827 --> 00:01:52,813
+89 degrees on the long stop, 88 on the
+long draw, 92 on the slow follow.
+
+35
+00:01:52,833 --> 00:01:57,596
+On the side-pocket shots it stays 3
+to 8 degrees short of square.
+
+36
+00:01:59,450 --> 00:02:02,134
+Three. Your speed repeats.
+
+37
+00:02:02,244 --> 00:02:05,730
+These are all fifteen long
+stops, lined up on contact.
+
+38
+00:02:05,840 --> 00:02:09,650
+The cue ball leaves at about
+4.1 metres a second,
+
+39
+00:02:09,670 --> 00:02:13,482
+and that speed varies by only 6.6 percent.
+
+40
+00:02:15,150 --> 00:02:17,886
+The cue's speed traces lie on
+top of each other.
+
+41
+00:02:17,996 --> 00:02:23,566
+All 32 measured long stops and draws were
+still accelerating at contact.
+
+42
+00:02:23,676 --> 00:02:26,032
+And the cue paused for at
+least a quarter of a
+
+43
+00:02:26,052 --> 00:02:29,854
+second before the final
+stroke on 54 of 58 shots.
+
+44
+00:02:31,517 --> 00:02:34,355
+Four. Your grip hand lets the cue move.
+
+45
+00:02:34,465 --> 00:02:39,573
+The cue turns in your hand by 0.72
+of what the forearm swings.
+
+46
+00:02:39,683 --> 00:02:43,646
+Your fingers give 0.45 millimetres
+for each newton of push.
+
+47
+00:02:43,756 --> 00:02:45,548
+And nothing locks at impact.
+
+48
+00:02:47,217 --> 00:02:50,231
+Five. Head low, eyes over the cue.
+
+49
+00:02:50,341 --> 00:02:54,267
+From in front, your eyes sit within a
+centimetre of the cue's plane.
+
+50
+00:02:54,377 --> 00:02:57,613
+From behind, your stroking hand
+never touches your body:
+
+51
+00:02:57,633 --> 00:03:00,433
+44 millimetres of room at its closest.
+
+52
+00:03:02,083 --> 00:03:04,890
+Six. Your cut-shot aim is centred.
+
+53
+00:03:04,910 --> 00:03:05,941
+Three cuts:
+
+54
+00:03:05,961 --> 00:03:09,291
+one hit thick, one made, one hit thin.
+
+55
+00:03:09,401 --> 00:03:12,172
+The average cue-ball
+direction is within a tenth
+
+56
+00:03:12,192 --> 00:03:15,152
+of a degree of the made-shot
+line on both sides.
+
+57
+00:03:15,172 --> 00:03:17,737
+The misses are scatter, not bias.
+
+58
+00:03:19,417 --> 00:03:22,927
+Now what to improve, in
+order of what it cost.
+
+59
+00:03:22,947 --> 00:03:24,350
+Five things.
+
+60
+00:03:25,617 --> 00:03:28,875
+One. On the long stop, the tip rises.
+
+61
+00:03:28,985 --> 00:03:30,198
+This is shot three.
+
+62
+00:03:30,218 --> 00:03:34,132
+At the set, the cue points 0.7
+of a tip below centre.
+
+63
+00:03:34,242 --> 00:03:36,238
+Through the backswing it stays low.
+
+64
+00:03:36,348 --> 00:03:42,013
+On the way forward it climbs, and it meets
+the ball only 0.03 of a tip low:
+
+65
+00:03:42,033 --> 00:03:43,727
+almost centre ball.
+
+66
+00:03:43,837 --> 00:03:47,011
+With that little backspin, the
+cue ball rolled forward.
+
+67
+00:03:49,283 --> 00:03:52,823
+Here are all fifteen long
+stops, close on the ball.
+
+68
+00:03:52,843 --> 00:03:55,229
+Orange frames rolled forward.
+
+69
+00:03:55,339 --> 00:03:58,340
+On average you set the tip 0.8 of a tip low,
+
+70
+00:03:58,360 --> 00:04:01,879
+and it met the ball only 0.19 of a tip low.
+
+71
+00:04:01,989 --> 00:04:05,029
+It rose on all 11 shots where
+both could be read,
+
+72
+00:04:05,049 --> 00:04:09,925
+by 0.6 of a tip on average, and
+10 of 15 rolled forward.
+
+73
+00:04:11,983 --> 00:04:15,384
+Where the cue met the ball,
+seen from behind the cue.
+
+74
+00:04:15,494 --> 00:04:21,031
+The 9 long stops that rolled forward met
+it 0.13 of a tip low on average.
+
+75
+00:04:21,141 --> 00:04:24,016
+The 4 that did not, 0.3 of a tip.
+
+76
+00:04:24,126 --> 00:04:28,187
+A one-sided exact test gives p of 0.03.
+
+77
+00:04:28,297 --> 00:04:31,364
+Thirteen shots from one
+session is a small sample.
+
+78
+00:04:33,217 --> 00:04:36,133
+And it is not only the long stop.
+
+79
+00:04:36,243 --> 00:04:37,599
+Each line is one shot:
+
+80
+00:04:37,619 --> 00:04:42,083
+from where the cue pointed at the set, in
+gold, to where it met the ball.
+
+81
+00:04:42,193 --> 00:04:45,160
+On both follow shots the tip
+arrives higher than it was set,
+
+82
+00:04:45,180 --> 00:04:47,851
+by 0.6 and 0.5 of a tip.
+
+83
+00:04:47,961 --> 00:04:51,652
+On the side-pocket stop and
+the long draw, by 0.3.
+
+84
+00:04:51,762 --> 00:04:54,414
+Only the side-pocket draw
+arrives where it was set.
+
+85
+00:04:56,683 --> 00:04:57,147
+Two.
+
+86
+00:04:57,167 --> 00:05:01,493
+From in front, the cue turns clockwise
+between the set and contact.
+
+87
+00:05:01,603 --> 00:05:05,792
+At the set on this cut, the tip sits 0.8
+of a tip to your left of centre.
+
+88
+00:05:05,902 --> 00:05:07,720
+Watch the line through the stroke.
+
+89
+00:05:07,830 --> 00:05:11,699
+By contact the cue has turned
+0.6 degrees clockwise.
+
+90
+00:05:11,719 --> 00:05:14,681
+Over all ten cuts it is about half a degree.
+
+91
+00:05:14,791 --> 00:05:16,899
+That direction sends the object ball left,
+
+92
+00:05:16,919 --> 00:05:21,632
+and on the straight-in shots it hit the 2
+ball left 43 times and right 11.
+
+93
+00:05:23,683 --> 00:05:24,212
+Three.
+
+94
+00:05:24,232 --> 00:05:27,554
+The long draw is struck higher
+than the side-pocket draw.
+
+95
+00:05:27,664 --> 00:05:29,497
+Both are set about a tip low.
+
+96
+00:05:29,607 --> 00:05:33,762
+On the long draw the tip dips in the
+backswing, then is still climbing at contact.
+
+97
+00:05:33,872 --> 00:05:39,366
+The long draws met the ball 0.7 of a tip
+low, the side-pocket draws 1.1 tips.
+
+98
+00:05:39,386 --> 00:05:42,025
+That costs about a third of the backspin.
+
+99
+00:05:44,083 --> 00:05:47,054
+Four. The lead-up changes from shot to shot:
+
+100
+00:05:47,164 --> 00:05:51,952
+zero to eight warm-up strokes, and 1.3
+to 10.6 seconds over the ball.
+
+101
+00:05:53,617 --> 00:05:56,254
+Five. Head and shoulder come up on the draw.
+
+102
+00:05:56,364 --> 00:05:59,812
+On the long draws the head is 16
+millimetres up at contact,
+
+103
+00:05:59,832 --> 00:06:02,160
+and 44 a quarter of a second later.
+
+104
+00:06:02,180 --> 00:06:06,240
+Neither this nor the lead-up was tied to
+a worse result in these shots.
+
+105
+00:06:08,117 --> 00:06:11,054
+Two days later, the camera
+went inside the drills.
+
+106
+00:06:11,074 --> 00:06:13,769
+Ninety shots, scored as you played them.
+
+107
+00:06:14,950 --> 00:06:18,306
+This is one full run of F2,
+the stop shot drill.
+
+108
+00:06:18,326 --> 00:06:21,842
+Ten shots, one strip each,
+lined up on the hit.
+
+109
+00:06:21,952 --> 00:06:25,975
+A good stop moves the cue ball one
+position farther from the object ball.
+
+110
+00:06:25,995 --> 00:06:27,880
+A miss moves it one closer.
+
+111
+00:06:27,990 --> 00:06:31,455
+Five good of ten here, and the
+run ends at position 4.
+
+112
+00:06:33,717 --> 00:06:36,828
+Over seven runs, 32 good stops of 70.
+
+113
+00:06:36,938 --> 00:06:38,704
+The rate falls with distance:
+
+114
+00:06:38,724 --> 00:06:45,243
+13 of 23 from position 3, then 6 of 22 from
+position 4, where most runs stalled.
+
+115
+00:06:45,353 --> 00:06:48,959
+With this few shots per position,
+the intervals are wide.
+
+116
+00:06:50,617 --> 00:06:52,599
+Position 3, at the ball.
+
+117
+00:06:52,709 --> 00:06:53,783
+This one is good.
+
+118
+00:06:53,803 --> 00:06:56,358
+The tip met the ball 0.6 of a tip low,
+
+119
+00:06:56,378 --> 00:06:59,697
+and the cue ball stopped 5
+millimetres past the hit.
+
+120
+00:07:00,607 --> 00:07:02,399
+Same position, same speed.
+
+121
+00:07:02,419 --> 00:07:06,176
+This time the tip met the ball
+only 0.14 of a tip low,
+
+122
+00:07:06,196 --> 00:07:09,647
+and the cue ball rolled 85
+millimetres forward.
+
+123
+00:07:10,257 --> 00:07:12,617
+Gold is where each tip was set:
+
+124
+00:07:12,637 --> 00:07:17,847
+0.9 of a tip low on the
+first, 0.5 on the second.
+
+125
+00:07:17,867 --> 00:07:23,346
+Both rose in the stroke, by
+0.3 and 0.4 of a tip.
+
+126
+00:07:25,617 --> 00:07:27,717
+All 23 shots from position 3.
+
+127
+00:07:27,827 --> 00:07:32,420
+Your 13 good ones met the ball 0.5
+of a tip low on average.
+
+128
+00:07:32,530 --> 00:07:36,508
+Of the 4 that met it less than a
+quarter tip low, 3 rolled forward.
+
+129
+00:07:36,618 --> 00:07:41,287
+Those 3 were set 0.6 of a tip low,
+close to the good shots' 0.7.
+
+130
+00:07:41,307 --> 00:07:46,355
+The tip rose 0.4 of a tip in the stroke,
+against 0.19 on the good ones.
+
+131
+00:07:46,375 --> 00:07:49,444
+The same leak as the long
+stop, on a smaller scale.
+
+132
+00:07:51,517 --> 00:07:55,215
+From position 4, the stop is
+decided before the stroke.
+
+133
+00:07:55,325 --> 00:07:59,130
+The tip barely moves in the stroke
+there, so the hit follows the set:
+
+134
+00:07:59,150 --> 00:08:01,941
+r of 0.90 over 22 shots.
+
+135
+00:08:02,051 --> 00:08:06,771
+Every good stop was set between
+0.6 and 0.8 of a tip low.
+
+136
+00:08:06,881 --> 00:08:10,256
+Set inside that band, 6 of 12 were good.
+
+137
+00:08:10,276 --> 00:08:12,737
+Outside it, 0 of 10.
+
+138
+00:08:12,847 --> 00:08:16,525
+The band was drawn after looking, so
+the next run is the real test.
+
+139
+00:08:18,383 --> 00:08:21,257
+F4, the draw shot drill. Two shots in a row:
+
+140
+00:08:21,277 --> 00:08:25,284
+a good draw from position 2, then a
+short one from position 3.
+
+141
+00:08:25,394 --> 00:08:28,313
+From positions 1 and 2, 8 of 11 were good.
+
+142
+00:08:28,423 --> 00:08:30,531
+From position 3, 0 of 7:
+
+143
+00:08:30,551 --> 00:08:33,771
+four came back only 79 to 240 millimetres,
+
+144
+00:08:33,791 --> 00:08:35,951
+with about the spin of the good draws from
+
+145
+00:08:35,971 --> 00:08:38,985
+position 2 and a diamond
+more cloth to cross.
+
+146
+00:08:39,095 --> 00:08:41,527
+Seven shots is a small sample.
+
+147
+00:08:43,583 --> 00:08:46,330
+One cue for each spot on the ladder.
+
+148
+00:08:46,440 --> 00:08:49,379
+F2, the stop shot drill, from position 3:
+
+149
+00:08:49,399 --> 00:08:51,958
+finish the stroke at the height you set.
+
+150
+00:08:52,068 --> 00:08:53,311
+From position 4:
+
+151
+00:08:53,331 --> 00:08:57,672
+park the tip at the same spot, 0.7
+of a tip low, every time.
+
+152
+00:08:57,782 --> 00:09:01,066
+F4, the draw shot drill, from position 3:
+
+153
+00:09:01,086 --> 00:09:04,641
+position 2's low tip, at position 3's speed.
+
+154
+00:09:04,751 --> 00:09:08,054
+Each of these comes from one
+session and a small sample,
+
+155
+00:09:08,074 --> 00:09:10,362
+so each is a test, not a rule.
+
+156
+00:09:10,472 --> 00:09:12,972
+The camera stays in the
+drills to test each one.

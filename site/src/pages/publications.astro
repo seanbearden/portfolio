@@ -1,0 +1,22 @@
+---
+import Base from "@/layouts/Base.astro";
+import { publications } from "@/lib/content";
+---
+<Base title="Research" description="Peer-reviewed publications by Sean Bearden on memcomputing, dynamical systems and optimization.">
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="text-4xl font-bold tracking-tight">Research</h1>
+    <p class="mt-2 text-muted-foreground">Peer-reviewed research in computational physics, dynamical systems, and machine learning.</p>
+    <ol class="mt-8 space-y-6">
+      {publications.map((p) => (
+        <li class="rounded-xl border border-border p-5">
+          <h2 class="font-semibold leading-snug">{p.title}</h2>
+          <p class="mt-1 text-sm text-muted-foreground">{p.journal} &middot; {p.year}{p.type && ` · ${p.type}`}</p>
+          <p class="mt-3 flex gap-4 text-sm">
+            <a href={p.link} target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Read the paper</a>
+            {p.preprint && <a href={p.preprint} target="_blank" rel="noopener noreferrer" class="text-muted-foreground hover:underline">Preprint</a>}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

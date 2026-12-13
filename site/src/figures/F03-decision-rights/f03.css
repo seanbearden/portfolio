@@ -1,0 +1,29 @@
+.f03 { font-size: 0.9rem; }
+.f03-roles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.f03-roles button {
+  min-height: 44px; padding: 0 0.9rem; border-radius: 999px; border: 1px solid var(--border);
+  background: transparent; color: var(--foreground); cursor: pointer;
+}
+.f03-roles button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.f03-scroll { overflow-x: auto; }
+.f03 table { width: 100%; border-collapse: collapse; min-width: 34rem; }
+.f03 th, .f03 td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); text-align: center; }
+.f03 th[scope="row"], .f03 thead th:first-child { text-align: left; font-weight: 600; }
+.f03 thead th { font-weight: 500; color: var(--muted-foreground); vertical-align: bottom; }
+.f03-irrev { background: color-mix(in oklch, var(--gold-fill) 18%, transparent); }
+.f03-irrev-tag { display: block; font-size: 0.7rem; color: var(--gold); }
+.f03 tbody tr { transition: opacity 0.2s; }
+.f03 tr.f03-off { opacity: 0.3; }
+.f03 tr.f03-on th { color: var(--primary); }
+.f03-mark { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 500; line-height: 1.4; }
+.f03-acts .f03-mark { background: var(--primary); color: var(--primary-foreground); }
+.f03-assists .f03-mark { border: 1px dashed var(--chart-3); color: var(--chart-3); }
+.f03-signs .f03-mark { background: var(--gold-fill); color: var(--gold-fill-foreground); }
+.f03-locked .f03-mark { border: 1px solid var(--border); color: var(--muted-foreground); background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklch, var(--muted-foreground) 15%, transparent) 4px 6px); }
+.f03 th[scope="row"] { position: sticky; left: 0; background: var(--card); z-index: 1; }
+.f03-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; color: var(--muted-foreground); font-size: 0.8rem; list-style: none; padding: 0; }
+.f03-readout { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.5; }
+.f03-notes { margin-top: 0.5rem; padding-left: 1.1rem; list-style: disc; color: var(--muted-foreground); line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .f03 tbody tr { transition: none; } }
+.f03-hint { font-size: 0.8rem; color: var(--muted-foreground); margin-bottom: 0.25rem; }
+@media (min-width: 40rem) { .f03-hint { display: none; } }

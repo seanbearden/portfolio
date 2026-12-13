@@ -1,0 +1,64 @@
+---
+/**
+ * Click-to-load YouTube player. Nothing is fetched from YouTube's player
+ * until the reader asks: the poster is a plain image and the iframe is made
+ * on click, from youtube-nocookie.com. Chapter buttons (data-yt-seek) anywhere
+ * on the page load the player at that time. Without JavaScript the poster is
+ * a link to the video on YouTube.
+ */
+import { youtubeThumbnail } from "@/lib/content";
+
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+<div class="yt-embed relative aspect-video overflow-hidden rounded-xl border border-border bg-muted" data-yt={id} data-yt-title={title}>
+  <a href={`https://www.youtube.com/watch?v=${id}`} class="yt-poster group absolute inset-0 block" target="_blank" rel="noopener noreferrer">
+    <img src={youtubeThumbnail(id)} alt="" class="h-full w-full object-cover" loading="lazy" decoding="async" />
+    <span class="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/10">
+      <span class="flex items-center gap-2 rounded-full bg-gold-fill px-5 py-3 font-medium text-gold-fill-foreground shadow-lg">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-current"><path d="M8 5v14l11-7z" /></svg>
+        Play the film
+      </span>
+    </span>
+    <span class="sr-only">{title} (plays here; loads YouTube)</span>
+  </a>
+</div>
+<p class="mt-2 text-xs text-muted-foreground">Playing loads the video from YouTube (privacy-enhanced mode).</p>
+
+<script>
+  function load(box: HTMLElement, start = 0) {
+    const id = box.dataset.yt!;
+    const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${Math.floor(start)}`;
+    let frame = box.querySelector("iframe");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.title = box.dataset.ytTitle ?? "YouTube video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.className = "absolute inset-0 h-full w-full";
+      box.querySelector(".yt-poster")?.remove();
+      box.append(frame);
+    }
+    frame.src = src;
+  }
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-yt]")) {
+    box.querySelector(".yt-poster")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      load(box);
+    });
+  }
+  for (const btn of document.querySelectorAll<HTMLElement>("[data-yt-seek]")) {
+    btn.addEventListener("click", (e) => {
+      const box = document.querySelector<HTMLElement>("[data-yt]");
+      if (!box) return;
+      e.preventDefault();
+      load(box, Number(btn.dataset.ytSeek));
+      box.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+</script>

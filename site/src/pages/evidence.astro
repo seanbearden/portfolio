@@ -1,0 +1,71 @@
+---
+import Base from "@/layouts/Base.astro";
+import Tag from "@/components/Tag.astro";
+import { formatPeriod, ledger, publicClaims, sourceLabel, STRENGTH_LABEL, type Claim } from "@/lib/ledger";
+
+const l = ledger();
+const claims = publicClaims(l);
+const GROUPS: { key: string; title: string }[] = [
+  { key: "ai-engineering", title: "AI-native engineering" },
+  { key: "work", title: "Work since 2020" },
+  { key: "projects", title: "Projects" },
+  { key: "research", title: "Research" },
+];
+const byGroup = (g: string) => claims.filter((c: Claim) => c.group === g);
+const known = new Set(GROUPS.map((g) => g.key));
+const other = claims.filter((c) => !known.has(c.group));
+if (other.length) throw new Error(`[ledger] /evidence has no section for: ${[...new Set(other.map((c) => c.group))].join(", ")}`);
+const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+---
+<Base title="Evidence" description="Every claim this site makes about Sean Bearden's work, with its period, its strength and its source.">
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="text-4xl font-bold tracking-tight">Evidence</h1>
+    <p class="mt-4 leading-relaxed text-muted-foreground">
+      Every claim this site makes about my work lives in one ledger, with a period, a source and the date the source was read.
+      Pages, figures and the site's Guide quote these entries and link back here. The build fails on a number without a dated source.
+    </p>
+    <dl class="mt-6 grid gap-3 text-sm sm:grid-cols-3">
+      <div class="rounded-lg border border-border p-3"><dt class="font-medium">Production</dt><dd class="text-muted-foreground">Ran in a real business, or published work</dd></div>
+      <div class="rounded-lg border border-border p-3"><dt class="font-medium">Public artifact</dt><dd class="text-muted-foreground">Code or work anyone can inspect</dd></div>
+      <div class="rounded-lg border border-border p-3"><dt class="font-medium">Studied</dt><dd class="text-muted-foreground">Coursework, competitions or reading</dd></div>
+    </dl>
+    <p class="mt-4 text-sm text-muted-foreground">
+      Employer work is described as general methods. Where a figure illustrates it, the data is synthetic and labeled so.
+    </p>
+
+    {GROUPS.map((g) => (
+      <section class="mt-14" aria-labelledby={`g-${g.key}`}>
+        <h2 id={`g-${g.key}`} class="mb-6 text-2xl font-semibold">{g.title}</h2>
+        <ol class="space-y-5">
+          {byGroup(g.key).map((c) => (
+            <li id={c.id} class="rounded-xl border border-border p-5 target:border-primary target:ring-2 target:ring-primary/30">
+              <p class="leading-relaxed">{c.claim}</p>
+              <p class="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <Tag variant="outline">{STRENGTH_LABEL[c.strength]}</Tag>
+                <span>{formatPeriod(c.period)}</span>
+                {c.visibility === "synthetic-only" && <span>· general method; figures use synthetic data</span>}
+              </p>
+              <ul class="mt-3 space-y-1 text-sm">
+                {c.evidence.map((id) => {
+                  const s = l.sources.get(id)!;
+                  const label = sourceLabel(s);
+                  return (
+                    <li class="text-muted-foreground">
+                      Source: {label.href ? <a href={label.href} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">{label.text}</a> : label.text}
+                      <span> (read {fmtDate(s.retrieved)})</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              {c.figures && c.figures.length > 0 && (
+                <ul class="mt-2 flex flex-wrap gap-2 text-xs">
+                  {c.figures.map((f) => <li class="rounded-md bg-secondary px-2 py-1"><strong>{f.value}</strong> as of {fmtDate(f.as_of)}</li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Base>

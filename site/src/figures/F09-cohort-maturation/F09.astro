@@ -1,0 +1,21 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import raw from "../../../../content/data/synth/f09-cohorts.json";
+import { CohortMaturation } from "./CohortMaturation";
+import { crossover, describeAt, type F9Data } from "./model";
+
+const data = raw as unknown as F9Data;
+const cross = crossover(data);
+const summary = `${describeAt(data, 4)} ${describeAt(data, 18)} The pooled curves cross at ${cross} months on book.`;
+---
+<Figure id="F9" title="Cohort maturation: judging a rule too early" summary={summary} synthetic={{ generator: data.generator }}>
+  <CohortMaturation client:visible />
+  <Fragment slot="caption">
+    <p>
+      Each thin line is one monthly cohort of loans: its cumulative default rate by months on book, ending at its age today.
+      The rule change admits loans that default later but more often, so at young ages it looks safer than the baseline.
+      The pooled curves cross at {cross} months. A rule judged before then is judged on the part of the curve that flatters it.
+    </p>
+    <p>Synthetic data from a seeded generator; the shape illustrates the method, not any lender's results.</p>
+  </Fragment>
+</Figure>

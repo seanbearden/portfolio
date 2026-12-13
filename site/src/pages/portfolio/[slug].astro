@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Button from "@/components/Button.astro";
+import Tag from "@/components/Tag.astro";
+import { projectImage, projects, summarize } from "@/lib/content";
+
+export const getStaticPaths = (async () =>
+  (await projects()).map((project) => ({ params: { slug: project.data.slug }, props: { project } }))) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const img = projectImage(project);
+---
+<Base title={project.data.title} description={summarize(project.body ?? "")} image={img ?? undefined} type="article">
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <a href="/portfolio" class="text-sm text-muted-foreground hover:text-foreground">&larr; All work</a>
+    <header class="mt-6">
+      <h1 class="text-4xl font-bold tracking-tight">{project.data.title}</h1>
+      {project.data.subtitle && <p class="mt-2 text-lg font-medium text-primary">{project.data.subtitle}</p>}
+      <div class="mt-4 flex flex-wrap gap-1.5">{project.data.skills.map((s) => <Tag>{s}</Tag>)}</div>
+    </header>
+    {img && <img src={img} alt="" class="mt-8 w-full rounded-xl object-cover" />}
+    <div class="prose prose-neutral mt-8 max-w-none dark:prose-invert"><Content /></div>
+    {project.data.link && (
+      <Button href={project.data.link} target="_blank" rel="noopener noreferrer" class="mt-8">{project.data.cta ?? "View project"} &nearr;</Button>
+    )}
+  </article>
+</Base>

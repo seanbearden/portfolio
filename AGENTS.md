@@ -130,6 +130,10 @@ Managed by Terraform in `infrastructure/`. Project: `bearden-portfolio`, region:
 
 `frontend/src/utils/redirects.ts` maps old Squarespace paths (`/news/YYYY/M/D/slug`) to new blog routes via a `Map` lookup. The `NotFoundPage` component checks this on render and redirects via React Router.
 
+### Astro rebuild (`site/`)
+
+Phase 2 of the overhaul rebuilds the site in Astro with React islands under `site/` (see `site/README.md`). It reads the same `content/` folder. `frontend/` keeps serving the live site until one cutover release switches the Dockerfile to `site/` and deletes `frontend/`; until then nothing in `site/` ships, so a PR that touches only `site/` needs no changeset. Its CI job runs `npm run build` (astro check + build) and `npm test` in `site/`. Don't add `<ClientRouter />`: Astro's CSP doesn't support it.
+
 ### Phases
 
 - **Phase 1** (live, as of 2026-05-03): Static portfolio site on Cloud Run, served at `seanbearden.com` and `www.seanbearden.com`

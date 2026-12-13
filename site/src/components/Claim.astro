@@ -1,0 +1,9 @@
+---
+// Quotes a ledger claim verbatim, followed by its citation chip.
+import { citable } from "@/lib/ledger";
+import Cite from "./Cite.astro";
+interface Props { id: string; as?: "p" | "li" | "span" }
+const { id, as: Tag = "span" } = Astro.props;
+const c = citable(id);
+---
+<Tag>{c.claim}<Cite id={id} /></Tag>

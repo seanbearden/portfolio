@@ -1,0 +1,30 @@
+---
+import Base from "@/layouts/Base.astro";
+import SocialLinks from "@/components/SocialLinks.astro";
+import { home } from "@/lib/content";
+---
+<Base title="Contact" description="How to reach Sean Bearden.">
+  <div class="mx-auto max-w-xl px-4 py-16 text-center">
+    <h1 class="text-4xl font-bold tracking-tight">Get in touch</h1>
+    <p class="mt-4 text-muted-foreground">Find me on LinkedIn or reach out by email.</p>
+    <a
+      href={`mailto:${home.hero.email}`}
+      data-copy-email={home.hero.email}
+      class="mt-8 inline-flex h-12 items-center justify-center rounded-lg bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90"
+    >{home.hero.email}</a>
+    <p class="mt-2 text-xs text-muted-foreground" aria-live="polite" data-copy-status>Clicking copies the address and opens your mail app.</p>
+    <div class="mt-10 flex justify-center"><SocialLinks size="lg" /></div>
+  </div>
+</Base>
+
+<script>
+  // mailto: fails silently without a configured mail client, so also copy the address.
+  {
+    const link = document.querySelector<HTMLAnchorElement>("[data-copy-email]");
+    const status = document.querySelector<HTMLElement>("[data-copy-status]");
+    link?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(link.dataset.copyEmail ?? "").catch(() => {});
+      if (status) status.textContent = "Email copied to clipboard.";
+    });
+  }
+</script>

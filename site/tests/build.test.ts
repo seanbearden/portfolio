@@ -1,0 +1,102 @@
+// Checks the built site in dist/ (run `npm run build` first; skipped otherwise).
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const DIST = path.resolve(__dirname, "../dist");
+const built = existsSync(path.join(DIST, "index.html"));
+
+function htmlFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((n) => {
+    const p = path.join(dir, n);
+    if (statSync(p).isDirectory()) return htmlFiles(p);
+    return n.endsWith(".html") ? [p] : [];
+  });
+}
+
+const read = (rel: string) => readFileSync(path.join(DIST, rel), "utf8");
+
+describe.skipIf(!built)("built site", () => {
+  it("emits every route the current site serves", () => {
+    for (const r of ["index", "about", "portfolio", "blog", "publications", "contact", "404"]) {
+      expect(existsSync(path.join(DIST, `${r}.html`)), r).toBe(true);
+    }
+    expect(readdirSync(path.join(DIST, "blog")).length).toBeGreaterThanOrEqual(25);
+    expect(existsSync(path.join(DIST, "sitemap-index.xml"))).toBe(true);
+    expect(existsSync(path.join(DIST, "rss.xml"))).toBe(true);
+  });
+
+  it("builds the pool stroke case study with chapters, transcript and a click-to-load player", () => {
+    const html = read("portfolio/pool-stroke-analysis.html");
+    expect(html).toContain("What the camera found");
+    expect(html.match(/data-yt-seek=/g)?.length).toBe(10); // 5 chapter links + 5 transcript headings
+    expect(html).toContain("This is your stroke, measured.");
+    expect(html).not.toContain("<iframe"); // nothing loads from YouTube until the reader clicks
+    expect(read("index.html")).toContain('href="/portfolio/pool-stroke-analysis"');
+  });
+
+  it("renders the page text as HTML, with no client-side rendering needed", () => {
+    const about = read("about.html");
+    expect(about).toContain("<h1");
+    expect(about).toContain("Experience");
+    expect(read("index.html")).toContain("How work ships here");
+  });
+
+  it("gives each page its own title and a canonical URL without .html", () => {
+    const titles = new Set<string>();
+    for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
+      const html = readFileSync(f, "utf8");
+      const t = html.match(/<title>([^<]*)<\/title>/)?.[1];
+      expect(t, f).toBeTruthy();
+      titles.add(t!);
+      const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
+    }
+    expect(titles.size).toBeGreaterThan(30);
+  });
+
+  it("hashes every inline script into that page's CSP, so script-src never needs 'unsafe-inline'", () => {
+    for (const f of htmlFiles(DIST)) {
+      const html = readFileSync(f, "utf8");
+      const csp = html.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/)?.[1];
+      if (f.includes(`${path.sep}news${path.sep}`)) continue; // redirect stubs carry no scripts
+      expect(csp, f).toBeTruthy();
+      expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+      for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
+        const hash = createHash("sha256").update(m[1]).digest("base64");
+        expect(csp, `${f}: inline script not hashed`).toContain(`sha256-${hash}`);
+      }
+    }
+  });
+
+  it("redirects old Squarespace URLs to the new posts", () => {
+    const stub = read("news/2020/10/19/officially-dr-bearden.html");
+    expect(stub).toContain('content="0;url=/blog/officially-dr-bearden"');
+  });
+
+  it("keeps a page's JavaScript to the islands on it", () => {
+    const about = read("about.html");
+    expect(about).not.toContain("astro-island");
+    expect(read("index.html")).toContain("astro-island");
+  });
+});
+
+describe.skipIf(!built)("evidence ledger in the build", () => {
+  it("publishes every public and synthetic-only claim on /evidence, and no private one", async () => {
+    const { buildLedger } = await import("../src/lib/ledger/index");
+    const { loadLedger } = await import("../src/lib/ledger/validate");
+    const { findPrivateLeaks } = await import("../src/integrations/ledger");
+    const l = buildLedger(loadLedger(path.resolve(__dirname, "../../content/ledger")));
+    const page = read("evidence.html");
+    for (const c of l.claims.values()) {
+      if (c.visibility === "private") expect(page).not.toContain(`id="${c.id}"`);
+      else expect(page, c.id).toContain(`id="${c.id}"`);
+    }
+    expect(findPrivateLeaks(DIST, path.resolve(__dirname, "../../content/ledger"))).toEqual([]);
+  });
+
+  it("never renders a ledger note", () => {
+    expect(read("evidence.html")).not.toContain("Copy may shorten, never extend");
+  });
+});

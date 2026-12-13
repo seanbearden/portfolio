@@ -1,0 +1,128 @@
+---
+/**
+ * F23: each skill family is a band from its first evidence to now, built
+ * entirely from the ledger at build time. Opacity encodes strength. Every
+ * segment links to its claim on /evidence. Draws as it scrolls into view
+ * (CSS scroll-driven animation; static where unsupported or reduced motion).
+ */
+import Figure from "@/components/figure/Figure.astro";
+import { home } from "@/lib/content";
+import { ledger, publicClaims, STRENGTH_LABEL } from "@/lib/ledger";
+import { buildBands, STRENGTH_WEIGHT, toMonth } from "./model";
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+
+const today = new Date();
+const bands = buildBands(publicClaims(ledger()), today);
+const now = toMonth("present", today);
+const x0 = 0; // Jan 2010
+const W = 960, LABEL = 230, PAD_R = 16, ROW = compact ? 26 : 34, TOP = 44;
+const H = TOP + bands.length * ROW + 28;
+const x = (m: number) => LABEL + ((m - x0) / (now + 1 - x0)) * (W - LABEL - PAD_R);
+const years = Array.from({ length: Math.floor(now / 12) + 1 }, (_, i) => 2010 + i).filter((y) => y % 2 === 0);
+
+// Dated stops on the path, from home.json (education and roles), not invented.
+const edu = (school: string) => home.education.find((e) => e.school.includes(school));
+const stops = [
+  { label: "Ohio University", year: edu("Ohio")?.year },
+  { label: "SUNY Buffalo", year: edu("Buffalo")?.year },
+  { label: "Ph.D., UC San Diego", year: edu("San Diego") && home.education.find((e) => e.degree.startsWith("Ph.D"))?.year },
+]
+  .filter((s): s is { label: string; year: string } => Boolean(s.year))
+  .map((s) => ({ label: s.label, m: toMonth(`${s.year}-06`, today) }));
+const roleStops = [
+  { label: "Valmar", period: "2020-11" },
+  { label: "Bayview and Cash Lane", period: "2024-05" },
+  { label: "Director", period: "2025-04" },
+].map((r) => ({ label: r.label, m: toMonth(r.period, today) }));
+const allStops = [...stops, ...roleStops].sort((a, b) => a.m - b.m);
+
+const total = bands.reduce((n, b) => n + b.segments.length, 0);
+const newest = bands[0];
+const summary =
+  `Skill trajectory from the evidence ledger: ${bands.length} skill families, ${total} dated pieces of evidence. ` +
+  `The newest family is ${newest.label.toLowerCase()}, first evidenced ${Math.floor(newest.first / 12) + 2010}. ` +
+  `Bands: ${bands.map((b) => `${b.label} from ${Math.floor(b.first / 12) + 2010}`).join("; ")}.`;
+---
+<Figure id="F23" title="Skill trajectory" summary={summary}>
+  <div class="overflow-x-auto">
+    <svg viewBox={`0 0 ${W} ${H}`} class="f23 min-w-[640px]" role="img" aria-labelledby="F23-title">
+      <g class="f23-grid" aria-hidden="true">
+        {years.map((y) => {
+          const xx = x((y - 2010) * 12);
+          return (
+            <g>
+              <line x1={xx} x2={xx} y1={TOP - 6} y2={H - 24} />
+              <text x={xx} y={H - 8} text-anchor="middle">{y}</text>
+            </g>
+          );
+        })}
+      </g>
+      <g class="f23-stops" aria-hidden="true">
+        {allStops.map((s, i) => (
+          <g transform={`translate(${x(s.m)},${i % 2 ? 26 : 12})`}>
+            <circle r="4" cy="4" />
+            <text x="7" y="8">{s.label}</text>
+          </g>
+        ))}
+      </g>
+      {bands.map((b, i) => {
+        const y = TOP + i * ROW;
+        return (
+          <g class="f23-band">
+            <text class="f23-label" x={LABEL - 12} y={y + ROW / 2 + 4} text-anchor="end">{b.label}</text>
+            <g class="f23-draw">
+            <line class="f23-track" x1={x(b.first)} x2={x(now)} y1={y + ROW / 2} y2={y + ROW / 2} aria-hidden="true" />
+            {b.segments.map((s) => (
+              <a href={`/evidence#${s.claim}`} aria-label={`${s.text} (${STRENGTH_LABEL[s.strength]})`}>
+                <rect
+                  class="f23-seg"
+                  x={x(s.start)}
+                  width={Math.max(3, x(s.end) - x(s.start))}
+                  y={y + 6}
+                  height={ROW - 12}
+                  rx="4"
+                  fill-opacity={STRENGTH_WEIGHT[s.strength] * 0.55}
+                ><title>{s.text}</title></rect>
+              </a>
+            ))}
+            </g>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+  <Fragment slot="caption">
+    <p>
+      Each bar is one claim in the <a class="underline hover:text-primary" href="/evidence">evidence ledger</a>, placed over its period and grouped by skill.
+      Darker means stronger evidence: production work, then public artifacts, then study. Overlapping work reads darker. Select a bar for its source.
+    </p>
+    <p>The path began with a GED; the dated stops above start in {Math.floor(allStops[0].m / 12) + 2010}.</p>
+  </Fragment>
+</Figure>
+
+<style>
+  .f23 { width: 100%; height: auto; font-family: var(--font-sans); }
+  .f23-grid line { stroke: var(--border); stroke-width: 1; }
+  .f23-grid text, .f23-stops text { fill: var(--muted-foreground); font-size: 11px; }
+  .f23-stops circle { fill: var(--gold-fill); stroke: var(--background); stroke-width: 1.5; }
+  .f23-label { fill: var(--foreground); font-size: 12.5px; }
+  .f23-track { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; }
+  .f23-seg { fill: var(--primary); stroke: var(--primary); stroke-opacity: 0.5; stroke-width: 1; transition: fill-opacity 0.15s; }
+  a:hover .f23-seg, a:focus-visible .f23-seg { fill-opacity: 0.95; }
+  a:focus-visible { outline: none; }
+  a:focus-visible .f23-seg { stroke: var(--ring); stroke-width: 2.5; stroke-opacity: 1; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .f23-draw {
+        transform-box: view-box;
+        transform-origin: 230px 0;
+        animation: f23-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+  @keyframes f23-draw { from { transform: scaleX(0.02); opacity: 0.2; } }
+</style>

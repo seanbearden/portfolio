@@ -6,3 +6,6 @@ frontend/dist
 .jbeval
 site-data/assets
 infrastructure/.terraform
+site/node_modules
+site/dist
+site/.astro
