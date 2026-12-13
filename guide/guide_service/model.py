@@ -1,4 +1,8 @@
-"""The one model call: Claude Haiku 5.5 with a JSON-schema output, through Vertex AI or the Anthropic API.
+"""The one model call, behind LangChain's chat model interface.
+
+Which provider and model serve it is configuration (GUIDE_BACKEND, GUIDE_MODEL), not code:
+Claude Haiku 5.5 on the Anthropic API or on Vertex AI by default, Gemini on Vertex AI as a
+third backend. Every backend returns the same structured ``Draft``.
 
 The model drafts; it does not get the last word. ``graph.verify`` checks every
 draft (citations, numbers, tool calls) before anything reaches a reader.
@@ -8,14 +12,17 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass
 from typing import Any, Literal, Protocol
 
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from .corpus import Passage
 
-MODEL = "claude-haiku-5-5"
+MODEL = "claude-haiku-5-5"  # the default; GUIDE_MODEL overrides it
 
 
 class ToolCallDraft(BaseModel):
@@ -29,26 +36,6 @@ class Draft(BaseModel):
     cites: list[str]
     tool_calls: list[ToolCallDraft]
 
-
-DRAFT_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "properties": {
-        "kind": {"type": "string", "enum": ["answer", "decline"]},
-        "text": {"type": "string"},
-        "cites": {"type": "array", "items": {"type": "string"}},
-        "tool_calls": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {"name": {"type": "string"}, "args_json": {"type": "string"}},
-                "required": ["name", "args_json"],
-                "additionalProperties": False,
-            },
-        },
-    },
-    "required": ["kind", "text", "cites", "tool_calls"],
-    "additionalProperties": False,
-}
 
 SYSTEM = """You are the Guide on seanbearden.com, Sean Bearden's personal site. Visitors ask about his work, research and the figures on the page they are reading.
 
@@ -102,68 +89,126 @@ class GuideBusy(Exception):
     """The model turned the request away for now (quota or overload). Not a fault in the question."""
 
 
-BACKENDS = ("vertex", "anthropic")
+# GUIDE_BACKEND -> who serves the model. Adding a provider is one entry in make_chat_model.
+BACKENDS = ("vertex", "anthropic", "gemini")
+TIMEOUT_S = 20.0
+MAX_RETRIES = 1  # a visitor should hear "busy" in seconds; nginx gives the whole request 60 s
+BUSY_STATUS = (429, 503, 529)  # quota or rate limit, unavailable, Anthropic "overloaded"
 
 
 def backend_name() -> str:
-    """Which API serves the model: GUIDE_BACKEND, default vertex. Same model and same checks either way."""
+    """Which API serves the model: GUIDE_BACKEND, default vertex. Same prompt and same checks either way."""
     name = os.environ.get("GUIDE_BACKEND", "vertex").strip().lower() or "vertex"
     if name not in BACKENDS:
         raise ValueError(f"GUIDE_BACKEND must be one of {', '.join(BACKENDS)}, not {name!r}")
     return name
 
 
-def make_client(backend: str) -> Any:
-    """One retry, short timeout: a visitor should hear "busy" in seconds, not after the SDK's
-    default two retries. nginx gives the whole request 60 s."""
-    import anthropic  # imported here so tests need no credentials
+def model_name(backend: str | None = None) -> str:
+    """GUIDE_MODEL, else Claude Haiku 5.5. Gemini has no default: name the model you mean."""
+    name = os.environ.get("GUIDE_MODEL", "").strip()
+    if name:
+        return name
+    if (backend or backend_name()) == "gemini":
+        raise RuntimeError("GUIDE_BACKEND=gemini needs GUIDE_MODEL (a Gemini model id on Vertex AI)")
+    return MODEL
 
-    opts: dict[str, Any] = {"timeout": 20.0, "max_retries": 1}
+
+def model_label(model: str) -> str:
+    """A reader's name for a model id: "claude-haiku-5-5" -> "Claude Haiku 5.5". Other ids are shown as they are."""
+    m = re.fullmatch(r"claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?", model)
+    if not m:
+        return model
+    family, major, minor = m.groups()
+    return f"Claude {family.capitalize()} {major}{'.' + minor if minor else ''}"
+
+
+def make_chat_model(backend: str | None = None, model: str | None = None, max_tokens: int = 4000) -> BaseChatModel:
+    """The configured chat model. One retry and a short timeout on every backend.
+
+    Provider packages are imported here, so only the one in use is loaded.
+    """
+    backend = backend or backend_name()
+    model = model or model_name(backend)
+    if backend == "gemini":
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        # Vertex AI, authenticated as the Cloud Run service account (ADC). No API key.
+        return ChatGoogleGenerativeAI(
+            model=model,
+            vertexai=True,
+            project=os.environ["GUIDE_GCP_PROJECT"],
+            location=os.environ.get("GUIDE_VERTEX_REGION", "global"),
+            timeout=TIMEOUT_S,
+            max_retries=MAX_RETRIES,
+            max_output_tokens=max_tokens,
+        )
+
+    import anthropic
+    from langchain_anthropic import ChatAnthropic
+
+    # Effort is a Claude 4.6+ setting. GUIDE_EFFORT= (empty) leaves it out for a model that rejects it.
+    effort = os.environ.get("GUIDE_EFFORT", "low").strip()
+    common: dict[str, Any] = {"model": model, "max_tokens": max_tokens, **({"output_config": {"effort": effort}} if effort else {})}
     if backend == "anthropic":
         # Reads ANTHROPIC_API_KEY, which Cloud Run mounts from Secret Manager. Never logged.
         if not os.environ.get("ANTHROPIC_API_KEY"):
             raise RuntimeError("GUIDE_BACKEND=anthropic needs ANTHROPIC_API_KEY")
-        return anthropic.Anthropic(**opts)
-    # Vertex: auth is the Cloud Run service account (ADC).
-    return anthropic.AnthropicVertex(
-        project_id=os.environ["GUIDE_GCP_PROJECT"], region=os.environ.get("GUIDE_VERTEX_REGION", "global"), **opts
+        return ChatAnthropic(timeout=TIMEOUT_S, max_retries=MAX_RETRIES, **common)
+    # Claude on Vertex AI: LangChain's Anthropic model over the SDK's Vertex client (ADC auth).
+    client = anthropic.AnthropicVertex(
+        project_id=os.environ["GUIDE_GCP_PROJECT"],
+        region=os.environ.get("GUIDE_VERTEX_REGION", "global"),
+        timeout=TIMEOUT_S,
+        max_retries=MAX_RETRIES,
     )
+    return ChatAnthropic(client=client, **common)
 
 
-class ClaudeAnswerer:
-    """Claude Haiku 5.5 through whichever backend GUIDE_BACKEND names."""
+def busy(e: Exception) -> bool:
+    """True for a provider's "not now": every SDK here puts the HTTP status on ``status_code`` or ``code``."""
+    return any(getattr(e, attr, None) in BUSY_STATUS for attr in ("status_code", "code"))
 
-    def __init__(self, backend: str | None = None) -> None:
+
+def call_meta(raw: Any) -> dict[str, Any]:
+    """Model id, stop reason and token counts from a LangChain AIMessage, whichever provider wrote it."""
+    md = getattr(raw, "response_metadata", None) or {}
+    usage = getattr(raw, "usage_metadata", None) or {}
+    return {
+        "model": md.get("model") or md.get("model_name"),
+        "stop_reason": md.get("stop_reason") or md.get("finish_reason"),
+        "input_tokens": usage.get("input_tokens"),
+        "output_tokens": usage.get("output_tokens"),
+    }
+
+
+class ChatAnswerer:
+    """Drafts through whichever chat model GUIDE_BACKEND and GUIDE_MODEL name."""
+
+    def __init__(self, backend: str | None = None, chat: BaseChatModel | None = None) -> None:
         self.backend = backend or backend_name()
-        self.client = make_client(self.backend)
+        self.model = getattr(chat, "model", None) or model_name(self.backend)
+        chat = chat if chat is not None else make_chat_model(self.backend, self.model)
+        # The provider enforces the schema (Anthropic output_config.format, Gemini response schema);
+        # include_raw keeps the message, for token counts and the stop reason.
+        self.runnable = chat.with_structured_output(Draft, method="json_schema", include_raw=True)
 
     def draft(
         self, question: str, history: list[dict[str, str]], passages: list[Passage], tools: list[ToolSpec], page: str
     ) -> tuple[Draft, dict[str, Any]]:
-        import anthropic
-
+        messages = [SystemMessage(SYSTEM), HumanMessage(render_request(question, history, passages, tools, page))]
         try:
-            response = self.client.messages.create(
-                model=MODEL,
-                max_tokens=4000,
-                system=SYSTEM,
-                output_config={"effort": "low", "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
-                messages=[{"role": "user", "content": render_request(question, history, passages, tools, page)}],
-            )
-        except anthropic.RateLimitError as e:  # 429: quota or rate limit at the backend
-            raise GuideBusy("rate limited") from e
-        except anthropic.APIStatusError as e:
-            if e.status_code in (503, 529):  # upstream overloaded
-                raise GuideBusy(f"upstream {e.status_code}") from e
+            out = self.runnable.invoke(messages)
+        except Exception as e:
+            if busy(e):
+                raise GuideBusy(f"{self.backend} {getattr(e, 'status_code', None) or getattr(e, 'code', None)}") from e
             raise
-        meta = {
-            "backend": getattr(self, "backend", "vertex"),
-            "model": response.model,
-            "stop_reason": response.stop_reason,
-            "input_tokens": response.usage.input_tokens,
-            "output_tokens": response.usage.output_tokens,
-        }
-        if response.stop_reason in ("refusal", "max_tokens"):
+        meta = {"backend": self.backend, **call_meta(out["raw"])}
+        meta["model"] = meta["model"] or self.model
+        draft = out.get("parsed")
+        # A refusal, a cut-off answer or output that does not fit the schema is a decline, never a guess.
+        if meta["stop_reason"] in ("refusal", "max_tokens") or not isinstance(draft, Draft):
+            if out.get("parsing_error") is not None:
+                meta["parse_error"] = type(out["parsing_error"]).__name__
             return Draft(kind="decline", text="", cites=[], tool_calls=[]), meta
-        text = next((b.text for b in response.content if b.type == "text"), "")
-        return Draft.model_validate_json(text), meta
+        return draft, meta

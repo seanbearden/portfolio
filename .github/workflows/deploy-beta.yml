@@ -90,16 +90,19 @@ jobs:
             GUIDE_VERTEX_REGION=global
             GUIDE_DAILY_CAP=500
             GUIDE_BACKEND=${{ vars.GUIDE_BACKEND || 'vertex' }}
+            GUIDE_MODEL=${{ vars.GUIDE_MODEL }}
             GUESTBOOK_STORE=${{ vars.GUESTBOOK_STORE || 'off' }}
             GUESTBOOK_DATABASE=guestbook
             GUESTBOOK_PUBLISH=${{ vars.GUESTBOOK_PUBLISH || 'review' }}
           # Repo variable GUESTBOOK_STORE=firestore opens the agent guestbook (docs/guestbook.md).
           # Unset, it is closed: reads work, signing returns 503, and Firestore is never called.
           # GUESTBOOK_PUBLISH=screen lets the automatic screen publish clean entries; unset, a person approves each.
+          # Repo variable GUIDE_MODEL names the model; empty means Claude Haiku 5.5 (guide/README.md, Backends).
+          # --cpu-boost gives the container extra CPU while it starts: imports are most of a cold start.
           # Repo variable GUIDE_BACKEND=anthropic calls the Anthropic API with a key from Secret
           # Manager (docs/phase2-cutover.md). Unset or "vertex" uses Vertex AI and needs no key.
           secrets: ${{ vars.GUIDE_BACKEND == 'anthropic' && 'ANTHROPIC_API_KEY=guide-anthropic-api-key:latest' || '' }}
-          flags: "--service-account=${{ vars.GUIDE_SERVICE_ACCOUNT }} --allow-unauthenticated --min-instances=0 --max-instances=2 --memory=512Mi --concurrency=20"
+          flags: "--service-account=${{ vars.GUIDE_SERVICE_ACCOUNT }} --allow-unauthenticated --min-instances=0 --max-instances=2 --memory=512Mi --concurrency=20 --cpu-boost"
 
       - name: Deploy site (beta)
         id: deploy-site

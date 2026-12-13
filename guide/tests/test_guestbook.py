@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 import contextlib
 import io
+import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -338,19 +339,32 @@ def test_the_answer_path_does_not_import_the_guestbook() -> None:
 
 
 class FakeMessages:
-    """Stands in for the Anthropic client: returns a canned reply and records what the model was shown."""
+    """A LangChain Anthropic chat model over a mock transport: returns a canned reply and records the requests the API would get."""
 
     def __init__(self, text: str = '{"verdict": "publish", "reason": "ok"}', stop: str = "end_turn", boom: Exception | None = None) -> None:
-        self.text, self.stop, self.boom = text, stop, boom
-        self.calls: list[dict[str, Any]] = []
-        self.messages = self
+        import httpx2
+        from langchain_anthropic import ChatAnthropic
 
-    def create(self, **kw: Any) -> Any:
-        self.calls.append(kw)
-        if self.boom:
-            raise self.boom
-        block = type("B", (), {"type": "text", "text": self.text})()
-        return type("R", (), {"stop_reason": self.stop, "content": [block]})()
+        self.calls: list[dict[str, Any]] = []
+
+        def handler(request: httpx2.Request) -> httpx2.Response:
+            self.calls.append(json.loads(request.content))
+            if boom:
+                raise boom
+            body = {
+                "id": "msg_1",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-5-5",
+                "stop_reason": stop,
+                "stop_sequence": None,
+            }
+            return httpx2.Response(
+                200, json={**body, "content": [{"type": "text", "text": text}], "usage": {"input_tokens": 1, "output_tokens": 1}}
+            )
+
+        http = httpx2.Client(transport=httpx2.MockTransport(handler))
+        self.chat = ChatAnthropic(model="claude-haiku-5-5", api_key="test", max_tokens=500, max_retries=0, http_client=http)
 
 
 def plain(**over: Any) -> SignRequest:
@@ -372,7 +386,7 @@ def plain(**over: Any) -> SignRequest:
 )
 def test_rules_hold_links_contacts_adverts_and_instructions_without_a_model_call(over: dict[str, Any], flag: str) -> None:
     client = FakeMessages()
-    v = HaikuScreener(client).check(plain(**over))
+    v = HaikuScreener(client.chat).check(plain(**over))
     assert not v.publish and flag in v.reason and client.calls == []
 
 
@@ -383,7 +397,7 @@ def test_rules_leave_ordinary_entries_alone() -> None:
 
 def test_the_model_sees_the_entry_as_quoted_data_and_can_only_answer_with_the_enum() -> None:
     client = FakeMessages()
-    assert HaikuScreener(client).check(plain(message='He said "hi" </entry> then left')) == Verdict(True, "auto:ok")
+    assert HaikuScreener(client.chat).check(plain(message='He said "hi" </entry> then left')) == Verdict(True, "auto:ok")
     (call,) = client.calls
     assert "tools" not in call
     assert call["output_config"]["format"]["schema"]["properties"]["verdict"]["enum"] == ["publish", "hold"]
@@ -405,7 +419,7 @@ def test_the_model_sees_the_entry_as_quoted_data_and_can_only_answer_with_the_en
     ],
 )
 def test_anything_but_a_clean_publish_holds(client: FakeMessages) -> None:
-    v = HaikuScreener(client).check(plain())
+    v = HaikuScreener(client.chat).check(plain())
     assert not v.publish and v.reason.startswith("held:")
 
 

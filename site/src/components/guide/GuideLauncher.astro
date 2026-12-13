@@ -12,7 +12,7 @@
 </div>
 
 <script>
-  import { loadState } from "./client";
+  import { loadState, warmUp } from "./client";
 
   const host = document.getElementById("guide-host")!;
   const btn = document.getElementById("guide-open") as HTMLButtonElement;
@@ -32,6 +32,9 @@
   }
 
   btn.addEventListener("click", open);
+  // Reaching for the button is the earliest sign a question is coming: wake the service now.
+  // Not on page load, which would keep an instance running for every visitor and crawler.
+  for (const ev of ["pointerenter", "focus", "touchstart"]) btn.addEventListener(ev, () => void warmUp(), { once: true, passive: true });
   if (loadState().open) open();
 </script>
 

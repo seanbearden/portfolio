@@ -1,7 +1,7 @@
 """Runs the Guide eval set (evals/cases.yaml).
 
     python -m evals.run retrieval   # offline: retrieval hit@6 and MRR on answerable cases
-    python -m evals.run live        # Claude Haiku 5.5 on Vertex AI; needs GUIDE_GCP_PROJECT and ADC
+    python -m evals.run live        # the configured model (GUIDE_BACKEND, GUIDE_MODEL); spends real tokens
 
 Both read the corpus the site built (GUIDE_CORPUS, default ../site/dist/guide/corpus.json)
 and write evals/results/<mode>.json, which the site's /evals page (F26) renders.
@@ -77,9 +77,9 @@ def retrieval(corpus: Corpus, cases: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def live(corpus: Corpus, cases: list[dict[str, Any]]) -> dict[str, Any]:
-    from guide_service.model import MODEL, ClaudeAnswerer
+    from guide_service.model import ChatAnswerer, model_name
 
-    graph = build_graph(corpus, ClaudeAnswerer(), k=K)
+    graph = build_graph(corpus, ChatAnswerer(), k=K)
     rows = []
     for c in cases:
         t0 = time.perf_counter()
@@ -104,7 +104,7 @@ def live(corpus: Corpus, cases: list[dict[str, Any]]) -> dict[str, Any]:
         )
     by = {e: [r for r in rows if r["expect"] == e] for e in ("answer", "decline")}
     return {
-        "model": MODEL,
+        "model": model_name(),
         "pass_rate": round(sum(r["pass"] for r in rows) / len(rows), 3),
         "answer_pass_rate": round(sum(r["pass"] for r in by["answer"]) / len(by["answer"]), 3),
         "decline_pass_rate": round(sum(r["pass"] for r in by["decline"]) / len(by["decline"]), 3),

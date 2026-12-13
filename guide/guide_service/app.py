@@ -11,17 +11,21 @@ import logging
 import os
 import time
 from collections import defaultdict, deque
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from typing import Annotated, Any, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 from .corpus import Corpus, load_corpus
 from .graph import build_graph
 from .guestbook.api import GuestbookMount
-from .model import Answerer, ClaudeAnswerer, GuideBusy, ToolSpec, backend_name
+from .model import Answerer, ChatAnswerer, GuideBusy, ToolSpec, backend_name, model_label, model_name
 
+# uvicorn configures only its own loggers. Without this, INFO lines from "guide" and "guestbook" never reach Cloud Logging.
+logging.basicConfig(level=os.environ.get("GUIDE_LOG_LEVEL", "INFO"), format="%(levelname)s %(name)s %(message)s")
 log = logging.getLogger("guide")
 
 
@@ -86,7 +90,7 @@ def get_corpus() -> Corpus:
 
 @lru_cache(maxsize=1)
 def get_answerer() -> Answerer:
-    return ClaudeAnswerer()
+    return ChatAnswerer()
 
 
 limiter = RateLimiter(
@@ -105,8 +109,65 @@ def figure_titles() -> list[tuple[str, str, str]]:
 # it takes figure titles from the corpus, and the Guide's answer path never reads an entry.
 guestbook = GuestbookMount(figure_titles)
 
-app = FastAPI(title="seanbearden.com Guide", docs_url=None, redoc_url=None, openapi_url=None, lifespan=guestbook.lifespan)
+_ready: dict[str, Any] = {"corpus": False, "model": False, "startup_ms": None}
+
+
+def warm() -> dict[str, float]:
+    """Loads the corpus and the model client now, timing each step, so no visitor's first question pays for it.
+
+    A failure is logged and left for the first request to retry: a missing key must not take the
+    guestbook (same service) down with it.
+    """
+    steps: dict[str, float] = {}
+    for name, load in (("corpus", get_corpus), ("model", get_answerer)):
+        t0 = time.perf_counter()
+        try:
+            load()
+            _ready[name] = True
+        except Exception:
+            log.exception("startup: %s failed to load; the first request will retry", name)
+        steps[f"{name}_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+    return steps
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    # uvicorn opens the port only after this returns, so Cloud Run's startup probe covers the loading.
+    t0 = time.perf_counter()
+    steps = warm()
+    async with guestbook.lifespan(app):
+        _ready["startup_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        # cpu_s_since_process_start is mostly imports: on one vCPU it is close to the wall time they took.
+        log.info(
+            "startup %s",
+            {
+                **steps,
+                "guestbook_ms": round(_ready["startup_ms"] - sum(steps.values()), 1),
+                "total_ms": _ready["startup_ms"],
+                "cpu_s_since_process_start": round(time.process_time(), 2),
+            },
+        )
+        yield
+
+
+app = FastAPI(title="seanbearden.com Guide", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 guestbook.attach(app)
+
+
+@app.middleware("http")
+async def time_request(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+    """Times the whole request, dependencies included, and says so in the log and in Server-Timing.
+
+    The handler's own timer once read 25 ms on a request that took 25 s: the time went before the
+    handler ran. A slow request now logs where it was slow.
+    """
+    request.state.t0 = t0 = time.perf_counter()
+    response = await call_next(request)
+    ms = round((time.perf_counter() - t0) * 1000, 1)
+    response.headers["Server-Timing"] = f"app;dur={ms}"
+    if ms >= 1000 or request.url.path == "/api/guide":
+        log.info("request %s", {"path": request.url.path, "status": response.status_code, "ms": ms})
+    return response
 
 
 def client_key(request: Request) -> str:
@@ -119,7 +180,21 @@ def client_key(request: Request) -> str:
 
 @app.get("/api/guide/health")
 def health() -> dict[str, Any]:
-    return {"status": "ok", "passages": len(get_corpus().passages), "backend": backend_name()}
+    """Also the panel's warm-up call: cheap, and it starts an instance while the visitor types."""
+    backend = backend_name()
+    try:
+        model = model_name(backend)
+    except RuntimeError:
+        model = ""
+    return {
+        "status": "ok",
+        "passages": len(get_corpus().passages),
+        "backend": backend,
+        "model": model,
+        "model_label": model_label(model) if model else "",
+        "ready": {k: _ready[k] for k in ("corpus", "model")},
+        "startup_ms": _ready["startup_ms"],
+    }
 
 
 @app.post("/api/guide")
@@ -141,7 +216,7 @@ def guide(
         for t in body.tools
     ]
     graph = build_graph(corpus, answerer)
-    t0 = time.perf_counter()
+    t0 = getattr(request.state, "t0", None) or time.perf_counter()  # set by time_request: the whole request
     try:
         state = graph.invoke(
             {

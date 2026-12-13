@@ -20,10 +20,11 @@ A LangGraph with three steps (`guide_service/graph.py`):
    A question about the page itself ("what is this?", "explain this page") has
    no words to rank, so the page's own passage (`page:<route>`) and the figures
    on it are used instead. The site build fails if a page has no such passage.
-2. **draft**: one call to Claude Haiku 5.5 (`claude-haiku-5-5`, effort `low`),
-   through Vertex AI (region `global`) or the Anthropic API, whichever
-   `GUIDE_BACKEND` names, with a JSON-schema output: kind, text,
-   cited passage ids, figure tool calls.
+2. **draft**: one call through LangChain's chat model interface
+   (`model.py`), to whichever provider and model `GUIDE_BACKEND` and
+   `GUIDE_MODEL` name: Claude Haiku 5.5 (`claude-haiku-5-5`, effort `low`) by
+   default. The provider enforces a JSON-schema output (`with_structured_output`):
+   kind, text, cited passage ids, figure tool calls.
 3. **verify**, in code: a draft with no citation to a retrieved passage, or with
    a number that is not in a cited passage, becomes a decline. Tool calls to
    tools the page did not offer, or with arguments outside their schema, are
@@ -50,19 +51,60 @@ GUIDE_GCP_PROJECT=bearden-portfolio GUIDE_CORPUS=../site/dist/guide/corpus.json 
 
 ## Backends
 
-`GUIDE_BACKEND` picks the API. The model id, the prompt and every check after
-the call are the same on both; `GET /api/guide/health` and each trace say which
-one is active.
+The stack is LangGraph for the flow and LangChain for the model call. Provider
+and model are configuration: the prompt, the `Draft` schema and every check
+after the call are the same on all of them. `GET /api/guide/health` and each
+trace say which backend and model are active, and the panel's footer takes the
+model's name from there.
 
-| `GUIDE_BACKEND` | Calls | Needs |
-|---|---|---|
-| `vertex` (default) | Vertex AI, as the service account | `GUIDE_GCP_PROJECT`, Model Garden access, quota |
-| `anthropic` | the Anthropic API | `ANTHROPIC_API_KEY`, mounted from Secret Manager on Cloud Run |
+| `GUIDE_BACKEND` | LangChain class | Calls | Needs |
+|---|---|---|---|
+| `vertex` (default) | `ChatAnthropic` over the SDK's `AnthropicVertex` client | Claude on Vertex AI, as the service account | `GUIDE_GCP_PROJECT`, Model Garden access, quota |
+| `anthropic` | `ChatAnthropic` | the Anthropic API | `ANTHROPIC_API_KEY`, mounted from Secret Manager on Cloud Run |
+| `gemini` | `ChatGoogleGenerativeAI` (`vertexai=True`) | Gemini on Vertex AI, as the service account | `GUIDE_GCP_PROJECT`, and `GUIDE_MODEL` (no default) |
+
+Other settings: `GUIDE_MODEL` (default `claude-haiku-5-5`), `GUIDE_EFFORT`
+(Claude only, default `low`; set it empty for a model that rejects effort),
+`GUIDE_VERTEX_REGION` (default `global`).
+
+To add a provider, add its LangChain package and one branch in
+`make_chat_model`. It must support `with_structured_output(..., method="json_schema")`.
+OpenAI models are not a backend, by Sean's rule. Every backend gets a 20 s
+timeout and one retry, and a 429, 503 or 529 from any of them becomes "busy"
+(HTTP 503 with `Retry-After`) rather than a long wait.
+
+Changing the model changes the answers. Run the live eval (`python -m evals.run live`)
+on the new backend before pointing visitors at it; the `gemini` backend builds
+and binds the schema in tests but has not answered a live question yet.
 
 The key never goes in the repo, an image or a log line. Setup is in
 `docs/phase2-cutover.md`. For a local live eval on the Anthropic API, sign in
 with `ant auth login` or export `ANTHROPIC_API_KEY`, and set
 `GUIDE_BACKEND=anthropic`.
+
+## Startup and the first question
+
+The service scales to zero, so the first question after a quiet spell meets a
+cold instance. Three things keep that wait short and explained:
+
+- The corpus and the model client load at startup (`warm()` in `app.py`), not
+  on the first request. uvicorn opens the port only when they are loaded, so
+  Cloud Run's startup probe covers them.
+- The site asks `GET /api/guide/health` when the visitor's pointer or focus
+  reaches the Guide button (`warmUp` in the site's `guide/client.ts`), so an
+  instance is starting while they type.
+- Logs say where time went: one `startup {...}` line (corpus, model, guestbook,
+  total, CPU seconds since process start, which is mostly imports) and one
+  `request {...}` line per question with the whole request's time. Responses
+  carry `Server-Timing`. The `ms` in the reply covers the whole request too.
+
+Measured on a 4-core dev machine (Dec 13 2026), Python 3.13: importing the app
+takes about 1.1 s (langgraph 0.5 s, the guestbook's MCP server 0.4 s, FastAPI
+0.25 s) and building the model client about 0.8 s, most of it the Anthropic
+SDK's types. That is about 2 s of CPU either way: LangChain added nothing
+measurable, because LangGraph already loads `langchain-core`. On Cloud Run's
+single vCPU the same work takes longer, which is why the beta deploy sets
+`--cpu-boost`.
 
 Vertex auth is Application Default Credentials. Locally:
 `gcloud auth application-default login --account=YOUR_ACCOUNT` and, once,
@@ -79,7 +121,7 @@ challenge; the answer path (`corpus.py`, `graph.py`, `model.py`) never imports
 it and never reads an entry, and a test holds that line. `GUESTBOOK_STORE`
 is the switch: unset or `off` is closed, `firestore` is live, `memory` is for
 local runs. `GUESTBOOK_PUBLISH=screen` lets the automatic screen
-(`guestbook/screen.py`, rules plus one Haiku 5.5 call) publish clean entries at
+(`guestbook/screen.py`, rules plus one call to the same chat model the Guide uses) publish clean entries at
 once; unset, a person approves each one. Setup, controls and the moderation
 commands: `docs/guestbook.md`.
 

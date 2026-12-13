@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { chipsFor } from "./chips";
-import { ask, GuideError, loadState, runTools, saveState, type GuideState, type TraceStep, type Turn } from "./client";
+import { ask, GuideError, loadState, runTools, saveState, warmUp, type GuideState, type TraceStep, type Turn } from "./client";
 
 /**
  * The Guide panel. Opens only when the reader asks; answers cite the
@@ -11,6 +11,8 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
   const [state, setState] = useState<GuideState>(() => ({ ...loadState(), open: true }));
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
+  // The service names the model it is configured with, so this line stays true when the backend changes.
+  const [model, setModel] = useState<string | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLOListElement>(null);
   const id = useId();
@@ -18,6 +20,11 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
 
   useEffect(() => saveState(state), [state]);
   useEffect(() => input.current?.focus(), []);
+  useEffect(() => {
+    let live = true;
+    void warmUp().then((m) => live && setModel(m));
+    return () => { live = false; };
+  }, []);
   useEffect(() => {
     log.current?.lastElementChild?.scrollIntoView?.({ block: "nearest" });
   }, [state.turns.length]);
@@ -107,7 +114,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
         />
         <button type="submit" disabled={busy || !question.trim()}>Ask</button>
       </form>
-      <p className="guide-foot">Claude Haiku 5.5 drafts; code checks every citation and number before you see it. <a href="/evals">How it's tested</a></p>
+      <p className="guide-foot">{model ?? "A language model"} drafts; code checks every citation and number before you see it. <a href="/evals">How it's tested</a></p>
     </section>
   );
 }
