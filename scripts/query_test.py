@@ -3,8 +3,6 @@ import json
 
 if not os.environ.get("SIMULATE") and os.environ.get("GCP_PROJECT_ID"):
     from google.cloud.sql.connector import Connector
-    import psycopg2
-    from pgvector.psycopg2 import register_vector
     from google import genai
     from google.genai import types
 
@@ -40,26 +38,27 @@ def query_vector_store(query_text, limit=3):
     def getconn():
         return connector.connect(
             f"{PROJECT_ID}:{REGION}:{INSTANCE_NAME}",
-            "psycopg2",
+            "pg8000",
             user=DB_USER,
             db=DB_NAME,
             enable_iam_auth=True
         )
 
     conn = getconn()
-    register_vector(conn)
-    with conn.cursor() as cur:
-        cur.execute(
-            "SELECT content, metadata, 1 - (embedding <=> %s::vector) AS similarity FROM portfolio_chunks ORDER BY embedding <=> %s::vector LIMIT %s",
-            (embedding, embedding, limit)
-        )
-        results = []
-        for row in cur.fetchall():
-            results.append({
-                "content": row[0],
-                "metadata": row[1],
-                "similarity": row[2]
-            })
+    vec = "[" + ",".join(repr(float(v)) for v in embedding) + "]"
+    cur = conn.cursor()
+    cur.execute(
+        "SELECT content, metadata, 1 - (embedding <=> %s::vector) AS similarity FROM portfolio_chunks ORDER BY embedding <=> %s::vector LIMIT %s",
+        (vec, vec, limit)
+    )
+    results = []
+    for row in cur.fetchall():
+        results.append({
+            "content": row[0],
+            "metadata": row[1],
+            "similarity": row[2]
+        })
+    cur.close()
 
     conn.close()
     connector.close()
