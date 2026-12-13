@@ -1,5 +1,30 @@
 # portfolio
 
+## 0.4.0
+
+### Minor Changes
+
+- [#180](https://github.com/seanbearden/portfolio/pull/180) [`dadf0f8`](https://github.com/seanbearden/portfolio/commit/dadf0f8a76c5447bc2588ac854395eb7e90f59c5) Thanks [@seanbearden](https://github.com/seanbearden)! - add synthesis illustration to about page anchoring personal narrative
+
+- [#179](https://github.com/seanbearden/portfolio/pull/179) [`f0de5a2`](https://github.com/seanbearden/portfolio/commit/f0de5a26a060c87155d116cf9522beb037e18c56) Thanks [@seanbearden](https://github.com/seanbearden)! - Add decorative SVG section dividers for improved visual rhythm across Home, About, and Blog pages.
+
+### Patch Changes
+
+- [#251](https://github.com/seanbearden/portfolio/pull/251) [`e948b99`](https://github.com/seanbearden/portfolio/commit/e948b9910aa0ac877425940a304543a66cfc3bae) Thanks [@seanbearden](https://github.com/seanbearden)! - Update dependencies and base images to pick up security fixes.
+
+- [#197](https://github.com/seanbearden/portfolio/pull/197) [`9195e36`](https://github.com/seanbearden/portfolio/commit/9195e36d0f7db95d21ca229d71bf30ec80a94602) Thanks [@seanbearden](https://github.com/seanbearden)! - gate remaining 404-page motion on prefers-reduced-motion
+
+- [#250](https://github.com/seanbearden/portfolio/pull/250) [`70efce3`](https://github.com/seanbearden/portfolio/commit/70efce300b0c799d19ffd75afcc849e8b95e0a67) Thanks [@seanbearden](https://github.com/seanbearden)! - Bring the About page and hero up to date (current roles at Bayview Solutions and Cash Lane), fix the LinkedIn link, point "Chat with My Resume" back to the working resume chatbot, give every page its own title, list every blog post in the sitemap, and serve compressed assets.
+
+- [#253](https://github.com/seanbearden/portfolio/pull/253) [`164d132`](https://github.com/seanbearden/portfolio/commit/164d132204952210ebcf2aaac049faf3f9a671c7) Thanks [@seanbearden](https://github.com/seanbearden)! - Stop publishing the embeddable chat widget (/embed.html, /embed.js), whose backend was never deployed.
+
+- [#173](https://github.com/seanbearden/portfolio/pull/173) [`4255e21`](https://github.com/seanbearden/portfolio/commit/4255e211a0dc2e8fa86946e15ab724f86fde86cd) Thanks [@seanbearden](https://github.com/seanbearden)! - Added a physics-themed 'collapsed state vector' illustration and witty copy to the 404 page while maintaining legacy URL redirect logic.
+
+- [#177](https://github.com/seanbearden/portfolio/pull/177) [`270648e`](https://github.com/seanbearden/portfolio/commit/270648e932ee454499f6ae5f8cb647354140c262) Thanks [@seanbearden](https://github.com/seanbearden)! - Triage ZAP baseline scan alerts:
+  - Resolved Information Disclosure (Rule 10027) by removing a deployment-related comment from `sitemap.xml`.
+  - Documented accepted trade-offs for caching policies (Rules 10049, 10015) in `nginx.conf.template`, favoring freshness for HTML and performance for static assets.
+  - Re-confirmed that existing justifications for CSP `style-src 'unsafe-inline'` (Rule 10055) and COEP `unsafe-none` (Rule 90004) in `nginx.conf.template` remain necessary for compatibility with framer-motion and GCS assets, respectively.
+
 ## 0.3.3
 
 ### Patch Changes
