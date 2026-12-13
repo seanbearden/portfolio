@@ -5,7 +5,7 @@
   background: transparent; color: var(--foreground); cursor: pointer;
 }
 .f03-roles button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
-.f03-scroll { overflow-x: auto; }
+.f03-scroll { overflow-x: auto; position: relative; } /* relative: keeps the sr-only caption inside the scroll box, or the page scrolls sideways on phones */
 .f03 table { width: 100%; border-collapse: collapse; min-width: 34rem; }
 .f03 th, .f03 td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); text-align: center; }
 .f03 th[scope="row"], .f03 thead th:first-child { text-align: left; font-weight: 600; }

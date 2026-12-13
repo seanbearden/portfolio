@@ -32,6 +32,24 @@ claims:
       not stated. The article's counts (decisions settled in one meeting, recheck time limit) are anecdotes
       and stay out of claims.
 
+  - id: gaia-scrum-question-queue
+    claim: In GAIA Scrum, someone blocked on a decision writes down the question, the options and the one they recommend, moves to the next task, and leads answer the queue in a short dedicated session each day.
+    period: { start: 2026-01, end: present }
+    skills: [GAIA Scrum, process design]
+    strength: production
+    visibility: public
+    evidence: [bayview-gaia-scrum-article]
+    notes: Paraphrase of the public article. The article gives the session length; it stays out of the claim.
+
+  - id: gaia-scrum-guardrails
+    claim: GAIA Scrum at Bayview keeps customer information out of every AI tool, makes AI training mandatory with a written reflection after each course, and lets people personalize their AI setups inside limits reviewed at onboarding and in quarterly audits.
+    period: { start: 2026-01, end: present }
+    skills: [GAIA Scrum, guardrails, AI adoption]
+    strength: production
+    visibility: public
+    evidence: [bayview-gaia-scrum-article]
+    notes: Paraphrase of the public article. "Scientists, not magicians" is the team's phrase, quoted from it.
+
   - id: scientist-role-definition
     claim: Defines the Scientist role in GAIA Scrum, which merges AI with human workflows by finding the issues that cause the most friction and either adding AI or improving the AI already there.
     period: { start: 2025-04, end: present }
@@ -53,6 +71,18 @@ claims:
       github. We reviewed the agent harness and updated to make it aligned with human workflows"
       The concrete change (Sean's words): "The /verify does need to run all test suites. Only those that were
       touched." Read as "does not need": /verify was changed to run only the test suites a change touched.
+
+  - id: scientist-harness-example
+    claim: As Scientist, confirmed friction the team reported with its agent harness against a dip in pull requests opened and issues closed, then changed the harness so its verify step runs only the test suites a change touched.
+    period: { start: 2026-01, end: present }
+    skills: [GAIA Scrum, agent tooling, process design]
+    strength: production
+    visibility: public
+    evidence: [sean-scientist-definition]
+    notes: >
+      From Sean's worked example (Dec 13 2026, quoted in scientist-role-definition notes). "Only the test
+      suites a change touched" is Claude's reading of his sentence; draft until he confirms. Period start
+      is not stated by Sean.
 
   - id: claude-code-daily
     claim: Works with Claude Code and AI agents in both current director roles.

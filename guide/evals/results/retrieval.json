@@ -1,11 +1,11 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-13T17:46:47Z",
- "corpus_sha256": "b2974d69b208",
- "passages": 80,
- "case_count": 22,
+ "run_at": "2026-12-13T17:54:29Z",
+ "corpus_sha256": "843830ba6564",
+ "passages": 84,
+ "case_count": 25,
  "hit_at_k": 1.0,
- "mrr": 0.882,
+ "mrr": 0.85,
  "k": 6,
  "cases": [
   {
@@ -35,19 +35,51 @@
    "hit": true,
    "rank": 1,
    "top": [
-    "claim:beads-contributor",
+    "claim:beads-contributor"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gaia-blocked-question",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:gaia-scrum-question-queue",
+    "page:/gaia-scrum",
     "page:/evidence"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gaia-who-created",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:gaia-scrum-bayview-article",
+    "page:/gaia-scrum",
+    "claim:gaia-scrum-design"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gaia-customer-data",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "claim:cashlane-ai-tools",
+    "claim:gaia-scrum-guardrails",
+    "page:/blog/empowering-businesses-with-generative-ai-new-tools-and-insights-post-google-cloud-next-24"
    ],
    "missing_from_corpus": []
   },
   {
    "id": "scientist-role",
    "hit": true,
-   "rank": 1,
+   "rank": 2,
    "top": [
+    "claim:scientist-harness-example",
     "claim:scientist-role-definition",
-    "claim:gaia-scrum-bayview-article",
-    "claim:gaia-scrum-design"
+    "claim:gaia-scrum-bayview-article"
    ],
    "missing_from_corpus": []
   },
@@ -57,8 +89,8 @@
    "rank": 1,
    "top": [
     "figure:F4",
-    "claim:gaia-scrum-bayview-article",
-    "claim:gaia-scrum-design"
+    "page:/gaia-scrum",
+    "claim:gaia-scrum-bayview-article"
    ],
    "missing_from_corpus": []
   },
@@ -79,8 +111,8 @@
    "rank": 1,
    "top": [
     "figure:F9",
-    "page:/blog/the-story-collider",
-    "page:/portfolio/pool-stroke-analysis"
+    "claim:scientist-harness-example",
+    "page:/gaia-scrum"
    ],
    "missing_from_corpus": []
   },
