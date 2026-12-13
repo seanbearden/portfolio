@@ -1,0 +1,3831 @@
+{
+ "schema": 1,
+ "repo": "seanbearden/portfolio",
+ "generated_at": "2026-12-13T05:55:10Z",
+ "meta": {
+  "release_prs_excluded": 7,
+  "workflow_runs_seen": 637,
+  "tags": [
+   {
+    "name": "v0.2.0",
+    "date": "2026-04-05T19:21:36Z"
+   },
+   {
+    "name": "v0.3.0",
+    "date": "2026-05-02T22:58:50Z"
+   },
+   {
+    "name": "v0.3.1",
+    "date": "2026-05-02T23:45:35Z"
+   },
+   {
+    "name": "v0.3.2",
+    "date": "2026-05-03T19:59:24Z"
+   },
+   {
+    "name": "v0.3.3",
+    "date": "2026-05-03T20:29:17Z"
+   },
+   {
+    "name": "v0.4.0",
+    "date": "2026-12-13T05:35:02Z"
+   },
+   {
+    "name": "v0.4.1",
+    "date": "2026-12-13T05:49:03Z"
+   }
+  ],
+  "rules": {
+   "guardrail_catch": "a pull_request workflow run ended failure or timed_out before merge",
+   "shipped": "merged, and a v* tag was cut at or after the merge",
+   "implementer": "branch prefix, PR body or commit trailers; otherwise unattributed"
+  }
+ },
+ "pulls": [
+  {
+   "number": 1,
+   "title": "Add release workflow, frontend scaffold, and GCP infrastructure",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-04-05T17:45:09Z",
+   "closed_at": "2026-04-05T17:46:12Z",
+   "merged_at": "2026-04-05T17:46:12Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.2.0"
+  },
+  {
+   "number": 9,
+   "title": "Add profile photo to home page hero",
+   "implementer": "unattributed",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-04-30T22:49:46Z",
+   "closed_at": "2026-04-30T22:50:43Z",
+   "merged_at": "2026-04-30T22:50:43Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 11,
+   "title": "Restore personality to About page bio",
+   "implementer": "unattributed",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-04-30T22:52:49Z",
+   "closed_at": "2026-05-02T19:30:37Z",
+   "merged_at": "2026-05-02T19:30:37Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 12,
+   "title": "Add 'Chat with My Resume' CTA to hero",
+   "implementer": "unattributed",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-04-30T23:18:31Z",
+   "closed_at": "2026-05-02T19:30:55Z",
+   "merged_at": "2026-05-02T19:30:55Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 13,
+   "title": "Add Press & Media section to About page",
+   "implementer": "unattributed",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-04-30T23:22:25Z",
+   "closed_at": "2026-05-02T19:31:09Z",
+   "merged_at": "2026-05-02T19:31:09Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 14,
+   "title": "Auto-label new issues with 'jules' tag",
+   "implementer": "unattributed",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-04-30T23:26:59Z",
+   "closed_at": "2026-04-30T23:30:12Z",
+   "merged_at": "2026-04-30T23:30:12Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 15,
+   "title": "\ud83e\uddf9 Use dynamic social links and email in Header and Footer",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:04:34Z",
+   "closed_at": "2026-05-02T19:31:22Z",
+   "merged_at": "2026-05-02T19:31:22Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 16,
+   "title": "\ud83e\uddea [testing improvement] Add try-catch path test in parseFrontmatter",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-01T01:06:00Z",
+   "closed_at": "2026-05-02T19:49:47Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 2,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-01T01:06:03Z",
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 17,
+   "title": "\u26a1 [performance] Optimize redirect resolution with Map lookup",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:06:03Z",
+   "closed_at": "2026-05-01T01:08:43Z",
+   "merged_at": "2026-05-01T01:08:43Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 18,
+   "title": "\ud83e\uddf9 [code health] remove redundant ternary operator for project link",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:16:56Z",
+   "closed_at": "2026-05-02T19:30:18Z",
+   "merged_at": "2026-05-02T19:30:18Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 19,
+   "title": "\ud83e\uddf9 Replace hardcoded email address with getHomeData() in Footer",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-01T01:17:52Z",
+   "closed_at": "2026-05-02T19:35:27Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 20,
+   "title": "\ud83e\uddf9 [Code Health] Fix type for import.meta.glob in content.ts",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:18:47Z",
+   "closed_at": "2026-05-02T19:35:57Z",
+   "merged_at": "2026-05-02T19:35:57Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 21,
+   "title": "\u26a1 optimize convert_content.py metadata lookup",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-01T01:19:08Z",
+   "closed_at": "2026-05-02T19:49:41Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 22,
+   "title": "\u26a1 Optimize fuzzy metadata lookup performance",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:19:44Z",
+   "closed_at": "2026-05-02T19:33:19Z",
+   "merged_at": "2026-05-02T19:33:19Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 23,
+   "title": "\ud83e\uddf9 Remove unused 'relatedPublication' field from PortfolioProject",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:21:13Z",
+   "closed_at": "2026-05-02T20:02:40Z",
+   "merged_at": "2026-05-02T20:02:40Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 24,
+   "title": "\ud83d\udd12 Security Verification: rel=\"noopener noreferrer\" attribute",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-01T01:23:27Z",
+   "closed_at": "2026-05-02T19:49:49Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 25,
+   "title": "Add 'Chat with My Resume' CTA to Homepage Hero",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-01T01:25:10Z",
+   "closed_at": "2026-05-02T19:49:37Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 26,
+   "title": "Add Press Coverage Types",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-01T01:25:11Z",
+   "closed_at": "2026-05-02T19:49:44Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 2,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-01T01:25:14Z",
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 27,
+   "title": "Restore personality to About page bio",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-01T01:27:07Z",
+   "closed_at": "2026-05-02T19:49:39Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 28,
+   "title": "Improve Featured Project Cards on Home Page",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:28:16Z",
+   "closed_at": "2026-05-02T19:38:02Z",
+   "merged_at": "2026-05-02T19:38:02Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 29,
+   "title": "Add CV download separate from Resume",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:29:49Z",
+   "closed_at": "2026-05-02T19:29:55Z",
+   "merged_at": "2026-05-02T19:29:55Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 30,
+   "title": "\ud83e\uddea Refactor and test parseFrontmatter empty input edge cases",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:44:53Z",
+   "closed_at": "2026-05-02T19:39:06Z",
+   "merged_at": "2026-05-02T19:39:06Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 31,
+   "title": "\ud83e\uddf9 Refactor parseFrontmatter to avoid using exceptions for control flow",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-01T01:56:29Z",
+   "closed_at": "2026-05-02T20:07:53Z",
+   "merged_at": "2026-05-02T20:07:53Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T19:40:23Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 32,
+   "title": "\ud83d\udd12 [security] Verify Cross-Origin Opener Policy in external links",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-01T13:04:32Z",
+   "closed_at": "2026-05-02T19:39:45Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 33,
+   "title": "\ud83e\uddea Add tests for resolveOldUrl",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T19:37:11Z",
+   "closed_at": "2026-05-02T19:39:21Z",
+   "merged_at": "2026-05-02T19:39:21Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 34,
+   "title": "chore: backfill changesets for recently merged PRs",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T19:46:09Z",
+   "closed_at": "2026-05-02T19:48:17Z",
+   "merged_at": "2026-05-02T19:48:17Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 35,
+   "title": "chore: add AGENTS.md so Jules adds changesets on its PRs",
+   "implementer": "claude",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T19:52:45Z",
+   "closed_at": "2026-05-02T20:02:23Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 36,
+   "title": "chore: consolidate AGENTS.md as single source of truth",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:02:17Z",
+   "closed_at": "2026-05-02T20:04:06Z",
+   "merged_at": "2026-05-02T20:04:06Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 37,
+   "title": "\ud83e\uddf9 chore: verify resolution of hardcoded email issue",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T20:05:47Z",
+   "closed_at": "2026-05-02T20:08:13Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 38,
+   "title": "ci: run vitest on every PR",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:09:39Z",
+   "closed_at": "2026-05-02T20:12:59Z",
+   "merged_at": "2026-05-02T20:12:59Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 39,
+   "title": "\ud83e\uddea Test improvement for getBlogPosts sorting",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:09:53Z",
+   "closed_at": "2026-05-02T20:18:42Z",
+   "merged_at": "2026-05-02T20:18:42Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 40,
+   "title": "\ud83e\uddf9 Refactor social icon mapping into unified component",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:11:14Z",
+   "closed_at": "2026-05-02T20:13:14Z",
+   "merged_at": "2026-05-02T20:13:14Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 41,
+   "title": "ci: gate Cloud Run deploys behind 'production' GitHub environment",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:15:01Z",
+   "closed_at": "2026-05-02T20:15:51Z",
+   "merged_at": "2026-05-02T20:15:51Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 42,
+   "title": "\ud83e\uddea Add tests for convert_content.py",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:15:40Z",
+   "closed_at": "2026-05-02T20:17:09Z",
+   "merged_at": "2026-05-02T20:17:09Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 43,
+   "title": "Bump postcss from 8.5.8 to 8.5.13 in /frontend",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:25:02Z",
+   "closed_at": "2026-05-02T20:31:57Z",
+   "merged_at": "2026-05-02T20:31:57Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 44,
+   "title": "Bump hono from 4.12.10 to 4.12.16 in /frontend",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:25:03Z",
+   "closed_at": "2026-05-02T20:32:05Z",
+   "merged_at": "2026-05-02T20:32:05Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 45,
+   "title": "Bump @hono/node-server from 1.19.12 to 1.19.14 in /frontend",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:25:06Z",
+   "closed_at": "2026-05-02T20:31:41Z",
+   "merged_at": "2026-05-02T20:31:41Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 46,
+   "title": "Bump vite from 8.0.3 to 8.0.10 in /frontend",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:25:08Z",
+   "closed_at": "2026-05-02T20:31:28Z",
+   "merged_at": "2026-05-02T20:31:27Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 47,
+   "title": "chore: baseline security & quality scaffolding (LICENSE, SECURITY, Dependabot, templates)",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:26:13Z",
+   "closed_at": "2026-05-02T20:30:55Z",
+   "merged_at": "2026-05-02T20:30:54Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 48,
+   "title": "chore(deps): Bump node from 22-slim to 25-slim",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:31:35Z",
+   "closed_at": "2026-05-02T20:33:39Z",
+   "merged_at": "2026-05-02T20:33:39Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 49,
+   "title": "chore(deps): Update hashicorp/google requirement from ~> 6.0 to ~> 7.30 in /infrastructure",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:31:39Z",
+   "closed_at": "2026-05-02T20:33:17Z",
+   "merged_at": "2026-05-02T20:33:17Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 50,
+   "title": "chore(deps): Bump nginx from 1.27-alpine to 1.29-alpine",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:31:40Z",
+   "closed_at": "2026-05-02T20:33:51Z",
+   "merged_at": "2026-05-02T20:33:51Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 51,
+   "title": "chore(deps): Bump actions/checkout from 4 to 6",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:31:56Z",
+   "closed_at": "2026-05-02T20:35:22Z",
+   "merged_at": "2026-05-02T20:35:22Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 52,
+   "title": "chore(deps): Bump actions/setup-node from 4 to 6",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:31:59Z",
+   "closed_at": "2026-05-02T20:35:10Z",
+   "merged_at": "2026-05-02T20:35:10Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 53,
+   "title": "chore(deps): Bump the minor-and-patch group in /frontend with 12 updates",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:33:28Z",
+   "closed_at": "2026-05-02T20:34:56Z",
+   "merged_at": "2026-05-02T20:34:56Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 54,
+   "title": "chore(deps-dev): Bump @eslint/js from 9.39.4 to 10.0.1 in /frontend",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:33:35Z",
+   "closed_at": "2026-05-02T20:39:46Z",
+   "merged_at": "2026-05-02T20:39:46Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 2,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T20:33:38Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 55,
+   "title": "chore(deps-dev): Bump typescript from 5.9.3 to 6.0.3 in /frontend",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:33:44Z",
+   "closed_at": "2026-05-02T20:47:04Z",
+   "merged_at": "2026-05-02T20:47:04Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 3,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T20:33:48Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 56,
+   "title": "chore(deps-dev): Bump eslint from 9.39.4 to 10.3.0 in /frontend",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:33:53Z",
+   "closed_at": "2026-05-02T20:36:53Z",
+   "merged_at": "2026-05-02T20:36:53Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T20:33:57Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 57,
+   "title": "chore(deps-dev): Bump @types/node from 24.12.2 to 25.6.0 in /frontend",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:34:00Z",
+   "closed_at": "2026-05-02T20:34:41Z",
+   "merged_at": "2026-05-02T20:34:41Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 58,
+   "title": "Security fix noopener noreferrer audit 94055962257894933",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T20:41:12Z",
+   "closed_at": "2026-05-02T20:41:39Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 59,
+   "title": "ci: skip Quality checks on draft PRs",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:43:55Z",
+   "closed_at": "2026-05-02T20:45:44Z",
+   "merged_at": "2026-05-02T20:45:44Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 60,
+   "title": "chore: backfill changesets before v0.3.0 release",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:46:33Z",
+   "closed_at": "2026-05-02T20:48:40Z",
+   "merged_at": "2026-05-02T20:48:40Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 61,
+   "title": "ci: add minimal GITHUB_TOKEN permissions (resolves CodeQL alert #2)",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:49:38Z",
+   "closed_at": "2026-05-02T20:50:39Z",
+   "merged_at": "2026-05-02T20:50:39Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 62,
+   "title": "Add chatbot cta 3848446999368005511",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T20:51:19Z",
+   "closed_at": "2026-05-02T20:51:32Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 0,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": null
+   },
+   "release": null
+  },
+  {
+   "number": 63,
+   "title": "Testing improvement parsefrontmatter 16240501167062420866",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T20:51:45Z",
+   "closed_at": "2026-05-02T20:52:13Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 0,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": null
+   },
+   "release": null
+  },
+  {
+   "number": 64,
+   "title": "ci: add Codecov coverage reporting",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T20:59:01Z",
+   "closed_at": "2026-05-02T21:00:21Z",
+   "merged_at": "2026-05-02T21:00:21Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 65,
+   "title": "\ud83e\uddf9 Refactor parseFrontmatter to avoid using exceptions for control flow",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T21:09:31Z",
+   "closed_at": "2026-05-02T21:09:36Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 0,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": null
+   },
+   "release": null
+  },
+  {
+   "number": 66,
+   "title": "ci: add Codecov Test Analytics + README coverage badges",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:10:24Z",
+   "closed_at": "2026-05-02T21:16:53Z",
+   "merged_at": "2026-05-02T21:16:53Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 67,
+   "title": "\ud83e\uddf9 chore: improve import.meta.glob typings",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T21:16:55Z",
+   "closed_at": "2026-05-02T21:42:49Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T21:17:38Z",
+    "last_conclusion": "failure"
+   },
+   "release": null
+  },
+  {
+   "number": 68,
+   "title": "\u26a1 Optimize `resolve_image` substring search performance",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:20:04Z",
+   "closed_at": "2026-05-02T21:24:56Z",
+   "merged_at": "2026-05-02T21:24:56Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 69,
+   "title": "\ud83e\uddf9 [code health] Make `oldUrl` in `BlogPost` optional",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:20:23Z",
+   "closed_at": "2026-05-02T21:47:41Z",
+   "merged_at": "2026-05-02T21:47:41Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 70,
+   "title": "ci: migrate CodeQL to Advanced Setup with draft-skip",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:20:54Z",
+   "closed_at": "2026-05-02T21:34:54Z",
+   "merged_at": "2026-05-02T21:34:54Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 71,
+   "title": "\ud83e\uddf9 Remove redundant ternary operator in PortfolioPage.tsx",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:21:44Z",
+   "closed_at": "2026-05-02T21:25:16Z",
+   "merged_at": "2026-05-02T21:25:16Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 72,
+   "title": "\ud83e\uddf9 Fix inconsistent import.meta.glob string typings",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:22:09Z",
+   "closed_at": "2026-05-02T21:25:36Z",
+   "merged_at": "2026-05-02T21:25:36Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 73,
+   "title": "\ud83e\uddf9 Improve code health by removing unsafe type casting",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:22:58Z",
+   "closed_at": "2026-05-02T21:26:01Z",
+   "merged_at": "2026-05-02T21:26:01Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 74,
+   "title": "\ud83e\uddf9 [Code Health] Fix inconsistent import.meta.glob typing and remove redundant checks",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T21:24:36Z",
+   "closed_at": "2026-05-02T21:44:16Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 75,
+   "title": "\ud83e\uddf9 chore: fix inconsistent typing for import.meta.glob results",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T21:26:11Z",
+   "closed_at": "2026-05-02T21:42:51Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 0,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": null
+   },
+   "release": null
+  },
+  {
+   "number": 76,
+   "title": "ci: enrich Codecov PR comment (newheader + components)",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:28:04Z",
+   "closed_at": "2026-05-02T21:45:07Z",
+   "merged_at": "2026-05-02T21:45:07Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 77,
+   "title": "\ud83e\uddf9 Use `gray-matter` for improved frontmatter parsing",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:29:41Z",
+   "closed_at": "2026-05-02T21:35:10Z",
+   "merged_at": "2026-05-02T21:35:10Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 78,
+   "title": "Add CodeQL analysis workflow configuration",
+   "implementer": "unattributed",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T21:31:08Z",
+   "closed_at": "2026-05-02T21:32:42Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 84,
+   "title": "Add unit tests for cn utility (100% Lib coverage)",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:44:44Z",
+   "closed_at": "2026-05-02T21:46:47Z",
+   "merged_at": "2026-05-02T21:46:47Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 85,
+   "title": "Expand Utils coverage with asset URL helpers and content data accessors",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:50:48Z",
+   "closed_at": "2026-05-02T22:13:39Z",
+   "merged_at": "2026-05-02T22:13:39Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T21:50:52Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 86,
+   "title": "test: bootstrap @testing-library/react + jsdom for component coverage",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:51:08Z",
+   "closed_at": "2026-05-02T22:04:47Z",
+   "merged_at": "2026-05-02T22:04:47Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T21:51:12Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 87,
+   "title": "feat: modernize website design with default dark theme and animations",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:56:33Z",
+   "closed_at": "2026-05-02T22:31:11Z",
+   "merged_at": "2026-05-02T22:31:11Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 5,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 88,
+   "title": "Add render tests for Layout and Common components",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:57:11Z",
+   "closed_at": "2026-05-02T22:31:21Z",
+   "merged_at": "2026-05-02T22:31:21Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 7,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T21:57:14Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 89,
+   "title": "Increase test coverage for Pages component",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T21:58:18Z",
+   "closed_at": "2026-05-02T22:51:16Z",
+   "merged_at": "2026-05-02T22:51:16Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 9,
+    "failed": 2,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T21:58:21Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 90,
+   "title": "ci: add ZAP baseline + Mozilla Observatory scans",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T22:02:02Z",
+   "closed_at": "2026-05-02T22:08:04Z",
+   "merged_at": "2026-05-02T22:08:04Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 92,
+   "title": "fix(release): use 'portfolio' package name in bootstrap-react-testing changeset",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T22:15:50Z",
+   "closed_at": "2026-05-02T22:17:46Z",
+   "merged_at": "2026-05-02T22:17:46Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 93,
+   "title": "harden(nginx): security headers \u2014 HSTS, CSP, frame, referrer, permissions, content-type",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T22:18:37Z",
+   "closed_at": "2026-05-02T22:22:07Z",
+   "merged_at": "2026-05-02T22:22:07Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 94,
+   "title": "ci(zap): trigger weekly + after successful deploys",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T22:26:07Z",
+   "closed_at": "2026-05-02T22:47:55Z",
+   "merged_at": "2026-05-02T22:47:55Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 8,
+    "failed": 2,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T22:33:00Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 95,
+   "title": "fix(codecov): rewrite lcov paths so 4 components actually match files",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T22:35:20Z",
+   "closed_at": "2026-05-02T22:47:29Z",
+   "merged_at": "2026-05-02T22:47:29Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T22:35:23Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 96,
+   "title": "ci(codecov): migrate to dedicated test-results-action for Test Analytics",
+   "implementer": "claude",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-02T22:38:18Z",
+   "closed_at": "2026-05-02T22:39:29Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 2,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-02T22:38:22Z",
+    "last_conclusion": "failure"
+   },
+   "release": null
+  },
+  {
+   "number": 97,
+   "title": "test: stub IntersectionObserver/ResizeObserver/matchMedia for jsdom",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T22:42:27Z",
+   "closed_at": "2026-05-02T22:45:44Z",
+   "merged_at": "2026-05-02T22:45:44Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 98,
+   "title": "ci: pin 3rd-party Actions to commit SHAs (closes 7 code-scanning alerts)",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T22:52:10Z",
+   "closed_at": "2026-05-02T22:56:06Z",
+   "merged_at": "2026-05-02T22:56:06Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 99,
+   "title": "ci(security): point ZAP + Observatory at Cloud Run pre-cutover",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T22:55:40Z",
+   "closed_at": "2026-05-02T22:56:56Z",
+   "merged_at": "2026-05-02T22:56:56Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.0"
+  },
+  {
+   "number": 101,
+   "title": "ci(release): auto-push tag and dispatch Deploy on release runs",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:06:30Z",
+   "closed_at": "2026-05-02T23:10:00Z",
+   "merged_at": "2026-05-02T23:10:00Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.1"
+  },
+  {
+   "number": 106,
+   "title": "fix(release): skip tag push when remote already has the tag",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:15:54Z",
+   "closed_at": "2026-05-02T23:17:32Z",
+   "merged_at": "2026-05-02T23:17:32Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.1"
+  },
+  {
+   "number": 107,
+   "title": "Triage ZAP scanner false positives",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:19:01Z",
+   "closed_at": "2026-05-02T23:35:53Z",
+   "merged_at": "2026-05-02T23:35:53Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.1"
+  },
+  {
+   "number": 108,
+   "title": "docs(nginx): document CSP style-src 'unsafe-inline' rationale",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:25:40Z",
+   "closed_at": "2026-05-02T23:43:43Z",
+   "merged_at": "2026-05-02T23:43:43Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.1"
+  },
+  {
+   "number": 109,
+   "title": "harden(nginx): tune Cache-Control for HTML vs immutable assets",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:29:04Z",
+   "closed_at": "2026-05-02T23:39:30Z",
+   "merged_at": "2026-05-02T23:39:30Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.1"
+  },
+  {
+   "number": 110,
+   "title": "harden(nginx): add cross-origin isolation headers",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:30:05Z",
+   "closed_at": "2026-05-02T23:33:21Z",
+   "merged_at": "2026-05-02T23:33:21Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.1"
+  },
+  {
+   "number": 111,
+   "title": "docs(agents): add .zap/rules.tsv triage policy",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:30:50Z",
+   "closed_at": "2026-05-02T23:33:05Z",
+   "merged_at": "2026-05-02T23:33:05Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.1"
+  },
+  {
+   "number": 113,
+   "title": "ci(security): add ZAP full active scan workflow",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:49:31Z",
+   "closed_at": "2026-05-02T23:51:23Z",
+   "merged_at": "2026-05-02T23:51:23Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 115,
+   "title": "ci(security): auto-label ZAP-created issues with jules + security",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-02T23:53:08Z",
+   "closed_at": "2026-05-02T23:54:53Z",
+   "merged_at": "2026-05-02T23:54:53Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 122,
+   "title": "security: triage ZAP rule 10009 (In Page Banner Information Leak)",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T00:01:19Z",
+   "closed_at": "2026-05-03T00:06:25Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 123,
+   "title": "Delete unused navigation-menu.tsx",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T00:02:48Z",
+   "closed_at": "2026-05-03T00:04:57Z",
+   "merged_at": "2026-05-03T00:04:57Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 124,
+   "title": "Resolve ZAP Scan Security Alerts",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T00:04:59Z",
+   "closed_at": "2026-05-03T19:30:19Z",
+   "merged_at": "2026-05-03T19:30:19Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 126,
+   "title": "Add test coverage for BlogPostPage",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T00:06:53Z",
+   "closed_at": "2026-05-03T00:14:26Z",
+   "merged_at": "2026-05-03T00:14:26Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-03T00:06:55Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 127,
+   "title": "Add tests for Button and Card UI primitives",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T00:10:23Z",
+   "closed_at": "2026-05-03T00:13:57Z",
+   "merged_at": "2026-05-03T00:13:57Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 129,
+   "title": "Add route-table coverage for App.tsx",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T00:15:48Z",
+   "closed_at": "2026-05-03T00:17:12Z",
+   "merged_at": "2026-05-03T00:17:12Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 130,
+   "title": "docs(nginx): document GFE Server header behavior and ZAP triage rationale",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T00:20:36Z",
+   "closed_at": "2026-05-03T00:34:07Z",
+   "merged_at": "2026-05-03T00:34:07Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 131,
+   "title": "Add reduced-motion branch coverage for page components",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T00:22:48Z",
+   "closed_at": "2026-05-03T00:33:36Z",
+   "merged_at": "2026-05-03T00:33:36Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 132,
+   "title": "ci(security): bump ZAP full scan timeout (60m \u2192 180m) + internal -T 150 deadline",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T15:22:58Z",
+   "closed_at": "2026-05-03T17:24:35Z",
+   "merged_at": "2026-05-03T17:24:35Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 133,
+   "title": "ci(security): point ZAP + Observatory scans at seanbearden.com (post-cutover)",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T17:22:21Z",
+   "closed_at": "2026-05-03T17:24:09Z",
+   "merged_at": "2026-05-03T17:24:09Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 135,
+   "title": "Extend page component branch coverage",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T17:45:42Z",
+   "closed_at": "2026-05-03T17:47:46Z",
+   "merged_at": "2026-05-03T17:47:46Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 138,
+   "title": "Fix quoted URLs in frontmatter fallback parser",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T19:10:31Z",
+   "closed_at": "2026-05-03T19:29:21Z",
+   "merged_at": "2026-05-03T19:29:21Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 139,
+   "title": "docs: update README + AGENTS for completed Squarespace cutover",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T19:22:00Z",
+   "closed_at": "2026-05-03T19:27:52Z",
+   "merged_at": "2026-05-03T19:27:52Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 1,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 140,
+   "title": "Auto-generate YouTube thumbnails for portfolio cards",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T19:27:00Z",
+   "closed_at": "2026-05-03T19:40:28Z",
+   "merged_at": "2026-05-03T19:40:28Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 141,
+   "title": "fix(contact): make email click do something visible without a mail client",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T19:27:11Z",
+   "closed_at": "2026-05-03T19:35:00Z",
+   "merged_at": "2026-05-03T19:35:00Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 143,
+   "title": "fix(content): broken press URLs (UB Goldwater 404, Ohio Today domain reorg)",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T19:31:17Z",
+   "closed_at": "2026-05-03T19:35:43Z",
+   "merged_at": "2026-05-03T19:35:43Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.2"
+  },
+  {
+   "number": 144,
+   "title": "Add TruffleHog secret scanning to CI",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T19:59:59Z",
+   "closed_at": "2026-05-03T20:14:03Z",
+   "merged_at": "2026-05-03T20:14:03Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.3"
+  },
+  {
+   "number": 145,
+   "title": "fix(content): add static thumbnail for King Turing PhD Research card",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T20:09:38Z",
+   "closed_at": "2026-05-03T20:11:31Z",
+   "merged_at": "2026-05-03T20:11:31Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.3"
+  },
+  {
+   "number": 147,
+   "title": "ci(security): add workflow_dispatch to TruffleHog (full|diff mode)",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T20:17:15Z",
+   "closed_at": "2026-05-03T20:19:07Z",
+   "merged_at": "2026-05-03T20:19:06Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.3"
+  },
+  {
+   "number": 148,
+   "title": "ci(security): inline ZAP baseline scan into deploy.yml after deploy job",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T20:21:59Z",
+   "closed_at": "2026-05-03T20:23:21Z",
+   "merged_at": "2026-05-03T20:23:21Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.3"
+  },
+  {
+   "number": 149,
+   "title": "docs(readme): add CI + security workflow badges + Mozilla Observatory grade",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T20:24:35Z",
+   "closed_at": "2026-05-03T20:26:12Z",
+   "merged_at": "2026-05-03T20:26:12Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.3.3"
+  },
+  {
+   "number": 151,
+   "title": "ci: label ZAP-created issues inline (anti-recursion bypass)",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T20:42:58Z",
+   "closed_at": "2026-05-03T20:44:33Z",
+   "merged_at": "2026-05-03T20:44:33Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 173,
+   "title": "Add physics-themed illustration to 404 page",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:13:27Z",
+   "closed_at": "2026-05-03T21:35:07Z",
+   "merged_at": "2026-05-03T21:35:07Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 174,
+   "title": "feat: bootstrap Phase 2 agent infrastructure and backend",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:15:22Z",
+   "closed_at": "2026-05-03T22:10:14Z",
+   "merged_at": "2026-05-03T22:10:14Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 9,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 175,
+   "title": "Establish Nano Banana Pro visual style guide",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T21:16:16Z",
+   "closed_at": "2026-05-03T21:40:58Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 176,
+   "title": "docs: add visual style guide for Nano Banana Pro aesthetic",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:16:45Z",
+   "closed_at": "2026-05-03T21:43:19Z",
+   "merged_at": "2026-05-03T21:43:18Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 4,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 177,
+   "title": "Triage ZAP baseline scan alerts",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:16:48Z",
+   "closed_at": "2026-05-03T21:44:26Z",
+   "merged_at": "2026-05-03T21:44:26Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 178,
+   "title": "retrieval layer + content ingestion pipeline",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T21:17:06Z",
+   "closed_at": "2026-05-03T21:40:56Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 179,
+   "title": "Add decorative SVG section dividers",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:17:34Z",
+   "closed_at": "2026-05-03T21:45:09Z",
+   "merged_at": "2026-05-03T21:45:09Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 180,
+   "title": "Add narrative illustration to about page",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:17:42Z",
+   "closed_at": "2026-05-03T21:48:10Z",
+   "merged_at": "2026-05-03T21:48:10Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 181,
+   "title": "retrieval layer + content ingestion pipeline",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:19:09Z",
+   "closed_at": "2026-05-03T21:55:41Z",
+   "merged_at": "2026-05-03T21:55:41Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 12,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 182,
+   "title": "Portfolio Agent: LangGraph core with unified tool surface",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:20:52Z",
+   "closed_at": "2026-05-03T21:53:11Z",
+   "merged_at": "2026-05-03T21:53:11Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 184,
+   "title": "Bootstrap portfolio-agent FastAPI service + Cloud Run + Nginx proxy",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T21:22:07Z",
+   "closed_at": "2026-05-03T21:41:00Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 6,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-03T21:22:10Z",
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 185,
+   "title": "Implement MCP server for portfolio data",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-05-03T21:23:00Z",
+   "closed_at": "2026-12-13T05:31:46Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 9,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 186,
+   "title": "Add animated portfolio agent mascot and popup UI",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:24:04Z",
+   "closed_at": "2026-05-03T21:59:07Z",
+   "merged_at": "2026-05-03T21:59:07Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 187,
+   "title": "Langfuse Evaluation Suite with Public Scores",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:27:22Z",
+   "closed_at": "2026-05-03T22:07:03Z",
+   "merged_at": "2026-05-03T22:07:03Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 9,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-03T21:27:26Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 188,
+   "title": "Site-wide AI chatbot with SSE streaming",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:27:39Z",
+   "closed_at": "2026-05-03T22:07:52Z",
+   "merged_at": "2026-05-03T22:07:52Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 189,
+   "title": "Embeddable Portfolio Agent Widget (Tier 3)",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:29:50Z",
+   "closed_at": "2026-05-03T22:04:33Z",
+   "merged_at": "2026-05-03T22:04:33Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 12,
+    "failed": 2,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-03T21:29:54Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 190,
+   "title": "ci: route jules label through user PAT, drop auto-label workflow",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:31:10Z",
+   "closed_at": "2026-05-03T21:33:15Z",
+   "merged_at": "2026-05-03T21:33:15Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 191,
+   "title": "Implement Production Safety Guardrails for Portfolio Agent",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T21:31:56Z",
+   "closed_at": "2026-12-13T05:31:48Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 12,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 192,
+   "title": "Audit portfolio thumbnails and identify missing imagery",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T21:34:32Z",
+   "closed_at": "2026-05-03T22:16:52Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 194,
+   "title": "ci: restore auto-label-issues using JULES_LABEL_PAT",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:35:33Z",
+   "closed_at": "2026-05-03T21:40:51Z",
+   "merged_at": "2026-05-03T21:40:51Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 195,
+   "title": "OTEL GenAI Instrumentation & Public Dashboard",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T21:36:48Z",
+   "closed_at": "2026-05-03T23:07:56Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 196,
+   "title": "feat: homepage hero section illustration implementation",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:38:39Z",
+   "closed_at": "2026-05-03T23:06:33Z",
+   "merged_at": "2026-05-03T23:06:33Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 197,
+   "title": "a11y: gate remaining 404-page motion on prefers-reduced-motion",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:46:00Z",
+   "closed_at": "2026-12-13T05:19:58Z",
+   "merged_at": "2026-12-13T05:19:58Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 15,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-03T22:52:42Z",
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 198,
+   "title": "Deploy LangGraph Agent to Cloud Run and Vertex AI Agent Engine",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T21:48:31Z",
+   "closed_at": "2026-12-13T05:31:50Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 9,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 199,
+   "title": "decommission heroku resume chatbot + dns redirect",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T21:56:17Z",
+   "closed_at": "2026-12-13T05:31:51Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 12,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-03T23:51:00Z",
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 200,
+   "title": "build(deps): bump langchain-text-splitters from 0.0.1 to 1.1.2 in /scripts",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:57:38Z",
+   "closed_at": "2026-05-03T23:29:38Z",
+   "merged_at": "2026-05-03T23:29:38Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 10,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 201,
+   "title": "build(deps): bump google-cloud-aiplatform from 1.48.0 to 1.133.0 in /scripts",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:57:40Z",
+   "closed_at": "2026-05-03T23:29:52Z",
+   "merged_at": "2026-05-03T23:29:52Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 10,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 202,
+   "title": "fix: restore retrieval pipeline fixes wiped by stale push on #181",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T21:58:21Z",
+   "closed_at": "2026-05-03T22:01:40Z",
+   "merged_at": "2026-05-03T22:01:40Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 203,
+   "title": "fix: rename cloud-sql-connector \u2192 cloud-sql-python-connector",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T22:09:23Z",
+   "closed_at": "2026-05-03T22:15:33Z",
+   "merged_at": "2026-05-03T22:15:33Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 204,
+   "title": "build(deps): bump langgraph from 0.2.74 to 1.0.10rc1 in /agent",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T22:12:08Z",
+   "closed_at": "2026-05-03T22:14:03Z",
+   "merged_at": "2026-05-03T22:14:03Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 205,
+   "title": "build(deps): bump langchain-core from 0.3.37 to 1.2.28 in /agent",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T22:12:17Z",
+   "closed_at": "2026-05-03T22:17:19Z",
+   "merged_at": "2026-05-03T22:17:19Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 208,
+   "title": "Branded Social Previews (OG/Twitter Cards)",
+   "implementer": "jules",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T22:21:58Z",
+   "closed_at": "2026-12-13T05:31:53Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 9,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "cancelled"
+   },
+   "release": null
+  },
+  {
+   "number": 209,
+   "title": "test: add coverage for Mascot component",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T22:23:59Z",
+   "closed_at": "2026-05-03T22:50:34Z",
+   "merged_at": "2026-05-03T22:50:34Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 6,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 210,
+   "title": "Harden Ingestion Pipeline Against Frontmatter Failures",
+   "implementer": "jules",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-03T22:31:00Z",
+   "closed_at": "2026-05-03T23:15:26Z",
+   "merged_at": "2026-05-03T23:15:26Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 12,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 212,
+   "title": "chore: consolidate agent/ stub into backend/, deploy real LangGraph",
+   "implementer": "claude",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T22:45:18Z",
+   "closed_at": "2026-12-13T05:31:55Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 213,
+   "title": "feat: OpenTelemetry GenAI instrumentation + observability tile",
+   "implementer": "claude",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-03T23:14:10Z",
+   "closed_at": "2026-12-13T05:31:56Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 9,
+    "failed": 1,
+    "failed_workflows": [
+     "CI"
+    ],
+    "first_failure_at": "2026-05-03T23:25:41Z",
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 215,
+   "title": "build(deps): bump actions/setup-python from 5 to 6",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-05T00:09:53Z",
+   "closed_at": "2026-12-13T05:13:56Z",
+   "merged_at": "2026-12-13T05:13:56Z",
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 216,
+   "title": "build(deps): bump codecov/codecov-action from 5.5.4 to 6.0.0",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-05T00:09:59Z",
+   "closed_at": "2026-12-13T05:13:56Z",
+   "merged_at": "2026-12-13T05:13:56Z",
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 217,
+   "title": "build(deps-dev): bump typescript-eslint from 8.59.1 to 8.59.2 in /frontend in the minor-and-patch group",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-05T00:09:59Z",
+   "closed_at": "2026-05-12T02:48:46Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 218,
+   "title": "build(deps): bump actions/checkout from 4.2.2 to 6.0.2",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-05T00:10:04Z",
+   "closed_at": "2026-12-13T05:13:56Z",
+   "merged_at": "2026-12-13T05:13:56Z",
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 219,
+   "title": "build(deps): bump ip-address and express-rate-limit in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-07T02:35:29Z",
+   "closed_at": "2026-12-13T05:17:34Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 220,
+   "title": "build(deps): bump fast-uri from 3.1.0 to 3.1.2 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-09T01:05:16Z",
+   "closed_at": "2026-07-25T12:12:49Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 221,
+   "title": "build(deps): bump langchain-core from 1.2.28 to 1.3.3 in /agent",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-05-09T02:13:46Z",
+   "closed_at": "2026-12-13T05:13:56Z",
+   "merged_at": "2026-12-13T05:13:56Z",
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 222,
+   "title": "build(deps): bump hono from 4.12.16 to 4.12.18 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-09T04:46:33Z",
+   "closed_at": "2026-06-04T21:24:44Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 223,
+   "title": "build(deps): bump the minor-and-patch group across 1 directory with 14 updates",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-12T02:49:51Z",
+   "closed_at": "2026-05-19T05:14:54Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 224,
+   "title": "build(deps): bump brace-expansion from 5.0.5 to 5.0.6 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-18T19:04:19Z",
+   "closed_at": "2026-07-21T06:12:00Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 225,
+   "title": "build(deps): bump the minor-and-patch group across 1 directory with 19 updates",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-19T05:16:23Z",
+   "closed_at": "2026-05-26T01:48:40Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 226,
+   "title": "build(deps): bump qs from 6.15.0 to 6.15.2 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-23T14:22:43Z",
+   "closed_at": "2026-12-13T05:17:33Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 227,
+   "title": "build(deps): bump the minor-and-patch group across 1 directory with 21 updates",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-05-26T01:50:29Z",
+   "closed_at": "2026-06-08T20:08:32Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 228,
+   "title": "build(deps): bump node from 25-slim to 26-slim",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-06-03T06:25:17Z",
+   "closed_at": "2026-12-13T05:13:56Z",
+   "merged_at": "2026-12-13T05:13:56Z",
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 229,
+   "title": "build(deps): bump nginx from 1.29-alpine to 1.31-alpine",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-06-03T06:25:20Z",
+   "closed_at": "2026-12-13T05:13:56Z",
+   "merged_at": "2026-12-13T05:13:56Z",
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 230,
+   "title": "build(deps): bump react-router from 7.14.2 to 7.15.0 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-04T02:36:30Z",
+   "closed_at": "2026-06-17T05:55:22Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 231,
+   "title": "build(deps): bump hono from 4.12.16 to 4.12.23 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-04T21:24:40Z",
+   "closed_at": "2026-06-20T05:21:42Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 232,
+   "title": "build(deps): bump the minor-and-patch group across 1 directory with 22 updates",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-08T20:10:17Z",
+   "closed_at": "2026-06-15T20:10:19Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 233,
+   "title": "build(deps): bump the minor-and-patch group across 1 directory with 23 updates",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-15T20:12:21Z",
+   "closed_at": "2026-06-22T20:07:17Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 234,
+   "title": "build(deps-dev): bump vite from 8.0.10 to 8.0.16 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-16T07:43:30Z",
+   "closed_at": "2026-12-13T05:17:31Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 235,
+   "title": "build(deps): bump react-router from 7.14.2 to 7.15.1 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-17T05:55:19Z",
+   "closed_at": "2026-07-27T13:53:07Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 236,
+   "title": "build(deps): bump hono from 4.12.16 to 4.12.26 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-20T05:21:40Z",
+   "closed_at": "2026-07-24T02:48:42Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 237,
+   "title": "build(deps-dev): bump undici from 7.25.0 to 7.28.0 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-20T11:42:17Z",
+   "closed_at": "2026-12-13T05:17:29Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 238,
+   "title": "build(deps): bump the minor-and-patch group across 1 directory with 22 updates",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-06-22T20:08:55Z",
+   "closed_at": "2026-07-20T20:08:54Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 239,
+   "title": "build(deps): bump the minor-and-patch group across 1 directory with 23 updates",
+   "implementer": "dependabot",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-07-20T20:09:55Z",
+   "closed_at": "2026-12-13T05:13:56Z",
+   "merged_at": "2026-12-13T05:13:56Z",
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 240,
+   "title": "build(deps): bump brace-expansion from 5.0.5 to 5.0.7 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-07-21T06:11:57Z",
+   "closed_at": "2026-08-01T09:05:23Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 241,
+   "title": "build(deps): bump body-parser from 2.2.2 to 2.3.0 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-07-22T03:38:39Z",
+   "closed_at": "2026-12-13T05:17:28Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 242,
+   "title": "build(deps): bump hono from 4.12.16 to 4.12.31 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-07-24T02:48:40Z",
+   "closed_at": "2026-12-13T05:17:26Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 243,
+   "title": "build(deps): bump fast-uri from 3.1.0 to 3.1.4 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-07-25T12:12:47Z",
+   "closed_at": "2026-12-13T05:17:24Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 244,
+   "title": "build(deps): bump react-router from 7.14.2 to 8.3.0 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-07-27T13:53:04Z",
+   "closed_at": "2026-12-13T05:17:22Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 245,
+   "title": "build(deps): bump brace-expansion from 5.0.5 to 5.0.9 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-08-01T09:05:21Z",
+   "closed_at": "2026-12-13T05:17:21Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 246,
+   "title": "build(deps): bump postcss from 8.5.13 to 8.5.25 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-08-02T06:01:51Z",
+   "closed_at": "2026-12-13T05:17:19Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 250,
+   "title": "fix: phase 0 truth patch for the live site",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T04:38:14Z",
+   "closed_at": "2026-12-13T05:13:40Z",
+   "merged_at": "2026-12-13T05:13:40Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 0,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": null
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 251,
+   "title": "build(deps): consolidate 16 dependabot updates and npm audit fixes",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T04:47:43Z",
+   "closed_at": "2026-12-13T05:13:55Z",
+   "merged_at": "2026-12-13T05:13:55Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 252,
+   "title": "fix: reindex job embeddings sdk, 768-dim output, main-only trigger",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T04:59:52Z",
+   "closed_at": "2026-12-13T05:13:24Z",
+   "merged_at": "2026-12-13T05:13:24Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 5,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 253,
+   "title": "fix: stop shipping the undeployed chat widget before the next release",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T05:14:47Z",
+   "closed_at": "2026-12-13T05:20:47Z",
+   "merged_at": "2026-12-13T05:20:47Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 0,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": null
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 254,
+   "title": "build(deps): bump js-yaml",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-12-13T05:15:33Z",
+   "closed_at": "2026-12-13T05:18:47Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 255,
+   "title": "build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-12-13T05:15:42Z",
+   "closed_at": "2026-12-13T05:18:49Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 256,
+   "title": "build(deps-dev): bump vitest from 4.1.10 to 4.1.11 in /frontend",
+   "implementer": "dependabot",
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-12-13T05:15:45Z",
+   "closed_at": "2026-12-13T05:18:51Z",
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  },
+  {
+   "number": 257,
+   "title": "build(deps-dev): roll up 3 new dependabot updates, vitest 4.1.12",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T05:18:44Z",
+   "closed_at": "2026-12-13T05:20:31Z",
+   "merged_at": "2026-12-13T05:20:31Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 258,
+   "title": "fix: point the 404 a11y changeset at the portfolio package",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T05:23:35Z",
+   "closed_at": "2026-12-13T05:31:11Z",
+   "merged_at": "2026-12-13T05:31:11Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 0,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": null
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 259,
+   "title": "fix: reindex connects to cloud sql with pg8000",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T05:27:28Z",
+   "closed_at": "2026-12-13T05:29:48Z",
+   "merged_at": "2026-12-13T05:29:48Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 2,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.0"
+  },
+  {
+   "number": 261,
+   "title": "build(deps): override postcss-selector-parser under tailwind typography",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T05:43:21Z",
+   "closed_at": "2026-12-13T05:47:11Z",
+   "merged_at": "2026-12-13T05:47:11Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 3,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": "v0.4.1"
+  },
+  {
+   "number": 262,
+   "title": "fix: restore the hero photo",
+   "implementer": "claude",
+   "state": "merged",
+   "draft": false,
+   "created_at": "2026-12-13T05:44:34Z",
+   "closed_at": "2026-12-13T05:46:59Z",
+   "merged_at": "2026-12-13T05:46:59Z",
+   "merged_by": "seanbearden",
+   "ci": {
+    "runs": 0,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": null
+   },
+   "release": "v0.4.1"
+  },
+  {
+   "number": 265,
+   "title": "fix: remove the placeholder hero image",
+   "implementer": "claude",
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-12-13T05:53:17Z",
+   "closed_at": null,
+   "merged_at": null,
+   "merged_by": null,
+   "ci": {
+    "runs": 16,
+    "failed": 0,
+    "failed_workflows": [],
+    "first_failure_at": null,
+    "last_conclusion": "success"
+   },
+   "release": null
+  }
+ ]
+}
