@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionDivider } from "@/components/ui/section-divider";
 import { buttonVariants } from "@/components/ui/button";
 import { AboutSynthesisIllustration } from "@/components/illustrations/AboutSynthesisIllustration";
-import { getHomeData, pdfUrl } from "@/utils/content";
+import { getHomeData, pdfUrl, RESUME_URL } from "@/utils/content";
 import { Award, Briefcase, GraduationCap, Download, Heart, Newspaper, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePageMeta } from "@/utils/usePageMeta";
@@ -30,7 +30,7 @@ export function AboutPage() {
 
       <div className="mt-8 flex flex-wrap gap-3">
         <a
-          href={pdfUrl("Bearden_Resume_Online.pdf")}
+          href={RESUME_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
@@ -43,7 +43,7 @@ export function AboutPage() {
           rel="noopener noreferrer"
           className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
         >
-          <Download className="mr-2 h-4 w-4" /> CV
+          <Download className="mr-2 h-4 w-4" /> Academic CV (2020)
         </a>
         <a
           href={pdfUrl("DissertationSynopsis.pdf")}

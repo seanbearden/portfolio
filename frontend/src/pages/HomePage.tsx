@@ -9,6 +9,7 @@ import {
   getBlogPosts,
   assetUrl,
   pdfUrl,
+  RESUME_URL,
   extractYouTubeId,
   youtubeThumbnail,
 } from "@/utils/content";
@@ -91,7 +92,7 @@ export function HomePage() {
                 View Portfolio
               </Link>
               <a
-                href={pdfUrl("Bearden_Resume_Online.pdf")}
+                href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(buttonVariants({ variant: "outline" }), "hover:bg-accent hover:text-accent-foreground transition-all duration-300")}
@@ -104,7 +105,7 @@ export function HomePage() {
                 rel="noopener noreferrer"
                 className={cn(buttonVariants({ variant: "outline" }), "hover:bg-accent hover:text-accent-foreground transition-all duration-300")}
               >
-                CV
+                Academic CV (2020)
               </a>
               <Link to="/contact" className={cn(buttonVariants({ variant: "outline" }), "hover:bg-accent hover:text-accent-foreground transition-all duration-300")}>
                 <Mail className="mr-2 h-4 w-4" /> Contact

@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { pdfUrl } from "@/utils/content";
+import { RESUME_URL } from "@/utils/content";
 import { motion } from "framer-motion";
 
 const MotionLink = motion.create(Link);
@@ -18,7 +18,7 @@ export function Footer() {
         </motion.p>
         <div className="flex gap-6">
           <motion.a
-            href={pdfUrl("Bearden_Resume_Online.pdf")}
+            href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors relative group"

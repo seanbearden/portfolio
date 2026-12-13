@@ -9,6 +9,7 @@ afterEach(() => {
 });
 
 vi.mock("@/utils/content", () => ({
+  RESUME_URL: "/resume/Sean_Bearden_Resume.pdf",
   getHomeData: () => ({
     hero: {
       name: "Sean Bearden",

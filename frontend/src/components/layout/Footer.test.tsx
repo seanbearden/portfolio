@@ -9,6 +9,7 @@ afterEach(() => {
 });
 
 vi.mock("@/utils/content", () => ({
+  RESUME_URL: "/resume/Sean_Bearden_Resume.pdf",
   getHomeData: () => ({
     hero: {
       name: "Sean Bearden",
@@ -41,7 +42,7 @@ describe("Footer", () => {
     renderFooter();
     const resumeLink = screen.getByRole("link", { name: /resume/i });
     expect(resumeLink).toBeInTheDocument();
-    expect(resumeLink.getAttribute("href")).toContain("Bearden_Resume_Online.pdf");
+    expect(resumeLink.getAttribute("href")).toContain("Sean_Bearden_Resume.pdf");
   });
 
   it("renders Contact link to /contact (not mailto:, which silently fails without a mail client)", () => {
