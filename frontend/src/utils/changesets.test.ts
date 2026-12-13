@@ -12,8 +12,13 @@ const rootName = JSON.parse(fs.readFileSync(path.resolve(dir, "../package.json")
 const files = fs.readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "README.md");
 
 describe("changesets", () => {
-  it.each(files)("%s only bumps the root package", (file) => {
-    const { data } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
-    expect(Object.keys(data)).toEqual([rootName]);
+  // One test, not it.each: the release PR consumes every changeset, and an
+  // empty it.each leaves a suite with no tests, which vitest fails.
+  it("only bump the root package", () => {
+    const offenders = files.filter((file) => {
+      const { data } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
+      return Object.keys(data).join() !== rootName;
+    });
+    expect(offenders).toEqual([]);
   });
 });
