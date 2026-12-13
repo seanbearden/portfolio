@@ -3,7 +3,10 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { satteri } from "@astrojs/markdown-satteri";
 import { squarespaceRedirects } from "./src/lib/redirects.mjs";
+import { evidenceLedger } from "./src/integrations/ledger";
+import { claimMarkers } from "./src/lib/ledger/claim-markers";
 
 // Phase 2 rebuild of seanbearden.com. Content still lives in ../content,
 // shared with the current React app in ../frontend until the cutover release.
@@ -14,6 +17,8 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({ filter: (page) => !page.includes("/news/") }),
+    // Fails the build on a ledger error or a private claim in dist/.
+    evidenceLedger(),
   ],
   // Old Squarespace blog URLs (/news/YYYY/M/D/slug) from each post's oldUrl.
   redirects: squarespaceRedirects(new URL("../content/blog/", import.meta.url)),
@@ -37,7 +42,8 @@ export default defineConfig({
     },
   },
   // Shiki writes inline styles, which the CSP would block; code blocks render plain.
-  markdown: { syntaxHighlight: false },
+  // {claim:id} in Markdown cites a ledger entry; unknown or private ids fail.
+  markdown: { syntaxHighlight: false, processor: satteri({ mdastPlugins: [claimMarkers()] }) },
   vite: {
     plugins: [tailwindcss()],
     server: { fs: { allow: [".."] } },

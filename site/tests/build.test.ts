@@ -72,3 +72,22 @@ describe.skipIf(!built)("built site", () => {
     expect(read("index.html")).toContain("astro-island");
   });
 });
+
+describe.skipIf(!built)("evidence ledger in the build", () => {
+  it("publishes every public and synthetic-only claim on /evidence, and no private one", async () => {
+    const { buildLedger } = await import("../src/lib/ledger/index");
+    const { loadLedger } = await import("../src/lib/ledger/validate");
+    const { findPrivateLeaks } = await import("../src/integrations/ledger");
+    const l = buildLedger(loadLedger(path.resolve(__dirname, "../../content/ledger")));
+    const page = read("evidence.html");
+    for (const c of l.claims.values()) {
+      if (c.visibility === "private") expect(page).not.toContain(`id="${c.id}"`);
+      else expect(page, c.id).toContain(`id="${c.id}"`);
+    }
+    expect(findPrivateLeaks(DIST, path.resolve(__dirname, "../../content/ledger"))).toEqual([]);
+  });
+
+  it("never renders a ledger note", () => {
+    expect(read("evidence.html")).not.toContain("Copy may shorten, never extend");
+  });
+});

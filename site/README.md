@@ -25,6 +25,10 @@ npm run preview   # serve dist/
 | `src/layouts/Base.astro` | Head, meta, header, footer |
 | `src/components/flow/` | The flow engine and F1 hero (copied from `frontend/`; this becomes the only copy) |
 | `src/pages/` | One file per route. Paths match the live site; nav labels follow the plan (Work, Writing, Research) |
+| `src/lib/ledger/` | The evidence ledger (`../content/ledger`): validation, typed access, the `{claim:id}` Markdown marker |
+| `src/integrations/ledger.ts` | Build gates: the ledger validates before the build; no private claim or unresolved marker in `dist/` after it |
+| `src/components/Claim.astro`, `Cite.astro` | Quote a claim verbatim, or add its citation chip; unknown or private ids fail the build |
+| `src/pages/evidence.astro` | Every public and synthetic-only claim, with period, strength, sources and figure dates. The Guide and the chips link here |
 | `tests/build.test.ts` | Checks the built output: routes, titles, canonicals, CSP hashes, redirects, islands |
 
 ## Decisions worth knowing
@@ -42,5 +46,10 @@ npm run preview   # serve dist/
 - **No Shiki.** It writes inline styles the CSP blocks; code blocks render plain.
 - **Theme.** Same aubergine and gold tokens as the live site (`src/styles/global.css`),
   same `theme` localStorage key, set before first paint by `public/theme-init.js`.
+- **Ledger in pages.** Write `{claim:some-id}` in a post or `<Claim id="some-id" />` in a page.
+  `notes` never leaves the ledger. A `synthetic-only` claim may not carry figures, so no
+  employer number can render (`frontend/plugins/ledger.ts` lacks this rule; `site/` adds it).
+- **Resume PDF.** PR 278 moves the resume to `/resume/Sean_Bearden_Resume.pdf`, built from
+  `home.json` into `frontend/public`. At cutover, carry that build over and point Resume links there.
 - **URLs.** `build.format: "file"` writes `about.html` for `/about`. nginx will need
   `try_files $uri $uri.html $uri/ =404` and a real 404 at cutover.

@@ -1,0 +1,8 @@
+---
+// A citation chip for one ledger claim. Unknown or private ids fail the build.
+import { citable } from "@/lib/ledger";
+interface Props { id: string; label?: string }
+const { id, label = "source" } = Astro.props;
+const c = citable(id);
+---
+<a href={`/evidence#${c.id}`} class="claim-cite" data-claim={c.id} title={c.claim}>{label}</a>

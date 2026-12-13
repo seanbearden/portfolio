@@ -187,3 +187,22 @@
     animation: none !important;
   }
 }
+
+/* Citation chip after a claim: links to the ledger entry on /evidence. */
+.claim-cite {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 0 0.45em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.7em;
+  font-weight: 500;
+  line-height: 1.6;
+  vertical-align: 0.15em;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.claim-cite:hover, .claim-cite:focus-visible { color: var(--primary); border-color: var(--primary); }
+:target { scroll-margin-top: 5rem; }
