@@ -81,3 +81,10 @@ export function projectImage(p: CollectionEntry<"portfolio">): string | null {
   const yt = extractYouTubeId(p.data.link);
   return yt ? youtubeThumbnail(yt) : null;
 }
+
+/**
+ * The resume, built from home.json by scripts/resume/build_resume.mjs into
+ * frontend/public/resume/ and copied to site/public/resume/ (a test keeps the
+ * two identical until the cutover deletes frontend/).
+ */
+export const RESUME_URL = "/resume/Sean_Bearden_Resume.pdf";
