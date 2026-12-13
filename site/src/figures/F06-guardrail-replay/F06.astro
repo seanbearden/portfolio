@@ -1,0 +1,21 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import { GuardReplay } from "./GuardReplay";
+import { scenarioViews } from "./scenarios";
+
+const scenarios = scenarioViews();
+const repo = "https://github.com/seanbearden/portfolio/blob/main/";
+const summary =
+  "Guardrail replay. " +
+  scenarios.map((s) => `${s.title}: ${s.attempt.join(" ")} Guard output: ${s.output.join(" ")}`).join(" ");
+---
+<Figure id="F6" title="Guardrail replay" summary={summary}>
+  <GuardReplay client:visible scenarios={scenarios} repo={repo} />
+  <Fragment slot="caption">
+    <p>
+      Each scenario is a mistake an agent could plausibly make on this site. The red output is not written by hand:
+      the build runs the real guard against the real ledger with the mistake applied and records what it prints.
+      These are this repo's CI guards; agent-session hooks (force pushes, hand deploys) come with the repo's harness work.
+    </p>
+  </Fragment>
+</Figure>
