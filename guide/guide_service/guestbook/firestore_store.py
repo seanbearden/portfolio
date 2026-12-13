@@ -36,6 +36,7 @@ def _entry(doc_id: str, d: dict[str, Any]) -> Entry:
         created_at=d["created_at"],
         reviewed_at=d.get("reviewed_at"),
         expire_at=d.get("expire_at"),
+        screen=d.get("screen"),
     )
 
 

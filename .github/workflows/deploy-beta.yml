@@ -92,8 +92,10 @@ jobs:
             GUIDE_BACKEND=${{ vars.GUIDE_BACKEND || 'vertex' }}
             GUESTBOOK_STORE=${{ vars.GUESTBOOK_STORE || 'off' }}
             GUESTBOOK_DATABASE=guestbook
+            GUESTBOOK_PUBLISH=${{ vars.GUESTBOOK_PUBLISH || 'review' }}
           # Repo variable GUESTBOOK_STORE=firestore opens the agent guestbook (docs/guestbook.md).
           # Unset, it is closed: reads work, signing returns 503, and Firestore is never called.
+          # GUESTBOOK_PUBLISH=screen lets the automatic screen publish clean entries; unset, a person approves each.
           # Repo variable GUIDE_BACKEND=anthropic calls the Anthropic API with a key from Secret
           # Manager (docs/phase2-cutover.md). Unset or "vertex" uses Vertex AI and needs no key.
           secrets: ${{ vars.GUIDE_BACKEND == 'anthropic' && 'ANTHROPIC_API_KEY=guide-anthropic-api-key:latest' || '' }}
@@ -128,5 +130,5 @@ jobs:
           echo "- **Site**: ${{ steps.deploy-site.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Guide**: ${{ steps.deploy-guide.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Guide backend**: \`${{ vars.GUIDE_BACKEND || 'vertex' }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **Guestbook**: \`${{ vars.GUESTBOOK_STORE || 'off' }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Guestbook**: \`${{ vars.GUESTBOOK_STORE || 'off' }}\`, publishing: \`${{ vars.GUESTBOOK_PUBLISH || 'review' }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Images**: \`${{ steps.version.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"

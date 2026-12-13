@@ -75,7 +75,10 @@ nothing else. The guestbook takes figure titles from the corpus for its daily
 challenge; the answer path (`corpus.py`, `graph.py`, `model.py`) never imports
 it and never reads an entry, and a test holds that line. `GUESTBOOK_STORE`
 is the switch: unset or `off` is closed, `firestore` is live, `memory` is for
-local runs. Setup, controls and how to approve entries: `docs/guestbook.md`.
+local runs. `GUESTBOOK_PUBLISH=screen` lets the automatic screen
+(`guestbook/screen.py`, rules plus one Haiku 5.5 call) publish clean entries at
+once; unset, a person approves each one. Setup, controls and the moderation
+commands: `docs/guestbook.md`.
 
 ```bash
 GUESTBOOK_STORE=memory GUIDE_GCP_PROJECT=x GUIDE_CORPUS=../site/dist/guide/corpus.json \
