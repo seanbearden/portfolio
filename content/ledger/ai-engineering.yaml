@@ -25,6 +25,11 @@ claims:
       friction is team-reported pain, verified with data before acting; the team picks what to fix and the
       Scientist alone picks how (AI or not); a Scrum Master guards process and a tech lead guards code,
       while the Scientist owns the seam where AI output meets human work and standards.
+      Worked example (Sean's words, Dec 13): "Team reported friction about our agent harness implementation.
+      I confirmed it in my own harness experience, but also saw the dip in PRs created and issues closed on
+      github. We reviewed the agent harness and updated to make it aligned with human workflows"
+      The concrete change (Sean's words): "The /verify does need to run all test suites. Only those that were
+      touched." Read as "does not need": /verify was changed to run only the test suites a change touched.
 
   - id: claude-code-daily
     claim: Works with Claude Code and AI agents in both current director roles.
