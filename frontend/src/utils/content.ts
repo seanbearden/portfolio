@@ -28,6 +28,9 @@ export function assetUrl(filename: string): string {
   return `${ASSETS_BASE}/images/${filename}`;
 }
 
+/** Current resume PDF, built from content/home.json by scripts/resume/build_resume.mjs and served from frontend/public. */
+export const RESUME_URL = "/resume/Sean_Bearden_Resume.pdf";
+
 export function pdfUrl(filename: string): string {
   return `${ASSETS_BASE}/pdfs/${filename}`;
 }

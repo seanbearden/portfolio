@@ -4,6 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { AboutPage } from "./AboutPage";
 
 vi.mock("@/utils/content", () => ({
+  RESUME_URL: "/resume/Sean_Bearden_Resume.pdf",
   extractYouTubeId: () => null,
   youtubeThumbnail: (id: string) => `https://img.youtube.com/vi/${id}/maxresdefault.jpg`,
   getHomeData: () => ({

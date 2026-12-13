@@ -14,15 +14,29 @@
   },
   "experience": [
     {
-      "company": "Bayview Solutions & Cash Lane",
+      "company": "Bayview Solutions",
       "role": "Director of Data Science & Strategy",
       "period": "Apr 2025 – present",
       "highlights": [
-        "Bid and ROI models",
-        "Underwriting rules validated on matured cohorts",
-        "Budget and net-income models",
-        "AI agents in production: an internal chat agent, a retrieval assistant for procedures, and a customer-service agent",
-        "Technical lead on a servicing-platform replacement"
+        "Leads data science, analytics and technology strategy for a debt-portfolio business",
+        "Owns the analytics behind portfolio purchasing, placement, recall and agency-performance decisions: bid and ROI models, agency KPIs, and leadership dashboards",
+        "Technical lead and product owner for a debt-management platform replacing a legacy collections system",
+        "Built and runs the automation behind daily operations, including reporting, remittance workflows and an internal chat agent, on Google Cloud with CI/CD",
+        "Designed GAIA Scrum, an AI-native agile framework with defined roles, cadence and automated guardrails, used to direct software teams and AI coding agents",
+        "Partners with the CEO on budgeting, forecasting and financing analysis"
+      ]
+    },
+    {
+      "company": "Cash Lane",
+      "role": "Director of Data Science & Strategy",
+      "period": "Apr 2025 – present",
+      "highlights": [
+        "Leads data science and strategy for a consumer installment lender",
+        "Sets lending and underwriting strategy: lead acquisition and vendor performance, underwriting rules validated on matured cohorts, credit-policy studies on write-offs and refinancing",
+        "Owns the annual budget model, net-income outlook and unit economics such as cost per funded loan and collections liquidation",
+        "Runs automated daily, weekly and monthly reporting and KPI feeds on Google Cloud, with CI/CD and shared data libraries",
+        "Builds AI tools in production, including a retrieval-based assistant for internal procedures and a customer-service agent, and designs controlled pilots for underwriting and funding automation",
+        "Built the financial model for a new product line; owns information-security and data-handling policies"
       ]
     },
     {
@@ -30,66 +44,76 @@
       "role": "Data Scientist",
       "period": "May 2024 – Apr 2025",
       "highlights": [
-        "Debt portfolio analytics and COGS modeling in BigQuery",
+        "Debt-portfolio analytics and COGS modeling in BigQuery",
         "ETL pipelines and forecasting",
-        "LangGraph-powered AI assistants on Google Cloud"
+        "LangGraph-powered AI assistants on Google Cloud",
+        "Promoted to Director of Data Science & Strategy at both companies"
       ]
     },
     {
       "company": "Valmar Holdings LLC",
-      "role": "Data Scientist / Chief Analytics Officer",
+      "role": "Chief Analytics Officer and Data Scientist",
       "period": "Nov 2020 – Oct 2023",
       "highlights": [
-        "Decision-tree underwriting built to produce adverse-action reasons",
-        "Lead-volume forecasting tied to call-center capacity",
-        "Used-vehicle auction bidding model with isotonic regression",
-        "Regulation Z APR calculator",
-        "Write-off policy that cut collection effort 50% at level revenue"
+        "Redesigned underwriting as one system of integrated decision trees serving several lending portfolios, driving lead cost per funding to a record low",
+        "Lead-volume forecast tied to funding goals, call-center metrics, attendance, and financing and refinancing estimates",
+        "Data-informed write-off policy that cut collection effort 50% while holding collected revenue level",
+        "Evaluated underwriting products and prototyped fraud-detection solutions",
+        "Used-vehicle auction bidding model, as Scrum product owner",
+        "Promoted quickly on performance"
       ]
     },
     {
-      "company": "UC San Diego",
-      "role": "Graduate Researcher",
-      "period": "2016-2020",
+      "company": "UC San Diego, Department of Physics",
+      "role": "Graduate Student Researcher, Di Ventra group",
+      "period": "Sep 2016 – Oct 2020",
       "highlights": [
-        "Dynamical system optimization",
-        "Algorithm comparison studies",
-        "Neural network research"
+        "Designed digital memcomputing machines, dynamical systems that solve large optimization problems, in a DARPA-funded third-wave AI project",
+        "Found the mode of a restricted Boltzmann machine's distribution by mapping a QUBO problem to MAX-2-SAT",
+        "Discovered critical branching behavior in digital memcomputing machines"
+      ]
+    },
+    {
+      "company": "UC San Diego, Department of Physics",
+      "role": "Graduate Student Researcher, Basov group",
+      "period": "Jul 2015 – Sep 2016",
+      "highlights": [
+        "Scanning near-field infrared microscopy (s-SNOM) of few-layer black phosphorus and cuprate superconductors"
       ]
     },
     {
       "company": "Wyzant",
       "role": "Private Tutor",
-      "period": "2015-2019",
+      "period": "Jun 2015 – Sep 2019",
       "highlights": [
-        "Physics and mathematics instruction",
-        "Alternative learning styles focus"
+        "Tutored over 100 high-school and college students in physics, mathematics, machine learning, MATLAB, Mathematica and Python",
+        "Worked mostly with learners who did not do well in classroom settings"
       ]
     },
     {
-      "company": "SUNY Buffalo",
-      "role": "Student Researcher",
-      "period": "2013-2015",
+      "company": "University at Buffalo",
+      "role": "Undergraduate Research Assistant, Žutić group",
+      "period": "Dec 2012 – Jun 2015",
       "highlights": [
-        "Spin-laser simulation",
-        "Nonlinear dynamical systems"
+        "Simulated spin-laser operation and found non-monotonic trends that informed ultrafast spin-laser design",
+        "Co-authored two Applied Physics Letters papers"
       ]
     }
   ],
   "education": [
     {
-      "degree": "Ph.D. Physics",
+      "degree": "Ph.D. Theoretical Physics",
       "school": "UC San Diego",
       "year": "2020"
     },
     {
       "degree": "M.S. Physics",
       "school": "UC San Diego",
-      "year": "2018"
+      "year": "2017"
     },
     {
-      "degree": "B.S. Physics & Applied Mathematics",
-      "school": "SUNY Buffalo",
+      "degree": "B.S. Physics & Applied Mathematics, summa cum laude",
+      "school": "University at Buffalo (SUNY)",
       "year": "2015"
     },
     {
@@ -106,43 +130,57 @@
     "UCSD Summer Research Fellowship"
   ],
   "skills": {
-    "ai": [
+    "AI engineering": [
+      "AI agents",
       "LangGraph",
       "LangChain",
       "Claude Code",
       "Model Context Protocol",
-      "RAG"
+      "RAG",
+      "GAIA Scrum (AI-native delivery)"
     ],
-    "programming": [
+    "Data science": [
+      "Underwriting & credit strategy",
+      "Forecasting & budgeting models",
+      "Cohort analysis",
+      "Unit economics",
+      "Portfolio & ROI modeling",
+      "Experiment & pilot design",
+      "scikit-learn"
+    ],
+    "Data & cloud": [
+      "Google Cloud (BigQuery, Cloud Run, Vertex AI)",
+      "CI/CD with GitHub Actions",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "Programming": [
       "Python",
       "SQL",
       "JavaScript",
-      "MATLAB"
+      "MATLAB",
+      "Mathematica"
     ],
-    "datascience": [
-      "Machine Learning",
-      "Forecasting",
-      "Decision Science",
-      "scikit-learn",
-      "BigQuery"
+    "Leadership": [
+      "Product ownership",
+      "Scrum",
+      "Roadmaps with executives",
+      "Information-security & data policy"
     ],
-    "cloud": [
-      "Google Cloud (BigQuery, Vertex AI, Cloud Run)",
-      "Terraform",
-      "AWS"
-    ],
-    "research": [
+    "Research": [
       "Dynamical Systems",
       "Optimization",
-      "Computational Physics"
+      "Computational Physics",
+      "Mathematical Modeling"
     ]
   },
-  "about": "Director of Data Science & Strategy at Bayview Solutions and Cash Lane, two lending companies under common ownership. I build the decision models behind bidding, underwriting and budgeting, and the AI agents that run in production on Google Cloud. Before that: Chief Analytics Officer at Valmar Holdings, and a Ph.D. in physics from UC San Diego.",
+  "about": "Director of Data Science & Strategy at Bayview Solutions and Cash Lane, two lending companies under common ownership. I build the decision models behind bidding, underwriting and budgeting, the AI agents that run in production on Google Cloud, and GAIA Scrum, the AI-native framework I use to direct software teams and AI coding agents. Before that: Chief Analytics Officer at Valmar Holdings, and a Ph.D. in physics from UC San Diego.",
   "bio": [
     "I earned my Ph.D. in Physics from UC San Diego under Dr. Massimiliano Di Ventra, designing dynamical-systems algorithms for constraint satisfaction problems. The work was published in Nature Scientific Reports, Communications Physics, and Physical Review Applied, and built an independent memcomputing implementation separate from MemComputing, Inc.",
     "My path here wasn't linear. I started with a GED while incarcerated, transferred from Ohio University to SUNY Buffalo for a B.S. in Physics and Applied Mathematics, then to UCSD for graduate work. The Story Collider podcast captured part of that story. I've talked about it more openly because the path I took shouldn't be unusual — it should be possible.",
     "From 2020 to 2023 I was Chief Analytics Officer at Valmar Holdings, where I built decision-tree underwriting, lead-volume forecasting tied to call-center capacity, an auction bidding model, and a write-off policy that cut collection effort in half at level revenue.",
-    "Since April 2025 I've been Director of Data Science & Strategy for Bayview Solutions and Cash Lane, two lending companies under common ownership, after joining both as a data scientist in May 2024. The work spans bid and ROI models, underwriting rules validated on matured cohorts, budget and net-income models, and AI agents in production on Google Cloud: an internal chat agent, a retrieval assistant for procedures, and a customer-service agent. I'm also technical lead on a servicing-platform replacement."
+    "Since April 2025 I've been Director of Data Science & Strategy for Bayview Solutions and Cash Lane, two lending companies under common ownership, after joining both as a data scientist in May 2024. The work spans bid and ROI models, underwriting rules validated on matured cohorts, budget and net-income models, and AI agents in production on Google Cloud: an internal chat agent, a retrieval assistant for procedures, and a customer-service agent. I'm technical lead on a servicing-platform replacement, and I designed GAIA Scrum, an AI-native agile framework with defined roles, cadence and automated guardrails for directing software teams and AI coding agents."
   ],
   "interests": [
     "Brazilian Jiu-Jitsu at P5 Academy in San Diego",
