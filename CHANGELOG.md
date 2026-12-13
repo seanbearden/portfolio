@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.4.1
+
+### Patch Changes
+
+- [#262](https://github.com/seanbearden/portfolio/pull/262) [`f2cbc3b`](https://github.com/seanbearden/portfolio/commit/f2cbc3b38b364b1be7109c48b0a01e9173b85c86) Thanks [@seanbearden](https://github.com/seanbearden)! - Restore the hero photo on the home page; the illustration that replaced it was never uploaded.
+
 ## 0.4.0
 
 ### Minor Changes
