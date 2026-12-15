@@ -84,7 +84,6 @@ export function projectImage(p: CollectionEntry<"portfolio">): string | null {
 
 /**
  * The resume, built from home.json by scripts/resume/build_resume.mjs into
- * frontend/public/resume/ and copied to site/public/resume/ (a test keeps the
- * two identical until the cutover deletes frontend/).
+ * public/resume/. Rebuild it whenever home.json's experience changes.
  */
 export const RESUME_URL = "/resume/Sean_Bearden_Resume.pdf";

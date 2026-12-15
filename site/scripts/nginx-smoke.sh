@@ -32,7 +32,7 @@ check() { # check <path> <expected status> [header regex]
   else echo "ok   $1 -> $status ${3:-}"; fi
 }
 check /                                 200 "content-security-policy: img-src"
-check /about                            200 "cache-control: no-cache"
+check /about                            200 "cache-control: no-cache, no-store, must-revalidate"
 check /blog                             200
 check /portfolio/pool-stroke-analysis   200 "x-frame-options: DENY"
 check /about.html                       301 "location: /about"
@@ -41,13 +41,18 @@ check /about/                           301 "location: /about"
 news="$(cd "$here/dist" && find news -name '*.html' | head -1)"
 check "/${news%.html}"                  200
 check /no-such-page                     404 "content-type: text/html"
+check /no-such-page                     404 "cache-control: no-cache, no-store, must-revalidate"
 check /portfolio/no-such-project        404
 check /favicon.svg                      200 "max-age=3600"
 check /resume/Sean_Bearden_Resume.pdf   200 "application/pdf"
-check /rss.xml                          200
+check /rss.xml                          200 "no-store"
+check /robots.txt                       200 "cache-control: no-cache, no-store, must-revalidate"
+check /sitemap.xml                      301 "location: /sitemap-index.xml"
+check /sitemap-index.xml                200 "cache-control: no-cache, no-store, must-revalidate"
 check /guide/corpus.json                200 "application/json"
-check /guestbook                        200 "cache-control: no-cache"
+check /guestbook                        200 "no-store"
 check /llms.txt                         200 "text/plain"
+check /llms.txt                         200 "no-store"
 check /.well-known/agent-guestbook.json 200 "application/json"
 asset="$(cd "$here/dist" && ls _astro/*.css | head -1)"
 check "/$asset"                         200 "immutable"

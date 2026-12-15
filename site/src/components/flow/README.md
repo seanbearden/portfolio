@@ -1,7 +1,5 @@
 # Flow engine
 
-> This is the copy used by the Astro rebuild in `site/`. Until the cutover release removes `frontend/`, `frontend/src/components/flow/` keeps serving the live site.
-
 Animated "items moving through a graph" figures: F1 (the home hero), F5 (context mining Sankey) and F11 (staged underwriting tree) in the overhaul plan's figure catalog.
 
 ```

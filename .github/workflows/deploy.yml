@@ -28,6 +28,15 @@ jobs:
         with:
           ref: ${{ github.event.inputs.ref || github.ref }}
 
+      - name: Require the Guide's runtime service account
+        env:
+          GUIDE_SA: ${{ vars.GUIDE_SERVICE_ACCOUNT }}
+        run: |
+          if [[ -z "$GUIDE_SA" ]]; then
+            echo "::error::Set the GUIDE_SERVICE_ACCOUNT repository variable (see docs/phase2-cutover.md, step 1)."
+            exit 1
+          fi
+
       - name: Authenticate to GCP
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
@@ -49,47 +58,88 @@ jobs:
             echo "tag=sha-${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build and push frontend image
+      # The site build runs astro check, the ledger gates and writes the Guide's corpus.
+      - name: Build site image
         run: |
           docker build \
-            --build-arg VITE_ASSETS_BASE_URL=${{ vars.ASSETS_BUCKET_URL }} \
-            -t ${{ env.GAR_REPO }}/frontend:${{ steps.version.outputs.tag }} \
-            -t ${{ env.GAR_REPO }}/frontend:latest \
+            --build-arg PUBLIC_ASSETS_BASE_URL=${{ vars.ASSETS_BUCKET_URL }} \
+            -t ${{ env.GAR_REPO }}/site:${{ steps.version.outputs.tag }} \
+            -t ${{ env.GAR_REPO }}/site:latest \
             .
-          docker push ${{ env.GAR_REPO }}/frontend:${{ steps.version.outputs.tag }}
-          docker push ${{ env.GAR_REPO }}/frontend:latest
 
-      - name: Build and push agent image
+      - name: Build Guide image with the corpus from this site build
         run: |
+          docker run --rm --entrypoint cat ${{ env.GAR_REPO }}/site:${{ steps.version.outputs.tag }} \
+            /usr/share/nginx/html/guide/corpus.json > guide/corpus.json
+          test -s guide/corpus.json
           docker build \
-            -t ${{ env.GAR_REPO }}/agent:${{ steps.version.outputs.tag }} \
-            -t ${{ env.GAR_REPO }}/agent:latest \
-            agent/
-          docker push ${{ env.GAR_REPO }}/agent:${{ steps.version.outputs.tag }}
-          docker push ${{ env.GAR_REPO }}/agent:latest
+            -t ${{ env.GAR_REPO }}/guide:${{ steps.version.outputs.tag }} \
+            -t ${{ env.GAR_REPO }}/guide:latest \
+            guide/
 
-      - name: Deploy Agent to Cloud Run
-        id: deploy-agent
+      - name: Push images
+        run: |
+          docker push --all-tags ${{ env.GAR_REPO }}/site
+          docker push --all-tags ${{ env.GAR_REPO }}/guide
+
+      # The Guide (and the agent guestbook in the same service). Same settings as
+      # Deploy beta, read from the same repository variables:
+      #   GUIDE_BACKEND        vertex (default) | anthropic | gemini. "anthropic" reads the key from
+      #                        Secret Manager (guide-anthropic-api-key); see docs/phase2-cutover.md.
+      #   GUIDE_MODEL          empty means Claude Haiku 5.5 (guide/README.md, Backends).
+      #   GUIDE_MIN_INSTANCES  0 (default) scales to zero; 1 keeps one instance warm (about $10 a month).
+      #   GUESTBOOK_STORE      firestore opens the guestbook; unset, signing returns 503 (docs/guestbook.md).
+      #   GUESTBOOK_PUBLISH    screen lets the automatic screen publish; unset, a person approves each entry.
+      # max-instances bounds model spend together with the service's own daily cap.
+      - name: Deploy Guide to Cloud Run
+        id: deploy-guide
         uses: google-github-actions/deploy-cloudrun@2028e2d7d30a78c6910e0632e48dd561b064884d # v3
         with:
-          service: portfolio-agent
+          service: portfolio-guide
           region: us-central1
-          image: ${{ env.GAR_REPO }}/agent:${{ steps.version.outputs.tag }}
+          image: ${{ env.GAR_REPO }}/guide:${{ steps.version.outputs.tag }}
+          env_vars: |
+            GUIDE_GCP_PROJECT=${{ vars.GCP_PROJECT_ID }}
+            GUIDE_VERTEX_REGION=global
+            GUIDE_DAILY_CAP=500
+            GUIDE_BACKEND=${{ vars.GUIDE_BACKEND || 'vertex' }}
+            GUIDE_MODEL=${{ vars.GUIDE_MODEL }}
+            GUESTBOOK_STORE=${{ vars.GUESTBOOK_STORE || 'off' }}
+            GUESTBOOK_DATABASE=guestbook
+            GUESTBOOK_PUBLISH=${{ vars.GUESTBOOK_PUBLISH || 'review' }}
+          secrets: ${{ vars.GUIDE_BACKEND == 'anthropic' && 'ANTHROPIC_API_KEY=guide-anthropic-api-key:latest' || '' }}
+          flags: "--service-account=${{ vars.GUIDE_SERVICE_ACCOUNT }} --allow-unauthenticated --min-instances=${{ vars.GUIDE_MIN_INSTANCES || '0' }} --max-instances=2 --memory=512Mi --concurrency=20 --cpu-boost"
 
-      - name: Deploy Frontend to Cloud Run
+      # The service keeps its name (portfolio-frontend): the domain mappings for
+      # seanbearden.com and www point at it, and they live outside Terraform.
+      - name: Deploy site to Cloud Run
         id: deploy
         uses: google-github-actions/deploy-cloudrun@2028e2d7d30a78c6910e0632e48dd561b064884d # v3
         with:
           service: portfolio-frontend
           region: us-central1
-          image: ${{ env.GAR_REPO }}/frontend:${{ steps.version.outputs.tag }}
+          image: ${{ env.GAR_REPO }}/site:${{ steps.version.outputs.tag }}
           env_vars: |
-            CHATBOT_API_URL=${{ steps.deploy-agent.outputs.url }}
+            GUIDE_API_URL=${{ steps.deploy-guide.outputs.url }}
+
+      # Against the service URL, not the domain: this is the revision just deployed.
+      - name: Smoke test
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          set -euo pipefail
+          for path in / /about /blog /evidence /portfolio/pool-stroke-analysis /resume/Sean_Bearden_Resume.pdf /robots.txt /sitemap-index.xml /api/guide/health /guestbook /api/guestbook /llms.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL$path")
+            echo "$path -> $code"
+            [[ "$code" == "200" ]]
+          done
+          [[ "$(curl -s -o /dev/null -w '%{http_code}' "$URL/no-such-page")" == "404" ]]
 
       - name: Deployment summary
         run: |
           echo "## Deployment Complete" >> "$GITHUB_STEP_SUMMARY"
           echo "- **URL**: ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Guide**: ${{ steps.deploy-guide.outputs.url }} (backend \`${{ vars.GUIDE_BACKEND || 'vertex' }}\`)" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Version**: \`${{ steps.version.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"
 
   # Run ZAP baseline against the just-deployed production URL. Inlined here

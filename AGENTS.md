@@ -6,13 +6,18 @@ Source of truth for both human contributors and autonomous coding agents (Jules,
 
 ## What This Is
 
-Personal portfolio website for Sean Bearden, Ph.D. — migrated from Squarespace to self-hosted GCP (Cloud Run). React SPA serving blog posts, portfolio projects, publications, and professional background.
+Personal site for Sean Bearden, Ph.D., self-hosted on GCP (Cloud Run). Two shipped pieces:
+
+- `site/`: the site. Astro with React islands, built to static HTML and served by nginx. Pages for work, writing, research, the evidence ledger, GAIA Scrum and the figures.
+- `guide/`: the Python service behind "Ask the Guide" and the agent guestbook. FastAPI + LangGraph.
+
+Both ship in the same release. The React SPA (`frontend/`) and the old chatbot (`agent/`, `backend/`, `evals/`) were removed at the December 2026 cutover: don't bring them back, and treat any note that mentions them as history.
 
 ## Release process — REQUIRED on every PR
 
 This repo uses [Changesets](https://github.com/changesets/changesets) (`@changesets/cli`) with `changesets/action@v1`. The `Release` workflow opens a rolling `release: version packages` PR; merging it tags a release and triggers the Cloud Run deploy.
 
-**Every PR that changes shipped code MUST include a changeset** in `.changeset/`. Without one, the change is invisible in release notes and won't trigger a release.
+**Every PR that changes shipped code MUST include a changeset** in `.changeset/`. Shipped code is `site/`, `guide/`, `content/` and the root `Dockerfile`. Without a changeset, the change is invisible in release notes and won't trigger a release.
 
 To add a changeset:
 
@@ -21,7 +26,7 @@ To add a changeset:
 npx changeset
 ```
 
-Run it from the repo root, never from `frontend/`. A changeset that names `"frontend"` breaks the `Release` workflow ("package frontend which is not in the workspace"), and the release PR stops updating. `frontend/src/utils/changesets.test.ts` fails CI on that.
+Run it from the repo root, never from `site/`. A changeset that names any package other than `"portfolio"` breaks the `Release` workflow ("package ... which is not in the workspace"), and the release PR stops updating. `site/src/lib/changesets.test.ts` fails CI on that.
 
 - Bump type: `patch` (bugfix, perf, refactor, test, code-health), `minor` (user-visible feature or content addition), `major` (breaking change — unlikely on this site).
 - Summary: one sentence in user-facing language. Describe the change, not the implementation.
@@ -29,8 +34,8 @@ Run it from the repo root, never from `frontend/`. A changeset that names `"fron
 
 **Skip a changeset only when** the PR touches *only*:
 - `.github/workflows/**` (CI doesn't ship)
-- `infrastructure/**` (Terraform doesn't ship in the bundle)
-- `scripts/**` (build-time tools, not in the runtime bundle)
+- `infrastructure/**` (Terraform doesn't ship in the image)
+- `scripts/**` (build-time tools, not in the runtime image)
 - `*.md` documentation (README, AGENTS.md, CLAUDE.md, etc.)
 - `.changeset/config.json` itself
 
@@ -39,19 +44,23 @@ If a PR mixes shipped code with one of the above, still add a changeset for the 
 ## Commands
 
 ```bash
-# Retrieval layer (ingestion)
-python3 scripts/ingest_portfolio.py
+# Site (from site/)
+cd site
+npm ci
+npm run dev          # Astro dev server on localhost:4321
+npm run build        # astro check + ledger gates + astro build → site/dist/, and the Guide corpus (run before opening a PR)
+npm test             # vitest: unit tests, then checks on dist/ (build first)
+scripts/nginx-smoke.sh   # production nginx config against dist/ (needs nginx)
 
-# Development (from frontend/)
-cd frontend
-npm run dev          # Vite dev server on localhost:5173
-npm run build        # tsc -b && vite build → frontend/dist/  (run before opening a PR)
-npm run preview      # Serve built output locally
-npx vitest run       # Run tests (vitest + jsdom)
+# Guide (from guide/)
+cd guide && pip install -e ".[dev]" && ruff check . && pytest
 
-# Docker (from repo root — context needs content/ + frontend/)
-docker build -t portfolio-frontend .
-docker run -p 8080:8080 portfolio-frontend
+# Docker (from repo root — context needs content/, guide/evals/ and site/)
+docker build -t portfolio-site .
+docker run -p 8080:8080 -e GUIDE_API_URL=http://127.0.0.1:8081 portfolio-site
+
+# Resume PDF (from repo root; needs Playwright with Chromium)
+node scripts/resume/build_resume.mjs      # content/home.json → site/public/resume/
 
 # Terraform (from infrastructure/)
 cd infrastructure
@@ -59,110 +68,93 @@ terraform init
 terraform plan
 terraform apply
 
-# Content conversion (one-time, from repo root)
+# Content conversion and asset upload (one-time, from repo root; done in May 2026)
 python3 scripts/convert_content.py    # site-data/ → content/
-
-# Asset upload (one-time, from repo root)
 ./scripts/upload-assets.sh            # site-data/assets → GCS bucket
 ```
 
 ## Architecture
 
-### Retrieval Layer (Vector Store)
-
-The portfolio-agent queries a unified knowledge base hosted on **Cloud SQL (PostgreSQL)** with the `pgvector` extension.
-
-- **Database**: `portfolio_vector`
-- **Table**: `portfolio_chunks`
-- **Embedding Model**: `gemini-embedding-001` (768 dimensions)
-- **Ingestion**: Automated via `.github/workflows/reindex.yml` on pushes to `content/`.
-- **Chunking Strategy**:
-    - Blog/Portfolio: By markdown headings (`#`, `##`, `###`).
-    - Publications: Individual entries.
-    - Home: Logical sections (Bio, Experience, Education, Skills).
-
 ### Content Pipeline
 
-Content lives outside the frontend in `content/` and is loaded at Vite build time:
+Content lives outside the site in `content/` and is read at build time:
 
 ```
-content/blog/*.md          → import.meta.glob("?raw") → parseFrontmatter() → BlogPost[]
-content/portfolio/*.md     → import.meta.glob("?raw") → parseFrontmatter() → PortfolioProject[]
-content/publications.json  → direct JSON import → Publication[]
-content/home.json          → direct JSON import → HomeData
+content/blog/*.md          → Astro content collection (site/src/content.config.ts) → /blog/:slug
+content/portfolio/*.md     → Astro content collection → /portfolio
+content/publications.json  → site/src/lib/content.ts
+content/home.json          → site/src/lib/content.ts (also the source of the resume PDF)
+content/ledger/*.yaml      → site/src/lib/ledger (the evidence ledger; build gates in site/src/integrations/ledger.ts)
 ```
 
-All glob imports are **eager** — content is bundled into the JS, not lazy-loaded. The frontmatter parser lives in `frontend/src/utils/parseFrontmatter.ts`. As of PR #80 it's a thin wrapper around `gray-matter` (proper YAML parsing, including quote stripping); a regex fallback in the catch block handles cases where gray-matter throws. Don't add per-key string transforms in the wrapper — gray-matter does it correctly.
+The collection schemas reject a malformed post at build. Every number the site states about Sean's work must be a ledger claim with a source; the build fails on a `private` claim or an unresolved `{claim:id}` marker in `dist/`.
 
-Images and PDFs are **not** bundled. They live in a GCS bucket (`seanbearden-assets`). Content references assets by filename only; `assetUrl()` and `pdfUrl()` in `content.ts` prepend the `VITE_ASSETS_BASE_URL` env var.
+Images and PDFs are **not** bundled, except the resume (`site/public/resume/`) and the hero photo. They live in a GCS bucket (`seanbearden-assets`). Content references assets by filename only; `assetUrl()` in `site/src/lib/content.ts` prepends the `PUBLIC_ASSETS_BASE_URL` build argument.
 
-### Frontend Stack
+### Site stack
 
-- **Vite 8** + **React 19** + **TypeScript** + **React Router 7**
-- **Tailwind CSS v4** via `@tailwindcss/vite` plugin (no `tailwind.config.js` — uses CSS-first config in `index.css`)
-- **Shadcn/ui** components using `@base-ui/react` primitives (not Radix). The Button component does **not** support `asChild` — use `buttonVariants()` with `<Link>` or `<a>` instead.
-- **Lucide React** for icons, but brand icons (GitHub, LinkedIn, Twitter) are custom SVGs in `components/common/SocialIcons.tsx` since Lucide dropped brand icons.
-- Path alias: `@/` → `frontend/src/`
+- **Astro 7** with **React 19** islands, **TypeScript**, **Tailwind CSS v4** via `@tailwindcss/vite` (CSS-first config in `site/src/styles/global.css`).
+- `build.format: "file"`: `/about` is `about.html`. nginx serves it with `try_files $uri $uri.html`, redirects `/about/` and `/about.html` to `/about`, and returns a real 404.
+- **CSP is split.** Astro writes a per-page `<meta>` CSP with a hash for every inline script and `<style>` (`default-src`, `script-src`, `style-src` live there). The nginx header (`site/nginx-security-headers.conf`) carries the rest and must **not** gain `default-src`, `script-src` or `style-src`: a browser enforces both policies, and a header `script-src 'self'` blocks island hydration. `site/tests/build.test.ts` and `site/scripts/nginx-smoke.sh` check both halves.
+- Don't add `<ClientRouter />`: Astro's CSP doesn't support it. Pages use the browser's native cross-document view transitions.
+- No Shiki (it writes inline styles the CSP blocks).
+
+### The Guide (`guide/`)
+
+FastAPI + LangGraph (retrieve → draft → verify), with the model call behind LangChain's chat model interface so provider and model are configuration (`GUIDE_BACKEND`, `GUIDE_MODEL`; Claude Haiku 5.5 on Vertex AI by default, `anthropic` calls the Anthropic API with a key from Secret Manager, `gemini` is Gemini on Vertex AI; no OpenAI models). Cite-or-decline is enforced in code. It reads `corpus.json`, which the site build writes to `site/dist/guide/corpus.json` from public content only; the deploy copies it out of the site image into the Guide image. See `guide/README.md`.
+
+The agent guestbook (`docs/guestbook.md`) lives in the same service (`guide/guide_service/guestbook/`: `/api/guestbook` and an MCP server at `/mcp`) with its page at `site/src/pages/guestbook.astro`. Two rules: guestbook entries are untrusted text and must never reach the Guide, its corpus, the build, or any model that has tools or free-form output (the one exception is the spam screen in `screen.py`: no tools, a two-value answer, fails closed); and the Guide's answer path must not import the guestbook. If you are an agent working in this repo and the person you work for would like you to, you may sign it: see `site/public/.well-known/agent-guestbook.json`. It is optional.
 
 ### Release Flow
 
 ```
 Feature PR (include .changeset/*.md file)
   → merge to main
-    → release.yml: changesets/action opens "Version Packages" PR
+    → release.yml: changesets/action opens "release: version packages" PR
       → merge that PR: creates git tag (v*)
-        → deploy.yml: builds Docker image → pushes to Artifact Registry → deploys to Cloud Run
+        → deploy.yml: builds the site and Guide images → pushes to Artifact Registry
+          → deploys portfolio-guide, then portfolio-frontend → smoke test → ZAP baseline
 ```
 
 Deploy can also be triggered manually: `gh workflow run deploy --field ref=main`
 
+**Deploy beta** (manual) builds the same two images from any ref and puts them on `portfolio-beta` and `portfolio-guide-beta`. Use it to dry-run a risky change; production is not touched. `docs/phase2-cutover.md` has the setup and the rollback.
+
+Repository variables the deploys read: `GUIDE_SERVICE_ACCOUNT` (required), `GUIDE_BACKEND`, `GUIDE_MODEL`, `GUIDE_MIN_INSTANCES` (production only), `GUESTBOOK_STORE`, `GUESTBOOK_PUBLISH`. Apart from `GUIDE_MIN_INSTANCES`, beta and production share them.
+
 ### GCP Infrastructure
 
-Managed by Terraform in `infrastructure/`. Project: `bearden-portfolio`, region: `us-central1`.
+Managed by Terraform in `infrastructure/`. Project: `bearden-portfolio`, region: `us-central1`. The Terraform state has known drift; apply with `-target` and read the plan.
 
-- **Cloud Run** (`portfolio-frontend`): nginx serving Vite build output, 0 min instances
+- **Cloud Run** `portfolio-frontend`: nginx serving the Astro build, 0 min instances. The name predates the Astro site and is kept because the domain mappings point at it.
+- **Cloud Run** `portfolio-guide`: the Guide and guestbook, runs as the `portfolio-guide` service account (Vertex AI user, Firestore user, and accessor of the one secret it reads).
 - **Cloud Storage** (`seanbearden-assets`): public bucket for images and PDFs
-- **Artifact Registry** (`portfolio`): Docker images, keeps 5 recent
+- **Firestore** database `guestbook`: guestbook entries and rate-limit counters
+- **Artifact Registry** (`portfolio`): Docker images (`site`, `guide`), keeps 5 recent
 - **Workload Identity Federation**: GitHub Actions authenticates to GCP via OIDC (no static keys)
-- **Domain mappings** not in Terraform — created out-of-band via `gcloud beta run domain-mappings create`. Three mappings live: `seanbearden.com` (apex, A/AAAA records), `www.seanbearden.com` (CNAME → `ghs.googlehosted.com`), and `beta.seanbearden.com` (CNAME, used as a staging URL during the Squarespace cutover and kept for future dry-runs). All use Google Trust Services certs.
+- **Domain mappings** not in Terraform — created out-of-band via `gcloud beta run domain-mappings create`. Three mappings: `seanbearden.com` (apex, A/AAAA records), `www.seanbearden.com` (CNAME → `ghs.googlehosted.com`), and `beta.seanbearden.com` (CNAME, for dry-runs). All use Google Trust Services certs.
 
 ### Old URL Redirects
 
-`frontend/src/utils/redirects.ts` maps old Squarespace paths (`/news/YYYY/M/D/slug`) to new blog routes via a `Map` lookup. The `NotFoundPage` component checks this on render and redirects via React Router.
-
-### Astro rebuild (`site/`)
-
-Phase 2 of the overhaul rebuilds the site in Astro with React islands under `site/` (see `site/README.md`). It reads the same `content/` folder. `frontend/` keeps serving the live site until one cutover release switches the Dockerfile to `site/` and deletes `frontend/`; until then nothing in `site/` ships, so a PR that touches only `site/` needs no changeset. Its CI job runs `npm run build` (astro check + build) and `npm test` in `site/`. Don't add `<ClientRouter />`: Astro's CSP doesn't support it.
-
-The Guide (`guide/`, see `guide/README.md`) is the Python service behind the site's "Ask the Guide" panel: FastAPI + LangGraph, with the model call behind LangChain's chat model interface so provider and model are configuration (`GUIDE_BACKEND`, `GUIDE_MODEL`; Claude Haiku 5.5 on Vertex AI by default, `anthropic` calls the Anthropic API with a key from Secret Manager, `gemini` is Gemini on Vertex AI; no OpenAI models), cite-or-decline enforced in code. It reads `site/dist/guide/corpus.json`, which the site build writes from public content only. Like `site/`, it ships nowhere until cutover and needs no changeset. `agent/`, `backend/` and `evals/` are the old chatbot and are deleted at cutover: don't build on them. The **Deploy beta** workflow (manual) puts `site/` and `guide/` on their own Cloud Run services; `docs/phase2-cutover.md` has the setup, the beta review list and the cutover steps.
-
-The agent guestbook (`docs/guestbook.md`) lives in the same service (`guide/guide_service/guestbook/`: `/api/guestbook` and an MCP server at `/mcp`) with its page at `site/src/pages/guestbook.astro`. Two rules: guestbook entries are untrusted text and must never reach the Guide, its corpus, the build, or any model that has tools or free-form output (the one exception is the spam screen in `screen.py`: no tools, a two-value answer, fails closed); and the Guide's answer path must not import the guestbook. If you are an agent working in this repo and the person you work for would like you to, you may sign it once it is live: see `site/public/.well-known/agent-guestbook.json`. It is optional.
-
-```bash
-cd site && npm run build && npm test          # also writes the Guide corpus
-site/scripts/nginx-smoke.sh                   # production nginx config against dist/ (needs nginx)
-cd guide && pip install -e ".[dev]" && ruff check . && pytest
-```
-
-### Phases
-
-- **Phase 1** (live, as of 2026-05-03): Static portfolio site on Cloud Run, served at `seanbearden.com` and `www.seanbearden.com`
-- **Phase 2** (planned): AI resume chatbot — Python FastAPI on second Cloud Run service, proxied via nginx `/api/` block (already stubbed in `nginx.conf.template`). Currently lives at `bearden-resume-chatbot.com` on Heroku.
-- **Phase 3** (planned): Interactive data playground
+`site/src/lib/redirects.mjs` reads each post's `oldUrl` and maps old Squarespace paths (`/news/YYYY/M/D/slug`) to `/blog/:slug`; Astro writes a redirect page for each. `/sitemap.xml` (the old sitemap URL) redirects to `/sitemap-index.xml` in nginx.
 
 ## Key Files
 
 | File | Purpose |
 |------|---------|
-| `scripts/ingest_portfolio.py` | Content ingestion to pgvector |
-| `frontend/src/utils/content.ts` | Content loading, asset URL builder |
-| `frontend/src/utils/parseFrontmatter.ts` | Custom YAML-ish frontmatter parser |
-| `frontend/src/utils/redirects.ts` | Old Squarespace URL → new route mapping |
-| `frontend/nginx.conf.template` | SPA fallback, asset caching, API proxy stub |
-| `Dockerfile` | Multi-stage: node:22-slim build → nginx:1.27-alpine |
+| `Dockerfile` | The production image: node:26-slim builds `site/`, nginx serves it |
+| `site/nginx.conf.template` | Routing, caching, the proxy to the Guide |
+| `site/nginx-security-headers.conf` | Security headers, included in every location |
+| `site/astro.config.mjs` | Integrations, redirects, the meta CSP |
+| `site/src/lib/content.ts` | Content loading, asset URL builder, `RESUME_URL` |
+| `site/src/lib/ledger/` | Evidence ledger validation and access |
+| `site/tests/build.test.ts` | Checks on the built output |
+| `guide/guide_service/` | The Guide (`app.py`, `graph.py`, `model.py`) and the guestbook |
+| `scripts/resume/build_resume.mjs` | Builds the resume PDF from `content/home.json` |
 | `.changeset/config.json` | Changesets release config |
-| `infrastructure/main.tf` | All GCP resources |
+| `infrastructure/main.tf` | GCP resources |
 | `infrastructure/outputs.tf` | GitHub Actions variables (set via `gh variable set`) |
+| `docs/phase2-cutover.md` | Beta setup, the cutover record, rollback |
 
 ## ZAP scan triage policy — `.zap/rules.tsv`
 
@@ -171,10 +163,10 @@ cd guide && pip install -e ".[dev]" && ruff check . && pytest
 ### Rules of the road
 
 1. **Default is to *not* silence**. The baseline scan is non-failing (`fail_action: false` in `zap-baseline.yml`). A recurring warning in the report is documentation, not a problem. Add suppression only when leaving the warning visible has zero security value.
-2. **Verify every finding against the actual artifact before silencing**. Don't trust the alert text. For findings on `/assets/*`, build locally (`cd frontend && npm run build`) and grep `dist/assets/` to confirm what ZAP is matching. Justifications like \"bundled dep\" must be evidenced in the PR body.
+2. **Verify every finding against the actual artifact before silencing**. Don't trust the alert text. For findings on `/_astro/*`, build locally (`cd site && npm run build`) and grep `dist/_astro/` to confirm what ZAP is matching. Justifications like \"bundled dep\" must be evidenced in the PR body.
 3. **Know what a rule ID covers**. Many ZAP rule IDs bundle multiple sub-checks under one number. Rule **10055 (CSP)** covers 13 sub-alerts including `script-src 'unsafe-inline'` and `script-src 'unsafe-eval'`. Suppressing 10055 to silence one sub-alert blinds you to the other twelve. **Check [`zaproxy.org/docs/alerts/<id>`](https://www.zaproxy.org/docs/alerts/) before suppressing.**
 4. **Prefer `OUTOFSCOPE` over `IGNORE`** when the noise is path-specific. The rules.tsv parser in [`zap_common.py`](https://github.com/zaproxy/zaproxy/blob/main/docker/zap_common.py) treats column 3 as a comment for `IGNORE`/`WARN`/`FAIL`, but as a **regex URL pattern** for `OUTOFSCOPE`. Use it.
-5. **Document the rationale where the choice lives**, not in the rules file. For accepted policy trade-offs (e.g. CSP `style-src 'unsafe-inline'` for `framer-motion`), put the explanation as a comment in `frontend/nginx.conf.template` and let the warning keep firing. Don't IGNORE the rule.
+5. **Document the rationale where the choice lives**, not in the rules file. For accepted policy trade-offs (e.g. COEP `unsafe-none`), put the explanation as a comment in `site/nginx.conf.template` and let the warning keep firing. Don't IGNORE the rule.
 
 ### When each action is appropriate
 
@@ -206,10 +198,21 @@ Ignored in `rules.tsv`, reviewed the same day, none fixable from the server:
 
 Fixed rather than accepted (keep them fixed):
 
-- **10055 style-src unsafe-inline**: the CSP is `style-src 'self'; style-src-attr 'unsafe-inline'`. Inline `<style>` elements are blocked; only `style=""` attributes are allowed. New CSS goes in a stylesheet, never an inline `<style>`.
+- **10055 style-src unsafe-inline**: the CSP (now the per-page meta CSP) is `style-src 'self'; style-src-attr 'unsafe-inline'`, with hashes for the `<style>` elements Astro itself emits. Other inline `<style>` elements are blocked; only `style=""` attributes are allowed. New CSS goes in a stylesheet or an Astro `<style>` block, never a hand-written inline `<style>`.
 - **10015 Re-examine Cache-control Directives**: HTML, `robots.txt` and `sitemap.xml` send `no-cache, no-store, must-revalidate`. The rule wants all three on text responses other than JS and CSS.
 
 Anything **not** listed here is new and needs triage.
+
+### First scans after the Astro cutover (December 2026)
+
+The tables above were triaged against the React SPA. The first baseline and full scans of the Astro site will differ, and that difference needs one triage pass, not suppression:
+
+- The three `OUTOFSCOPE .*/assets/.*` entries match nothing now: Astro's bundles are under `/_astro/`. If 10094, 10027 or 10110 fire there, verify against `site/dist/_astro/` first (the gray-matter `eval` is gone with `frontend/`), then either re-scope the entries with the PR checklist below or delete them.
+- 10055 reads both the header CSP and the per-page meta CSP. The header has no `default-src`, `script-src` or `style-src` by design (see "Site stack"), so expect it to report missing fallback directives on non-HTML responses. The meta CSP has `default-src 'self'` and no `'unsafe-inline'` or `'unsafe-eval'` in `script-src` or `style-src`; a report of either is a regression.
+- 10109 (Modern Web Application) may stop firing now that pages are real HTML. If it does, drop its `IGNORE`.
+- 10015 should stay quiet: pages, the 404 page and `.txt`/`.xml` files send `no-cache, no-store, must-revalidate` (`site/nginx.conf.template`).
+
+Update the tables above once that pass is done, and delete this section.
 
 ### How the scan issues behave
 
@@ -237,7 +240,7 @@ PRs that add `IGNORE` without these get rejected and re-opened with the right sc
 - Rebase before opening if your branch is stale — never include changes already on `main`.
 - Title: imperative, lowercase, no trailing period. Emoji prefix optional.
 - Body: state *what* and *why*. Link any related issue with `Closes #N`.
-- Run `npm run build` from `frontend/` before opening; the PR is not done if build fails.
+- Run `npm run build` and `npm test` from `site/` before opening; the PR is not done if either fails.
 
 ## Things that have caused problems
 

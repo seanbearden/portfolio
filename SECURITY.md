@@ -19,7 +19,7 @@ You can expect:
 This policy covers:
 
 - The site at https://seanbearden.com (and the underlying Cloud Run service)
-- Code in this repository (`frontend/`, `infrastructure/`, `scripts/`, GitHub Actions workflows)
+- Code in this repository (`site/`, `guide/`, `infrastructure/`, `scripts/`, GitHub Actions workflows)
 
 Out of scope: third-party services this site links to (LinkedIn, GitHub, etc.) — please report those to the respective providers.
 

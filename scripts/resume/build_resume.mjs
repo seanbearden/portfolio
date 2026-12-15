@@ -3,7 +3,7 @@
 //
 //   node scripts/resume/build_resume.mjs        (from the repo root)
 //
-// Output: frontend/public/resume/Sean_Bearden_Resume.pdf (served at /resume/...).
+// Output: site/public/resume/Sean_Bearden_Resume.pdf (served at /resume/...).
 // Needs Playwright with Chromium (`npm i -g playwright && npx playwright install chromium`).
 import fs from "node:fs";
 import path from "node:path";
@@ -15,7 +15,7 @@ const { chromium } = require("playwright");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const home = JSON.parse(fs.readFileSync(path.join(root, "content/home.json"), "utf8"));
-const out = path.join(root, "frontend/public/resume/Sean_Bearden_Resume.pdf");
+const out = path.join(root, "site/public/resume/Sean_Bearden_Resume.pdf");
 
 // Resume-only copy. Everything else comes from home.json.
 const SUMMARY =
