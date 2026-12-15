@@ -28,13 +28,13 @@ variable "domain" {
 }
 
 variable "cloud_run_service_name" {
-  description = "Name of the Cloud Run service (created by GitHub Actions deploy)"
+  description = "Name of the site's Cloud Run service (created by GitHub Actions deploy; the name predates the Astro site)"
   type        = string
   default     = "portfolio-frontend"
 }
 
-variable "agent_service_name" {
-  description = "Name of the Agent Cloud Run service"
+variable "guide_service_name" {
+  description = "Name of the Guide Cloud Run service (created by GitHub Actions deploy)"
   type        = string
-  default     = "portfolio-agent"
+  default     = "portfolio-guide"
 }

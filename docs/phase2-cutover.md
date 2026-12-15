@@ -1,9 +1,10 @@
 # Phase 2: beta, then cutover
 
-The Astro site (`site/`) and the Guide service (`guide/`) are built and tested
-on every PR but deploy nowhere by default. This page is the path from here to
-production: a beta on its own Cloud Run services first, then one cutover
-release. Every `gcloud` command needs `--account`; replace `YOU@EXAMPLE.COM`
+The Astro site (`site/`) and the Guide service (`guide/`) went to a beta on
+their own Cloud Run services first, then to production in one cutover release.
+Sections 1 to 3 are the beta, which stays available for dry runs. Section 4 is
+the cutover: what the PR changed, what to do by hand around the release, and
+how to roll back. Every `gcloud` command needs `--account`; replace `YOU@EXAMPLE.COM`
 with the account that owns the `bearden-portfolio` project.
 
 ## 1. One-time setup for beta (about 10 minutes, by hand)
@@ -120,31 +121,80 @@ immediately and is enough for review.
 
 ## 4. Cutover (one PR, one release)
 
-Open one PR that does all of this, with a `minor` changeset:
+### What the cutover PR changed
 
-1. Root `Dockerfile`: replace with `site/Dockerfile` (build context stays the
-   repo root). Delete `frontend/nginx.conf.template` with `frontend/`.
-2. `deploy.yml`: build `site` and `guide` images as `deploy-beta.yml` does
-   (corpus extracted from the site image), deploy the Guide to
-   `portfolio-agent` (or a new `portfolio-guide`, then delete the old service)
-   with `--service-account` and `--max-instances`, and pass `GUIDE_API_URL` to
-   `portfolio-frontend` instead of `CHATBOT_API_URL`.
-3. Delete `frontend/`, `agent/` (the stub), `backend/` and `evals/` (the old
-   chatbot and its OpenAI-judged evals), `nightly-evals.yml`, `reindex.yml`
-   and `scripts/ingest_portfolio.py` (pgvector is not used).
-4. `scripts/resume/build_resume.mjs`: write to `site/public/resume/`; drop
-   `site/src/lib/resume.test.ts`. Move `frontend/src/utils/changesets.test.ts`
-   into `site/` so the changeset-name guard survives.
-5. `ci.yml`: drop the frontend job; the `site` job becomes the required check.
-   Update branch protection to match.
-6. `AGENTS.md`, `README.md`, the PR template and `site/README.md`: commands
-   and paths now say `site/`.
-7. Terraform: remove the Cloud SQL resources and the `cloudsql.*` roles that
-   were never applied.
+1. Root `Dockerfile` builds `site/` (it was `site/Dockerfile`). `frontend/`,
+   `agent/`, `backend/`, `evals/`, `nightly-evals.yml`, `reindex.yml` and the
+   pgvector ingestion scripts are deleted.
+2. `deploy.yml` builds the `site` and `guide` images as `deploy-beta.yml` does,
+   deploys the Guide to a new service, `portfolio-guide`, and passes its URL to
+   `portfolio-frontend` as `GUIDE_API_URL`. The site's service keeps its name
+   because the domain mappings point at it. A smoke test runs before ZAP.
+3. nginx: pages, the 404 page and `.txt`/`.xml` files send
+   `no-cache, no-store, must-revalidate`; `/sitemap.xml` redirects to
+   `/sitemap-index.xml` and `robots.txt` names the new one.
+4. `scripts/resume/build_resume.mjs` writes to `site/public/resume/`. The
+   changeset-name guard and the resume guards moved into `site/src/lib/`.
+5. `ci.yml`: one job, still named `Quality checks` (the name the `protect-main`
+   ruleset requires), now building and testing `site/` and `guide/`.
+6. Terraform: the Cloud SQL resources and `cloudsql.*` roles, never applied,
+   are removed; the public-invoker binding moves from `portfolio-agent` to
+   `portfolio-guide`. Nothing was applied by the PR.
 
-Then merge the release PR as usual. **Rollback** is a redeploy of the previous
-tag: `gh workflow run deploy --field ref=v<previous>` rebuilds the old image
-from the old tree, because the cutover is one commit.
+### Before merging the release PR
+
+- [ ] The beta review in section 3 is done: draft badges removed, GAIA Scrum
+      start date settled.
+- [ ] Repository variables are what production should run with. Production
+      reads the same ones as beta: `GUIDE_SERVICE_ACCOUNT`, `GUIDE_BACKEND`,
+      `GUIDE_MODEL`, `GUESTBOOK_STORE`, `GUESTBOOK_PUBLISH`. One is production
+      only: `GUIDE_MIN_INSTANCES` (unset means 0; `1` keeps an instance warm
+      for about $10 a month).
+- [ ] If `GUIDE_BACKEND` is `anthropic`: the workspace's monthly spend limit
+      is one you accept for production traffic.
+
+### After the release deploys
+
+- [ ] Read the Deploy run's smoke test and the ZAP baseline comment. The first
+      scan of the Astro site needs one triage pass: AGENTS.md, "First scans
+      after the Astro cutover".
+- [ ] In Search Console, submit `https://seanbearden.com/sitemap-index.xml`
+      (the old `/sitemap.xml` redirects to it).
+- [ ] Once the site has been stable for a few days, delete the old chatbot
+      stub service. Until then it is what a rollback redeploys to:
+
+      ```bash
+      gcloud run services delete portfolio-agent \
+        --region=us-central1 --project=bearden-portfolio --account=YOU@EXAMPLE.COM
+      ```
+
+- [ ] The old `frontend` and `agent` images in Artifact Registry can go at the
+      same time. The Heroku resume chatbot is separate and not affected.
+
+### Rollback
+
+Fastest, and it needs no build: send traffic back to the last revision of the
+old site. The old revision still has its image and its settings.
+
+```bash
+gcloud run revisions list --service=portfolio-frontend --limit=5 \
+  --region=us-central1 --project=bearden-portfolio --account=YOU@EXAMPLE.COM
+gcloud run services update-traffic portfolio-frontend --to-revisions=REVISION_NAME=100 \
+  --region=us-central1 --project=bearden-portfolio --account=YOU@EXAMPLE.COM
+```
+
+That pins traffic to the named revision, so later deploys will not take over
+until you run the same command with `--to-latest` in place of `--to-revisions`.
+
+To rebuild the old site instead, run the old workflow on the old tree. Both
+`--ref` and the `ref` field are needed: the first picks the workflow file, the
+second what it checks out.
+
+```bash
+gh workflow run deploy.yml --ref v<previous> --field ref=v<previous>
+```
+
+Either way `portfolio-guide` is left running and unused; it scales to zero.
 
 ## What stays manual
 

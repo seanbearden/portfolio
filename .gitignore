@@ -21,7 +21,6 @@ Thumbs.db
 
 # Build
 build/
-frontend/dist/
 *.log
 
 # Terraform
@@ -33,3 +32,5 @@ infrastructure/terraform.tfvars
 
 # Astro rebuild
 site/.astro/
+site/coverage/
+site/test-report.junit.xml

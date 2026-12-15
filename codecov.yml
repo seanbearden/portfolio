@@ -3,11 +3,11 @@ codecov:
   notify:
     wait_for_ci: true
 
-# vitest runs from frontend/ and emits lcov paths like "src/App.tsx".
-# Rewrite to "frontend/src/App.tsx" so component_management.paths and
-# flags.frontend.paths match against the repo-relative layout.
+# vitest runs from site/ and emits lcov paths like "src/lib/theme.ts".
+# Rewrite to "site/src/lib/theme.ts" so component_management.paths and
+# flags.site.paths match against the repo-relative layout.
 fixes:
-  - "src/::frontend/src/"
+  - "src/::site/src/"
 
 coverage:
   precision: 2
@@ -33,9 +33,9 @@ comment:
   show_carryforward_flags: false
 
 flags:
-  frontend:
+  site:
     paths:
-      - frontend/src/
+      - site/src/
     carryforward: false
 
 component_management:
@@ -46,32 +46,29 @@ component_management:
         threshold: 1%
         informational: true
   individual_components:
-    - component_id: pages
-      name: Pages
+    - component_id: figures
+      name: Figures
       paths:
-        - "frontend/src/pages/**"
+        - "site/src/figures/**"
+        - "site/src/components/flow/**"
     - component_id: components
       name: Components
       paths:
-        - "frontend/src/components/**"
-    - component_id: utils
-      name: Utils
-      paths:
-        - "frontend/src/utils/**"
+        - "site/src/components/**"
     - component_id: lib
       name: Lib
       paths:
-        - "frontend/src/lib/**"
+        - "site/src/lib/**"
+        - "site/src/integrations/**"
+        - "site/src/data/**"
 
 ignore:
   - "infrastructure/**"
   - "scripts/**"
   - "content/**"
+  - "guide/**"
   - "**/*.config.{ts,js,mjs,cjs}"
   - "**/*.test.{ts,tsx}"
   - "**/*.spec.{ts,tsx}"
-  - "**/__mocks__/**"
-  - "frontend/dist/**"
-  - "frontend/src/main.tsx"
-  - "frontend/src/components/flow/preview/**"  # dev-only harness, not in the build
-  - "frontend/src/vite-env.d.ts"
+  - "site/dist/**"
+  - "site/src/test/**"

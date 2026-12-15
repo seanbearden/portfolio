@@ -4,8 +4,7 @@ import { parse } from "yaml";
 
 /**
  * Evidence ledger check. See content/ledger/README.md for the schema.
- * Ported from frontend/plugins/ledger.ts (which keeps guarding the live build
- * until cutover), plus one rule: a synthetic-only claim carries no figures,
+ * One rule beyond the schema: a synthetic-only claim carries no figures,
  * because real employer numbers may never render.
  *
  * The rule that matters most: every number in a claim must be listed in that

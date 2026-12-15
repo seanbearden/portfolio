@@ -2,8 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Content stays in the repo-level content/ folder, shared with ../frontend
-// until cutover. The schemas reject a malformed post at build.
+// Content lives in the repo-level content/ folder. The schemas reject a malformed post at build.
 const blog = defineCollection({
   loader: glob({ base: "../content/blog", pattern: "*.md", generateId: ({ data }) => String(data.slug) }),
   schema: z.object({

@@ -1,4 +1,4 @@
-"""Convert site-data/ into structured content/ files for the frontend build."""
+"""Convert site-data/ into structured content/ files for the site build."""
 
 import json
 import re
