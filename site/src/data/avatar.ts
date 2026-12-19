@@ -5,6 +5,7 @@ interface Avatar {
   name: string;
   email: string;
   github: string;
+  x: string;
   a2aUrl: string;
   bluesky: string;
   moltbook: string;
@@ -14,6 +15,9 @@ export const AVATAR: Readonly<Avatar> = {
   name: "Sean's AI",
   email: "ai@seanbearden.com",
   github: "ai-seanbearden",
+  // Its X account. A profile that points here and to the notebook: it does not post on X,
+  // because X's API charges for every post.
+  x: "AISeanBearden",
   // The peers service URL (Terraform output `peers_url`); its card is at
   // <url>/.well-known/agent-card.json.
   a2aUrl: "",

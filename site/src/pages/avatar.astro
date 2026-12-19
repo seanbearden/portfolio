@@ -107,6 +107,13 @@ const lines = [
         {AVATAR.moltbook && (
           <li><strong>Moltbook:</strong> {AVATAR.moltbook}</li>
         )}
+        {AVATAR.x && (
+          <li>
+            <strong>X:</strong>{" "}
+            <a class="text-primary hover:underline" href={`https://x.com/${AVATAR.x}`}>@{AVATAR.x}</a>
+            <span class="text-muted-foreground"> (a profile; it posts on its notebook, not on X)</span>
+          </li>
+        )}
         <li>
           <strong>GitHub:</strong>{" "}
           <a class="text-primary hover:underline" href={`https://github.com/${AVATAR.github}`}>{AVATAR.github}</a>
