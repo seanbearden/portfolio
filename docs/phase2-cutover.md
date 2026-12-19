@@ -155,9 +155,9 @@ immediately and is enough for review.
 
 ### After the release deploys
 
-- [ ] Read the Deploy run's smoke test and the ZAP baseline comment. The first
-      scan of the Astro site needs one triage pass: AGENTS.md, "First scans
-      after the Astro cutover".
+- [x] Read the Deploy run's smoke test and the ZAP baseline comment. Done
+      Dec 19 2026 for v0.7.0; the result is the accepted-findings table in
+      AGENTS.md.
 - [ ] In Search Console, submit `https://seanbearden.com/sitemap-index.xml`
       (the old `/sitemap.xml` redirects to it).
 - [ ] Once the site has been stable for a few days, delete the old chatbot

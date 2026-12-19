@@ -8,6 +8,8 @@ export async function GET(context: APIContext) {
     title: "Sean Bearden: writing",
     description: "Data science, AI agents, physics and talks.",
     site: context.site!,
+    // The site never uses trailing slashes; without this each feed link costs a redirect.
+    trailingSlash: false,
     items: posts.map((p) => ({
       title: p.data.title,
       pubDate: p.data.date,

@@ -144,7 +144,8 @@ Managed by Terraform in `infrastructure/`. Project: `bearden-portfolio`, region:
 |------|---------|
 | `Dockerfile` | The production image: node:26-slim builds `site/`, nginx serves it |
 | `site/nginx.conf.template` | Routing, caching, the proxy to the Guide |
-| `site/nginx-security-headers.conf` | Security headers, included in every location |
+| `site/nginx-security-headers.conf` | Security headers, included in every location that serves a page or file |
+| `site/nginx-redirect-headers.conf` | The same headers with a closed CSP, for redirects and `/news/` stubs |
 | `site/astro.config.mjs` | Integrations, redirects, the meta CSP |
 | `site/src/lib/content.ts` | Content loading, asset URL builder, `RESUME_URL` |
 | `site/src/lib/ledger/` | Evidence ledger validation and access |
@@ -174,11 +175,11 @@ Managed by Terraform in `infrastructure/`. Project: `bearden-portfolio`, region:
 |---|---|---|
 | `IGNORE` (site-wide) | Genuine **scanner artifacts** that will fire on every URL forever, regardless of server config. | `90005 IGNORE  Sec-Fetch-* are browser request headers; ZAP doesn't send them.` |
 | `IGNORE` (site-wide) | Purely **informational** rules with no actionable content. | `10109 IGNORE  Modern Web Application — confirms this is an SPA.` |
-| `OUTOFSCOPE  .*/assets/.*` | Bundle-only noise from a verified dependency. The same rule still fires on non-bundled URLs. | Dependency strings matching dangerous-JS regex |
+| `OUTOFSCOPE  .*/_astro/.*` | Bundle-only noise from a verified dependency. The same rule still fires on non-bundled URLs. | Dependency strings matching dangerous-JS regex (none today) |
 | (no entry, leave as default `WARN`) | Accepted policy trade-offs where the warning is itself the audit trail. | `style-src 'unsafe-inline'` for animation libraries |
 | `FAIL` | Anything we'd want to **break the scan** on. Reserved for the future when we want hard gates. | — |
 
-### Accepted findings (triaged 2026-12-13)
+### Accepted findings (triaged 2026-12-19, first scan of the Astro site, v0.7.0)
 
 These fire on every scan and are expected. A scan report that lists only these needs no action.
 
@@ -186,33 +187,24 @@ These fire on every scan and are expected. A scan report that lists only these n
 |---|---|---|
 | 90004 | Cross-Origin-Embedder-Policy missing or invalid | We send `unsafe-none` on purpose. `require-corp` blocks GCS images. `credentialless` would pass ZAP, but it blocks cross-origin iframes that send no COEP (the YouTube embeds in `site/`) in Chrome and Firefox. The site has no use for cross-origin isolation. |
 | 40025 | Proxy Disclosure (full scan only) | Google Front End answers the TRACE/OPTIONS probes before nginx sees them. Not controllable from this repo. |
-| 10094, 10110, 10027 on `/assets/*` (full scan only) | Base64 Disclosure, Dangerous JS Functions, Suspicious Comments | Already `OUTOFSCOPE` in `rules.tsv`. The baseline applies that to its JSON report (count shows 0). `zap-full-scan.py` applies it only to console output, so the full-scan issue still lists them. The 10110 hit is `eval(str)` in gray-matter's unused `---js` front-matter engine, which the CSP blocks at runtime; it leaves with `frontend/` at the Astro cutover. |
+| 10094 | Base64 Disclosure, on HTML pages | The matches are the `sha256-...` hashes in each page's meta CSP (17 strings on the home page, 17 hashes). They are what lets the CSP avoid `'unsafe-inline'`. Not silenced: an `OUTOFSCOPE` on pages would also hide a real leak. |
 
 Ignored in `rules.tsv`, reviewed the same day, none fixable from the server:
 
 | Rule | Alert | Why it cannot be fixed |
 |---|---|---|
 | 90005 | Sec-Fetch-* Header is Missing | These are **request** headers a browser sends. ZAP's own requests lack them. |
-| 10109 | Modern Web Application | Informational: the page is a script-rendered SPA shell. Re-check after the Astro cutover, when pages are real HTML, and drop the entry if it stops firing. |
+| 10109 | Modern Web Application | Informational. On the Astro site it fires on `/guestbook` only, where entries load by script at view time so that no entry is ever built into a page. |
 | 10049 | Non-Storable / Storable but Non-Cacheable / Storable and Cacheable Content | The rule classifies **every** response into one of the three and raises an informational alert for whichever it is. No header set makes it pass. |
 
 Fixed rather than accepted (keep them fixed):
 
 - **10055 style-src unsafe-inline**: the CSP (now the per-page meta CSP) is `style-src 'self'; style-src-attr 'unsafe-inline'`, with hashes for the `<style>` elements Astro itself emits. Other inline `<style>` elements are blocked; only `style=""` attributes are allowed. New CSS goes in a stylesheet or an Astro `<style>` block, never a hand-written inline `<style>`.
-- **10015 Re-examine Cache-control Directives**: HTML, `robots.txt` and `sitemap.xml` send `no-cache, no-store, must-revalidate`. The rule wants all three on text responses other than JS and CSS.
+- **10015 Re-examine Cache-control Directives**: pages, the 404 page, `.txt`/`.xml`/`.json` files and the proxied API (`/api/guide`, `/api/guestbook`, `/mcp`) send `no-cache, no-store, must-revalidate`. The rule wants all three on text responses other than JS and CSS.
+- **10055 on redirects**: a 301 has no page, so no meta CSP completes the open header policy, and ZAP reports wildcard directives and `unsafe-inline`. Redirects and the `/news/` meta-refresh stubs include `site/nginx-redirect-headers.conf`, whose CSP is `default-src 'none'`. A new redirect in `site/nginx.conf.template` must include it too.
+- **10110, 10027**: gone with `frontend/` (the gray-matter `eval`). The `/assets/` `OUTOFSCOPE` entries that covered them are deleted.
 
 Anything **not** listed here is new and needs triage.
-
-### First scans after the Astro cutover (December 2026)
-
-The tables above were triaged against the React SPA. The first baseline and full scans of the Astro site will differ, and that difference needs one triage pass, not suppression:
-
-- The three `OUTOFSCOPE .*/assets/.*` entries match nothing now: Astro's bundles are under `/_astro/`. If 10094, 10027 or 10110 fire there, verify against `site/dist/_astro/` first (the gray-matter `eval` is gone with `frontend/`), then either re-scope the entries with the PR checklist below or delete them.
-- 10055 reads both the header CSP and the per-page meta CSP. The header has no `default-src`, `script-src` or `style-src` by design (see "Site stack"), so expect it to report missing fallback directives on non-HTML responses. The meta CSP has `default-src 'self'` and no `'unsafe-inline'` or `'unsafe-eval'` in `script-src` or `style-src`; a report of either is a regression.
-- 10109 (Modern Web Application) may stop firing now that pages are real HTML. If it does, drop its `IGNORE`.
-- 10015 should stay quiet: pages, the 404 page and `.txt`/`.xml` files send `no-cache, no-store, must-revalidate` (`site/nginx.conf.template`).
-
-Update the tables above once that pass is done, and delete this section.
 
 ### How the scan issues behave
 

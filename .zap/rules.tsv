@@ -4,16 +4,9 @@
 #
 # Add entries below as findings are triaged. Each IGNORE must include
 # a short comment explaining why the rule is acceptable for this site.
-
-# Scoped exclusions (OUTOFSCOPE) for the JS/CSS bundle:
-# 10094: False positive likely due to content hashes or sourcemaps in the bundle.
-# 10027: Bundled third-party JS commonly contains "TODO"/"FIXME" comments from upstream.
-# 10110: False positive match on string literals in the bundle (not actual dangerous calls).
-10094	OUTOFSCOPE	.*/assets/.*
-10027	OUTOFSCOPE	.*/assets/.*
-10110	OUTOFSCOPE	.*/assets/.*
+# Triage policy and the accepted findings are in AGENTS.md.
 
 # Global IGNOREs:
 90005	IGNORE		Sec-Fetch-* are request headers; not response-controllable.
-10109	IGNORE		Informational alert noting that the site is an SPA.
+10109	IGNORE		Informational: fires on /guestbook, whose entries load by script at view time.
 10049	IGNORE		Cacheability classifier: raises an informational alert on every response whatever the headers.
