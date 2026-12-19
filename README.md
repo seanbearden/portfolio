@@ -80,7 +80,7 @@ Images and PDFs other than the resume are not bundled. They live in the `seanbea
 cd site
 npm ci
 npm run dev       # localhost:4321
-npm run build     # astro check, ledger gates, astro build; also writes the Guide corpus
+npm run build     # type check (astro sync + tsc), ledger gates, astro build; also writes the Guide corpus
 npm test          # unit tests, then checks on dist/ (build first)
 scripts/nginx-smoke.sh   # the production nginx config against dist/ (needs nginx)
 

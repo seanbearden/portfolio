@@ -58,7 +58,7 @@ jobs:
             echo "tag=sha-${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
           fi
 
-      # The site build runs astro check, the ledger gates and writes the Guide's corpus.
+      # The site build runs the type check, the ledger gates and writes the Guide's corpus.
       - name: Build site image
         run: |
           docker build \

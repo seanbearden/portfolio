@@ -48,7 +48,7 @@ If a PR mixes shipped code with one of the above, still add a changeset for the 
 cd site
 npm ci
 npm run dev          # Astro dev server on localhost:4321
-npm run build        # astro check + ledger gates + astro build → site/dist/, and the Guide corpus (run before opening a PR)
+npm run build        # type check (astro sync + tsc) + ledger gates + astro build → site/dist/, and the Guide corpus (run before opening a PR)
 npm test             # vitest: unit tests, then checks on dist/ (build first)
 scripts/nginx-smoke.sh   # production nginx config against dist/ (needs nginx)
 

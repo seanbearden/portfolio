@@ -59,7 +59,7 @@ jobs:
         id: version
         run: echo "tag=beta-$(git rev-parse --short=8 HEAD)" >> "$GITHUB_OUTPUT"
 
-      # The site build runs astro check, the ledger gates and writes the Guide's corpus.
+      # The site build runs the type check, the ledger gates and writes the Guide's corpus.
       - name: Build site image
         run: |
           docker build \
