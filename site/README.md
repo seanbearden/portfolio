@@ -8,7 +8,7 @@ page (islands). Content lives in the repo-level `content/` folder. The root
 cd site
 npm ci
 npm run dev       # http://localhost:4321
-npm run build     # astro check, then astro build -> dist/
+npm run build     # type check (astro sync + tsc), then astro build -> dist/
 npm test          # vitest: unit tests, then checks on dist/ (build first)
 scripts/nginx-smoke.sh   # the production nginx config against dist/ (needs nginx)
 npm run preview   # serve dist/

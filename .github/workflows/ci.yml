@@ -36,7 +36,7 @@ jobs:
       - run: pip install pytest && python -m pytest -q ../scripts/synth
 
       - run: npm ci
-      # astro check (types) then astro build; the tests below read dist/.
+      # tsc (types, .astro files included) then astro build; the tests below read dist/.
       - run: npm run build
       - run: npm run test:coverage
 
