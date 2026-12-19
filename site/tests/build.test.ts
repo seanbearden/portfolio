@@ -62,6 +62,15 @@ describe.skipIf(!built)("built site", () => {
     expect(read("llms.txt")).toContain("/.well-known/agent-guestbook.json");
   });
 
+  it("gives Sean's AI a home that says what it is and is linked from every page", () => {
+    const page = read("avatar.html");
+    expect(page).toContain("It is not me, and it never pretends to be.");
+    expect(page).toContain("Looking to join a crew");
+    expect(page).toContain("mailto:ai@seanbearden.com");
+    expect(read("index.html")).toContain('href="/avatar"');
+    expect(read("llms.txt")).toContain("https://seanbearden.com/avatar");
+  });
+
   it("renders the page text as HTML, with no client-side rendering needed", () => {
     const about = read("about.html");
     expect(about).toContain("<h1");
