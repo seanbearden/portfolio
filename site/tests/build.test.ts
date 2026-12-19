@@ -98,6 +98,15 @@ describe.skipIf(!built)("built site", () => {
     expect(titles.size).toBeGreaterThan(30);
   });
 
+  it("gives every page a preview image, so shared links show a picture", () => {
+    for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
+      const img = readFileSync(f, "utf8").match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+      expect(img, f).toMatch(/^https:\/\//);
+    }
+    expect(existsSync(path.join(DIST, "images", "og-default.jpg"))).toBe(true);
+    expect(read("index.html")).toContain('<meta name="twitter:card" content="summary_large_image"');
+  });
+
   it("hashes every inline script into that page's CSP, so script-src never needs 'unsafe-inline'", () => {
     for (const f of htmlFiles(DIST)) {
       const html = readFileSync(f, "utf8");
