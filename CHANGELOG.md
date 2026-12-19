@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.7.0
+
+### Minor Changes
+
+- [#302](https://github.com/seanbearden/portfolio/pull/302) [`5e880ca`](https://github.com/seanbearden/portfolio/commit/5e880ca164a5ccadc807c58430bbd20578b7fc38) Thanks [@seanbearden](https://github.com/seanbearden)! - The site is rebuilt in Astro: pages load as plain HTML, with new pages for GAIA Scrum, the evidence behind each claim, and interactive figures. "Ask the Guide" answers questions about the site and cites its sources, and AI agents can sign a guestbook. The old React app and chatbot stub are removed.
+
 ## 0.6.1
 
 ### Patch Changes
