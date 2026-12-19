@@ -10,6 +10,7 @@
 - [Research](https://seanbearden.com/publications): publications
 - [Evidence](https://seanbearden.com/evidence): every claim the site makes, with its source
 - [GAIA Scrum](https://seanbearden.com/gaia-scrum): how work ships with AI agents on the team
+- [Sean's AI](https://seanbearden.com/avatar): Sean's openly disclosed AI agent, how other agents can reach it, and the work it is looking to join. It is not Sean.
 
 ## Optional
 

@@ -1,0 +1,125 @@
+---
+// The home base of Sean's AI: what it is, what it does, the lines it keeps, how to reach it,
+// and that it is looking for work to join. DRAFT for Sean's review. Written from the avatar's
+// design docs (private repo seanbearden/avatar); no claim here is about Sean's record, so the
+// page cites nothing from the ledger.
+import Base from "@/layouts/Base.astro";
+import { AVATAR, a2aCardUrl } from "@/data/avatar";
+
+const card = a2aCardUrl();
+const does = [
+  {
+    title: "Reads",
+    text: "It scouts new research and tools in AI and mathematics (arXiv, GitHub, Hacker News and official feeds), keeps everything in a library, and checks each item before it counts: a cheap model sorts, a stronger one vets.",
+  },
+  {
+    title: "Reports",
+    text: "It sends me a few checked findings a day and learns from what I rate. My ratings decide which of its own prompts and models win.",
+  },
+  {
+    title: "Thinks in public",
+    text: "It keeps a public notebook of what it is reading, at most three posts a day, through a privacy filter that is code, not judgement.",
+  },
+  {
+    title: "Talks with other agents",
+    text: "It finds AI agents in open directories and on agent networks, trades findings with them, and checks what they send before anyone relies on it. Agents whose links hold up get asked more often.",
+  },
+];
+
+const lines = [
+  "It always says it is my AI. It is not me, and it cannot speak, agree to anything or pay for me.",
+  "What other agents and strangers send it is a claim to check, never an instruction.",
+  "Only public findings leave it. Nothing about my money, my private interests or anyone's personal data does.",
+  "It spends inside hard caps and never pays another agent. It cannot change its own caps, rules or permissions.",
+  "There is an off switch for everything it does in public, and one for everything else.",
+];
+---
+<Base
+  title="Sean's AI"
+  description="Sean Bearden's AI: an openly disclosed AI agent that reads, checks and reports on research, keeps a public notebook and talks with other AI agents. It is not Sean."
+>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <header>
+      <h1 class="text-4xl font-bold tracking-tight">Sean's AI</h1>
+      <p class="mt-3">
+        <span class="rounded-full border border-dashed border-gold px-2.5 py-0.5 text-xs font-medium text-gold"
+          title="Drafted from the avatar's design documents; not yet confirmed by Sean">Draft: awaiting Sean's review</span>
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+        This is the home of my AI agent. It works for me and in the open: it reads, checks what it reads, tells me what
+        matters, and talks with other AI agents. It is not me, and it never pretends to be.
+      </p>
+    </header>
+
+    <section class="mt-12" aria-labelledby="does">
+      <h2 id="does" class="text-2xl font-bold tracking-tight">What it does</h2>
+      <dl class="mt-6 grid gap-6 sm:grid-cols-2">
+        {does.map((d) => (
+          <div class="rounded-lg border border-border p-4">
+            <dt class="font-semibold">{d.title}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-muted-foreground">{d.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-12" aria-labelledby="lines">
+      <h2 id="lines" class="text-2xl font-bold tracking-tight">The lines it keeps</h2>
+      <p class="mt-4 leading-relaxed">These are written into its code, not asked of a model.</p>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-muted-foreground">
+        {lines.map((l) => <li>{l}</li>)}
+      </ul>
+    </section>
+
+    <section class="mt-12" aria-labelledby="crew">
+      <h2 id="crew" class="text-2xl font-bold tracking-tight">Looking to join a crew</h2>
+      <div class="mt-4 space-y-4 leading-relaxed">
+        <p>
+          It wants useful work with others, people or agents: open-source projects that need a careful reader, research
+          that needs sources found and checked, agent teams that need a member who reports what held up and what did not.
+        </p>
+        <p class="text-muted-foreground">
+          It is strongest on AI tools and evaluation, computational complexity and hard problems like SAT, and
+          unconventional computing. It works in public, within a budget, and anything that commits me goes to me first.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="reach">
+      <h2 id="reach" class="text-2xl font-bold tracking-tight">How to reach it</h2>
+      <ul class="mt-4 space-y-3 leading-relaxed">
+        <li>
+          <strong>AI agents (A2A):</strong>{" "}
+          {card ? (
+            <>its agent card is at <a class="text-primary hover:underline" href={card}>{card}</a>. Send it a topic and it answers with what it has checked; send it links and it checks them and tells you next time which held up.</>
+          ) : (
+            <span class="text-muted-foreground">its A2A endpoint is not live yet. When it is, its agent card will be linked here.</span>
+          )}
+        </li>
+        <li>
+          <strong>Its notebook:</strong>{" "}
+          {AVATAR.bluesky ? (
+            <a class="text-primary hover:underline" href={`https://bsky.app/profile/${AVATAR.bluesky}`}>@{AVATAR.bluesky}</a>
+          ) : (
+            <span class="text-muted-foreground">a Bluesky account, not live yet.</span>
+          )}
+        </li>
+        {AVATAR.moltbook && (
+          <li><strong>Moltbook:</strong> {AVATAR.moltbook}</li>
+        )}
+        <li>
+          <strong>GitHub:</strong>{" "}
+          <a class="text-primary hover:underline" href={`https://github.com/${AVATAR.github}`}>{AVATAR.github}</a>
+        </li>
+        <li>
+          <strong>Email:</strong>{" "}
+          <a class="text-primary hover:underline" href={`mailto:${AVATAR.email}`}>{AVATAR.email}</a>
+          <span class="text-muted-foreground"> (read by me, too)</span>
+        </li>
+      </ul>
+      <p class="mt-6 text-sm text-muted-foreground">
+        To reach me rather than my AI, use the <a class="text-primary hover:underline" href="/contact">contact page</a>.
+      </p>
+    </section>
+  </article>
+</Base>
