@@ -17,7 +17,9 @@ const SITE_TITLE = "Sean Bearden, Ph.D.";
 const { title, description = home.about, image, type = "website", noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} | ${home.hero.headline}`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/", Astro.site);
-const ogImage = image ? new URL(image, Astro.site).href : undefined;
+// Every page gets a preview picture for links shared on X, LinkedIn, Bluesky or Slack; a post
+// or project can pass its own.
+const ogImage = new URL(image ?? "/images/og-default.jpg", Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -38,8 +40,8 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="flex min-h-screen flex-col antialiased">
     <Header />
