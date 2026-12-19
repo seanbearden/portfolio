@@ -15,6 +15,7 @@ RUN cd site && npm run build
 FROM nginx:1.31-alpine AS production
 COPY --from=build /app/site/dist /usr/share/nginx/html
 COPY site/nginx-security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY site/nginx-redirect-headers.conf /etc/nginx/snippets/redirect-headers.conf
 COPY site/nginx.conf.template /etc/nginx/templates/default.conf.template
 # Only GUIDE_API_URL is substituted; nginx's own $variables are left alone.
 ENV NGINX_ENVSUBST_FILTER=GUIDE_API_URL

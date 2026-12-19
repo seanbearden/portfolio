@@ -11,7 +11,7 @@
 # - frame-src allows the click-to-load YouTube player (privacy-enhanced host).
 # - Caching. Pages, the 404 page and the small text files crawlers fetch
 #   (robots.txt, llms.txt, the sitemaps, rss.xml) send "no-cache, no-store,
-#   must-revalidate": deploys show at once, and ZAP rule 10015 ("Re-examine
+#   must-revalidate" (so do .json files and the proxied API): deploys show at once, and ZAP rule 10015 ("Re-examine
 #   Cache-control Directives") stays quiet, so a 10015 alert means a NEW text
 #   response went out without cache directives. /_astro/ is hashed and immutable.
 #   Rule 10049 (cacheability) is IGNOREd in .zap/rules.tsv: it raises an
@@ -47,8 +47,16 @@ server {
     # every location includes the same file.
     include /etc/nginx/snippets/security-headers.conf;
 
-    # /about/ -> /about (the site never uses trailing slashes).
-    rewrite ^/(.+)/$ /$1 permanent;
+    # Redirects carry redirect-headers.conf: the same headers with a closed CSP
+    # (default-src 'none'). A redirect has no page, so no per-page meta CSP
+    # completes the open header policy, and ZAP 10055 reports that.
+
+    # /about/ -> /about (the site never uses trailing slashes). First regex
+    # location, so it wins for any path that ends in a slash.
+    location ~ ^/(?<noslash>.+)/$ {
+        include /etc/nginx/snippets/redirect-headers.conf;
+        return 301 /$noslash$is_args$args;
+    }
 
     error_page 404 /404.html;
     location = /404.html {
@@ -67,6 +75,11 @@ server {
         proxy_set_header X-Guide-Client $guide_client;
         proxy_read_timeout 60s;
         client_max_body_size 32k;
+        # Answers are per request. add_header here stops the server-level headers
+        # inheriting, so the snippet is included again.
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        include /etc/nginx/snippets/security-headers.conf;
     }
 
     # The agent guestbook, served by the same service: plain HTTP and its MCP server.
@@ -80,6 +93,11 @@ server {
         proxy_set_header X-Guide-Client $guide_client;
         proxy_read_timeout 30s;
         client_max_body_size 4k;
+        # Answers are per request. add_header here stops the server-level headers
+        # inheriting, so the snippet is included again.
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        include /etc/nginx/snippets/security-headers.conf;
     }
     location = /mcp {
         proxy_pass ${GUIDE_API_URL};
@@ -90,6 +108,11 @@ server {
         proxy_set_header X-Guide-Client $guide_client;
         proxy_read_timeout 30s;
         client_max_body_size 16k;
+        # Answers are per request. add_header here stops the server-level headers
+        # inheriting, so the snippet is included again.
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        include /etc/nginx/snippets/security-headers.conf;
     }
 
     # Hashed build output: immutable.
@@ -100,16 +123,33 @@ server {
     }
 
     # The old site served /sitemap.xml; Astro writes sitemap-index.xml. Keep the old URL working.
-    location = /sitemap.xml { return 301 /sitemap-index.xml; }
+    location = /sitemap.xml {
+        include /etc/nginx/snippets/redirect-headers.conf;
+        return 301 /sitemap-index.xml;
+    }
+    # try_files would serve index.html for /index: a second URL for the home page.
+    location = /index {
+        include /etc/nginx/snippets/redirect-headers.conf;
+        return 301 /;
+    }
 
-    # Crawler files: robots.txt, llms.txt, sitemap-index.xml, sitemap-0.xml, rss.xml.
-    location ~* \.(txt|xml)$ {
+    # Old Squarespace URLs. Astro writes each as a small meta-refresh file with
+    # no scripts and no meta CSP, so it gets the closed policy too.
+    location /news/ {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        include /etc/nginx/snippets/redirect-headers.conf;
+        try_files $uri $uri.html $uri/index.html =404;
+    }
+
+    # Small text files fetched by crawlers and agents: robots.txt, llms.txt, the
+    # sitemaps, rss.xml, /.well-known/agent-guestbook.json, /guide/corpus.json.
+    location ~* \.(txt|xml|json)$ {
         add_header Cache-Control "no-cache, no-store, must-revalidate" always;
         include /etc/nginx/snippets/security-headers.conf;
         try_files $uri =404;
     }
 
-    location ~* \.(ico|svg|webp|png|jpg|pdf|json|js)$ {
+    location ~* \.(ico|svg|webp|png|jpg|pdf|js)$ {
         add_header Cache-Control "public, max-age=3600" always;
         include /etc/nginx/snippets/security-headers.conf;
         try_files $uri =404;
@@ -123,6 +163,12 @@ server {
     }
 
     # /about.html and /index.html would be duplicate URLs: send them to the clean one.
-    location ~ ^(?<clean>.*)/index\.html$ { return 301 $clean/; }
-    location ~ ^(?<clean>.+)\.html$ { return 301 $clean; }
+    location ~ ^(?<clean>.*)/index\.html$ {
+        include /etc/nginx/snippets/redirect-headers.conf;
+        return 301 $clean/;
+    }
+    location ~ ^(?<clean>.+)\.html$ {
+        include /etc/nginx/snippets/redirect-headers.conf;
+        return 301 $clean;
+    }
 }

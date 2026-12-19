@@ -28,6 +28,12 @@ describe.skipIf(!built)("built site", () => {
     expect(existsSync(path.join(DIST, "rss.xml"))).toBe(true);
   });
 
+  it("links feed items to the canonical URL, with no trailing slash", () => {
+    const links = [...read("rss.xml").matchAll(/<link>([^<]+)<\/link>/g)].map((m) => m[1]);
+    expect(links.length).toBeGreaterThanOrEqual(25);
+    for (const l of links.filter((l) => l.includes("/blog/"))) expect(l).toMatch(/\/blog\/[a-z0-9-]+$/);
+  });
+
   it("builds the pool stroke case study with chapters, transcript and a click-to-load player", () => {
     const html = read("portfolio/pool-stroke-analysis.html");
     expect(html).toContain("What the camera found");

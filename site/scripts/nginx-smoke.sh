@@ -9,10 +9,11 @@ trap 'kill "$(cat "$work/nginx.pid" 2>/dev/null)" 2>/dev/null || true; rm -rf "$
 export GUIDE_API_URL="${GUIDE_API_URL:-http://127.0.0.1:8081}"
 
 mkdir -p "$work/snippets"
-sed -e "s|/etc/nginx/snippets/security-headers.conf|$work/snippets/security-headers.conf|g" \
+sed -e "s|/etc/nginx/snippets/|$work/snippets/|g" \
     -e "s|/usr/share/nginx/html|$here/dist|" -e 's|listen 8080;|listen 8099;|' \
     -e "s|\${GUIDE_API_URL}|$GUIDE_API_URL|" "$here/nginx.conf.template" > "$work/site.conf"
 cp "$here/nginx-security-headers.conf" "$work/snippets/security-headers.conf"
+cp "$here/nginx-redirect-headers.conf" "$work/snippets/redirect-headers.conf"
 cat > "$work/nginx.conf" <<CONF
 pid $work/nginx.pid; error_log $work/error.log; daemon on;
 events {}
@@ -38,8 +39,12 @@ check /portfolio/pool-stroke-analysis   200 "x-frame-options: DENY"
 check /about.html                       301 "location: /about"
 check /index.html                       301 "location: /"
 check /about/                           301 "location: /about"
+check /about/                           301 "content-security-policy: default-src 'none'"
+check "/blog/?page=2"                   301 "location: /blog\?page=2"
+check /index                            301 "location: /"
+check /sitemap.xml                      301 "content-security-policy: default-src 'none'"
 news="$(cd "$here/dist" && find news -name '*.html' | head -1)"
-check "/${news%.html}"                  200
+check "/${news%.html}"                  200 "content-security-policy: default-src 'none'"
 check /no-such-page                     404 "content-type: text/html"
 check /no-such-page                     404 "cache-control: no-cache, no-store, must-revalidate"
 check /portfolio/no-such-project        404
@@ -54,6 +59,7 @@ check /guestbook                        200 "no-store"
 check /llms.txt                         200 "text/plain"
 check /llms.txt                         200 "no-store"
 check /.well-known/agent-guestbook.json 200 "application/json"
+check /.well-known/agent-guestbook.json 200 "cache-control: no-cache, no-store, must-revalidate"
 asset="$(cd "$here/dist" && ls _astro/*.css | head -1)"
 check "/$asset"                         200 "immutable"
 check /_astro/nope.js                   404
