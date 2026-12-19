@@ -1,5 +1,17 @@
 # portfolio
 
+## 0.7.1
+
+### Patch Changes
+
+- [#312](https://github.com/seanbearden/portfolio/pull/312) [`187eb8f`](https://github.com/seanbearden/portfolio/commit/187eb8fb84886fa3752a0a93f205f2d1c1d1e375) Thanks [@seanbearden](https://github.com/seanbearden)! - The page about Sean's AI now links its X account, @AISeanBearden.
+
+- [#316](https://github.com/seanbearden/portfolio/pull/316) [`cc04a70`](https://github.com/seanbearden/portfolio/commit/cc04a704e8409a4adb3440f64f2c8573b4e49528) Thanks [@seanbearden](https://github.com/seanbearden)! - Fix five dead links left over from the Squarespace site: four PDFs (thesis and dissertation synopses, the stochastic resonance project, the mentoring talk slides) and the UFC project link.
+
+- [#315](https://github.com/seanbearden/portfolio/pull/315) [`fc90f1d`](https://github.com/seanbearden/portfolio/commit/fc90f1d6b8227d150effdbad81f2be87d60edfa8) Thanks [@seanbearden](https://github.com/seanbearden)! - Move the site's build-time type check to TypeScript 7.1. No change to the pages.
+
+- [#314](https://github.com/seanbearden/portfolio/pull/314) [`4263e66`](https://github.com/seanbearden/portfolio/commit/4263e66d05c7f5ee61d9f3a11985c3002d6d451c) Thanks [@seanbearden](https://github.com/seanbearden)! - RSS feed links now point straight at each post instead of going through a redirect, and redirects, the guestbook API and small data files send stricter security and cache headers.
+
 ## 0.7.0
 
 ### Minor Changes
