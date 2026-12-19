@@ -3,7 +3,7 @@ title: "UFC Investigation: First Fight of the Night"
 slug: ufc-investigation-first-fight-of-the-night
 order: 2
 skills: ["Python", "Pandas", "Web Scraping", "Jupyter Notebook"]
-link: "/first-fight"
+link: "https://github.com/seanbearden/UFC_Investigations_NEW"
 image: dana_gif.gif
 ---
 

@@ -12,4 +12,4 @@ Reflects on involvement with Alfred P. Sloan Foundation's University Centers of 
 
 "Your online presence is an extension of your professional self."
 
-**Links:** [Presentation slides](/s/Strengthening-Your-Online-Presence-1.pdf), [Sloan UCEM Program](https://sloan.org/programs/higher-education/university-centers-of-exemplary-mentoring)
+**Links:** [Presentation slides](https://storage.googleapis.com/seanbearden-assets/pdfs/Strengthening-Your-Online-Presence.pdf), [Sloan UCEM Program](https://sloan.org/programs/higher-education/university-centers-of-exemplary-mentoring)

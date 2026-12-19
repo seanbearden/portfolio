@@ -12,4 +12,4 @@ Selected as UC San Diego recipient of UC President's Dissertation Year Fellowshi
 
 Application required two-page thesis synopsis accessible to general audiences.
 
-**Links:** [Thesis Synopsis PDF](/s/Synopsis.pdf)
+**Links:** [Thesis Synopsis PDF](https://storage.googleapis.com/seanbearden-assets/pdfs/Synopsis.pdf)
