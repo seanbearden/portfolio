@@ -67,6 +67,7 @@ describe.skipIf(!built)("built site", () => {
     expect(page).toContain("It is not me, and it never pretends to be.");
     expect(page).toContain("Looking to join a crew");
     expect(page).toContain("mailto:ai@seanbearden.com");
+    expect(page).toContain('href="https://x.com/AISeanBearden"');
     expect(read("index.html")).toContain('href="/avatar"');
     expect(read("llms.txt")).toContain("https://seanbearden.com/avatar");
   });
