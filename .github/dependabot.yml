@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/frontend"
+    directory: "/site"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -11,7 +11,20 @@ updates:
         update-types: ["minor", "patch"]
     labels:
       - "dependencies"
-      - "frontend"
+      - "javascript"
+
+  - package-ecosystem: "pip"
+    directory: "/guide"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    labels:
+      - "dependencies"
+      - "python"
 
   - package-ecosystem: "github-actions"
     directory: "/"

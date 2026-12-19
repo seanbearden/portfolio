@@ -7,7 +7,7 @@ This project uses [changesets](https://github.com/changesets/changesets) to mana
 When making a PR, add a changeset describing what changed:
 
 ```bash
-npx changeset   # from the repo root, not frontend/
+npx changeset   # from the repo root, not site/
 ```
 
 This creates a markdown file in `.changeset/` that gets consumed on release.

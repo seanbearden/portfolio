@@ -1,4 +1,4 @@
-# The Guide service. Not deployed yet: the beta/cutover workflow builds it.
+# The Guide service. Deploy and Deploy beta build it.
 # Build context is guide/, with the site's corpus copied in first:
 #   cp site/dist/guide/corpus.json guide/corpus.json && docker build -t guide guide/
 FROM python:3.13-slim

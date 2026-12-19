@@ -1,5 +1,4 @@
-# nginx for the Astro build (site/). Replaces frontend/nginx.conf.template at
-# cutover. Differences from the SPA config, and why:
+# nginx for the Astro build (site/). What it does, and why:
 # - Pages are real files (about.html for /about), so there is no SPA fallback:
 #   try_files ends in =404 and unknown URLs get 404.html with a 404 status.
 # - script-src and style-src are NOT in this header. Astro writes a per-page
@@ -10,8 +9,19 @@
 #   The meta carries default-src 'self'; tests/build.test.ts checks the hashes.
 # - frame-ancestors only works as a header, so it stays here.
 # - frame-src allows the click-to-load YouTube player (privacy-enhanced host).
-# ZAP notes carried over from the SPA config still apply (Server banner 10009,
-# cache rules 10049/10015, COEP 90004-2: accepted, not silenced).
+# - Caching. Pages, the 404 page and the small text files crawlers fetch
+#   (robots.txt, llms.txt, the sitemaps, rss.xml) send "no-cache, no-store,
+#   must-revalidate": deploys show at once, and ZAP rule 10015 ("Re-examine
+#   Cache-control Directives") stays quiet, so a 10015 alert means a NEW text
+#   response went out without cache directives. /_astro/ is hashed and immutable.
+#   Rule 10049 (cacheability) is IGNOREd in .zap/rules.tsv: it raises an
+#   informational alert on every response whatever the headers.
+# - The Server header: Cloud Run's front end rewrites it to "Google Frontend",
+#   so server_tokens would be a no-op. ZAP rule 10009 reports it on every scan;
+#   it stays visible so a real version banner would be caught after a host move.
+# - COEP is "unsafe-none" on purpose (nginx-security-headers.conf): require-corp
+#   blocks the GCS images, and credentialless blocks the YouTube player iframe.
+#   ZAP 90004 reports it; accepted, not silenced (AGENTS.md).
 
 map $http_x_forwarded_for $guide_client {
     # The last address is the one Google Front End appended: the visitor.
@@ -43,7 +53,7 @@ server {
     error_page 404 /404.html;
     location = /404.html {
         internal;
-        add_header Cache-Control "no-cache" always;
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
         include /etc/nginx/snippets/security-headers.conf;
     }
 
@@ -89,7 +99,17 @@ server {
         try_files $uri =404;
     }
 
-    location ~* \.(ico|svg|txt|xml|webp|png|jpg|pdf|json|js)$ {
+    # The old site served /sitemap.xml; Astro writes sitemap-index.xml. Keep the old URL working.
+    location = /sitemap.xml { return 301 /sitemap-index.xml; }
+
+    # Crawler files: robots.txt, llms.txt, sitemap-index.xml, sitemap-0.xml, rss.xml.
+    location ~* \.(txt|xml)$ {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        include /etc/nginx/snippets/security-headers.conf;
+        try_files $uri =404;
+    }
+
+    location ~* \.(ico|svg|webp|png|jpg|pdf|json|js)$ {
         add_header Cache-Control "public, max-age=3600" always;
         include /etc/nginx/snippets/security-headers.conf;
         try_files $uri =404;
@@ -97,7 +117,7 @@ server {
 
     # Pages. /about -> about.html; /blog -> blog.html (the blog/ folder holds the posts).
     location / {
-        add_header Cache-Control "no-cache" always;
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
         include /etc/nginx/snippets/security-headers.conf;
         try_files $uri $uri.html $uri/index.html =404;
     }

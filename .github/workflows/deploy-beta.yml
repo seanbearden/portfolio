@@ -1,8 +1,9 @@
 name: Deploy beta (Astro site + Guide)
 
-# Manual only. Builds site/ and guide/ and deploys them to their own Cloud Run
-# services (portfolio-beta, portfolio-guide-beta). Production services, the
-# release flow and seanbearden.com are not touched. See docs/phase2-cutover.md.
+# Manual only. Builds the same images as Deploy and puts them on their own
+# Cloud Run services (portfolio-beta, portfolio-guide-beta), for a dry run of
+# a branch. Production services, the release flow and seanbearden.com are not
+# touched. See docs/phase2-cutover.md.
 on:
   workflow_dispatch:
     inputs:
@@ -61,7 +62,7 @@ jobs:
       # The site build runs astro check, the ledger gates and writes the Guide's corpus.
       - name: Build site image
         run: |
-          docker build -f site/Dockerfile \
+          docker build \
             --build-arg PUBLIC_ASSETS_BASE_URL=${{ vars.ASSETS_BUCKET_URL }} \
             -t ${{ env.GAR_REPO }}/site:${{ steps.version.outputs.tag }} .
 

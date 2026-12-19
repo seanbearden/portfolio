@@ -9,8 +9,7 @@ import { evidenceLedger } from "./src/integrations/ledger";
 import { guideCorpus } from "./src/integrations/guide-corpus";
 import { claimMarkers } from "./src/lib/ledger/claim-markers";
 
-// Phase 2 rebuild of seanbearden.com. Content still lives in ../content,
-// shared with the current React app in ../frontend until the cutover release.
+// seanbearden.com. Content lives in ../content.
 export default defineConfig({
   site: "https://seanbearden.com",
   trailingSlash: "never",

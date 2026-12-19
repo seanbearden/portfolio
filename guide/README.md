@@ -1,8 +1,9 @@
 # guide/: the page-aware Guide
 
 The Guide answers short questions about seanbearden.com, citing the site's own
-evidence, or declines. It replaces `agent/` (a stub) and `backend/` (the old
-chatbot) at the cutover release; until then nothing here is deployed.
+evidence, or declines. It runs as the `portfolio-guide` Cloud Run service, behind
+the site's nginx at `/api/guide`. The **Deploy** workflow builds and deploys it
+with the site; **Deploy beta** puts a branch on `portfolio-guide-beta`.
 
 ```
 POST /api/guide   {question, page, history?, tools?}
@@ -103,7 +104,7 @@ takes about 1.1 s (langgraph 0.5 s, the guestbook's MCP server 0.4 s, FastAPI
 0.25 s) and building the model client about 0.8 s, most of it the Anthropic
 SDK's types. That is about 2 s of CPU either way: LangChain added nothing
 measurable, because LangGraph already loads `langchain-core`. On Cloud Run's
-single vCPU the same work takes longer, which is why the beta deploy sets
+single vCPU the same work takes longer, which is why both deploys set
 `--cpu-boost`.
 
 Vertex auth is Application Default Credentials. Locally:
