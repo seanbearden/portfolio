@@ -1,5 +1,6 @@
 ---
 title: "Engineering Graduate & Scholarly Talks: Strengthening your NSF Proposal"
+seoTitle: "Strengthening Your NSF Proposal: Graduate Scholarly Talks"
 date: 2019-10-11
 slug: engineering-graduate-scholarly-talks-strengthening-your-nsf-proposal
 oldUrl: "/news/2019/10/17/engineering-graduate-amp-scholarly-talks-strengthening-your-nsf-proposal"

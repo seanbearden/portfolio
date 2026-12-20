@@ -10,4 +10,4 @@ Invited to attend SACNAS conference in Honolulu with UCSD Sloan Scholars. At UCS
 
 "Regardless of where we come from, we all can achieve so much."
 
-**Links:** [SACNAS 2019](https://www.2019sacnas.org), [Sloan Scholar Fellowship](https://grad.ucsd.edu/diversity/incoming-fellowships/sloan/index.html), [Sinai Cota's Story](https://medium.com/stem-and-culture-chronicle/couch-surfing-mentorship-a-story-of-dreams-fulfilled-bcf7e66cab56)
+**Links:** [SACNAS 2019](https://web.archive.org/web/20250505204606/https://2019sacnas.org/), [Sloan Scholar Fellowship](https://web.archive.org/web/20210923180427/https://grad.ucsd.edu/diversity/incoming-fellowships/sloan/index.html), [Sinai Cota's Story](https://medium.com/stem-and-culture-chronicle/couch-surfing-mentorship-a-story-of-dreams-fulfilled-bcf7e66cab56)

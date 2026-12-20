@@ -1,5 +1,6 @@
 ---
 title: "Bridging Academia and Industry: Insights from the Future of Work Conference"
+seoTitle: "Bridging Academia and Industry: Future of Work Conference"
 date: 2024-04-08
 slug: bridging-academia-and-industry-insights-from-the-future-of-work-conference
 oldUrl: "/news/2024/4/8/bridging-academia-and-industry-insights-from-the-future-of-work-conference"

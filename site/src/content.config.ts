@@ -7,6 +7,8 @@ const blog = defineCollection({
   loader: glob({ base: "../content/blog", pattern: "*.md", generateId: ({ data }) => String(data.slug) }),
   schema: z.object({
     title: z.string(),
+    // Shorter title for the <title> tag and search results, when the title runs past 65 characters.
+    seoTitle: z.string().max(65).optional(),
     date: z.coerce.date(),
     slug: z.string(),
     oldUrl: z.string().optional(),
@@ -20,6 +22,7 @@ const portfolio = defineCollection({
   loader: glob({ base: "../content/portfolio", pattern: "*.md", generateId: ({ data }) => String(data.slug) }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().max(65).optional(),
     subtitle: z.string().optional(),
     slug: z.string(),
     order: z.number().default(0),

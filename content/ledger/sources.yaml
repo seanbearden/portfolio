@@ -80,12 +80,12 @@ sources:
   pub-spinlaser-2015:
     kind: publication
     title: Digital operation and eye diagrams in spin-lasers, Applied Physics Letters (2015)
-    ref: https://aip.scitation.org/doi/abs/10.1063/1.4929612
+    ref: https://doi.org/10.1063/1.4929612
     retrieved: 2026-12-13
   pub-spinlaser-2014:
     kind: publication
     title: "Spin-lasers: From threshold reduction to large-signal analysis, Applied Physics Letters (2014)"
-    ref: https://aip.scitation.org/doi/full/10.1063/1.4892071
+    ref: https://doi.org/10.1063/1.4892071
     retrieved: 2026-12-13
   site-home-awards:
     kind: site-content

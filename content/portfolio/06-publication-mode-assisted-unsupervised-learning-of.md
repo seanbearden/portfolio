@@ -1,5 +1,6 @@
 ---
 title: "Publication: Mode-Assisted Unsupervised Learning of Restricted Boltzmann Machines"
+seoTitle: "Mode-Assisted Unsupervised Learning of RBMs"
 slug: publication-mode-assisted-unsupervised-learning-of-restricted-boltzmann-machines
 order: 6
 skills: ["Dynamical System Design", "Machine Learning"]

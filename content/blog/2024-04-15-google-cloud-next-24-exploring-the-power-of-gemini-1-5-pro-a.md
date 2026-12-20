@@ -1,5 +1,6 @@
 ---
 title: "Google Cloud Next '24: Exploring the Power of Gemini 1.5 Pro and Vertex AI"
+seoTitle: "Google Cloud Next '24: Gemini 1.5 Pro and Vertex AI"
 date: 2024-04-15
 slug: google-cloud-next-24-exploring-the-power-of-gemini-1-5-pro-and-vertex-ai
 oldUrl: "/news/2024/5/11/google-cloud-next-24-exploring-the-power-of-gemini-15-pro-and-vertex-ai"

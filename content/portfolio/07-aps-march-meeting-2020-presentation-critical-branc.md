@@ -1,5 +1,6 @@
 ---
 title: "APS March Meeting 2020 Presentation - Critical Branching Behavior in Digital Memcomputing Machines"
+seoTitle: "APS March Meeting 2020: Critical Branching in Memcomputing"
 slug: aps-march-meeting-2020-presentation-critical-branching-behavior-in-digital-memcomputing-machines
 order: 7
 skills: ["Keynote", "Technical Presentation", "Graphic Design"]

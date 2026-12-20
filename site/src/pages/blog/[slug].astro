@@ -12,7 +12,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const image = post.data.image ? assetUrl(post.data.image) : undefined;
 ---
-<Base title={post.data.title} description={summarize(post.body ?? "")} image={image} type="article">
+<Base title={post.data.seoTitle ?? post.data.title} description={summarize(post.body ?? "")} image={image} type="article">
   <article class="mx-auto max-w-3xl px-4 py-12">
     <a href="/blog" class="text-sm text-muted-foreground hover:text-foreground">&larr; All writing</a>
     <header class="mt-6">

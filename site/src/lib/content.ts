@@ -4,7 +4,8 @@ import publicationsJson from "../../../content/publications.json";
 
 export interface Experience { company: string; role: string; period: string; highlights: string[] }
 export interface Education { degree: string; school: string; year: string }
-export interface PressItem { title: string; source: string; date: string; url: string }
+// url is left out when the article is gone and no archived copy exists.
+export interface PressItem { title: string; source: string; date: string; url?: string }
 export interface Publication { title: string; journal: string; year: string; link: string; preprint?: string; type?: string }
 export interface HomeData {
   hero: { name: string; headline: string; email: string; illustration?: string; illustrationAlt?: string };
