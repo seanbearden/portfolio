@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.7.3
+
+### Patch Changes
+
+- [#322](https://github.com/seanbearden/portfolio/pull/322) [`0414027`](https://github.com/seanbearden/portfolio/commit/041402782531ec2781395d38a23b491afbe2224b) Thanks [@seanbearden](https://github.com/seanbearden)! - Shorter page titles and descriptions that fit in search results, a unique description for every page, dead outside links replaced with archived or current copies, standard MIT licence text, and a short post on current work.
+
 ## 0.7.2
 
 ### Patch Changes
