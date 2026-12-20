@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.7.2
+
+### Patch Changes
+
+- [#317](https://github.com/seanbearden/portfolio/pull/317) [`8baa0da`](https://github.com/seanbearden/portfolio/commit/8baa0da82406931c5bb6cec57389ce5c148e6aa5) Thanks [@seanbearden](https://github.com/seanbearden)! - Every page now has a preview picture, so links shared on X, LinkedIn, Bluesky or Slack show a photo instead of a bare link.
+
 ## 0.7.1
 
 ### Patch Changes
