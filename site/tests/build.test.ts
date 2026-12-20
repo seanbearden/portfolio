@@ -37,7 +37,8 @@ describe.skipIf(!built)("built site", () => {
       const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
       if (!title || desc === undefined) continue;
       const rel = path.relative(DIST, f);
-      const unescape = (t: string) => t.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+      // &amp; goes last, so "&amp;quot;" stays "&quot;" rather than being unescaped twice.
+      const unescape = (t: string) => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
       expect(unescape(title).length, `${rel} title`).toBeLessThanOrEqual(65);
       expect(unescape(desc).length, `${rel} description`).toBeLessThanOrEqual(160);
       expect(seen.get(desc), `${rel} reuses the description of ${seen.get(desc)}`).toBeUndefined();
