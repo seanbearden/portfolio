@@ -132,3 +132,7 @@ site-data/                # Original Squarespace extraction (reference)
 
 - DNS cutover from Squarespace to Cloud Run completed 2026-05-03. Apex (`seanbearden.com`), `www` and a `beta` staging subdomain all serve from the same Cloud Run service via Google-managed certs.
 - Old Squarespace URLs redirect automatically (`site/src/lib/redirects.mjs`, from each post's `oldUrl`).
+
+## License
+
+The code is under the [MIT License](LICENSE). Written content (blog posts, portfolio descriptions, publications), images and personal information in this repository are not licensed for reuse and remain © Sean Bearden, all rights reserved.

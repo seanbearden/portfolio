@@ -28,6 +28,25 @@ describe.skipIf(!built)("built site", () => {
     expect(existsSync(path.join(DIST, "rss.xml"))).toBe(true);
   });
 
+  it("keeps every indexed page's title and description short enough for search results, and unique", () => {
+    const seen = new Map<string, string>();
+    for (const f of htmlFiles(DIST)) {
+      const html = readFileSync(f, "utf8");
+      if (/<meta name="robots" content="noindex/.test(html) || html.includes('http-equiv="refresh"')) continue;
+      const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+      const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+      if (!title || desc === undefined) continue;
+      const rel = path.relative(DIST, f);
+      // &amp; goes last, so "&amp;quot;" stays "&quot;" rather than being unescaped twice.
+      const unescape = (t: string) => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+      expect(unescape(title).length, `${rel} title`).toBeLessThanOrEqual(65);
+      expect(unescape(desc).length, `${rel} description`).toBeLessThanOrEqual(160);
+      expect(seen.get(desc), `${rel} reuses the description of ${seen.get(desc)}`).toBeUndefined();
+      seen.set(desc, rel);
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(30);
+  });
+
   it("links feed items to the canonical URL, with no trailing slash", () => {
     const links = [...read("rss.xml").matchAll(/<link>([^<]+)<\/link>/g)].map((m) => m[1]);
     expect(links.length).toBeGreaterThanOrEqual(25);

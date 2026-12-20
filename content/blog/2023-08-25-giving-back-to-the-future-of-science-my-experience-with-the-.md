@@ -1,5 +1,6 @@
 ---
 title: "Giving Back to the Future of Science: My Experience with the Sloan Foundation UCEM at UCSD"
+seoTitle: "Giving Back: Mentoring with the Sloan Foundation UCEM at UCSD"
 date: 2023-08-25
 slug: giving-back-to-the-future-of-science-my-experience-with-the-sloan-foundation-ucem-at-ucsd
 oldUrl: "/news/2024/2/7/presenting-to-ucsd-sloan-scholars-strengthening-your-online-presence"

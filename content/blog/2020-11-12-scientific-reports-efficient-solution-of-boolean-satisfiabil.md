@@ -1,5 +1,6 @@
 ---
 title: "Scientific Reports: Efficient solution of Boolean satisfiability problems with digital memcomputing"
+seoTitle: "Solving Boolean Satisfiability with Digital Memcomputing"
 date: 2020-11-12
 slug: scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing
 oldUrl: "/news/2020/11/12/scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing"

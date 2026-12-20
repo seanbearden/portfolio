@@ -10,4 +10,4 @@ Scheduled to present at 2020 APS March Meeting in Denver on critical branching b
 
 Research on memcomputing -- "efficient computing paradigm that uses memory to process and store information in the same physical location." Examines digital memcomputing machines solving 3-SAT.
 
-**Links:** [APS March Meeting](https://march.aps.org/), [arXiv paper](https://arxiv.org/abs/1904.04899), [APS presentation](https://absuploads.aps.org/presentation.cfm?pid=15664)
+**Links:** [APS March Meeting](https://march.aps.org/), [arXiv paper](https://arxiv.org/abs/1904.04899), [APS presentation](https://web.archive.org/web/20230512030928/https://absuploads.aps.org/presentation.cfm?pid=15664)

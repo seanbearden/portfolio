@@ -12,7 +12,7 @@ import { blogPosts, home, projects, RESUME_URL } from "@/lib/content";
 const featured = (await projects()).slice(0, 3);
 const recent = (await blogPosts()).slice(0, 3);
 ---
-<Base description={home.about}>
+<Base description="Sean Bearden, Ph.D.: data science director who builds decision models, production AI agents on Google Cloud and GAIA Scrum. Physicist by training.">
   <div class="relative mx-auto max-w-5xl overflow-hidden px-4">
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_75%)]">
       <div class="hero-damask h-full w-full"></div>

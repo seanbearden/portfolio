@@ -5,7 +5,7 @@ import Tag from "@/components/Tag.astro";
 import { home, pdfUrl, RESUME_URL } from "@/lib/content";
 import SkillTrajectory from "@/figures/F23-skill-trajectory/SkillTrajectory.astro";
 ---
-<Base title="About" description={home.about}>
+<Base title="About" description="About Sean Bearden: from a Ph.D. in theoretical physics and memcomputing research to leading data science and AI agents at two lending companies.">
   <div class="mx-auto max-w-3xl px-4 py-12">
     <h1 class="text-4xl font-bold tracking-tight">About</h1>
     <div class="mt-8 grid items-start gap-8 md:grid-cols-[1fr_220px]">
@@ -67,10 +67,17 @@ import SkillTrajectory from "@/figures/F23-skill-trajectory/SkillTrajectory.astr
       <ul class="space-y-3">
         {home.press.map((p) => (
           <li>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" class="block rounded-lg border border-border p-3 transition-colors hover:bg-muted/60">
-              <span class="font-medium leading-snug">{p.title}</span>
-              <span class="mt-1 block text-sm text-muted-foreground">{p.source} &middot; {p.date}</span>
-            </a>
+            {p.url ? (
+              <a href={p.url} target="_blank" rel="noopener noreferrer" class="block rounded-lg border border-border p-3 transition-colors hover:bg-muted/60">
+                <span class="font-medium leading-snug">{p.title}</span>
+                <span class="mt-1 block text-sm text-muted-foreground">{p.source} &middot; {p.date}</span>
+              </a>
+            ) : (
+              <div class="rounded-lg border border-border p-3">
+                <span class="font-medium leading-snug">{p.title}</span>
+                <span class="mt-1 block text-sm text-muted-foreground">{p.source} &middot; {p.date} &middot; no longer online</span>
+              </div>
+            )}
           </li>
         ))}
       </ul>

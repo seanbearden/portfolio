@@ -1,5 +1,6 @@
 ---
 title: "Empowering Businesses with Generative AI: New Tools and Insights Post Google Cloud Next '24"
+seoTitle: "Generative AI for Business After Google Cloud Next '24"
 date: 2024-05-11
 slug: empowering-businesses-with-generative-ai-new-tools-and-insights-post-google-cloud-next-24
 oldUrl: "/news/2024/5/11/empowering-businesses-with-generative-ai-new-tools-and-insights-post-google-cloud-next-24"
