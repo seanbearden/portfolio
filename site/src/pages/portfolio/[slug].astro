@@ -13,7 +13,7 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const img = projectImage(project);
 ---
-<Base title={project.data.seoTitle ?? project.data.title} description={summarize(project.body ?? "")} image={img ?? undefined} type="article">
+<Base title={project.data.seoTitle ?? project.data.title} description={summarize(project.body ?? "")} image={`/og/portfolio/${project.data.slug}.png`} type="article">
   <article class="mx-auto max-w-3xl px-4 py-12">
     <a href="/portfolio" class="text-sm text-muted-foreground hover:text-foreground">&larr; All work</a>
     <header class="mt-6">

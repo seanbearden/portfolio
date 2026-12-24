@@ -125,14 +125,35 @@ describe.skipIf(!built)("built site", () => {
       if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
     }
     expect(titles.size).toBeGreaterThan(30);
+    // Not /index, which nginx redirects to /: link previews follow og:url.
+    const home = read("index.html");
+    expect(home.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).toBe("https://seanbearden.com/");
+    expect(home.match(/<meta property="og:url" content="([^"]+)"/)?.[1]).toBe("https://seanbearden.com/");
   });
 
   it("gives every page a preview image, so shared links show a picture", () => {
+    const site = "https://seanbearden.com/";
+    const cards = new Set<string>();
     for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
-      const img = readFileSync(f, "utf8").match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+      const html = readFileSync(f, "utf8");
+      const img = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
       expect(img, f).toMatch(/^https:\/\//);
+      expect(html, f).toMatch(/<meta property="og:image:alt" content="[^"]+"/);
+      if (!img!.startsWith(site)) continue; // the pool stroke film uses its YouTube thumbnail
+      cards.add(img!.slice(site.length));
     }
-    expect(existsSync(path.join(DIST, "images", "og-default.jpg"))).toBe(true);
+    expect(cards).toContain("og/default.png");
+    for (const dir of ["blog", "portfolio"]) {
+      for (const f of readdirSync(path.join(DIST, dir)).filter((n) => n !== "pool-stroke-analysis.html")) {
+        expect(cards).toContain(`og/${dir}/${f.replace(/\.html$/, ".png")}`);
+      }
+    }
+    for (const c of cards) {
+      const png = readFileSync(path.join(DIST, c));
+      expect(png.subarray(1, 4).toString("latin1"), c).toBe("PNG");
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)], c).toEqual([1200, 630]);
+      expect(png.length, c).toBeLessThan(600_000); // WhatsApp drops larger previews
+    }
     expect(read("index.html")).toContain('<meta name="twitter:card" content="summary_large_image"');
   });
 
