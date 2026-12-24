@@ -477,3 +477,24 @@ def test_health_names_the_backend(client: TestClient, corpus: Corpus, monkeypatc
     monkeypatch.setattr(app_module, "get_corpus", lambda: corpus)
     monkeypatch.setenv("GUIDE_BACKEND", "anthropic")
     assert client.get("/api/guide/health").json()["backend"] == "anthropic"
+
+
+def test_rate_limiter_forgets_idle_clients_instead_of_growing() -> None:
+    lim = app_module.RateLimiter(per_window=2, window_s=60, daily_cap=100)
+    lim.MAX_CLIENTS = 3
+    for i in range(3):
+        assert lim.allow(f"idle{i}", now=0)
+    assert lim.allow("active", now=100)
+    assert set(lim.hits) == {"active"}
+
+
+@pytest.mark.parametrize("value", ["NaN", "Infinity", "-Infinity"])
+def test_tool_call_rejects_numbers_json_cannot_carry(value: str) -> None:
+    tool = ToolSpec(name="t", figure="F9", description="", parameters={"n": {"type": "number", "minimum": 1}})
+    args, err = check_tool_call("t", f'{{"n": {value}}}', [tool])
+    assert args is None and "finite" in (err or "")
+
+
+def test_tool_call_survives_a_huge_integer() -> None:
+    args, err = check_tool_call("set_months_on_book", '{"n": 1' + "0" * 400 + "}", [F9_TOOL])
+    assert args is None and "out of range" in (err or "")
