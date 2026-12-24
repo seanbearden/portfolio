@@ -1,9 +1,9 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-24T23:48:32Z",
- "corpus_sha256": "21a25296855d",
+ "run_at": "2026-12-24T23:50:54Z",
+ "corpus_sha256": "ec40895f5a33",
  "cases_sha256": "7aca8c7b3bdd",
- "passages": 104,
+ "passages": 105,
  "case_count": 197,
  "hit_at_k": 0.971,
  "hits": {
@@ -33,7 +33,7 @@
    "interval": "exact"
   }
  },
- "mrr": 0.851,
+ "mrr": 0.856,
  "k": 6,
  "cases": [
   {
@@ -78,7 +78,7 @@
    "top": [
     "claim:gaia-scrum-question-queue",
     "page:/evidence",
-    "page:/gaia-scrum"
+    "figure:F10"
    ],
    "missing_from_corpus": []
   },
@@ -122,10 +122,10 @@
    "id": "scientist-role",
    "suite": "grounded",
    "hit": true,
-   "rank": 2,
+   "rank": 1,
    "top": [
-    "claim:scientist-harness-example",
     "claim:scientist-role-definition",
+    "claim:scientist-harness-example",
     "claim:gaia-scrum-bayview-article"
    ],
    "missing_from_corpus": []
@@ -161,8 +161,8 @@
    "rank": 1,
    "top": [
     "figure:F9",
-    "claim:scientist-harness-example",
-    "page:/gaia-scrum"
+    "page:/gaia-scrum/framework",
+    "claim:scientist-harness-example"
    ],
    "missing_from_corpus": []
   },
@@ -386,8 +386,8 @@
    "rank": 2,
    "top": [
     "page:/",
-    "claim:cashlane-ai-tools",
-    "page:/about"
+    "page:/about",
+    "claim:cashlane-ai-tools"
    ],
    "missing_from_corpus": []
   },
@@ -780,8 +780,8 @@
    "rank": 1,
    "top": [
     "page:/avatar",
-    "page:/blog/google-cloud-next-24-exploring-the-power-of-gemini-1-5-pro-and-vertex-ai",
-    "claim:gaia-scrum-guardrails"
+    "claim:gaia-scrum-guardrails",
+    "page:/blog/google-cloud-next-24-exploring-the-power-of-gemini-1-5-pro-and-vertex-ai"
    ],
    "missing_from_corpus": []
   },
@@ -989,7 +989,7 @@
    "top": [
     "page:/blog/officially-dr-bearden",
     "page:/blog/what-im-building-now",
-    "page:/blog/q-a-with-physics-today"
+    "page:/blog/ucsd-extension-leadership-and-teamwork-program"
    ],
    "missing_from_corpus": []
   },
@@ -1202,7 +1202,7 @@
    "top": [
     "figure:F3",
     "page:/gaia-scrum",
-    "claim:scientist-role-definition"
+    "figure:F4"
    ],
    "missing_from_corpus": []
   },
