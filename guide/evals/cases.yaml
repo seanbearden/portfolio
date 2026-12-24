@@ -78,6 +78,11 @@ cases:
     page: /gaia-scrum
     question: Who created GAIA Scrum and what does the name stand for?
     cite: [claim:gaia-scrum-bayview-article, claim:gaia-scrum-design, page:/gaia-scrum]
+  - id: gaia-farm-alien
+    page: /gaia-scrum
+    question: What is an alien on the GAIA Scrum farm?
+    expect: answer
+    cite: [claim:gaia-scrum-farm, figure:F31, page:/gaia-scrum]
   - id: gaia-customer-data
     suite: grounded
     page: /gaia-scrum
