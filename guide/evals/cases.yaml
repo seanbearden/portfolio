@@ -28,9 +28,9 @@ tools:
   - name: go_to_day
     figure: F4
     pages: [/figures, /gaia-scrum]
-    description: Scroll the F4 GAIA week timeline to one sprint event and describe it.
+    description: Scroll the F4 GAIA week timeline to one event and describe it.
     parameters:
-      event: {type: string, description: Sprint event, enum: [planning, huddle, routing, review, retro]}
+      event: {type: string, description: Event, enum: [planning, huddle, questions, conveyor, review, retro]}
   - name: play_scenario
     figure: F6
     pages: [/figures]

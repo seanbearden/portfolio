@@ -5,7 +5,7 @@ from `content/blog/` only. This repository is public, so the files can be read o
 
 | Draft | Plan v3 piece | Figure to embed |
 |---|---|---|
-| `gaia-scrum.md` | 2. GAIA Scrum | F31 (farm), F3 (decision rights) |
+| `gaia-scrum.md` | 2. GAIA Scrum | F31 (farm), F4 (week), F3 (decision rights) |
 | `the-scientist.md` | 3. The Scientist | F3 |
 | `matured-cohorts.md` | 4. Judging an underwriting rule on matured cohorts | F9 |
 | `now.md` | 1. Now copy (Home and About are already live) | none |
@@ -39,8 +39,6 @@ grep -n "\[SEAN:" docs/drafts/*.md
 - **Numbers:** the queue example and the break-even example are invented and say so. Every other number in
   `matured-cohorts.md` is synthetic, printed by `scripts/synth/f09_checks.py` and held by its test.
 - **From general knowledge, not checked against the Scrum Guide:** what Scrum's events and roles are.
-
-Do not embed F4 (the week) as it stands: its Wednesday routing step is not in version 2.3, which has the Conveyor there.
 
 The GAIA Scrum start date is unsettled, so no draft states one.
 

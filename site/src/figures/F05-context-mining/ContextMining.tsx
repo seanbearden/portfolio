@@ -4,12 +4,13 @@ import { registerFigureTool } from "@/lib/figure-tools";
 import { counts, MEETING, meetingLayout, meetingSpec } from "./meeting";
 
 const TOTALS: TotalDef[] = [
-  { key: "record", label: "filed on a task", tone: "ok", count: (t) => t.restAt.get("record") ?? 0 },
-  { key: "queue", label: "questions queued", tone: "accent", count: (t) => t.restAt.get("queue") ?? 0 },
+  { key: "record", label: "rulings recorded", tone: "ok", count: (t) => t.restAt.get("record") ?? 0 },
+  { key: "backlog", label: "work items", tone: "ok", count: (t) => t.restAt.get("backlog") ?? 0 },
+  { key: "queue", label: "questions to ask", tone: "accent", count: (t) => t.restAt.get("queue") ?? 0 },
   { key: "out", label: "left out", tone: "mute", count: (t) => t.restAt.get("out") ?? 0 },
 ];
 
-/** F5: one invented meeting sorted into decisions, work and questions, with a person confirming each. */
+/** F5: one invented meeting sorted into decisions, work and questions, with the Scientist checking each. */
 export function ContextMining() {
   const spec = useMemo(() => meetingSpec(), []);
   const c = counts();
@@ -34,14 +35,15 @@ export function ContextMining() {
       narrowHeight={560}
       title="From talk to record"
       subtitle="F5, one invented meeting"
-      summary={`Context mining on one invented meeting of ${c.total} statements. AI drafts ${c.decision + c.rejected} decisions, ${c.task} pieces of work and ${c.question} open questions, and leaves out ${c.talk} lines of talk. A person confirms each draft before it is filed, and rejects one: a joke the AI took for a decision.`}
+      summary={`Context mining on one invented meeting of ${c.total} statements. AI drafts ${c.decision + c.rejected} decisions, ${c.task} pieces of work and ${c.question} open questions, and leaves out ${c.talk} lines of talk. The Scientist checks each draft against the recording before it is filed, and rejects one: a joke the AI took for a decision. Decisions become dated rulings in a shared record, work goes to the backlog, and questions are asked in a meeting.`}
       totals={TOTALS}
       columns={[{ key: "kind", label: "Sorted as" }, { key: "filed", label: "Where it went" }]}
       nowLabel={(i) => `"${i.label}"`}
       caption={
         <p>
-          The AI does the sorting and the writing up. It files nothing by itself. Click a dot to read the statement. The meeting is made
-          up, a planning talk about this website, and band widths follow the number of statements.
+          The AI sorts and drafts. Nothing counts until a person has checked it against the recording. Click a dot to read the statement.
+          The meeting is made up, a stakeholder review of this website, and band widths follow the number of statements. The full process
+          also pulls out documentation fixes and early warnings.
         </p>
       }
     />
