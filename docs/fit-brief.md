@@ -103,7 +103,7 @@ address.
 
 Anyone with the link can read a brief, and can forward it. The address ends in
 12 random characters (about 57 bits). A visitor gets 60 lookups per 10
-minutes, checked before Firestore is read, and each instance stops at 5,000 a
+minutes, checked before Firestore is read, and each instance stops at 20,000 a
 day. A wrong address, an expired brief and a closed store give the same 404.
 
 ## The gates
