@@ -1,0 +1,67 @@
+---
+// The lab: figures that explain a method by letting the reader run it.
+import Base from "@/layouts/Base.astro";
+import F07 from "@/figures/F07-merge-time/F07.astro";
+import F08 from "@/figures/F08-guide-graph/F08.astro";
+import F09 from "@/figures/F09-cohort-maturation/F09.astro";
+import F10 from "@/figures/F10-lead-test/F10.astro";
+import F12 from "@/figures/F12-bid-frontier/F12.astro";
+import F13 from "@/figures/F13-isotonic-regression/F13.astro";
+import F14 from "@/figures/F14-funding-forecast/F14.astro";
+import F15 from "@/figures/F15-writeoff-policy/F15.astro";
+import F18 from "@/figures/F18-memcomputing-sat/F18.astro";
+import F19 from "@/figures/F19-stochastic-resonance/F19.astro";
+import F20 from "@/figures/F20-apr-calculator/F20.astro";
+import F30 from "@/figures/F30-gas-town/F30.astro";
+
+const parts = [
+  { id: "lending", title: "Decisions in lending", text: "General methods on synthetic data. Each one shows a way to be fooled, or a way not to be." },
+  { id: "physics", title: "Physics that computes", text: "Two systems from my research years, running in your browser." },
+  { id: "agents", title: "Working with agents", text: "How the software behind this site gets written, and how its assistant decides what it may say." },
+];
+const [lending, physics, agents] = parts;
+---
+<Base
+  title="The lab"
+  description="Interactive figures you can run: lending decisions on synthetic data, a memcomputing solver, stochastic resonance, and how AI agents work on this site."
+>
+  <div class="mx-auto max-w-4xl px-4 py-12">
+    <header>
+      <h1 class="text-4xl font-bold tracking-tight">The lab</h1>
+      <p class="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        Methods are easier to trust once you have pushed them around. Move the sliders, rerun the tests, break things.
+      </p>
+      <nav aria-label="On this page" class="mt-5 flex flex-wrap gap-2">
+        {parts.map((p) => (
+          <a href={`#${p.id}`} class="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm hover:border-gold">{p.title}</a>
+        ))}
+      </nav>
+    </header>
+
+    <section class="mt-14 space-y-10" aria-labelledby={lending.id}>
+      <div>
+        <h2 id={lending.id} class="text-2xl font-bold tracking-tight">{lending.title}</h2>
+        <p class="mt-2 text-muted-foreground">{lending.text}</p>
+      </div>
+      <F09 /><F10 /><F12 /><F13 /><F14 /><F15 /><F20 />
+    </section>
+
+    <section class="mt-16 space-y-10" aria-labelledby={physics.id}>
+      <div>
+        <h2 id={physics.id} class="text-2xl font-bold tracking-tight">{physics.title}</h2>
+        <p class="mt-2 text-muted-foreground">
+          {physics.text} The papers are on the <a class="underline hover:text-primary" href="/publications">research page</a>.
+        </p>
+      </div>
+      <F18 /><F19 />
+    </section>
+
+    <section class="mt-16 space-y-10" aria-labelledby={agents.id}>
+      <div>
+        <h2 id={agents.id} class="text-2xl font-bold tracking-tight">{agents.title}</h2>
+        <p class="mt-2 text-muted-foreground">{agents.text}</p>
+      </div>
+      <F07 /><F08 /><F30 />
+    </section>
+  </div>
+</Base>

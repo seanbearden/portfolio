@@ -1,0 +1,7 @@
+.f07-dot { fill-opacity: 0.8; stroke: var(--card); stroke-width: 1; }
+.f07-off { fill-opacity: 0.15; }
+.f07-median { stroke: var(--foreground); stroke-width: 2.5; }
+.f07-halo { paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .f07-dot { transition: transform 0.7s ease-in-out, fill-opacity 0.3s; }
+}

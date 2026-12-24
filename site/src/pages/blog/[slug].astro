@@ -13,6 +13,7 @@ const { Content } = await render(post);
 const image = post.data.image ? assetUrl(post.data.image) : undefined;
 ---
 <Base title={post.data.seoTitle ?? post.data.title} description={summarize(post.body ?? "")} image={image} type="article">
+  <div class="reading-line" aria-hidden="true"></div>
   <article class="mx-auto max-w-3xl px-4 py-12">
     <a href="/blog" class="text-sm text-muted-foreground hover:text-foreground">&larr; All writing</a>
     <header class="mt-6">
@@ -27,3 +28,17 @@ const image = post.data.image ? assetUrl(post.data.image) : undefined;
     <div class="prose prose-neutral mt-8 max-w-none dark:prose-invert"><Content /></div>
   </article>
 </Base>
+
+<style>
+  /* F22: how far down the post you are. Drawn by the browser from the scroll position, no script; hidden where unsupported. */
+  .reading-line { display: none; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reading-line {
+        display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; background: var(--gold);
+        transform-origin: 0 50%; animation: reading-line linear both; animation-timeline: scroll(root);
+      }
+    }
+  }
+  @keyframes reading-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style>

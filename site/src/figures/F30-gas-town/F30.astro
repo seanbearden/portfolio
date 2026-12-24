@@ -1,0 +1,21 @@
+---
+import Cite from "@/components/Cite.astro";
+import Figure from "@/components/figure/Figure.astro";
+import { GasTown } from "./GasTown";
+import { byMonth, describeMonth, pulls, TAKEN, tally } from "./history";
+
+const t = tally(pulls);
+const taken = new Date(TAKEN).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const summary = `Sean's pull requests to Gas Town, Steve Yegge's multi-agent orchestration harness, by month opened in 2026: ${pulls.length} opened, ${t.merged} merged, ${t.closed} closed without merging and ${t.open} still open. ${byMonth().map(describeMonth).join(" ")}`;
+---
+<Figure id="F30" title="Early pull requests to Gas Town" summary={summary}>
+  <GasTown client:visible />
+  <Fragment slot="caption">
+    <p>
+      <a class="underline hover:text-primary" href="https://github.com/gastownhall/gastown" target="_blank" rel="noopener noreferrer">Gas Town</a>{" "}
+      is Steve Yegge's harness for running many coding agents at once. I was an early user and contributor, and this is every pull request I
+      opened there, including the ones that did not merge. <Cite id="gastown-contributor" />
+    </p>
+    <p>From GitHub's public record on {taken}.</p>
+  </Fragment>
+</Figure>

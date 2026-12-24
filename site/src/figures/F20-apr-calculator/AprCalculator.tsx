@@ -92,7 +92,7 @@ function Convergence({ w, loan, steps, describedBy }: { w: number; loan: Loan; s
         <YAxis ticks={y.ticks(4)} y={y} x0={M.l} x1={w - M.r} format={(v) => `$${v.toLocaleString("en-US")}`} label="What the payments are worth today" />
         <XAxis ticks={x.ticks(6)} x={x} y={H - M.b} format={(v) => `${v}%`} label="Annual rate tried" center={(M.l + w - M.r) / 2} />
         <line x1={M.l} x2={w - M.r} y1={y(loan.amount)} y2={y(loan.amount)} stroke="var(--gold)" strokeWidth={2.5} />
-        <text className="fig-strong" x={w - M.r} y={y(loan.amount) - 7} textAnchor="end">Amount financed</text>
+        <text className="fig-strong" x={M.l + 4} y={y(loan.amount) + 16}>Amount financed</text>
         <path d={line<AprStep>((d) => x(d.rate), (d) => y(d.value))(curve) ?? ""} fill="none" stroke="var(--chart-1)" strokeWidth={2.5} />
         {shown.slice(0, -1).map((s, k) => (
           <g key={k}>

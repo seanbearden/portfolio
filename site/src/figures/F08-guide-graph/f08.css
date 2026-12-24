@@ -1,0 +1,17 @@
+.f08-stage { position: relative; margin-top: 0.75rem; }
+.f08-edge { fill: none; stroke: var(--muted-foreground); stroke-width: 1.5; }
+.f08-cond { stroke-dasharray: 5 4; }
+.f08-edge.f08-on { stroke: var(--gold); stroke-width: 3; }
+.f08-tip-off { fill: var(--muted-foreground); }
+.f08-tip-on { fill: var(--gold); }
+.fig .f08-node {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 0.25rem; border-radius: 10px; background: var(--card); font-size: 0.85rem; line-height: 1.25;
+}
+.fig .f08-node span { color: var(--muted-foreground); font-size: 0.7rem; }
+.fig .f08-node.f08-model { border-style: dashed; border-color: var(--chart-1); }
+.fig .f08-node.f08-input, .fig .f08-node.f08-output { border-radius: 999px; }
+.fig .f08-node.f08-seen { border-color: var(--gold); border-width: 2px; }
+.fig .f08-node.f08-now { box-shadow: 0 0 0 3px var(--gold); }
+.fig .f08-node[aria-pressed="true"] { background: var(--card); color: var(--foreground); }
+.f08-count { color: var(--muted-foreground); font-size: 0.8rem; }

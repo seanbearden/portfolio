@@ -1,0 +1,16 @@
+.f29-pick { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+.f29-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.fig .f29-ball { flex: none; margin: 0 auto; }
+.f29-good { fill: var(--chart-3); }
+.f29-bad { fill: none; stroke: var(--chart-4); stroke-width: 2.5; stroke-linecap: round; }
+.f29-set { stroke: var(--foreground); stroke-width: 2.5; }
+.f29-move { stroke: var(--muted-foreground); stroke-width: 1.5; }
+.f29-band { fill: var(--gold); fill-opacity: 0.18; }
+.f29-cue { fill: #f4efe2; stroke: var(--border); stroke-width: 1.5; }
+.f29-centre { stroke: #8a8473; stroke-width: 1; stroke-dasharray: 3 4; }
+.f29-tip { fill-opacity: 0.75; }
+.f29-tip-good { fill: #2f7d5b; }
+.f29-tip-bad { fill: #b5483a; }
+.f29-ring { fill: none; stroke: #1d1b16; stroke-width: 2; stroke-dasharray: 5 4; }
+.fig-legend i.f29-key-set { width: 0.9rem; height: 3px; background: var(--foreground); }
+.f29-key-bad { margin-right: 0.35rem; color: var(--chart-4); font-size: 1.1rem; line-height: 1; }

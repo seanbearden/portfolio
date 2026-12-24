@@ -1,0 +1,24 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import raw from "../../../../content/data/repo-history.json";
+import type { RepoHistory } from "@/components/flow/figures/f1";
+import { MergeTime } from "./MergeTime";
+import { AUTHORS, describeAuthor, mergedPulls } from "./times";
+
+const merged = mergedPulls(raw as RepoHistory);
+const taken = new Date(raw.generated_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const summary = `How long merged pull requests in this site's repository stayed open. ${describeAuthor(merged, "all")} ${AUTHORS.map((a) => describeAuthor(merged, a.key)).join(" ")}`;
+---
+<Figure id="F7" title="How long a pull request stays open" summary={summary}>
+  <MergeTime client:visible />
+  <Fragment slot="caption">
+    <p>
+      Every merged pull request in this repository, from opened to merged. Nearly all of them were written by agents, so there is no
+      "before agents" period here to compare with, and this chart does not claim one.
+    </p>
+    <p>
+      It measures time open, not effort. A pull request that merged in a minute was not written in a minute, and one that sat for
+      months was mostly not being looked at. Repository snapshot from {taken}.
+    </p>
+  </Fragment>
+</Figure>

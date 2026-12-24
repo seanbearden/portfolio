@@ -1,0 +1,7 @@
+.f18 { min-height: 40rem; }
+.f18-true, .f18-false { fill: none; stroke-width: 1.3; stroke-opacity: 0.65; }
+.f18-true { stroke: var(--chart-1); }
+.f18-false { stroke: var(--chart-2); }
+.f18-open { fill: var(--chart-4); fill-opacity: 0.55; }
+.f18-clause { fill: var(--chart-3); fill-opacity: 0.8; stroke: var(--chart-3); stroke-width: 1; }
+.f18-clause.f18-unsat { fill: none; stroke: var(--chart-4); stroke-width: 2; }

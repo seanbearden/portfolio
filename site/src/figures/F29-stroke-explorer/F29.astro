@@ -1,0 +1,20 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import { describePosition, positionsOf, shots, SOURCE } from "./shots";
+import { StrokeExplorer } from "./StrokeExplorer";
+
+const summary = `Where the cue tip was set and where it hit the cue ball on ${shots.length} drill shots filmed on 30 November 2026. ${(["stop", "draw"] as const).flatMap((d) => positionsOf(d).map((p) => describePosition(d, p))).join(" ")}`;
+---
+<Figure id="F29" title="Where the tip was set, and where it hit" summary={summary}>
+  <StrokeExplorer client:visible />
+  <Fragment slot="caption">
+    <p>
+      The {shots.length} drill shots, one position at a time. A higher position is farther from the object ball, so the cue ball needs more
+      backspin to arrive the same way. Compare shots within a position, not across them.
+    </p>
+    <p>
+      Heights are good to about a sixth of a tip, which is wider than the window for a good stop. Read the pattern over many shots, not a
+      single one. <a class="underline hover:text-primary" href={SOURCE} target="_blank" rel="noopener noreferrer">The measurements</a> are public.
+    </p>
+  </Fragment>
+</Figure>
