@@ -18,9 +18,9 @@ export interface Role {
 }
 
 export const ROLES: Role[] = [
-  { id: "sun", name: "The Sun", scrum: "Stakeholders", does: "Gives the farm its energy and its purpose. The farm exists for the Sun." },
+  { id: "sun", name: "The Sun", scrum: "Stakeholders", does: "Gives the farm its energy and its purpose. The farm serves the Sun." },
   { id: "seedkeeper", name: "Seedkeeper", scrum: "Product owner", does: "Plans what gets planted, and holds the canopy that filters the sunlight." },
-  { id: "scientist", name: "Scientist", scrum: "The added role", does: "Merges AI with the way people work, starting where the friction is worst." },
+  { id: "scientist", name: "Scientist", scrum: "The added role", does: "Merges AI with the way people work, and teaches the team how, so it never looks like magic." },
   { id: "stewards", name: "Stewards", scrum: "Developers", does: "Tend what grows. They review the AI's work and make the judgment calls." },
   { id: "farmers", name: "Farmers", scrum: "AI coding agents", does: "Do the plowing. They write code and open pull requests." },
   { id: "weatherkeeper", name: "Weatherkeeper", scrum: "AI monitoring", does: "Watches day and night, sorts bugs by how bad they are and raises the alarm." },
