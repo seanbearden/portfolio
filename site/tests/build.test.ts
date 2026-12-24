@@ -115,6 +115,10 @@ describe.skipIf(!built)("built site", () => {
       if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
     }
     expect(titles.size).toBeGreaterThan(30);
+    // Not /index, which nginx redirects to /: link previews follow og:url.
+    const home = read("index.html");
+    expect(home.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).toBe("https://seanbearden.com/");
+    expect(home.match(/<meta property="og:url" content="([^"]+)"/)?.[1]).toBe("https://seanbearden.com/");
   });
 
   it("gives every page a preview image, so shared links show a picture", () => {
