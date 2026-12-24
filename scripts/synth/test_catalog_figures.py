@@ -61,11 +61,13 @@ def test_f14_staffing_raises_the_daily_mean_with_diminishing_returns():
     assert extra - planned < planned - lean
 
 
-def test_f15_effort_and_dollars_sit_in_different_weeks():
+def test_f15_dollars_come_earlier_than_effort_but_stopping_early_costs_real_money():
     weeks = f15.generate()["weeks"]
     share = lambda key, n: sum(w[key] for w in weeks[:n]) / sum(w[key] for w in weeks)  # noqa: E731
-    assert share("contacts", 12) < 0.6
-    assert share("collected", 12) > 0.95
+    for n in (6, 12, 18):
+        assert share("collected", n) > share("contacts", n) + 0.1
+    half = next(n for n in range(1, len(weeks)) if share("contacts", n) >= 0.5)
+    assert share("collected", half) < 0.8
 
 
 def test_f19_signal_to_noise_peaks_at_a_middle_noise_level():

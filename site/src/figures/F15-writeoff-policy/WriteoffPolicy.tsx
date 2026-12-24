@@ -10,7 +10,7 @@ import "./f15.css";
 
 const data = raw as F15Data;
 const ALL = data.weeks.length;
-export const CONTACT_COST = 1; // synthetic dollars per attempt
+export const CONTACT_COST = 3; // synthetic dollars per attempt
 const POLICY = policyWeek(data, CONTACT_COST);
 const H = 380, M = { t: 28, r: 8, b: 26, l: 8 }, GAP = 34;
 const maxC = Math.max(...data.weeks.map((w) => w.contacts));

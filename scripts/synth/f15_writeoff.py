@@ -7,7 +7,10 @@ collection effort and collected dollars sit in different weeks.
 
 Model. ``ACCOUNTS`` accounts go delinquent in week 0. Each open account gets
 ``CONTACTS`` contact attempts a week. In week w it pays and leaves the queue
-with probability ``P0 * exp(-w / TAU) + FLOOR``.
+with probability ``P0 * exp(-w / TAU) + FLOOR``. The chance fades slowly on
+purpose: late weeks still bring in real money, so stopping early is a trade-off
+with a visible cost, not a free saving. The parameters are invented for that
+lesson and are not fitted to, or meant to resemble, any lender's results.
 
 Run from the repo root:  python3 scripts/synth/f15_writeoff.py
 Writes content/data/synth/f15-writeoff.json.
@@ -25,7 +28,7 @@ OUT = Path(__file__).resolve().parents[2] / "content" / "data" / "synth" / "f15-
 ACCOUNTS = 5000
 WEEKS = 26
 CONTACTS = 3
-P0, TAU, FLOOR = 0.24, 3.0, 0.0015
+P0, TAU, FLOOR = 0.07, 12.0, 0.002
 BALANCE, BALANCE_SD = 420.0, 140.0
 
 

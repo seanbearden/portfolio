@@ -1,6 +1,6 @@
 /* Shared look for the chart figures. Colors are the site's tokens, so light and dark follow the page. */
 .fig { font-size: 0.9rem; }
-.fig svg, .fig canvas { display: block; width: 100%; }
+.fig svg, .fig canvas { display: block; width: 100%; max-width: 100%; }
 .fig svg { font-family: var(--font-sans); }
 .fig-axis line { stroke: var(--border); }
 .fig-axis text, .fig-note { fill: var(--muted-foreground); font-size: 12px; }

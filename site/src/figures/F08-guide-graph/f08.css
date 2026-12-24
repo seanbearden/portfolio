@@ -1,4 +1,5 @@
-.f08-stage { position: relative; margin-top: 0.75rem; }
+/* Clipped: until the island loads, the boxes sit where a 720 px page would put them. */
+.f08-stage { position: relative; margin-top: 0.75rem; overflow-x: clip; overflow-clip-margin: 6px; }
 .f08-edge { fill: none; stroke: var(--muted-foreground); stroke-width: 1.5; }
 .f08-cond { stroke-dasharray: 5 4; }
 .f08-edge.f08-on { stroke: var(--gold); stroke-width: 3; }

@@ -1,5 +1,5 @@
 .f29-pick { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
-.f29-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.f29-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .fig .f29-ball { flex: none; margin: 0 auto; }
 .f29-good { fill: var(--chart-3); }
 .f29-bad { fill: none; stroke: var(--chart-4); stroke-width: 2.5; stroke-linecap: round; }
