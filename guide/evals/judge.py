@@ -89,7 +89,7 @@ class ChatJudge:
         guide_backend = backend_name()
         backend = "vertex" if guide_backend == "gemini" else guide_backend  # the default judge is a Claude model
         self.model = os.environ.get("GUIDE_JUDGE_MODEL", "").strip() or JUDGE_MODEL
-        chat = chat or make_chat_model(backend, self.model, max_tokens=8000, effort="medium", timeout=120.0)
+        chat = chat or make_chat_model(backend, self.model, max_tokens=8000, effort="medium", timeout_s=120.0)
         self.runnable = chat.with_structured_output(Verdicts, method="json_schema", include_raw=True)
 
     def grade(self, question: str, passages: list[Passage], sentences: list[str]) -> tuple[list[dict[str, Any]], dict[str, Any]]:

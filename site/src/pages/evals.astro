@@ -43,7 +43,8 @@ const summary =
       mark was fixed before the first live run, so it can't be moved to fit a score.
     </p>
 
-    <div class="mt-8"><Figure id="F26" title="The Guide's evals" summary={summary}>
+    <h2 class="mt-10 text-2xl font-semibold">Latest scores</h2>
+    <div class="mt-4"><Figure id="F26" title="The Guide's evals" summary={summary}>
       {run && !run.current && (
         <p class="mb-4 rounded-xl border border-gold p-3 text-sm">
           The questions have changed since this run on {day(run.live.run_at)}, so the scores below belong to an earlier set.
