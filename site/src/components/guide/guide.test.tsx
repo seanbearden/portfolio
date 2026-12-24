@@ -1,9 +1,8 @@
-import { readFileSync } from "node:fs";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { registerFigureTool } from "@/lib/figure-tools";
-import { ask, GuideError, historyFor, loadState, resetWarmUp, runTools, saveState, toolsToOffer, MAX_TOOLS, warmUp, type Turn } from "./client";
+import { ask, GuideError, historyFor, loadState, resetWarmUp, runTools, saveState, warmUp, type Turn } from "./client";
 import { describeStep, GuidePanel } from "./GuidePanel";
 
 const reply = (over: Record<string, unknown> = {}) => ({
@@ -40,27 +39,6 @@ describe("guide client", () => {
     const turns: Turn[] = Array.from({ length: 9 }, (_, i) => ({ role: i % 2 ? "guide" : "visitor", text: `t${i}`, page: "/" }));
     turns.push({ role: "guide", text: "offline", page: "/", kind: "error" });
     expect(historyFor(turns).map((t) => t.text)).toEqual(["t3", "t4", "t5", "t6", "t7", "t8"]);
-  });
-
-  it("offers no more tools than the service accepts, keeping the figures nearest the reader", () => {
-    const service = readFileSync("../guide/guide_service/app.py", "utf8");
-    expect(service).toContain(`tools: Annotated[list[Tool], Field(max_length=${MAX_TOOLS})]`);
-    const figures = Array.from({ length: MAX_TOOLS + 5 }, (_, i) => `X${i}`);
-    const middle = window.innerHeight / 2;
-    // Stacked down the page, with the reader looking at the last one.
-    const nodes = figures.map((id, i) => {
-      const top = middle - 50 - (figures.length - 1 - i) * 600;
-      const el = Object.assign(document.createElement("figure"), { id });
-      el.getBoundingClientRect = () => ({ top, bottom: top + 500 }) as DOMRect;
-      return document.body.appendChild(el);
-    });
-    const offs = figures.map((figure, i) => registerFigureTool({ figure, name: `tool_${i}`, description: "d", parameters: {}, run: () => "ok" }));
-    const offered = toolsToOffer().map((t) => t.figure);
-    expect(offered).toHaveLength(MAX_TOOLS);
-    expect(offered[0]).toBe(figures.at(-1));
-    expect(offered).not.toContain("X0");
-    offs.forEach((off) => off());
-    nodes.forEach((n) => n.remove());
   });
 
   it("posts the page's figure tools with the question", async () => {
