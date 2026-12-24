@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decode, MIN_PAGE_TEXT, pagePassages, pagesWithoutPassage, routeOf } from "./guide-corpus";
+import { decode, markQuotedClaims, MIN_PAGE_TEXT, pagePassages, pagesWithoutPassage, routeOf } from "./guide-corpus";
 
 const page = (main: string) =>
   `<html><head><title>Work | Sean Bearden, Ph.D.</title><meta name="description" content="Projects &amp; films."></head>` +
@@ -45,6 +45,20 @@ describe("guide corpus", () => {
   });
 });
 
+describe("visibility marks", () => {
+  it("withholds a page that quotes a synthetic-only claim, and leaves the rest public", () => {
+    const make = (id: string, kind: "claim" | "page", title: string, text: string, visibility: "public" | "synthetic-only") => ({ id, kind, title, text, url: "/x", pages: ["/x"], visibility });
+    const passages = [
+      make("claim:a", "claim", "Set the budget.", "Set the budget.", "synthetic-only"),
+      make("claim:b", "claim", "Won a medal.", "Won a medal.", "public"),
+      make("page:/quotes", "page", "Q", "About me. Set the budget. More.", "public"),
+      make("page:/fine", "page", "F", "About me. Won a medal.", "public"),
+    ];
+    markQuotedClaims(passages);
+    expect(passages.map((p) => p.visibility)).toEqual(["synthetic-only", "public", "synthetic-only", "public"]);
+  });
+});
+
 describe("page passages for 'what is this?'", () => {
   it("keeps only title, description and headings when asked (the /evals page)", () => {
     const html = page(`<h1>Evals</h1><p>${"A question the Guide is graded on, quoted in full. ".repeat(2)}</p><figure data-figure="F26"><h3>F26 Results</h3></figure>`);
@@ -54,7 +68,7 @@ describe("page passages for 'what is this?'", () => {
   });
 
   it("names pages that have nothing to answer from, and skips redirect stubs and the 404", () => {
-    const p = (url: string, text: string) => ({ id: `page:${url}`, kind: "page" as const, title: "", text, url, pages: [url] });
+    const p = (url: string, text: string) => ({ id: `page:${url}`, kind: "page" as const, title: "", text, url, pages: [url], visibility: "public" as const });
     const passages = [p("/a", "x".repeat(MIN_PAGE_TEXT)), p("/b", "too short")];
     expect(pagesWithoutPassage(["/a", "/b", "/c", "/404", "/news/2019/old"], passages)).toEqual(["/b", "/c"]);
   });

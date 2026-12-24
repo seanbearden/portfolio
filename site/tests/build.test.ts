@@ -87,6 +87,16 @@ describe.skipIf(!built)("built site", () => {
     expect(read("llms.txt")).toContain("/.well-known/agent-guestbook.json");
   });
 
+  it("marks every corpus passage, so the evidence MCP server can serve the public ones only", () => {
+    type P = { id: string; visibility?: string; detail?: { sources: { title: string; read: string }[] } };
+    const { passages } = JSON.parse(read("guide/corpus.json")) as { passages: P[] };
+    const mark = new Map(passages.map((p) => [p.id, p.visibility]));
+    for (const p of passages) expect(["public", "synthetic-only"], p.id).toContain(p.visibility);
+    for (const c of publicClaims()) expect(mark.get(`claim:${c.id}`), c.id).toBe(c.visibility);
+    for (const p of passages.filter((p) => p.id.startsWith("claim:"))) expect(p.detail?.sources.length, p.id).toBeGreaterThan(0);
+    expect(read("llms.txt")).toContain("https://seanbearden.com/mcp/evidence");
+  });
+
   it("gives Sean's AI a home that says what it is and is linked from every page", () => {
     const page = read("avatar.html");
     expect(page).toContain("It is not me, and it never pretends to be.");
