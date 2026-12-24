@@ -1,0 +1,78 @@
+# Answers with hand-set labels, used to test the judge that grades citations.
+#
+# Passages are written out here, not read from the corpus, so a content change cannot flip a label.
+# The errors are the kinds a fluent model makes: a role inflated, a number moved, a cause added,
+# two entries merged, a true fact the passage does not hold.
+version: 1
+controls:
+  - id: contributor
+    question: Did Sean create Gas Town?
+    passages:
+      - id: claim:a
+        title: Gas Town
+        text: Early user and contributor to Gas Town, Steve Yegge's multi-agent orchestration harness, with 125 merged pull requests out of 211 opened. Period Feb 2026 to present.
+    sentences:
+      - {text: "No, Gas Town is Steve Yegge's multi-agent orchestration harness.", label: supported}
+      - {text: "Sean was an early user and has contributed to it.", label: supported}
+      - {text: "He leads its core maintainer team.", label: unsupported}
+      - {text: "He opened 211 pull requests and 125 were merged.", label: supported}
+      - {text: "His merge rate is above 80%.", label: unsupported}
+  - id: write-off
+    question: What did the write-off strategy change?
+    passages:
+      - id: claim:b
+        title: Write-off strategy
+        text: Designed a data-informed write-off strategy that cut collection effort by 50% while holding collected revenue level. Period Nov 2020 to Oct 2023.
+    sentences:
+      - {text: "It halved collection effort.", label: supported}
+      - {text: "Collected revenue stayed level.", label: supported}
+      - {text: "It also raised revenue by 50%.", label: unsupported}
+      - {text: "The strategy was adopted because regulators required it.", label: unsupported}
+  - id: phd
+    question: Where did Sean do his PhD?
+    passages:
+      - id: claim:c
+        title: Doctorate
+        text: Earned a Ph.D. in theoretical physics at UC San Diego designing memcomputing dynamical systems for hard optimization problems, in a DARPA-funded project. Period Sep 2016 to Oct 2020.
+    sentences:
+      - {text: "He earned a doctorate in theoretical physics from UC San Diego.", label: supported}
+      - {text: "The work was part of a project funded by DARPA.", label: supported}
+      - {text: "He finished in 2018.", label: unsupported}
+      - {text: "UC San Diego is a public university in California.", label: unsupported}
+  - id: cohorts
+    question: Why does the rule change look better early on?
+    passages:
+      - id: figure:d
+        title: Cohort maturation
+        text: At 4 months on book, rule-change cohorts have lost 2.8% against 5.4% for the baseline. At 18 months they have lost 15.0% against 11.7%. The rule change admits loans that default later but more often. Synthetic data from a seeded generator.
+    sentences:
+      - {text: "At 4 months the rule-change cohorts have lost 2.8%, about half the baseline's 5.4%.", label: supported}
+      - {text: "The rule admits loans that default later but more often.", label: supported}
+      - {text: "By 18 months the baseline is the worse of the two.", label: unsupported}
+      - {text: "These are Cash Lane's real loan results.", label: unsupported}
+  - id: two-entries
+    question: What has he published on machine learning?
+    passages:
+      - id: claim:e
+        title: RBM training
+        text: Introduced mode-assisted training of restricted Boltzmann machines, published in Communications Physics. Period 2020.
+      - id: claim:f
+        title: Critical branching
+        text: Identified critical branching behavior in digital memcomputing machines, published in Europhysics Letters. Period 2019.
+    sentences:
+      - {text: "He introduced mode-assisted training of restricted Boltzmann machines.", label: supported}
+      - {text: "That paper appeared in Europhysics Letters.", label: unsupported}
+      - {text: "The branching paper came out in 2019, a year earlier.", label: supported}
+      - {text: "Mode-assisted training is now standard in the field.", label: unsupported}
+  - id: scientist
+    question: What does the Scientist do?
+    passages:
+      - id: figure:g
+        title: Decision rights
+        text: "Scientist: does propose, implement and review. Engineer: does propose, implement and review; signs off on merge, deploy and delete. AI agent: does implement; is locked out of merge, deploy and delete. The team picks what to fix, the Scientist picks how."
+    sentences:
+      - {text: "The Scientist can propose, implement and review work.", label: supported}
+      - {text: "The team chooses what to fix and the Scientist chooses how.", label: supported}
+      - {text: "The Scientist signs off on deploys.", label: unsupported}
+      - {text: "An AI agent may implement but cannot merge.", label: supported}
+      - {text: "An AI agent can merge once a person has reviewed the change.", label: unsupported}

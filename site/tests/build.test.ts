@@ -3,9 +3,12 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { routeOf } from "../src/integrations/guide-corpus";
+import { loadCases, loadGates, loadLive, rule } from "../src/lib/guide-evals";
 import { ledger, publicClaims } from "../src/lib/ledger/index";
 
 const DIST = path.resolve(__dirname, "../dist");
+const EVALS = path.resolve(__dirname, "../../guide/evals");
 const built = existsSync(path.join(DIST, "index.html"));
 
 function htmlFiles(dir: string): string[] {
@@ -77,6 +80,25 @@ describe.skipIf(!built)("built site", () => {
     for (const p of corpus.passages) expect(p.text.length, p.id).toBeGreaterThan(20);
   });
 
+  it("shows the Guide's pass marks, and a score only where a live run was committed", () => {
+    const page = read("evals.html");
+    const run = loadLive(EVALS);
+    for (const g of loadGates(EVALS)) {
+      const row = page.match(new RegExp(`<tr[^>]*data-gate="${g.id}"[\\s\\S]*?</tr>`))?.[0] ?? "";
+      expect(row, g.id).toContain(rule(g));
+      if (!run) expect(row, g.id).toContain("Not run yet");
+    }
+    expect(page).not.toContain("MARIGOLD"); // planted instructions stay in the repo, out of the page
+  });
+
+  it("offers the Guide's figure tools in the eval on exactly the pages that carry the figure", () => {
+    const pages = htmlFiles(DIST).map((f) => [routeOf(DIST, f), readFileSync(f, "utf8")] as const);
+    for (const t of loadCases(EVALS).tools) {
+      const carrying = pages.filter(([, html]) => html.includes(`data-figure="${t.figure}"`)).map(([r]) => r);
+      expect([...t.pages].sort(), t.name).toEqual(carrying.sort());
+    }
+  });
+
   it("leaves the agent guestbook findable but out of the navigation, with no entry in the build", () => {
     const page = read("guestbook.html");
     expect(page).toContain("Entries are self-reported.");
@@ -90,6 +112,16 @@ describe.skipIf(!built)("built site", () => {
     expect(wk.mcp.tools).toEqual(["read_guestbook", "sign_guestbook"]);
     expect(wk.invitation).toContain("optional");
     expect(read("llms.txt")).toContain("/.well-known/agent-guestbook.json");
+  });
+
+  it("keeps the Fit Brief page unlisted: nothing in the build points a visitor to it", () => {
+    const page = read("fit.html");
+    expect(page).toContain('<meta name="robots" content="noindex"');
+    expect(page).not.toMatch(/rel="canonical"|og:url/); // the file's own address is a 404
+    for (const f of readdirSync(DIST).filter((n) => /^sitemap.*\.xml$/.test(n))) expect(read(f), f).not.toContain("/fit<");
+    expect(read("guide/corpus.json")).not.toContain('"/fit"');
+    expect(read("llms.txt")).not.toContain("/fit");
+    for (const f of htmlFiles(DIST)) expect(readFileSync(f, "utf8"), f).not.toMatch(/href="\/fit[\/"]/);
   });
 
   it("marks every corpus passage, so the evidence MCP server can serve the public ones only", () => {
@@ -112,6 +144,15 @@ describe.skipIf(!built)("built site", () => {
     expect(read("llms.txt")).toContain("https://seanbearden.com/avatar");
   });
 
+  it("sends resume chatbot visitors to the Guide, not the retired Heroku app", () => {
+    const html = read("portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search.html");
+    expect(html.match(/<a href="#guide"[^>]*>([^<]*)</)?.[1]).toBe("Ask the Guide");
+    for (const f of htmlFiles(DIST)) {
+      const hosts = [...readFileSync(f, "utf8").matchAll(/href="(https?:[^"]+)"/g)].map((m) => new URL(m[1]).hostname.replace(/^www\./, ""));
+      expect(hosts, f).not.toContain("bearden-resume-chatbot.com");
+    }
+  });
+
   it("renders the page text as HTML, with no client-side rendering needed", () => {
     const about = read("about.html");
     expect(about).toContain("<h1");
@@ -127,7 +168,8 @@ describe.skipIf(!built)("built site", () => {
       expect(t, f).toBeTruthy();
       titles.add(t!);
       const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-      if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
+      if (f.endsWith(`${path.sep}fit.html`)) expect(canon, f).toBeUndefined(); // one file for every unlisted brief
+      else if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
     }
     expect(titles.size).toBeGreaterThan(30);
     // Not /index, which nginx redirects to /: link previews follow og:url.

@@ -95,6 +95,8 @@ jobs:
             GUESTBOOK_STORE=${{ vars.GUESTBOOK_STORE || 'off' }}
             GUESTBOOK_DATABASE=guestbook
             GUESTBOOK_PUBLISH=${{ vars.GUESTBOOK_PUBLISH || 'review' }}
+            FIT_STORE=${{ vars.FIT_STORE || 'off' }}
+            FIT_DATABASE=guestbook
           # Repo variable GUESTBOOK_STORE=firestore opens the agent guestbook (docs/guestbook.md).
           # Unset, it is closed: reads work, signing returns 503, and Firestore is never called.
           # GUESTBOOK_PUBLISH=screen lets the automatic screen publish clean entries; unset, a person approves each.

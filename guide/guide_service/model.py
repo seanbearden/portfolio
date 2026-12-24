@@ -96,11 +96,11 @@ MAX_RETRIES = 1  # a visitor should hear "busy" in seconds; nginx gives the whol
 BUSY_STATUS = (429, 503, 529)  # quota or rate limit, unavailable, Anthropic "overloaded"
 
 
-def backend_name() -> str:
-    """Which API serves the model: GUIDE_BACKEND, default vertex. Same prompt and same checks either way."""
-    name = os.environ.get("GUIDE_BACKEND", "vertex").strip().lower() or "vertex"
+def backend_name(name: str | None = None) -> str:
+    """Which API serves the model: ``name``, else GUIDE_BACKEND, default vertex. Same prompt and same checks either way."""
+    name = (name or os.environ.get("GUIDE_BACKEND", "vertex")).strip().lower() or "vertex"
     if name not in BACKENDS:
-        raise ValueError(f"GUIDE_BACKEND must be one of {', '.join(BACKENDS)}, not {name!r}")
+        raise ValueError(f"GUIDE_BACKEND (and FIT_BACKEND, if set) must be one of {', '.join(BACKENDS)}, not {name!r}")
     return name
 
 
@@ -123,8 +123,16 @@ def model_label(model: str) -> str:
     return f"Claude {family.capitalize()} {major}{'.' + minor if minor else ''}"
 
 
-def make_chat_model(backend: str | None = None, model: str | None = None, max_tokens: int = 4000) -> BaseChatModel:
-    """The configured chat model. One retry and a short timeout on every backend.
+def make_chat_model(
+    backend: str | None = None,
+    model: str | None = None,
+    max_tokens: int = 4000,
+    *,
+    timeout_s: float = TIMEOUT_S,
+    max_retries: int = MAX_RETRIES,
+    effort: str | None = None,
+) -> BaseChatModel:
+    """The configured chat model. By default one retry and a short timeout on every backend, for a waiting visitor.
 
     Provider packages are imported here, so only the one in use is loaded.
     """
@@ -139,8 +147,8 @@ def make_chat_model(backend: str | None = None, model: str | None = None, max_to
             vertexai=True,
             project=os.environ["GUIDE_GCP_PROJECT"],
             location=os.environ.get("GUIDE_VERTEX_REGION", "global"),
-            timeout=TIMEOUT_S,
-            max_retries=MAX_RETRIES,
+            timeout=timeout_s,
+            max_retries=max_retries,
             max_output_tokens=max_tokens,
         )
 
@@ -148,19 +156,19 @@ def make_chat_model(backend: str | None = None, model: str | None = None, max_to
     from langchain_anthropic import ChatAnthropic
 
     # Effort is a Claude 4.6+ setting. GUIDE_EFFORT= (empty) leaves it out for a model that rejects it.
-    effort = os.environ.get("GUIDE_EFFORT", "low").strip()
+    effort = os.environ.get("GUIDE_EFFORT", "low").strip() if effort is None else effort
     common: dict[str, Any] = {"model": model, "max_tokens": max_tokens, **({"output_config": {"effort": effort}} if effort else {})}
     if backend == "anthropic":
         # Reads ANTHROPIC_API_KEY, which Cloud Run mounts from Secret Manager. Never logged.
         if not os.environ.get("ANTHROPIC_API_KEY"):
             raise RuntimeError("GUIDE_BACKEND=anthropic needs ANTHROPIC_API_KEY")
-        return ChatAnthropic(timeout=TIMEOUT_S, max_retries=MAX_RETRIES, **common)
+        return ChatAnthropic(timeout=timeout_s, max_retries=max_retries, **common)
     # Claude on Vertex AI: LangChain's Anthropic model over the SDK's Vertex client (ADC auth).
     client = anthropic.AnthropicVertex(
         project_id=os.environ["GUIDE_GCP_PROJECT"],
         region=os.environ.get("GUIDE_VERTEX_REGION", "global"),
-        timeout=TIMEOUT_S,
-        max_retries=MAX_RETRIES,
+        timeout=timeout_s,
+        max_retries=max_retries,
     )
     return ChatAnthropic(client=client, **common)
 

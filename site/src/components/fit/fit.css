@@ -1,0 +1,27 @@
+/* The Fit Brief page. Print is a first-class view: a recruiter may only ever see the PDF. */
+.fit-track { position: relative; height: 0.6rem; border-radius: 999px; background: var(--muted); }
+.fit-bar { position: absolute; top: 0; bottom: 0; min-width: 0.35rem; border-radius: 999px; background: var(--primary); }
+.fit-years { position: relative; height: 1.25rem; font-size: 0.75rem; color: var(--muted-foreground); }
+.fit-years span { position: absolute; top: 0; }
+/* Drawn, not typed: the font has no half circle. The label beside it carries the meaning. */
+.fit-mark { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.45em; border: 1.5px solid currentColor; border-radius: 999px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.fit-demonstrated .fit-mark { background: currentColor; }
+.fit-transferable .fit-mark { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.fit-no_evidence .fit-mark { height: 0; border-width: 0 0 2px; border-radius: 0; vertical-align: 0.25em; }
+.fit-demonstrated { color: var(--success); }
+.fit-transferable { color: var(--primary); }
+.fit-gap { color: var(--gold); }
+.fit-no_evidence { color: var(--muted-foreground); }
+
+@media print {
+  /* Dark-theme text would print pale on white paper. */
+  :root, .dark {
+    --background: white; --foreground: black; --muted-foreground: oklch(0.35 0 0); --border: oklch(0.8 0 0); --muted: oklch(0.9 0 0);
+    --primary: oklch(0.43 0.17 300); --success: oklch(0.42 0.09 160); --gold: oklch(0.48 0.11 75);
+  }
+  html { font-size: 11px; }
+  /* The timeline repeats the entries cited above it; on paper it would only add a page. */
+  body > header, body > footer, .fit-screen { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  .fit-item { break-inside: avoid; }
+}

@@ -19,3 +19,8 @@ const CHIPS: [RegExp, string[]][] = [
 export function chipsFor(path: string): string[] {
   return CHIPS.find(([re]) => re.test(path))?.[1] ?? ["What does Sean work on now?", "How can I get in touch?"];
 }
+
+/** The page as the Guide service sees it. A Fit Brief's address is private, so it never leaves the browser this way. */
+export function guidePage(pathname: string): string {
+  return pathname.startsWith("/fit/") ? "/fit" : pathname.replace(/\.html$/, "") || "/";
+}

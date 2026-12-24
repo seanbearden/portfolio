@@ -34,11 +34,13 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
 "guide_service/model.py" = ["E501"]  # the system prompt reads better unwrapped
+"evals/judge.py" = ["E501"]  # same
 "guide_service/guestbook/screen.py" = ["E501"]  # same, and the rule patterns
+"guide_service/fit/graph.py" = ["E501"]  # same
 
 [build-system]
 requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["guide_service", "guide_service.guestbook"]
+packages = ["guide_service", "guide_service.guestbook", "guide_service.fit"]
