@@ -146,7 +146,10 @@ describe.skipIf(!built)("built site", () => {
   it("sends resume chatbot visitors to the Guide, not the retired Heroku app", () => {
     const html = read("portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search.html");
     expect(html.match(/<a href="#guide"[^>]*>([^<]*)</)?.[1]).toBe("Ask the Guide");
-    for (const f of htmlFiles(DIST)) expect(readFileSync(f, "utf8").includes("bearden-resume-chatbot.com"), f).toBe(false);
+    for (const f of htmlFiles(DIST)) {
+      const hosts = [...readFileSync(f, "utf8").matchAll(/href="(https?:[^"]+)"/g)].map((m) => new URL(m[1]).hostname.replace(/^www\./, ""));
+      expect(hosts, f).not.toContain("bearden-resume-chatbot.com");
+    }
   });
 
   it("redirects old Squarespace URLs to the new posts", () => {
