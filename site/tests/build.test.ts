@@ -29,7 +29,7 @@ describe.skipIf(!built)("built site", () => {
   });
 
   it("ships the reading line's scroll timeline as its own declaration, which the minifier can fold away", () => {
-    const css = readdirSync(path.join(DIST, "_astro")).filter((f) => f.endsWith(".css")).map((f) => read(`_astro/${f}`)).join("");
+    const css = read("blog/a-new-milestone-kaggle-notebook-expert-top-500.html");
     expect(css).toMatch(/reading-line[^{}]*\{animation-timeline:scroll\(/);
   });
 
