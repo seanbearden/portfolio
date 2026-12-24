@@ -33,6 +33,7 @@ describe("F31 the farm", () => {
     expect(MOMENTS["sun-close"].farm).toMatch(/scorches the farm/);
     expect(MOMENTS["sun-close"].team).toMatch(/lead stakeholder gets too involved/);
     expect(MOMENTS.alien.farm).toMatch(/comes down from the Sun .* crop circle/);
+    expect(MOMENTS.alien.team).toMatch(/I didn't build this, and it makes no sense to me/);
   });
 
   it("can put every moment on screen", () => {

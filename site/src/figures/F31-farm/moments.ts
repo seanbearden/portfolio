@@ -65,7 +65,7 @@ export const MOMENTS: Record<MomentId, Moment> = {
     scene: "alien",
     title: "An alien lands",
     farm: "Someone comes down from the Sun and starts working the field. What they leave behind is a crop circle.",
-    team: "A stakeholder stops giving direction and starts doing the team's work.",
+    team: "A stakeholder does the team's work for them. Then the team finds it: \"What is this? I didn't build this, and it makes no sense to me.\"",
     remedy: "The Sun says what matters. The farm works out how to grow it.",
   },
   drought: {
