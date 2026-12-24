@@ -108,9 +108,3 @@ sources:
     title: "Blog: Kaggle Notebook Expert and Top 500 (2024-02-16)"
     ref: content/blog/2024-02-16-a-new-milestone-kaggle-notebook-expert-top-500.md
     retrieved: 2026-12-13
-  kaggle-profile:
-    kind: profile
-    title: Kaggle profile
-    ref: https://www.kaggle.com/seanbearden
-    retrieved: 2026-12-13
-    note: Not yet read. Re-check ranks here before quoting them; the blog posts are from early 2024.

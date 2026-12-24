@@ -2,7 +2,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { registerFigureTool } from "@/lib/figure-tools";
-import { ask, GuideError, historyFor, loadState, resetWarmUp, runTools, saveState, warmUp, type Turn } from "./client";
+import { ask, GuideError, historyFor, loadState, pageFor, resetWarmUp, runTools, saveState, warmUp, type Turn } from "./client";
 import { describeStep, GuidePanel } from "./GuidePanel";
 
 const reply = (over: Record<string, unknown> = {}) => ({
@@ -76,6 +76,13 @@ describe("guide client", () => {
 
 describe("warm-up", () => {
   beforeEach(resetWarmUp);
+
+  it("sends a page address the service accepts, even from a mistyped URL", () => {
+    expect(pageFor("/blog/officially-dr-bearden")).toBe("/blog/officially-dr-bearden");
+    expect(pageFor("/")).toBe("/");
+    expect(pageFor("/nope%20x")).toBe("/404");
+    expect(pageFor(`/${"a".repeat(300)}`)).toBe("/404");
+  });
 
   it("asks the service for its health once per page view and returns the model's name", async () => {
     const f = okFetch({ status: "ok", model_label: "Claude Haiku 5.5" });

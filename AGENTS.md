@@ -84,6 +84,7 @@ content/blog/*.md          → Astro content collection (site/src/content.config
 content/portfolio/*.md     → Astro content collection → /portfolio
 content/publications.json  → site/src/lib/content.ts
 content/home.json          → site/src/lib/content.ts (also the source of the resume PDF)
+content/image-sizes.json   → site/src/lib/content.ts (pixel size of each post and project image in the bucket; add a line with every new image)
 content/ledger/*.yaml      → site/src/lib/ledger (the evidence ledger; build gates in site/src/integrations/ledger.ts)
 ```
 
@@ -151,6 +152,7 @@ Managed by Terraform in `infrastructure/`. Project: `bearden-portfolio`, region:
 | `site/astro.config.mjs` | Integrations, redirects, the meta CSP |
 | `site/src/lib/content.ts` | Content loading, asset URL builder, `RESUME_URL` |
 | `site/src/lib/ledger/` | Evidence ledger validation and access |
+| `site/src/lib/social-card.tsx` | The 1200x630 link preview cards, drawn at build time and served from `/og/` |
 | `site/tests/build.test.ts` | Checks on the built output |
 | `guide/guide_service/` | The Guide (`app.py`, `graph.py`, `model.py`) and the guestbook |
 | `scripts/resume/build_resume.mjs` | Builds the resume PDF from `content/home.json` |

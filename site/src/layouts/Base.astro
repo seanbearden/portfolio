@@ -9,6 +9,8 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Describes a preview picture that is not a card showing the page title. */
+  imageAlt?: string;
   type?: "website" | "article";
   noindex?: boolean;
   /** One file served at many private addresses (/fit/:slug): name no canonical URL, since the file's own is a 404. */
@@ -26,10 +28,11 @@ const description = summarize(props.description ?? home.about, DESCRIPTION_MAX);
 const suffixed = title ? `${title} | ${SITE_TITLE}` : HOME_TITLE;
 // A long page title drops the site name rather than get cut off mid-word.
 const fullTitle = suffixed.length <= TITLE_MAX || !title ? suffixed : title;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/", Astro.site);
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/^\/index$/, "/").replace(/\/$/, "") || "/", Astro.site);
 // Every page gets a preview picture for links shared on X, LinkedIn, Bluesky or Slack; a post
-// or project can pass its own.
-const ogImage = new URL(image ?? "/images/og-default.jpg", Astro.site).href;
+// or project has a card with its own title. Cards are drawn at build time (lib/social-card.tsx).
+const ogImage = new URL(image ?? "/og/default.png", Astro.site).href;
+const ogImageAlt = props.imageAlt ?? (image ? title : `${SITE_TITLE}, ${home.hero.headline}`);
 ---
 <!doctype html>
 <html lang="en">
@@ -51,6 +54,10 @@ const ogImage = new URL(image ?? "/images/og-default.jpg", Astro.site).href;
     <meta property="og:type" content={type} />
     {!unlisted && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {ogImage.includes("/og/") && <meta property="og:image:width" content="1200" />}
+    {ogImage.includes("/og/") && <meta property="og:image:height" content="630" />}
+    <meta property="og:site_name" content={SITE_TITLE} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="flex min-h-screen flex-col antialiased">

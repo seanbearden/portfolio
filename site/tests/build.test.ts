@@ -117,6 +117,15 @@ describe.skipIf(!built)("built site", () => {
     expect(read("llms.txt")).toContain("https://seanbearden.com/avatar");
   });
 
+  it("sends resume chatbot visitors to the Guide, not the retired Heroku app", () => {
+    const html = read("portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search.html");
+    expect(html.match(/<a href="#guide"[^>]*>([^<]*)</)?.[1]).toBe("Ask the Guide");
+    for (const f of htmlFiles(DIST)) {
+      const hosts = [...readFileSync(f, "utf8").matchAll(/href="(https?:[^"]+)"/g)].map((m) => new URL(m[1]).hostname.replace(/^www\./, ""));
+      expect(hosts, f).not.toContain("bearden-resume-chatbot.com");
+    }
+  });
+
   it("renders the page text as HTML, with no client-side rendering needed", () => {
     const about = read("about.html");
     expect(about).toContain("<h1");
@@ -136,14 +145,35 @@ describe.skipIf(!built)("built site", () => {
       else if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
     }
     expect(titles.size).toBeGreaterThan(30);
+    // Not /index, which nginx redirects to /: link previews follow og:url.
+    const home = read("index.html");
+    expect(home.match(/<link rel="canonical" href="([^"]+)"/)?.[1]).toBe("https://seanbearden.com/");
+    expect(home.match(/<meta property="og:url" content="([^"]+)"/)?.[1]).toBe("https://seanbearden.com/");
   });
 
   it("gives every page a preview image, so shared links show a picture", () => {
+    const site = "https://seanbearden.com/";
+    const cards = new Set<string>();
     for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
-      const img = readFileSync(f, "utf8").match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+      const html = readFileSync(f, "utf8");
+      const img = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
       expect(img, f).toMatch(/^https:\/\//);
+      expect(html, f).toMatch(/<meta property="og:image:alt" content="[^"]+"/);
+      if (!img!.startsWith(site)) continue; // the pool stroke film uses its YouTube thumbnail
+      cards.add(img!.slice(site.length));
     }
-    expect(existsSync(path.join(DIST, "images", "og-default.jpg"))).toBe(true);
+    expect(cards).toContain("og/default.png");
+    for (const dir of ["blog", "portfolio"]) {
+      for (const f of readdirSync(path.join(DIST, dir)).filter((n) => n !== "pool-stroke-analysis.html")) {
+        expect(cards).toContain(`og/${dir}/${f.replace(/\.html$/, ".png")}`);
+      }
+    }
+    for (const c of cards) {
+      const png = readFileSync(path.join(DIST, c));
+      expect(png.subarray(1, 4).toString("latin1"), c).toBe("PNG");
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)], c).toEqual([1200, 630]);
+      expect(png.length, c).toBeLessThan(600_000); // WhatsApp drops larger previews
+    }
     expect(read("index.html")).toContain('<meta name="twitter:card" content="summary_large_image"');
   });
 
@@ -160,6 +190,27 @@ describe.skipIf(!built)("built site", () => {
       for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
         const hash = createHash("sha256").update(m[1]).digest("base64");
         expect(csp, `${f}: inline script not hashed`).toContain(`sha256-${hash}`);
+      }
+    }
+  });
+
+  it("keeps the space between a word and a link beside it", () => {
+    // Astro 7 drops a line break next to an element; {" "} keeps the space.
+    for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
+      for (const [p] of readFileSync(f, "utf8").matchAll(/<p[ >][\s\S]*?<\/p>/g)) {
+        const text = p.replace(/<a [^>]*claim-cite[\s\S]*?<\/a>/g, ""); // source chips have their own margin
+        expect(text.match(/[\w,;:]<a [^>]*>\w[^<]*|[^>]*\w<\/a>\w+/)?.[0], f).toBeUndefined();
+      }
+    }
+  });
+
+  it("reserves space for every post and project picture", () => {
+    for (const dir of ["blog", "portfolio"]) {
+      for (const f of htmlFiles(path.join(DIST, dir))) {
+        const html = readFileSync(f, "utf8").match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+        for (const [img] of html.matchAll(/<img [^>]*seanbearden-assets[^>]*>/g)) {
+          expect(img, `${f}: add the image to content/image-sizes.json`).toMatch(/ width="\d+" height="\d+"/);
+        }
       }
     }
   });

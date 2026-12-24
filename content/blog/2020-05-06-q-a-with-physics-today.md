@@ -3,7 +3,7 @@ title: "Q&A with Physics Today"
 date: 2020-05-06
 slug: q-a-with-physics-today
 oldUrl: "/news/2020/5/6/qampa-with-physics-today"
-image: physics_today_qa.jpg
+image: physics_today_qa-web.webp
 ---
 
 After Dr. Toni Feder heard story on The Story Collider podcast, she featured Bearden in a Q&A about his unique experience learning physics in prison through correspondence courses at Ohio University (rather than through in-prison college programs).
