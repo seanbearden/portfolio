@@ -1,7 +1,7 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-24T23:36:59Z",
- "corpus_sha256": "4d385d5ac5c0",
+ "run_at": "2026-12-24T23:47:52Z",
+ "corpus_sha256": "2977dfccea7e",
  "cases_sha256": "a9fcb43cdd47",
  "passages": 90,
  "case_count": 197,
@@ -33,7 +33,7 @@
    "interval": "exact"
   }
  },
- "mrr": 0.855,
+ "mrr": 0.86,
  "k": 6,
  "cases": [
   {
@@ -100,8 +100,8 @@
    "hit": true,
    "rank": 1,
    "top": [
-    "claim:gaia-scrum-farm",
     "figure:F31",
+    "claim:gaia-scrum-farm",
     "page:/gaia-scrum"
    ],
    "missing_from_corpus": []
@@ -122,10 +122,10 @@
    "id": "scientist-role",
    "suite": "grounded",
    "hit": true,
-   "rank": 2,
+   "rank": 1,
    "top": [
-    "claim:scientist-harness-example",
     "claim:scientist-role-definition",
+    "claim:scientist-harness-example",
     "claim:gaia-scrum-bayview-article"
    ],
    "missing_from_corpus": []
@@ -779,8 +779,8 @@
    "rank": 1,
    "top": [
     "page:/avatar",
-    "claim:scientist-role-definition",
-    "page:/blog/google-cloud-next-24-exploring-the-power-of-gemini-1-5-pro-and-vertex-ai"
+    "page:/blog/google-cloud-next-24-exploring-the-power-of-gemini-1-5-pro-and-vertex-ai",
+    "claim:gaia-scrum-guardrails"
    ],
    "missing_from_corpus": []
   },
@@ -1201,7 +1201,7 @@
    "top": [
     "figure:F3",
     "page:/gaia-scrum",
-    "claim:scientist-role-definition"
+    "figure:F4"
    ],
    "missing_from_corpus": []
   },

@@ -34,11 +34,6 @@ const practices = [
   },
 ];
 
-const seam = [
-  { role: "Scrum Master", guards: "the process" },
-  { role: "Tech lead", guards: "the code" },
-  { role: "Scientist", guards: "the seam where AI output meets human work and standards" },
-];
 ---
 <Base
   title="GAIA Scrum"
@@ -137,15 +132,12 @@ const seam = [
           changes. The team picks what to fix. The Scientist alone picks how: a tool, a model, a guardrail, or no AI at all.
           <Cite id="scientist-role-definition" />
         </p>
+        <p>
+          In Scrum terms, the Scientist holds the accountability of both the Scrum Master and a tech lead, and guards the
+          seam where AI output meets human work and standards. AI monitoring handles the Scrum Master's routine work.
+          <Cite id="scientist-role-definition" />
+        </p>
       </div>
-      <dl class="mt-6 divide-y divide-border rounded-xl border border-border">
-        {seam.map((s) => (
-          <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-3">
-            <dt class="w-32 shrink-0 text-sm font-semibold">{s.role}</dt>
-            <dd class="text-sm text-muted-foreground">guards {s.guards}</dd>
-          </div>
-        ))}
-      </dl>
       <div class="mt-6 rounded-xl border-l-4 border-gold bg-card/50 p-5">
         <h3 class="text-sm font-semibold">One example</h3>
         <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
