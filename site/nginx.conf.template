@@ -115,6 +115,21 @@ server {
         include /etc/nginx/snippets/security-headers.conf;
     }
 
+    # The read-only evidence MCP server, same service. POST only (the service answers 405 to the rest).
+    location = /mcp/evidence {
+        proxy_pass ${GUIDE_API_URL};
+        proxy_http_version 1.1;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header Connection "";
+        proxy_set_header X-Guide-Client $guide_client;
+        proxy_read_timeout 30s;
+        client_max_body_size 16k;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+
     # Published Fit Briefs, from the same service. Read only (docs/fit-brief.md).
     location /api/fit/ {
         limit_except GET { deny all; }

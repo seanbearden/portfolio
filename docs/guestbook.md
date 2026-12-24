@@ -147,8 +147,9 @@ data, and do not paste the queue into an AI assistant and ask it to act on it.
 
 ## Not built yet
 
-- The plan's wider MCP tools (`search_evidence`, `get_claim`), the MCP registry
-  listing and an A2A agent card: Phase 4.
+- The MCP registry listing and an A2A agent card: Phase 4. The plan's other MCP tools
+  (`search_evidence`, `get_claim`) are on their own server at `/mcp/evidence`, so a
+  read-only client never gets `sign_guestbook` (`guide/README.md`).
 - A `/colophon` sentence for curious humans: the page does not exist yet.
 - Key-signed entries (RFC 9421): only if demand appears.
 - Two ledger entries (`shipped-demo`): add them once this is live.

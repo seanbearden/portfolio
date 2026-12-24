@@ -20,6 +20,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 from .corpus import Corpus, load_corpus
+from .evidence_mcp import EvidenceMount
 from .fit.api import FitMount
 from .graph import build_graph
 from .guestbook.api import GuestbookMount
@@ -110,6 +111,17 @@ def figure_titles() -> list[tuple[str, str, str]]:
 # it takes figure titles from the corpus, and the Guide's answer path never reads an entry.
 guestbook = GuestbookMount(figure_titles)
 
+# The read-only evidence server (/mcp/evidence). It calls no model, so it has its own, looser limit
+# and never uses up a visitor's questions to the Guide.
+evidence_limiter = RateLimiter(
+    per_window=int(os.environ.get("EVIDENCE_PER_10MIN", "120")),
+    window_s=600,
+    daily_cap=int(os.environ.get("EVIDENCE_DAILY_CAP", "20000")),
+)
+evidence = EvidenceMount(
+    lambda: get_corpus(), lambda request: evidence_limiter.allow(client_key(request) if request is not None else "mcp")
+)
+
 _ready: dict[str, Any] = {"corpus": False, "model": False, "startup_ms": None}
 
 
@@ -136,14 +148,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # uvicorn opens the port only after this returns, so Cloud Run's startup probe covers the loading.
     t0 = time.perf_counter()
     steps = warm()
-    async with guestbook.lifespan(app):
+    async with guestbook.lifespan(app), evidence.lifespan(app):
         _ready["startup_ms"] = round((time.perf_counter() - t0) * 1000, 1)
         # cpu_s_since_process_start is mostly imports: on one vCPU it is close to the wall time they took.
         log.info(
             "startup %s",
             {
                 **steps,
-                "guestbook_ms": round(_ready["startup_ms"] - sum(steps.values()), 1),
+                "mcp_ms": round(_ready["startup_ms"] - sum(steps.values()), 1),
                 "total_ms": _ready["startup_ms"],
                 "cpu_s_since_process_start": round(time.process_time(), 2),
             },
@@ -153,6 +165,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="seanbearden.com Guide", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 guestbook.attach(app)
+evidence.attach(app)
 
 # Published Fit Briefs (/api/fit/{slug}): read only, no model. Generous for a reader, useless for guessing addresses.
 fit_limiter = RateLimiter(per_window=60, window_s=600, daily_cap=5000)
