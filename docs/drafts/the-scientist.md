@@ -13,6 +13,8 @@ Most teams that adopt AI end up with nobody responsible for how it fits. Someone
 
 > The scientist role is taking on the challenge of merging AI with human workflows. The accelerated output of AI leaves an equivalent mess behind. [...] The Scientist identifies the issues that cause the most friction and either adds AI, or enhances existing AI.
 
+A team without a Scientist can still ship software with AI. It is foraging: taking whatever the tools happen to produce. The Scientist is what turns that into farming.
+
 **[SEAN: Why "Scientist"? Was it your own training, or a reaction to something you saw? Two sentences in your words would open this better than anything I can write.]**
 
 ## Friction first, then data
@@ -28,6 +30,8 @@ The order matters. Start from the data alone and you optimize what is easy to co
 The team decides which problem gets fixed. The Scientist alone decides how the fix works: a tool, a different model, a guardrail, or no AI at all.
 
 "No AI at all" has to be a real option. A Scientist who always answers "more AI" is a salesperson. Sometimes the fix is to take a step out, to write a rule down, or to let two people talk.
+
+Deciding alone does not mean deciding in secret. The Scientist brings planned changes to Planning like any other work, and says what changed and why when touching something the whole team uses.
 
 **[SEAN: Have you ever picked "no AI"? What was the problem, in general terms? One example here would prove the point.]**
 
@@ -51,27 +55,45 @@ Second, the fix has a cost. Running fewer tests is faster, and it can miss a fai
 
 **[SEAN: Does the full test suite still run before a merge? If so, say it here. If not, this paragraph needs to change.]**
 
-## How the role differs from its neighbors
+## Where the role sits in Scrum
 
-| Role | Guards | Asks |
-|---|---|---|
-| Scrum Master | the process | Is the team able to work the way it agreed to? |
-| Tech lead | the code | Is this built well, and will it last? |
-| Scientist | the seam where AI output meets human work and standards | Is the AI helping the people here, and how do we know? |
+The Scientist is not a third person standing next to the Scrum Master and the tech lead. The Scientist holds both accountabilities.
 
-One person can hold more than one of these on a small team. The questions should still be asked separately, because they pull against each other. A harness can be good code and a clean process, and still be something people work around.
+From the Scrum Master comes the process: each meeting happens and does its job, blockers get removed, and the team keeps improving how it works. From the tech lead comes the system: the architecture, the tooling, and the conventions that let agents produce work people can review.
 
-**[SEAN: Do you hold the Scientist role alone at the moment, and alongside which others? Could someone who is not a data scientist do it?]**
+They belong together because AI ties them together. When agents produce more than people can review, is that a process problem or a technical one? It is both, and a fix from one side alone tends to move the pile somewhere else.
+
+Holding both is possible because AI takes the routine half of the Scrum Master's job. Monitoring watches the flow, sorts problems by severity and writes the daily brief. It detects a blocker. A person still removes it.
+
+What stays outside the role matters as much. The product owner sets direction and the order of work. The developers review what the agents write. The Scientist does not rubber-stamp AI output, and does not overrule stakeholders on what matters.
+
+## The weak point
+
+One person holding all of this is a bus factor of one, and today that is how it runs. Every ceremony leans on the Scientist.
+
+The framework says so openly and lists three guards. Every recurring duty has a named second who has done it at least once. Once per harvest, which is a date when stakeholders start relying on something new, the team runs a full cycle without the Scientist and writes down what stalled. And the team watches how much of the retrospective the Scientist spends talking, because a retrospective where one person does most of the talking has stopped being the team's. None of the three has been run yet.
+
+The deeper answer is teaching. The Scientist's most important long-term job is to become replaceable: to write down the reasons that live in one head, and to teach everyone else to ask the same questions. Is this bug a one-off or a pattern? Am I doing this by hand because it needs judgment, or because nobody has set it up for AI yet? When that works, any senior developer can step into the role.
+
+**[SEAN: When you are away, what stalls first? One honest example would carry this section.]**
 
 ## Translator is the job
 
 I also describe the Scientist as a human-AI translator. The translation runs both ways.
 
-Toward the AI, it means turning what people know into something an agent can use: the standard nobody wrote down, the reason a decision went the way it did, the thing everyone on the team knows not to touch.
+Toward the AI, it turns what people want into something an agent can use. A product owner writes a goal in human terms. An agent needs to know where in the code the work lives, which patterns to follow, and what not to touch. The goal is the *what*. The Scientist supplies the *how*.
 
-Toward the people, it means turning what the AI did into something they can judge: what it changed, what it assumed, and what it did not check. If the only honest answer to "why did it do that?" is a shrug, the work is not finished.
+Toward the people, it turns what the AI did into something they can judge: what it changed, what it assumed, and what it did not check. If the only honest answer to "why did it do that?" is a shrug, the work is not finished.
 
-That is what the team means by scientists, not magicians.
+## Scientists, not magicians
+
+The biggest risk to the role is looking like a magician. A Scientist who works across every part of the system, fixes things at all hours and swaps out workflows without warning gets a tremendous amount done. Everyone else is left investigating changes they did not expect.
+
+That fails twice. Nobody can see what the Scientist does, so the work is undervalued. And the team comes to depend on something it cannot reproduce.
+
+A magician keeps knowledge back, because the power depends on the mystery. A scientist shares it, because the work has to stand up without them. That is why the team says scientists, not magicians, and why the Scientist works at teaching.
+
+**[SEAN: Have you been the magician? If there was a week when you changed too much too fast and the team told you so, it belongs here.]**
 
 ## Where I would start
 
