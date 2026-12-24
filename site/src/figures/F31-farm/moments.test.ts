@@ -61,10 +61,9 @@ describe("F31 the farm", () => {
         const { ctx, rects } = recorder();
         drawFarm(ctx, frame({ scene: s.scene, sun: s.sun / 100, weather: s.weather, visit: 0.755, point: r.id }));
         expect(rects.length).toBeGreaterThan(1000);
-        for (const q of rects) {
-          expect(Number.isFinite(q.x + q.y + q.w + q.h)).toBe(true);
-          expect(q.color).toMatch(/^(#[0-9a-f]{6}|rgba\([\d.,]+\))$/);
-        }
+        // one assertion per frame: a frame is thousands of rectangles, and an expect() each is slow
+        const bad = rects.filter((q) => !Number.isFinite(q.x + q.y + q.w + q.h) || !/^(#[0-9a-f]{6}|rgba\([\d.,]+\))$/.test(q.color));
+        expect(bad).toEqual([]);
         expect(ctx.globalAlpha).toBe(1);
       }
     }
