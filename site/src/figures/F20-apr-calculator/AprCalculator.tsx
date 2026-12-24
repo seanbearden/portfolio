@@ -4,7 +4,7 @@ import { line } from "d3-shape";
 import { registerFigureTool } from "@/lib/figure-tools";
 import { Choice, DataTable, XAxis, YAxis } from "../shared/Chart";
 import { useChartWidth, usePlayer } from "../shared/useChart";
-import { aprSteps, describeLoan, LoanError, money, PERIODS, presentValue, type AprStep, type Loan } from "./apr";
+import { aprSteps, describeLoan, LoanError, money, PERIODS, presentValue, unitPeriods, type AprStep, type Loan } from "./apr";
 import "./f20.css";
 
 const H = 300, M = { t: 28, r: 16, b: 44, l: 64 };
@@ -20,7 +20,7 @@ export function AprCalculator() {
   const [period, setPeriod] = useState<(typeof PERIODS)[number]["key"]>("monthly");
 
   const result = useMemo((): { loan: Loan; steps: AprStep[] } | { error: string } => {
-    const perYear = PERIODS.find((p) => p.key === period)!.perYear;
+    const perYear = unitPeriods(PERIODS.find((p) => p.key === period)!, Number(fields.count));
     const loan: Loan = { amount: Number(fields.amount), payment: Number(fields.payment), count: Number(fields.count), perYear, whole: 1, fraction: 0 };
     if (loan.count > MAX_COUNT) return { error: `This calculator stops at ${MAX_COUNT} payments.` };
     try {

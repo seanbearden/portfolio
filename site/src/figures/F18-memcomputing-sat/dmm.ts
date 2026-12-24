@@ -1,15 +1,15 @@
 /**
  * A digital memcomputing machine for 3-SAT, from Bearden, Pei and Di Ventra,
  * "Efficient solution of Boolean satisfiability problems with digital
- * memcomputing", Scientific Reports 10, 19741 (2020). Equations, parameters and
- * step rule follow the reference code in github.com/seanbearden/SpinSAT
- * (src/dmm.rs and src/integrator.rs), forward Euler.
+ * memcomputing", Scientific Reports 10, 19741 (2020): the equations and the
+ * forward Euler steps are the paper's. (The later code in
+ * github.com/seanbearden/SpinSAT also scales R by C_m; this does not.)
  *
  * Each variable is a voltage v in [-1, 1]; each clause m has
  *   C_m  = 1/2 min_i (1 - q_i v_i)            unsatisfied when C_m >= 1/2
  *   x_s' = beta (x_s + eps)(C_m - gamma)      short-term memory, in [0, 1]
  *   x_l' = alpha (C_m - delta)                long-term memory, in [1, 1e4 M]
- *   v_n' = sum_m x_l x_s G + (1 + zeta x_l)(1 - x_s) C_m R
+ *   v_n' = sum_m x_l x_s G + (1 + zeta x_l)(1 - x_s) R
  * where G pushes every literal of a clause and R holds the best one in place.
  */
 export type Literal = readonly [variable: number, sign: 1 | -1];
@@ -75,7 +75,7 @@ export function solve(inst: Instance, seed: number, maxSteps = 6000): Run {
       const second = Math.min(l[(best + 1) % 3], l[(best + 2) % 3]);
       for (let i = 0; i < 3; i++) dv[c[i][0]] += xl[m] * xs[m] * c[i][1] * (i === best ? second : cm[m]);
       const [n, q] = c[best];
-      dv[n] += (1 + P.zeta * xl[m]) * cm[m] * (1 - xs[m]) * 0.5 * (q - v[n]);
+      dv[n] += (1 + P.zeta * xl[m]) * (1 - xs[m]) * 0.5 * (q - v[n]);
     }
     frames.push({ voltages: Float32Array.from(v), open });
     if (open.length === 0) return { frames, solved: true };
@@ -85,7 +85,7 @@ export function solve(inst: Instance, seed: number, maxSteps = 6000): Run {
     const dt = fastest > 0 ? Math.max(P.dtMin, Math.min(P.dtMax, 1 / fastest)) : P.dtMax;
     for (let n = 0; n < N; n++) v[n] = Math.max(-1, Math.min(1, v[n] + dt * dv[n]));
     for (let m = 0; m < M; m++) {
-      xs[m] = Math.max(0, Math.min(1, (xs[m] + P.eps) * Math.exp(P.beta * (cm[m] - P.gamma) * dt) - P.eps));
+      xs[m] = Math.max(0, Math.min(1, xs[m] + dt * P.beta * (xs[m] + P.eps) * (cm[m] - P.gamma)));
       xl[m] = Math.max(1, Math.min(1e4 * M, xl[m] + dt * P.alpha * (cm[m] - P.delta)));
     }
   }

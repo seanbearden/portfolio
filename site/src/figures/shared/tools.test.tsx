@@ -56,6 +56,7 @@ describe("figure tools on mounted figures", () => {
     expect(tools.length).toBeGreaterThan(0);
     for (const t of tools) {
       expect(t.figure).toBe(figure);
+      expect(t.description.length, `${t.name}: the Guide refuses longer descriptions`).toBeLessThanOrEqual(300);
       for (const args of cases(t.parameters)) {
         let said = "";
         act(() => { said = callFigureTool(t.name, args); });

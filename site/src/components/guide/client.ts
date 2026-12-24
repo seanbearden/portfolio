@@ -58,8 +58,27 @@ export interface GuideReply {
   ms: number;
 }
 
+/** GuideRequest.tools in guide/guide_service/app.py refuses a longer list. */
+export const MAX_TOOLS = 12;
+
+/** The tools to offer: those of the figures nearest the middle of the screen, when a page has more than fit. */
+export function toolsToOffer() {
+  const away = new Map<string, number>();
+  const distance = (figure: string) => {
+    if (!away.has(figure)) {
+      const box = document.getElementById(figure)?.getBoundingClientRect();
+      const mid = window.innerHeight / 2;
+      away.set(figure, box ? Math.max(box.top - mid, mid - box.bottom, 0) : Infinity);
+    }
+    return away.get(figure)!;
+  };
+  const tools = listFigureTools();
+  if (tools.length > MAX_TOOLS) tools.sort((a, b) => (distance(a.figure) === distance(b.figure) ? 0 : distance(a.figure) - distance(b.figure)));
+  return tools.slice(0, MAX_TOOLS).map((t) => ({ name: t.name, figure: t.figure, description: t.description, parameters: t.parameters }));
+}
+
 export async function ask(question: string, page: string, turns: Turn[], fetcher: typeof fetch = fetch): Promise<GuideReply> {
-  const tools = listFigureTools().map((t) => ({ name: t.name, figure: t.figure, description: t.description, parameters: t.parameters }));
+  const tools = toolsToOffer();
   const res = await fetcher("/api/guide", {
     method: "POST",
     headers: { "content-type": "application/json" },
