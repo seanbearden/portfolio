@@ -28,6 +28,11 @@ describe.skipIf(!built)("built site", () => {
     expect(existsSync(path.join(DIST, "rss.xml"))).toBe(true);
   });
 
+  it("ships the reading line's scroll timeline as its own declaration, which the minifier can fold away", () => {
+    const css = readdirSync(path.join(DIST, "_astro")).filter((f) => f.endsWith(".css")).map((f) => read(`_astro/${f}`)).join("");
+    expect(css).toMatch(/reading-line[^{}]*\{animation-timeline:scroll\(/);
+  });
+
   it("keeps every indexed page's title and description short enough for search results, and unique", () => {
     const seen = new Map<string, string>();
     for (const f of htmlFiles(DIST)) {

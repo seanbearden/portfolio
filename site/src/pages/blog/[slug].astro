@@ -36,8 +36,10 @@ const image = post.data.image ? assetUrl(post.data.image) : undefined;
     @media (prefers-reduced-motion: no-preference) {
       .reading-line {
         display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; background: var(--gold);
-        transform-origin: 0 50%; animation: reading-line linear both; animation-timeline: scroll(root);
+        transform-origin: 0 50%; animation: reading-line linear both;
       }
+      /* A rule of its own: in the rule above, the minifier folds it into `animation`, which browsers reject. */
+      body .reading-line { animation-timeline: scroll(root); }
     }
   }
   @keyframes reading-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
