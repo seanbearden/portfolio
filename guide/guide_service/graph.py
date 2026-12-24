@@ -66,7 +66,7 @@ def check_tool_call(name: str, args_json: str, tools: list[ToolSpec]) -> tuple[d
         return None, f"{name} is not offered on this page"
     try:
         args = json.loads(args_json)
-    except json.JSONDecodeError:
+    except ValueError:  # bad JSON, or an integer past Python's digit limit
         return None, f"{name}: arguments are not JSON"
     if not isinstance(args, dict):
         return None, f"{name}: arguments must be an object"

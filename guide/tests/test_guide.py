@@ -495,6 +495,7 @@ def test_tool_call_rejects_numbers_json_cannot_carry(value: str) -> None:
     assert args is None and "finite" in (err or "")
 
 
-def test_tool_call_survives_a_huge_integer() -> None:
-    args, err = check_tool_call("set_months_on_book", '{"n": 1' + "0" * 400 + "}", [F9_TOOL])
-    assert args is None and "out of range" in (err or "")
+@pytest.mark.parametrize("digits", [400, 5000])
+def test_tool_call_survives_a_huge_integer(digits: int) -> None:
+    args, err = check_tool_call("set_months_on_book", '{"n": 1' + "0" * digits + "}", [F9_TOOL])
+    assert args is None and err
