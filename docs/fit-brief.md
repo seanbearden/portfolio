@@ -36,7 +36,8 @@ The rules (`guide/guide_service/fit/brief.py`):
 | Not in the record | Nothing. This is what every failure becomes |
 
 - Every number in a sentence must be in an entry that sentence cites. A gap may
-  repeat the number the requirement asked for.
+  repeat the number the requirement asked for. The same goes for the label of a
+  row that claims a fit, because the opening sentences quote it.
 - `private` entries are dropped when the ledger is read, so no model sees them
   and no draft can cite them. A published brief is a page on the site.
 - The two opening sentences are written by code from the final verdicts, so they
@@ -94,6 +95,11 @@ To turn it off, set `FIT_STORE` to `off` and deploy. To retire one brief, use
 One document per brief: the page's data, the approver's name, when it was
 approved, when it expires and a view count. No job description, no visitor
 address, no time of visit. The name is not served. Views include Sean's own.
+That is the document only: Cloud Run's own request logs normally record the
+address visited, the visitor's IP address and the time, as for every page.
+
+The Guide button works on a brief, and sends `/fit` as the page, not the brief's
+address.
 
 Anyone with the link can read a brief, and can forward it. The address ends in
 12 random characters (about 57 bits). A visitor gets 60 lookups per 10

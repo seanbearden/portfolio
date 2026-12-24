@@ -41,7 +41,7 @@ MAX_TOKENS = 16_000  # thinking counts toward it
 # What the model returns. No length or count limits here: providers differ on which JSON Schema
 # keywords they accept, so code applies the limits.
 class RequirementOut(BaseModel):
-    label: str = Field(description="The requirement in two to six words, for a table heading")
+    label: str = Field(description="The requirement in two to six words, for a table heading. No numbers: those go in requirement")
     requirement: str = Field(description="The requirement in one plain sentence")
     quote: str = Field(description="The words of the job description it comes from, copied exactly")
     must_have: bool = Field(description="False only if the job description marks it as preferred, a plus or nice to have")

@@ -98,6 +98,7 @@ def test_a_sound_row_is_untouched(ledger: Ledger) -> None:
         (row(cites=[PRIVATE]), "no_evidence", "not usable"),
         (row(note="Built 14 agents."), "no_evidence", "14 is in no cited claim"),
         (row("transferable", note=" "), "no_evidence", "no sentence"),
+        (row(label="10+ years of LLMs"), "no_evidence", "its label says 10"),
         (row("gap", cites=[], note="Has not done it."), "no_evidence", "nothing in the ledger is cited"),
     ],
 )
@@ -350,6 +351,10 @@ def test_publishing_needs_a_name_typed_at_a_terminal(tmp_path: Path, ledger: Led
         {"rows": [row(cites=[GASTOWN])]},
         {"rows": [row(note="Led 30 people.")]},
         {"rows": [row(cites=[PRIVATE])]},
+        {"rows": [row(label="10+ years leading teams of 50")]},
+        {"rows": [row("transferable", label="10+ years of Python")]},
+        {"rows": [row(cites=[AGENTS, AGENTS])]},
+        {"case_against": [Doubt(doubt="d", answer="Builds agents.", cites=[AGENTS, AGENTS])]},
         {"rows": [row("no_evidence", cites=[], note="But he could.")]},
         {"rows": [row(), row()]},
         {"rows": []},

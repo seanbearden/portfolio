@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { chipsFor } from "./chips";
+import { chipsFor, guidePage } from "./chips";
 import { ask, GuideError, loadState, runTools, saveState, warmUp, type GuideState, type TraceStep, type Turn } from "./client";
 
 /**
@@ -16,7 +16,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
   const input = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLOListElement>(null);
   const id = useId();
-  const page = location.pathname.replace(/\.html$/, "") || "/";
+  const page = guidePage(location.pathname);
 
   useEffect(() => saveState(state), [state]);
   useEffect(() => input.current?.focus(), []);

@@ -5,7 +5,7 @@ The rules, enforced here and nowhere else:
 - "demonstrated" needs at least one cited claim that ran in production;
 - "transferable" needs a sentence that states the translation, "gap" one that names the gap and the plan;
 - "no_evidence" says nothing: the page shows "Not in the record";
-- every number in a sentence about Sean is in a claim that sentence cites.
+- every number in a sentence about Sean, or in the label of a row that claims a fit, is in a claim it cites.
 
 ``settle_row`` applies them to a model's proposal: a row that breaks one is moved down, never repaired.
 ``problems`` applies them to a finished draft, after Sean's edits: publishing refuses until it is empty.
@@ -99,6 +99,10 @@ def settle_row(row: Row, ledger: Ledger) -> tuple[Row, list[str]]:
     loose = loose_numbers(note, claims, row.requirement if row.verdict == "gap" else "")
     if loose:
         return silent(f"{', '.join(loose)} is in no cited claim. The sentence was: {note}")
+    # read_of() puts the label in a sentence that says the record shows it.
+    named = [] if row.verdict == "gap" else loose_numbers(row.label, claims)
+    if named:
+        return silent(f"its label says {', '.join(named)}, which is in no cited claim")
     verdict = row.verdict
     if verdict == "demonstrated" and not any(c.strength == "production" for c in claims):
         verdict = "transferable"
@@ -149,12 +153,16 @@ def problems(draft: Draft, ledger: Ledger) -> list[str]:
         out += flags
         if not flags and r.verdict == "no_evidence" and (r.cites or r.note.strip()):
             out.append(f"{r.id} ({r.label}): no_evidence must have no citation and no note")
+        if len(set(r.cites)) != len(r.cites):
+            out.append(f"{r.id} ({r.label}): the same entry is cited twice")
         if not r.label.strip() or not r.requirement.strip():
             out.append(f"{r.id}: label and requirement cannot be empty")
     # An edit can break what hangs off a row, so these are judged against the rows as written.
     for d in draft.case_against:
         kept, flags = settle_doubt(d, draft.rows, ledger)
         out += flags
+        if len(set(d.cites)) != len(d.cites):
+            out.append(f"case against: the same entry is cited twice: {d.doubt}")
         if kept and not flags and set(kept.cites) != set(d.cites):
             out.append(f"case against: citations that do nothing or do not exist: {', '.join(sorted(set(d.cites) - set(kept.cites)))}")
     if not out:  # settle_check reads the rows' citations, which are known good only now
