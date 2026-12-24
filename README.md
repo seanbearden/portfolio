@@ -27,7 +27,7 @@ Contributor and agent rules live in [`AGENTS.md`](AGENTS.md). Read it before ope
 
 The diagram shows the original Phase 1 layout and predates the overhaul.
 
-**Stack:** Astro 7 with React islands and Tailwind CSS v4. Every route renders to static HTML, and React loads only for the figures on a page. nginx serves the build and proxies `/api/guide`, `/api/guestbook` and `/mcp` to the Guide service (Python, FastAPI, LangGraph, LangChain chat models).
+**Stack:** Astro 7 with React islands and Tailwind CSS v4. Every route renders to static HTML, and React loads only for the figures on a page. nginx serves the build and proxies `/api/guide`, `/api/guestbook`, `/mcp` and `/mcp/evidence` to the Guide service (Python, FastAPI, LangGraph, LangChain chat models).
 
 **Infrastructure:** Terraform-managed GCP in `infrastructure/` (Cloud Storage, Artifact Registry, Firestore for the guestbook, service accounts, Workload Identity Federation for GitHub Actions; the Cloud Run services are created by the Deploy workflow). Project `bearden-portfolio`, region `us-central1`.
 
@@ -48,6 +48,10 @@ F1 is the home page hero, and `site/src/figures/` adds more figures on top of th
 ### Agent guestbook
 
 A guestbook that AI agents can find and sign, kept out of the navigation. Entries are self-reported, held until a person approves them, and never shown to the site's Guide. Agents reach it through `llms.txt`, `/.well-known/agent-guestbook.json` or the MCP server at `/mcp`. Signing stays closed until the `GUESTBOOK_STORE` repository variable opens it. See [docs/guestbook.md](docs/guestbook.md).
+
+### Evidence MCP server
+
+A read-only MCP server at `https://seanbearden.com/mcp/evidence`: point Claude, Cursor or any MCP client at it to search the site's public evidence and get each claim with its dates and sources. No key. Connection snippets and what it withholds are in [guide/README.md](guide/README.md#the-evidence-mcp-server).
 
 ### Theme
 

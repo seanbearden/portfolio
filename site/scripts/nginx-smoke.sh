@@ -82,5 +82,12 @@ if [[ -n "${CHECK_GUIDE:-}" ]]; then
   got="$(curl -s -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
     -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' http://127.0.0.1:8099/mcp)"
   if [[ "$got" == *'"sign_guestbook"'* && "$got" == *'"read_guestbook"'* ]]; then echo "ok   POST /mcp -> tools/list"; else echo "FAIL POST /mcp: $got"; fail=1; fi
+  # The evidence server: two read-only tools, and a search that finds something in the built corpus.
+  mcp() { curl -s -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d "$1" http://127.0.0.1:8099/mcp/evidence; }
+  got="$(mcp '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')"
+  if [[ "$got" == *'"search_evidence"'* && "$got" == *'"get_claim"'* && "$got" != *guestbook* ]]; then echo "ok   POST /mcp/evidence -> tools/list"; else echo "FAIL POST /mcp/evidence: $got"; fail=1; fi
+  got="$(mcp '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_evidence","arguments":{"query":"orchestration","kind":"claim"}}}')"
+  if [[ "$got" == *'claim:'* ]]; then echo "ok   POST /mcp/evidence -> search_evidence"; else echo "FAIL search_evidence: $got"; fail=1; fi
+  check /mcp/evidence 405 "no-store"
 fi
 exit $fail
