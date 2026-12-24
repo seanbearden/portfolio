@@ -2,7 +2,7 @@
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import GuideLauncher from "@/components/guide/GuideLauncher.astro";
-import { home, routePath, summarize } from "@/lib/content";
+import { home, summarize } from "@/lib/content";
 import "@/styles/global.css";
 
 interface Props {
@@ -24,7 +24,7 @@ const description = summarize(props.description ?? home.about, DESCRIPTION_MAX);
 const suffixed = title ? `${title} | ${SITE_TITLE}` : HOME_TITLE;
 // A long page title drops the site name rather than get cut off mid-word.
 const fullTitle = suffixed.length <= TITLE_MAX || !title ? suffixed : title;
-const canonical = new URL(routePath(Astro.url.pathname), Astro.site);
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/", Astro.site);
 // Every page gets a preview picture for links shared on X, LinkedIn, Bluesky or Slack; a post
 // or project can pass its own.
 const ogImage = new URL(image ?? "/images/og-default.jpg", Astro.site).href;
