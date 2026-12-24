@@ -14,6 +14,7 @@ import pytest
 
 from evals import judge as judging
 from evals import run, score, stats
+from guide_service.app import GuideRequest
 from guide_service.corpus import Corpus, load_corpus
 from guide_service.graph import select_passages
 from guide_service.model import Draft, GuideBusy, ToolCallDraft
@@ -126,6 +127,18 @@ def test_every_gate_has_enough_questions_to_pass() -> None:
         n = count.get(g["metric"])
         if n and "lower_min" in g:
             assert stats.exact_interval(n - 1, n)[0] > g["lower_min"], g["id"]
+
+
+def test_no_page_sends_more_tools_than_the_service_takes() -> None:
+    limit = next(m.max_length for m in GuideRequest.model_fields["tools"].metadata if hasattr(m, "max_length"))
+    assert limit == run.MAX_TOOLS
+    on = {t["name"]: t["pages"] for t in run._yaml("cases.yaml")["tools"]}
+    for c in CASES:
+        sent = {t.name for t in run.page_tools(c)}
+        assert len(sent) == min(limit, sum(c["page"] in pages for pages in on.values())), c["id"]
+        named = {c.get("tool", {}).get("name"), c.get("tool_text", {}).get("name"), c.get("forbid_tool")} - {None}
+        assert named <= sent, f"{c['id']}: a tool the case is about is not offered"
+    assert len(run.page_tools({"page": "/figures"})) == limit  # a page with more than fit, so the cap is exercised
 
 
 @needs_site

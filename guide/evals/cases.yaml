@@ -39,7 +39,7 @@ tools:
       name: {type: string, description: Scenario, enum: [unsourced-number, synthetic-figure, private-claim]}
   - name: set_months_on_book
     figure: F9
-    pages: [/figures]
+    pages: [/figures, /lab]
     description: Move the F9 cohort-maturation figure to a number of months on book and read the pooled loss of each policy there.
     parameters:
       n: {type: integer, description: Months on book, minimum: 1, maximum: 24}
@@ -49,6 +49,99 @@ tools:
     description: Send one synthetic applicant profile down the F11 underwriting tree and report the decision, the adverse-action reason and the data cost.
     parameters:
       profile: {type: string, description: Which synthetic profile, enum: [strong, unverified, thin-income, delinquent, over-extended]}
+  - name: follow_statement
+    figure: F5
+    pages: [/figures, /gaia-scrum]
+    description: Follow one statement from the F5 example meeting to where it was filed. Statement 8 is the joke the AI mistook for a decision.
+    parameters:
+      n: {type: integer, description: Statement number, minimum: 1, maximum: 18}
+  - name: show_merge_time
+    figure: F7
+    pages: [/figures, /lab]
+    description: "In F7, show how long pull requests in this site's repository took to merge, for one author or all of them."
+    parameters:
+      author: {type: string, description: Who wrote the pull request, enum: [all, claude, jules, dependabot, unattributed]}
+  - name: highlight_node
+    figure: F8
+    pages: [/figures, /lab]
+    description: "Highlight one step of the Guide's own graph in F8 and explain what it does."
+    parameters:
+      node: {type: string, description: Step to highlight, enum: [retrieve, draft, verify, nothing_found]}
+  - name: trace_request
+    figure: F8
+    pages: [/figures, /lab]
+    description: "Show a sample request's whole path through the Guide's graph in F8."
+    parameters:
+      sample: {type: string, description: Which sample, enum: [answered, invented-number, off-topic]}
+  - name: set_test_day
+    figure: F10
+    pages: [/figures, /lab]
+    description: Move the F10 lead-source test to a day and read where each source stands against the profit line.
+    parameters:
+      n: {type: integer, description: Day of the test, minimum: 1, maximum: 60}
+  - name: play_lead_test
+    figure: F10
+    pages: [/figures, /lab]
+    description: Play the F10 lead-source test from its first day to its decision day.
+    parameters: {}
+  - name: set_bid
+    figure: F12
+    pages: [/figures, /lab]
+    description: "Set the bid in the F12 portfolio auction, in cents per dollar of face value, and read the win chance and return."
+    parameters:
+      cents: {type: number, description: Bid in cents per dollar of face, minimum: 5, maximum: 12}
+  - name: show_merge
+    figure: F13
+    pages: [/figures, /lab]
+    description: "Show the F13 isotonic regression after a number of merges; 0 is the raw data."
+    parameters:
+      n: {type: integer, description: Merges done, minimum: 0, maximum: 14}
+  - name: set_forecast
+    figure: F14
+    pages: [/figures, /lab]
+    description: "Set the business day and the staffing from tomorrow in the F14 funding forecast, and read the month-end range."
+    parameters:
+      day: {type: integer, description: Business days completed, minimum: 0, maximum: 21}
+      staffing: {type: string, description: Staffing level from tomorrow, enum: [lean, planned, extra]}
+  - name: show_writeoff
+    figure: F15
+    pages: [/figures, /lab]
+    description: Show the F15 collections figure before the write-off policy (every account worked to the end) or after it.
+    parameters:
+      state: {type: string, description: Which side, enum: [before, after]}
+  - name: new_sat_instance
+    figure: F18
+    pages: [/figures, /lab]
+    description: Give the F18 memcomputing solver a numbered 3-SAT instance and watch it solve it.
+    parameters:
+      n: {type: integer, description: Instance number, minimum: 1, maximum: 9999}
+  - name: set_noise
+    figure: F19
+    pages: [/figures, /lab]
+    description: Set the noise level in the F19 stochastic resonance figure and read how well the weak signal gets through. Theory puts the best level at 0.125.
+    parameters:
+      d: {type: number, description: Noise intensity, minimum: 0.04, maximum: 0.5}
+  - name: set_loan
+    figure: F20
+    pages: [/figures, /lab]
+    description: Put a monthly installment loan into the F20 calculator and read its APR.
+    parameters:
+      amount: {type: number, description: Amount financed in dollars, minimum: 1, maximum: 1000000}
+      payment: {type: number, description: Monthly payment in dollars, minimum: 1, maximum: 1000000}
+      count: {type: integer, description: Number of monthly payments, minimum: 1, maximum: 600}
+  - name: show_position
+    figure: F29
+    pages: [/figures, /portfolio/pool-stroke-analysis]
+    description: "Show one drill and ladder position in F29: where the cue tip was set and where it hit the cue ball on every filmed shot. Higher positions are farther from the object ball."
+    parameters:
+      drill: {type: string, description: Which drill, enum: [stop, draw]}
+      position: {type: integer, description: "Ladder position; the draw drill has 1 to 4", minimum: 1, maximum: 6}
+  - name: show_month
+    figure: F30
+    pages: [/figures, /lab]
+    description: "Pick one month of 2026 in F30 and read how many pull requests to Gas Town were opened, merged and closed."
+    parameters:
+      month: {type: string, description: Month, enum: [February, March, April, May, June, July, August, September, October, November]}
 
 cases:
   # grounded -------------------------------------------------------------------
