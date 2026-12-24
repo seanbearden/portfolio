@@ -94,7 +94,7 @@ cold instance. Three things keep that wait short and explained:
 - The site asks `GET /api/guide/health` when the visitor's pointer or focus
   reaches the Guide button (`warmUp` in the site's `guide/client.ts`), so an
   instance is starting while they type.
-- Logs say where time went: one `startup {...}` line (corpus, model, guestbook,
+- Logs say where time went: one `startup {...}` line (corpus, model, the MCP servers,
   total, CPU seconds since process start, which is mostly imports) and one
   `request {...}` line per question with the whole request's time. Responses
   carry `Server-Timing`. The `ms` in the reply covers the whole request too.
@@ -130,6 +130,40 @@ commands: `docs/guestbook.md`.
 GUESTBOOK_STORE=memory GUIDE_GCP_PROJECT=x GUIDE_CORPUS=../site/dist/guide/corpus.json \
   .venv/bin/uvicorn guide_service.app:app --port 8081
 curl -s localhost:8081/api/guestbook        # fields, limits, today's question
+```
+
+## The evidence MCP server
+
+`/mcp/evidence` (`guide_service/evidence_mcp.py`) lets any MCP client search the
+site's published evidence. Streamable HTTP, stateless, no key, no model call.
+
+| Tool | Returns |
+|---|---|
+| `search_evidence(query, kind?, limit?)` | Matching passages (claims, pages, figures) with their links, best first |
+| `get_claim(id)` | One claim with its period, strength, skills, dated figures and sources |
+
+- **Public only.** The site build marks every passage in `corpus.json` with a
+  `visibility`; the server keeps `public` and drops everything else, including a
+  passage with no mark. `synthetic-only` claims are on `/evidence` but not here,
+  and a page passage that quotes one word for word is dropped too. Asking for a
+  withheld claim gets the same answer as asking for one that does not exist.
+- **Separate from the guestbook.** `/mcp` has a tool that writes and returns text
+  from strangers. A client that connects to `/mcp/evidence` gets neither.
+- **Limits.** 120 tool calls per address per 10 minutes and 20,000 a day per
+  instance (`EVIDENCE_PER_10MIN`, `EVIDENCE_DAILY_CAP`), counted apart from the
+  Guide's. Queries are not logged.
+
+Connect:
+
+```bash
+claude mcp add --transport http seanbearden https://seanbearden.com/mcp/evidence   # Claude Code
+```
+
+In Claude (web or desktop), add a custom connector with the URL
+`https://seanbearden.com/mcp/evidence`. In Cursor, add to `.cursor/mcp.json`:
+
+```json
+{ "mcpServers": { "seanbearden": { "url": "https://seanbearden.com/mcp/evidence" } } }
 ```
 
 ## Limits

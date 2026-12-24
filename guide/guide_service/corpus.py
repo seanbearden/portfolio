@@ -18,6 +18,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 _TOKEN = re.compile(r"[a-z0-9]+(?:\.[0-9]+)?")
 _STOP = frozenset(
@@ -81,6 +82,8 @@ class Passage:
     text: str
     url: str  # where a citation chip links
     pages: tuple[str, ...] = ()  # routes this passage belongs to, for the page boost
+    visibility: str = ""  # the build's mark; the evidence MCP server serves "public" only, so a missing mark withholds
+    detail: dict[str, Any] = field(default_factory=dict, compare=False)  # claims: period, strength, skills, figures, sources
 
 
 @dataclass
@@ -145,6 +148,8 @@ def load_corpus(path: str | Path) -> Corpus:
             text=e["text"],
             url=e["url"],
             pages=tuple(e.get("pages", [])),
+            visibility=e.get("visibility", ""),
+            detail=e.get("detail", {}),
         )
         for e in raw["passages"]
     ]
