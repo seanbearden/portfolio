@@ -26,9 +26,9 @@ const description = summarize(props.description ?? home.about, DESCRIPTION_MAX);
 const suffixed = title ? `${title} | ${SITE_TITLE}` : HOME_TITLE;
 // A long page title drops the site name rather than get cut off mid-word.
 const fullTitle = suffixed.length <= TITLE_MAX || !title ? suffixed : title;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/^\/index$/, "/").replace(/\/$/, "") || "/", Astro.site);
-// Every page gets a preview picture for links shared on X, LinkedIn, Bluesky or Slack: a card
-// drawn at build time (lib/social-card.tsx), or the picture the page passes.
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/", Astro.site);
+// Every page gets a preview picture for links shared on X, LinkedIn, Bluesky or Slack; a post
+// or project has a card with its own title. Cards are drawn at build time (lib/social-card.tsx).
 const ogImage = new URL(image ?? "/og/default.png", Astro.site).href;
 const ogImageAlt = props.imageAlt ?? (image ? title : `${SITE_TITLE}, ${home.hero.headline}`);
 ---
