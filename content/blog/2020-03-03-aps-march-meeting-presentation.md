@@ -3,7 +3,7 @@ title: "APS March Meeting Presentation"
 date: 2020-03-03
 slug: aps-march-meeting-presentation
 oldUrl: "/news/2020/3/3/aps-march-meeting-presentation"
-image: aps_2020.jpeg
+image: aps_2020-web.webp
 ---
 
 Scheduled to present at 2020 APS March Meeting in Denver on critical branching behavior in digital memcomputing machines. Conference canceled due to COVID-19. Created recorded presentation.
