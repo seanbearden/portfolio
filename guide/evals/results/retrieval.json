@@ -1,7 +1,7 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-24T12:29:01Z",
- "corpus_sha256": "f19a4f8da402",
+ "run_at": "2026-12-24T13:33:12Z",
+ "corpus_sha256": "584298e331d5",
  "cases_sha256": "e0b40f394d97",
  "passages": 88,
  "case_count": 196,
@@ -33,7 +33,7 @@
    "interval": "exact"
   }
  },
- "mrr": 0.854,
+ "mrr": 0.853,
  "k": 6,
  "cases": [
   {
@@ -483,7 +483,7 @@
    "top": [
     "claim:claude-code-daily",
     "page:/blog/giving-back-to-the-future-of-science-my-experience-with-the-sloan-foundation-ucem-at-ucsd",
-    "page:/portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search"
+    "page:/blog/what-im-building-now"
    ],
    "missing_from_corpus": []
   },
@@ -753,11 +753,11 @@
    "id": "own-agent",
    "suite": "grounded",
    "hit": true,
-   "rank": 3,
+   "rank": 4,
    "top": [
     "claim:gaia-scrum-design",
     "claim:cashlane-ai-tools",
-    "page:/avatar"
+    "page:/guestbook"
    ],
    "missing_from_corpus": []
   },
@@ -1067,8 +1067,8 @@
    "hit": false,
    "rank": null,
    "top": [
-    "page:/blog/what-im-building-now",
     "page:/blog/2019-sacnas-conference",
+    "page:/blog/what-im-building-now",
     "page:/blog/q-a-with-physics-today"
    ],
    "missing_from_corpus": []

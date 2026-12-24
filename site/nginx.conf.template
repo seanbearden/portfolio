@@ -53,7 +53,10 @@ server {
 
     # /about/ -> /about (the site never uses trailing slashes). First regex
     # location, so it wins for any path that ends in a slash.
-    location ~ ^/(?<noslash>.+)/$ {
+    # The captures below hold the DECODED path, so they refuse a backslash (browsers read
+    # "Location: /\evil.com" as //evil.com, an open redirect) and control characters
+    # (header injection). Such a path matches no redirect and gets the 404 page.
+    location ~ ^/(?<noslash>[^\x5C\x00-\x1F\x7F]+)/$ {
         include /etc/nginx/snippets/redirect-headers.conf;
         return 301 /$noslash$is_args$args;
     }
@@ -64,6 +67,8 @@ server {
         add_header Cache-Control "no-cache, no-store, must-revalidate" always;
         include /etc/nginx/snippets/security-headers.conf;
     }
+    # Asked for by name, the error page is still an error, not a 200.
+    location = /404 { return 404; }
 
     # The Guide service. Same origin, so the page CSP's connect-src 'self' covers it.
     location /api/guide {
@@ -130,8 +135,9 @@ server {
         include /etc/nginx/snippets/security-headers.conf;
     }
 
-    # Hashed build output: immutable.
-    location /_astro/ {
+    # Hashed build output: immutable. ^~ skips the regex locations below, whose
+    # .js rule would otherwise win and cache scripts for an hour only.
+    location ^~ /_astro/ {
         add_header Cache-Control "public, max-age=31536000, immutable" always;
         include /etc/nginx/snippets/security-headers.conf;
         try_files $uri =404;
@@ -145,7 +151,7 @@ server {
     # try_files would serve index.html for /index: a second URL for the home page.
     location = /index {
         include /etc/nginx/snippets/redirect-headers.conf;
-        return 301 /;
+        return 301 /$is_args$args;
     }
 
     # Old Squarespace URLs. Astro writes each as a small meta-refresh file with
@@ -178,12 +184,12 @@ server {
     }
 
     # /about.html and /index.html would be duplicate URLs: send them to the clean one.
-    location ~ ^(?<clean>.*)/index\.html$ {
+    location ~ ^(?<clean>[^\x5C\x00-\x1F\x7F]*)/index\.html$ {
         include /etc/nginx/snippets/redirect-headers.conf;
-        return 301 $clean/;
+        return 301 $clean/$is_args$args;
     }
-    location ~ ^(?<clean>.+)\.html$ {
+    location ~ ^(?<clean>[^\x5C\x00-\x1F\x7F]+)\.html$ {
         include /etc/nginx/snippets/redirect-headers.conf;
-        return 301 $clean;
+        return 301 $clean$is_args$args;
     }
 }

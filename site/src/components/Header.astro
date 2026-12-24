@@ -1,6 +1,7 @@
 ---
 import SocialLinks from "./SocialLinks.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import { routePath } from "@/lib/content";
 
 // Paths stay as they are (no inbound link breaks); the labels follow plan v3.
 const nav: { href: string; label: string; title?: string }[] = [
@@ -11,7 +12,7 @@ const nav: { href: string; label: string; title?: string }[] = [
   { href: "/publications", label: "Research" },
   { href: "/contact", label: "Contact" },
 ];
-const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+const path = routePath(Astro.url.pathname);
 const active = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 <header class="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">

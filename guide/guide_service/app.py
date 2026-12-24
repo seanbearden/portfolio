@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 import time
 from collections import defaultdict, deque
 from collections.abc import AsyncIterator, Awaitable, Callable
@@ -59,21 +60,33 @@ class GuideRequest(BaseModel):
 
 class RateLimiter:
     """Sliding window per client plus a daily cap. Per instance: Cloud Run's
-    max-instances bounds the total, so the cap is approximate by design."""
+    max-instances bounds the total, so the cap is approximate by design.
+
+    Requests run on a thread pool, hence the lock. Idle clients are dropped once
+    MAX_CLIENTS are held, so a stream of new addresses cannot grow memory without bound."""
+
+    MAX_CLIENTS = 5000
 
     def __init__(self, per_window: int, window_s: float, daily_cap: int) -> None:
         self.per_window, self.window_s, self.daily_cap = per_window, window_s, daily_cap
         self.hits: dict[str, deque[float]] = defaultdict(deque)
         self.day = time.strftime("%Y-%m-%d", time.gmtime())
         self.today = 0
+        self._lock = threading.Lock()
 
     def allow(self, key: str, now: float | None = None) -> bool:
-        now = time.time() if now is None else now
+        with self._lock:
+            return self._allow(key, time.time() if now is None else now)
+
+    def _allow(self, key: str, now: float) -> bool:
         day = time.strftime("%Y-%m-%d", time.gmtime(now))
         if day != self.day:
             self.day, self.today = day, 0
         if self.today >= self.daily_cap:
             return False
+        if len(self.hits) >= self.MAX_CLIENTS and key not in self.hits:
+            for k in [k for k, seen in self.hits.items() if not seen or now - seen[-1] > self.window_s]:
+                del self.hits[k]
         q = self.hits[key]
         while q and now - q[0] > self.window_s:
             q.popleft()

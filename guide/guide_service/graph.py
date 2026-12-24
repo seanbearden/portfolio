@@ -11,6 +11,7 @@ Every step appends to ``trace``, which the page shows in the trace drawer (F25).
 from __future__ import annotations
 
 import json
+import math
 import re
 import time
 from typing import Any, TypedDict
@@ -65,7 +66,7 @@ def check_tool_call(name: str, args_json: str, tools: list[ToolSpec]) -> tuple[d
         return None, f"{name} is not offered on this page"
     try:
         args = json.loads(args_json)
-    except json.JSONDecodeError:
+    except ValueError:  # bad JSON, or an integer past Python's digit limit
         return None, f"{name}: arguments are not JSON"
     if not isinstance(args, dict):
         return None, f"{name}: arguments must be an object"
@@ -79,7 +80,10 @@ def check_tool_call(name: str, args_json: str, tools: list[ToolSpec]) -> tuple[d
         else:
             if isinstance(v, bool) or not isinstance(v, (int, float)):
                 return None, f"{name}: {key} must be a number"
-            if p["type"] == "integer" and not float(v).is_integer():
+            # json.loads accepts NaN and Infinity, which pass range checks or break the JSON reply.
+            if isinstance(v, float) and not math.isfinite(v):
+                return None, f"{name}: {key} must be a finite number"
+            if p["type"] == "integer" and isinstance(v, float) and not v.is_integer():
                 return None, f"{name}: {key} must be an integer"
             if ("minimum" in p and v < p["minimum"]) or ("maximum" in p and v > p["maximum"]):
                 return None, f"{name}: {key} out of range"

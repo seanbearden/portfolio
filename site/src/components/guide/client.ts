@@ -63,13 +63,16 @@ export async function ask(question: string, page: string, turns: Turn[], fetcher
   const res = await fetcher("/api/guide", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ question, page, history: historyFor(turns), tools }),
+    body: JSON.stringify({ question, page: pageFor(page), history: historyFor(turns), tools }),
   });
   if (res.status === 429) throw new GuideError("The Guide is resting. Try again in a few minutes.");
   if (res.status === 503) throw new GuideError("The Guide is busy just now. Try again in a minute.");
   if (!res.ok) throw new GuideError("The Guide is offline right now. Everything it knows is on the evidence page.");
   return (await res.json()) as GuideReply;
 }
+
+/** The page as the service accepts it. An address that names no page of this site is only seen on the 404 page. */
+export const pageFor = (path: string): string => (/^\/[A-Za-z0-9/_.-]{0,199}$/.test(path) ? path : "/404");
 
 export class GuideError extends Error {}
 
