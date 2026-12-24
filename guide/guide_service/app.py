@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 
 from .corpus import Corpus, load_corpus
 from .evidence_mcp import EvidenceMount
+from .fit.api import FitMount
 from .graph import build_graph
 from .guestbook.api import GuestbookMount
 from .model import Answerer, ChatAnswerer, GuideBusy, ToolSpec, backend_name, model_label, model_name
@@ -178,6 +179,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="seanbearden.com Guide", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 guestbook.attach(app)
 evidence.attach(app)
+
+# Published Fit Briefs (/api/fit/{slug}): read only, no model. Generous for a reader, useless for guessing addresses.
+# The daily cap is over twice what one address can send in a day (8,640), so no single client can close every brief.
+fit_limiter = RateLimiter(per_window=60, window_s=600, daily_cap=20_000)
+fit = FitMount(lambda request: fit_limiter.allow(client_key(request)))
+app.include_router(fit.router)
 
 
 @app.middleware("http")

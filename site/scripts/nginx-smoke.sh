@@ -64,6 +64,10 @@ check /sitemap.xml                      301 "location: /sitemap-index.xml"
 check /sitemap-index.xml                200 "cache-control: no-cache, no-store, must-revalidate"
 check /guide/corpus.json                200 "application/json"
 check /guestbook                        200 "no-store"
+check /fit/acme-head-of-ai-23456789bcdf 200 "x-robots-tag: noindex"
+check /fit/acme-head-of-ai-23456789bcdf 200 "cache-control: no-cache, no-store, must-revalidate"
+check /fit                              404 "cache-control: no-cache, no-store, must-revalidate"
+check /fit.html                         301 "location: /fit"
 check /llms.txt                         200 "text/plain"
 check /llms.txt                         200 "no-store"
 check /.well-known/agent-guestbook.json 200 "application/json"
@@ -84,6 +88,8 @@ if [[ -n "${CHECK_GUIDE:-}" ]]; then
   got="$(curl -s -X POST -H 'content-type: application/json' -d '{"question":"zzzz qqqq","page":"/"}' http://127.0.0.1:8099/api/guide)"
   if [[ "$got" == *'"declined_by":"no_passages"'* ]]; then echo "ok   POST /api/guide -> decline (no passages)"; else echo "FAIL POST /api/guide: $got"; fail=1; fi
   # The guestbook: description up, a wrong challenge refused, the MCP server lists its two tools.
+  # A well-formed address with no brief behind it, whether FIT_STORE is on or off.
+  check /api/fit/no-such-brief-23456789bcdf 404 "x-robots-tag: noindex"
   check /api/guestbook 200 "application/json"
   check /api/guestbook/entries 200 "application/json"
   got="$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' \

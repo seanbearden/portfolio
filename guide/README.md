@@ -166,6 +166,14 @@ In Claude (web or desktop), add a custom connector with the URL
 { "mcpServers": { "seanbearden": { "url": "https://seanbearden.com/mcp/evidence" } } }
 ```
 
+## Fit Briefs
+
+`guide_service/fit/` holds a second LangGraph that turns a job description into
+a cited brief, and `GET /api/fit/{slug}`, which serves the ones Sean approved.
+The generator runs from a checkout only (`python -m guide_service.fit.cli`); the
+service reads published briefs and has no model or write path for them. Rules,
+commands and gates: `docs/fit-brief.md`.
+
 ## Limits
 
 20 questions per visitor per 10 minutes and 2,000 a day per instance
