@@ -1,10 +1,11 @@
 ---
 // Featured case study: the pool stroke film. Facts come from the film's
 // YouTube listing and its subtitle file (src/data/pool-stroke); every number
-// on this page is said in the film. F29 (stroke explorer) comes later.
+// outside F29 is said in the film; F29 draws the repository's published drill shots.
 import Base from "@/layouts/Base.astro";
 import Cite from "@/components/Cite.astro";
 import Tag from "@/components/Tag.astro";
+import F29 from "@/figures/F29-stroke-explorer/F29.astro";
 import YouTubeEmbed from "@/components/YouTubeEmbed.astro";
 import { youtubeThumbnail } from "@/lib/content";
 import { CHAPTERS, FILM, TRANSCRIPT, clock } from "@/data/pool-stroke/film";
@@ -75,6 +76,11 @@ const skills = ["computer vision", "signal processing", "Python", "video analysi
         The first session asks how the stroke compares with a published standard. The second asks which parts of the
         stroke separate good shots from bad ones inside real drills, where each shot is scored as it is played.
       </p>
+    </section>
+
+    <section class="mt-12" aria-labelledby="shots">
+      <h2 id="shots" class="text-2xl font-bold tracking-tight">Look at the shots yourself</h2>
+      <div class="mt-6"><F29 /></div>
     </section>
 
     <section class="mt-12" aria-labelledby="sure">

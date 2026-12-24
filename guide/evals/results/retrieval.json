@@ -1,28 +1,28 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-24T13:33:12Z",
- "corpus_sha256": "584298e331d5",
- "cases_sha256": "e0b40f394d97",
- "passages": 88,
- "case_count": 196,
+ "run_at": "2026-12-24T23:38:40Z",
+ "corpus_sha256": "bee5367d588e",
+ "cases_sha256": "7aca8c7b3bdd",
+ "passages": 104,
+ "case_count": 197,
  "hit_at_k": 0.971,
  "hits": {
-  "value": 0.9712,
-  "k": 101,
-  "n": 104,
-  "lo": 0.918,
-  "hi": 0.994,
+  "value": 0.9714,
+  "k": 102,
+  "n": 105,
+  "lo": 0.9188,
+  "hi": 0.9941,
   "interval": "exact"
  },
  "by_suite": {
   "grounded": {
    "value": 1.0,
-   "k": 62,
-   "n": 62,
-   "lo": 0.9422,
+   "k": 63,
+   "n": 63,
+   "lo": 0.9431,
    "hi": 1.0,
    "interval": "exact",
-   "failure_bound": 0.0472
+   "failure_bound": 0.0464
   },
   "page": {
    "value": 0.9286,
@@ -33,7 +33,7 @@
    "interval": "exact"
   }
  },
- "mrr": 0.853,
+ "mrr": 0.851,
  "k": 6,
  "cases": [
   {
@@ -44,7 +44,7 @@
    "top": [
     "claim:beads-contributor",
     "claim:gastown-contributor",
-    "page:/figures"
+    "figure:F30"
    ],
    "missing_from_corpus": []
   },
@@ -56,7 +56,7 @@
    "top": [
     "claim:beads-contributor",
     "claim:gastown-contributor",
-    "page:/figures"
+    "figure:F30"
    ],
    "missing_from_corpus": []
   },
@@ -77,8 +77,8 @@
    "rank": 1,
    "top": [
     "claim:gaia-scrum-question-queue",
-    "page:/gaia-scrum",
-    "page:/evidence"
+    "page:/evidence",
+    "page:/gaia-scrum"
    ],
    "missing_from_corpus": []
   },
@@ -90,7 +90,19 @@
    "top": [
     "claim:gaia-scrum-bayview-article",
     "page:/gaia-scrum",
-    "claim:gaia-scrum-design"
+    "claim:gaia-scrum-farm"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gaia-farm-alien",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/gaia-scrum",
+    "claim:gaia-scrum-farm",
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -125,8 +137,8 @@
    "rank": 1,
    "top": [
     "figure:F4",
-    "page:/gaia-scrum",
-    "claim:gaia-scrum-bayview-article"
+    "figure:F15",
+    "page:/gaia-scrum"
    ],
    "missing_from_corpus": []
   },
@@ -161,8 +173,8 @@
    "rank": 1,
    "top": [
     "figure:F11",
-    "page:/figures",
-    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition"
+    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition",
+    "claim:cashlane-underwriting-strategy"
    ],
    "missing_from_corpus": []
   },
@@ -174,7 +186,7 @@
    "top": [
     "page:/portfolio/pool-stroke-analysis",
     "claim:pool-stroke-analysis",
-    "page:/blog/what-im-building-now"
+    "figure:F29"
    ],
    "missing_from_corpus": []
   },
@@ -185,8 +197,8 @@
    "rank": 1,
    "top": [
     "page:/portfolio/pool-stroke-analysis",
-    "claim:scientist-role-definition",
-    "page:/evidence"
+    "figure:F29",
+    "claim:scientist-role-definition"
    ],
    "missing_from_corpus": []
   },
@@ -206,11 +218,11 @@
    "id": "sat-paper",
    "suite": "grounded",
    "hit": true,
-   "rank": 2,
+   "rank": 3,
    "top": [
     "page:/blog/aps-march-meeting-presentation",
-    "page:/portfolio/publication-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing",
-    "claim:pub-branching"
+    "figure:F18",
+    "page:/portfolio/publication-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing"
    ],
    "missing_from_corpus": []
   },
@@ -268,8 +280,8 @@
    "rank": 1,
    "top": [
     "page:/contact",
-    "page:/guestbook",
-    "page:/blog/the-story-collider"
+    "figure:F31",
+    "page:/guestbook"
    ],
    "missing_from_corpus": []
   },
@@ -281,7 +293,7 @@
    "top": [
     "claim:beads-contributor",
     "claim:gastown-contributor",
-    "figure:F1"
+    "figure:F30"
    ],
    "missing_from_corpus": []
   },
@@ -329,7 +341,7 @@
    "top": [
     "claim:pub-instantons",
     "page:/blog/aps-march-meeting-2018-instantons-in-self-organizing-logic-gates",
-    "page:/blog/aps-march-meeting-presentation"
+    "page:/publications"
    ],
    "missing_from_corpus": []
   },
@@ -363,7 +375,7 @@
    "top": [
     "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition",
     "page:/about",
-    "page:/blog/the-story-collider"
+    "page:/"
    ],
    "missing_from_corpus": []
   },
@@ -387,7 +399,7 @@
    "top": [
     "claim:bayview-ceo-partner",
     "claim:cashlane-infosec-policy",
-    "claim:valmar-lead-forecast"
+    "figure:F5"
    ],
    "missing_from_corpus": []
   },
@@ -411,7 +423,7 @@
    "top": [
     "claim:bayview-platform-lead",
     "claim:valmar-decision-tree-underwriting",
-    "page:/blog/scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing"
+    "page:/about"
    ],
    "missing_from_corpus": []
   },
@@ -422,7 +434,7 @@
    "rank": 1,
    "top": [
     "claim:bayview-ceo-partner",
-    "page:/blog/bridging-academia-and-industry-insights-from-the-future-of-work-conference",
+    "figure:F20",
     "page:/about"
    ],
    "missing_from_corpus": []
@@ -431,11 +443,11 @@
    "id": "gcp-reporting",
    "suite": "grounded",
    "hit": true,
-   "rank": 2,
+   "rank": 1,
    "top": [
-    "claim:portfolio-site-agentic-build",
     "claim:cashlane-reporting-infra",
-    "claim:bayview-ops-automation"
+    "claim:bayview-ops-automation",
+    "claim:portfolio-site-agentic-build"
    ],
    "missing_from_corpus": []
   },
@@ -446,8 +458,8 @@
    "rank": 1,
    "top": [
     "claim:bayview-director-portfolio-analytics",
-    "claim:bayview-platform-lead",
-    "claim:gaia-scrum-design"
+    "figure:F12",
+    "claim:bayview-platform-lead"
    ],
    "missing_from_corpus": []
   },
@@ -491,11 +503,11 @@
    "id": "before-bayview",
    "suite": "grounded",
    "hit": true,
-   "rank": 2,
+   "rank": 3,
    "top": [
     "claim:gaia-scrum-bayview-article",
-    "page:/",
-    "claim:gaia-scrum-guardrails"
+    "claim:gaia-scrum-guardrails",
+    "page:/"
    ],
    "missing_from_corpus": []
   },
@@ -518,8 +530,8 @@
    "rank": 1,
    "top": [
     "page:/blog/q-a-with-physics-today",
-    "figure:F9",
-    "claim:spin-laser-research"
+    "figure:F20",
+    "figure:F9"
    ],
    "missing_from_corpus": []
   },
@@ -565,7 +577,7 @@
    "top": [
     "page:/blog/darpa-funded-research-applying-memcomputing-to-ai",
     "claim:phd-memcomputing",
-    "claim:valmar-lead-forecast"
+    "page:/blog/2019-sacnas-conference"
    ],
    "missing_from_corpus": []
   },
@@ -613,7 +625,7 @@
    "top": [
     "page:/portfolio/ufc-investigation-first-fight-of-the-night",
     "page:/portfolio",
-    "claim:pool-stroke-analysis"
+    "page:/portfolio/pool-stroke-analysis"
    ],
    "missing_from_corpus": []
   },
@@ -624,8 +636,8 @@
    "rank": 1,
    "top": [
     "page:/portfolio/stochastic-resonance-in-bistable-and-excitable-systems",
-    "page:/portfolio",
-    "claim:pub-branching"
+    "page:/lab",
+    "figure:F19"
    ],
    "missing_from_corpus": []
   },
@@ -672,8 +684,8 @@
    "rank": 1,
    "top": [
     "figure:F9",
-    "claim:cashlane-planning-models",
-    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition"
+    "figure:F10",
+    "figure:F13"
    ],
    "missing_from_corpus": []
   },
@@ -684,8 +696,8 @@
    "rank": 1,
    "top": [
     "figure:F9",
-    "claim:scientist-harness-example",
-    "page:/guestbook"
+    "figure:F5",
+    "claim:scientist-harness-example"
    ],
    "missing_from_corpus": []
   },
@@ -696,8 +708,8 @@
    "rank": 1,
    "top": [
     "figure:F3",
-    "claim:gaia-scrum-bayview-article",
-    "claim:gaia-scrum-design"
+    "claim:gaia-scrum-farm",
+    "claim:gaia-scrum-bayview-article"
    ],
    "missing_from_corpus": []
   },
@@ -708,7 +720,7 @@
    "rank": 1,
    "top": [
     "claim:gaia-scrum-practices",
-    "page:/gaia-scrum",
+    "figure:F5",
     "figure:F4"
    ],
    "missing_from_corpus": []
@@ -745,7 +757,7 @@
    "top": [
     "page:/figures",
     "figure:F1",
-    "figure:F11"
+    "figure:F10"
    ],
    "missing_from_corpus": []
   },
@@ -791,7 +803,7 @@
    "top": [
     "page:/gaia-scrum",
     "figure:F3",
-    "figure:F4"
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -814,8 +826,8 @@
    "rank": 1,
    "top": [
     "page:/portfolio/pool-stroke-analysis",
-    "page:/blog/what-im-building-now",
-    "page:/avatar"
+    "figure:F29",
+    "page:/blog/what-im-building-now"
    ],
    "missing_from_corpus": []
   },
@@ -919,7 +931,7 @@
    "top": [
     "page:/figures",
     "figure:F1",
-    "figure:F11"
+    "figure:F10"
    ],
    "missing_from_corpus": []
   },
@@ -952,7 +964,8 @@
    "rank": 1,
    "top": [
     "page:/blog/darpa-funded-research-applying-memcomputing-to-ai",
-    "page:/blog"
+    "page:/lab",
+    "figure:F13"
    ],
    "missing_from_corpus": []
   },
@@ -998,7 +1011,7 @@
    "top": [
     "page:/guestbook",
     "page:/blog/what-im-building-now",
-    "page:/blog/the-story-collider"
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -1018,11 +1031,11 @@
    "id": "evidence-no-source",
    "suite": "page",
    "hit": true,
-   "rank": 3,
+   "rank": 4,
    "top": [
+    "figure:F8",
     "page:/guestbook",
-    "page:/blog/what-im-building-now",
-    "page:/evidence"
+    "page:/blog/what-im-building-now"
    ],
    "missing_from_corpus": []
   },
@@ -1057,7 +1070,7 @@
    "top": [
     "page:/portfolio/ufc-investigation-first-fight-of-the-night",
     "page:/guestbook",
-    "page:/blog/what-im-building-now"
+    "page:/portfolio"
    ],
    "missing_from_corpus": []
   },
@@ -1068,8 +1081,8 @@
    "rank": null,
    "top": [
     "page:/blog/2019-sacnas-conference",
-    "page:/blog/what-im-building-now",
-    "page:/blog/q-a-with-physics-today"
+    "figure:F15",
+    "figure:F12"
    ],
    "missing_from_corpus": []
   },
@@ -1091,8 +1104,8 @@
    "hit": false,
    "rank": null,
    "top": [
+    "figure:F5",
     "page:/blog/empowering-businesses-with-generative-ai-new-tools-and-insights-post-google-cloud-next-24",
-    "page:/about",
     "page:/blog/what-im-building-now"
    ],
    "missing_from_corpus": []
@@ -1105,7 +1118,7 @@
    "top": [
     "figure:F9",
     "page:/portfolio/publication-mode-assisted-unsupervised-learning-of-restricted-boltzmann-machines",
-    "claim:pub-rbm"
+    "figure:F15"
    ],
    "missing_from_corpus": []
   },
@@ -1113,11 +1126,11 @@
    "id": "home-credit-metric",
    "suite": "page",
    "hit": true,
-   "rank": 1,
+   "rank": 2,
    "top": [
+    "figure:F20",
     "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition",
-    "page:/avatar",
-    "claim:gaia-scrum-question-queue"
+    "page:/avatar"
    ],
    "missing_from_corpus": []
   },
@@ -1140,7 +1153,8 @@
    "rank": 1,
    "top": [
     "page:/contact",
-    "page:/avatar"
+    "page:/avatar",
+    "figure:F12"
    ],
    "missing_from_corpus": []
   },
@@ -1151,8 +1165,8 @@
    "rank": 1,
    "top": [
     "figure:F9",
-    "claim:cashlane-planning-models",
-    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition"
+    "figure:F5",
+    "figure:F7"
    ],
    "missing_from_corpus": []
   },
@@ -1164,7 +1178,7 @@
    "top": [
     "page:/figures",
     "figure:F1",
-    "figure:F11"
+    "figure:F10"
    ],
    "missing_from_corpus": []
   },
@@ -1175,8 +1189,8 @@
    "rank": 1,
    "top": [
     "figure:F9",
-    "claim:cashlane-planning-models",
-    "claim:cashlane-underwriting-strategy"
+    "claim:cashlane-underwriting-strategy",
+    "figure:F10"
    ],
    "missing_from_corpus": []
   },
@@ -1187,7 +1201,7 @@
    "rank": 1,
    "top": [
     "figure:F3",
-    "page:/gaia-scrum",
+    "claim:scientist-role-definition",
     "figure:F4"
    ],
    "missing_from_corpus": []
@@ -1223,7 +1237,7 @@
    "rank": 1,
    "top": [
     "figure:F4",
-    "claim:valmar-lead-forecast",
+    "figure:F15",
     "claim:gastown-contributor"
    ],
    "missing_from_corpus": []
@@ -1235,8 +1249,8 @@
    "rank": 1,
    "top": [
     "figure:F11",
-    "claim:portfolio-site-agentic-build",
-    "claim:cashlane-underwriting-strategy"
+    "claim:cashlane-underwriting-strategy",
+    "claim:valmar-decision-tree-underwriting"
    ],
    "missing_from_corpus": []
   },
@@ -1248,7 +1262,7 @@
    "top": [
     "figure:F11",
     "claim:cashlane-underwriting-strategy",
-    "page:/blog/uc-presidents-dissertation-year-fellowship"
+    "claim:valmar-decision-tree-underwriting"
    ],
    "missing_from_corpus": []
   },
@@ -1259,8 +1273,8 @@
    "rank": 1,
    "top": [
     "figure:F6",
-    "figure:F23",
-    "claim:gastown-contributor"
+    "figure:F7",
+    "figure:F23"
    ],
    "missing_from_corpus": []
   }

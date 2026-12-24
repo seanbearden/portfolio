@@ -28,17 +28,17 @@ export function draw(ctx: CanvasRenderingContext2D, sched: Schedule, layout: Lay
       ctx.setLineDash([4, 5]);
       ctx.strokeStyle = colors.hot;
       ctx.globalAlpha = 0.6;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = e.width ?? 2;
     } else if (e.kind === "exit") {
       ctx.setLineDash([2, 4]);
       ctx.strokeStyle = colors.mute;
       ctx.globalAlpha = 0.7;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = e.width ?? 2;
     } else {
       ctx.setLineDash([]);
       ctx.strokeStyle = colors.line;
       ctx.globalAlpha = 1;
-      ctx.lineWidth = layout.vertical ? 8 : 10;
+      ctx.lineWidth = e.width ?? (layout.vertical ? 8 : 10);
     }
     ctx.stroke();
   }

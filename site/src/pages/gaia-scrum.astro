@@ -8,6 +8,7 @@ import Base from "@/layouts/Base.astro";
 import Cite from "@/components/Cite.astro";
 import F03 from "@/figures/F03-decision-rights/F03.astro";
 import F04 from "@/figures/F04-gaia-week/F04.astro";
+import { ContextMining } from "@/figures/F05-context-mining/ContextMining";
 import F31 from "@/figures/F31-farm/F31.astro";
 import { GAIA_SCRUM_ARTICLE } from "@/data/elsewhere";
 
@@ -120,6 +121,12 @@ const seam = [
         in the room, and what AI files afterwards.
       </p>
       <div class="mt-6"><F04 /></div>
+      <h3 class="mt-10 text-lg font-semibold">What happens to what was said</h3>
+      <p class="mt-2 leading-relaxed">
+        Here is the filing step up close, on an invented meeting. AI sorts what was said into decisions, work and open
+        questions. A person confirms each one before it reaches the record.
+      </p>
+      <div class="mt-6"><ContextMining client:visible /></div>
     </section>
 
     <section class="mt-12" aria-labelledby="scientist">

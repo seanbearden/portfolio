@@ -1,0 +1,1485 @@
+{
+"schema": 1,
+"repo": "gastownhall/gastown",
+"author": "seanbearden",
+"generated_at": "2026-12-24",
+"pulls": [
+{
+"number": 1236,
+"title": "Fix doctor env-vars false positive for boot session",
+"scope": null,
+"created": "2026-02-07",
+"state": "merged"
+},
+{
+"number": 1238,
+"title": "fix: prevent duplicate patrol wisps by checking hooked status",
+"scope": null,
+"created": "2026-02-07",
+"state": "merged"
+},
+{
+"number": 1240,
+"title": "feat(nudge): add --if-fresh flag to suppress compaction nudges",
+"scope": "nudge",
+"created": "2026-02-07",
+"state": "closed"
+},
+{
+"number": 1254,
+"title": "fix: generate message ID before Validate in sendToSingle",
+"scope": null,
+"created": "2026-02-08",
+"state": "closed"
+},
+{
+"number": 1257,
+"title": "feat: only interrupt agents for urgent mail, defer normal notifications",
+"scope": null,
+"created": "2026-02-08",
+"state": "closed"
+},
+{
+"number": 1288,
+"title": "fix: complete type-to-label migration for mail queries",
+"scope": null,
+"created": "2026-02-10",
+"state": "merged"
+},
+{
+"number": 1291,
+"title": "fix: remove --no-daemon flag from all bd command invocations",
+"scope": null,
+"created": "2026-02-10",
+"state": "closed"
+},
+{
+"number": 1292,
+"title": "fix: crew shell inherits parent GT_ROLE instead of session-level env",
+"scope": null,
+"created": "2026-02-10",
+"state": "merged"
+},
+{
+"number": 1315,
+"title": "fix: use IsAgentAlive in mayor attach to check descendant processes",
+"scope": null,
+"created": "2026-02-11",
+"state": "merged"
+},
+{
+"number": 1318,
+"title": "fix(doctor): continue on error in agent/rig bead fix methods",
+"scope": "doctor",
+"created": "2026-02-11",
+"state": "merged"
+},
+{
+"number": 1324,
+"title": "feat(dolt): add gt dolt sync command for DoltHub remote push",
+"scope": "dolt",
+"created": "2026-02-11",
+"state": "merged"
+},
+{
+"number": 1325,
+"title": "feat(dolt sync): add --gc flag to purge closed ephemeral beads",
+"scope": "dolt sync",
+"created": "2026-02-11",
+"state": "closed"
+},
+{
+"number": 1327,
+"title": "feat: add command quick-reference to role templates and CLAUDE.md",
+"scope": null,
+"created": "2026-02-11",
+"state": "merged"
+},
+{
+"number": 1329,
+"title": "fix(dolt): verify server accepts connections before reporting restart success",
+"scope": "dolt",
+"created": "2026-02-12",
+"state": "closed"
+},
+{
+"number": 1343,
+"title": "fix(rig add): include dolt_mode and dolt_database in .beads/metadata.json",
+"scope": "rig add",
+"created": "2026-02-12",
+"state": "merged"
+},
+{
+"number": 1347,
+"title": "fix: add reserved rig names, metadata tests, and recovery hint",
+"scope": null,
+"created": "2026-02-12",
+"state": "merged"
+},
+{
+"number": 1385,
+"title": "fix(mail): resolve cross-rig agent addresses when description is missing",
+"scope": "mail",
+"created": "2026-02-13",
+"state": "merged"
+},
+{
+"number": 1403,
+"title": "fix(config): remove incorrect --settings flag for crew/polecat roles",
+"scope": "config",
+"created": "2026-02-13",
+"state": "closed"
+},
+{
+"number": 1404,
+"title": "fix(nudge): retry on transient send-keys errors during agent startup",
+"scope": "nudge",
+"created": "2026-02-13",
+"state": "merged"
+},
+{
+"number": 1405,
+"title": "feat(nudge): add non-destructive delivery modes (queue, wait-idle)",
+"scope": "nudge",
+"created": "2026-02-13",
+"state": "merged"
+},
+{
+"number": 1411,
+"title": "fix(dolt): verify databases are served after migration (#1319)",
+"scope": "dolt",
+"created": "2026-02-13",
+"state": "closed"
+},
+{
+"number": 1413,
+"title": "fix(dolt): verify databases are served after migration (#1319)",
+"scope": "dolt",
+"created": "2026-02-13",
+"state": "merged"
+},
+{
+"number": 1414,
+"title": "fix(mail): soften inject wording so agents process mail before going idle",
+"scope": "mail",
+"created": "2026-02-13",
+"state": "merged"
+},
+{
+"number": 1416,
+"title": "feat(dolt): auto-create DoltHub repos and configure remotes",
+"scope": "dolt",
+"created": "2026-02-13",
+"state": "merged"
+},
+{
+"number": 1448,
+"title": "fix(dolthub): address PR #1416 review feedback",
+"scope": "dolthub",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1449,
+"title": "fix(mail): improve inject output wording and test coverage",
+"scope": "mail",
+"created": "2026-02-15",
+"state": "closed"
+},
+{
+"number": 1467,
+"title": "fix(role): add RoleBoot case to ActorString and fix isTownLevelRole",
+"scope": "role",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1468,
+"title": "fix(witness): use correct bd list/update flags in handler functions",
+"scope": "witness",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1469,
+"title": "fix(rig): init .beads/ on adopt when no existing database found",
+"scope": "rig",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1470,
+"title": "fix(formula): add squash/create-wisp/hook cycle to deacon loop-or-exit",
+"scope": "formula",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1471,
+"title": "fix(mail): improve inject output wording and test coverage (#1414 follow-up)",
+"scope": "mail",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1472,
+"title": "fix(web): resolve options cache and command concurrency race conditions",
+"scope": "web",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1473,
+"title": "fix(feed): prevent concurrent Start() and guard feed file access",
+"scope": "feed",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1474,
+"title": "fix(tui/feed): guard shared state with RWMutex (gt-gduc)",
+"scope": "tui/feed",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1475,
+"title": "fix(tui/convoy): guard convoys slice with RWMutex (gt-4ab3)",
+"scope": "tui/convoy",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1476,
+"title": "fix(convoy): auto-close empty convoys and flag in stranded detection",
+"scope": "convoy",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1477,
+"title": "fix(witness): serialize config resolution to prevent registry corruption",
+"scope": "witness",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1478,
+"title": "fix(witness): detect IN_PROGRESS beads assigned to dead polecats",
+"scope": "witness",
+"created": "2026-02-15",
+"state": "closed"
+},
+{
+"number": 1479,
+"title": "fix(feed): auto-disable follow when stdout is not a TTY",
+"scope": "feed",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1480,
+"title": "fix(witness): detect and close orphaned mol-polecat-work molecules",
+"scope": "witness",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1481,
+"title": "feat(sling): validate target path format before dispatch",
+"scope": "sling",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1482,
+"title": "feat(witness): detect and auto-dismiss stalled polecat permission prompts",
+"scope": "witness",
+"created": "2026-02-15",
+"state": "closed"
+},
+{
+"number": 1483,
+"title": "feat(witness): detect and auto-dismiss stalled polecat permission prompts",
+"scope": "witness",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1485,
+"title": "fix(cmd): replace IsAgentRunning with IsAgentAlive in crew and start",
+"scope": "cmd",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1486,
+"title": "fix(polecat): use math/rand/v2 for thread-safe jitter in doltBackoff",
+"scope": "polecat",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1487,
+"title": "fix(dolthub): harden CreateDoltHubRepo test mocks",
+"scope": "dolthub",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1489,
+"title": "fix(role): add RoleBoot case to buildAgentBeadID",
+"scope": "role",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1491,
+"title": "fix(deacon): surface heartbeat in gt deacon status",
+"scope": "deacon",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1493,
+"title": "fix(rig): kill tmux sessions on rig remove (#1223)",
+"scope": "rig",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1495,
+"title": "refactor(molecule): delegate step readiness to bd ready --mol",
+"scope": "molecule",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1497,
+"title": "fix(role): don't infer RoleMayor from town root cwd",
+"scope": "role",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1500,
+"title": "feat(runtime): add GitHub Copilot CLI as runtime adapter",
+"scope": "runtime",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1508,
+"title": "feat(gemini): add first-class Gemini CLI integration",
+"scope": "gemini",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1511,
+"title": "refactor(rig): consolidate adopt init path to use mgr.InitBeads()",
+"scope": "rig",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1513,
+"title": "fix(tmux): add -u flag to remaining client-side tmux callsites",
+"scope": "tmux",
+"created": "2026-02-15",
+"state": "merged"
+},
+{
+"number": 1518,
+"title": "feat(github): add github-sheriff Deacon plugin for CI failure monitoring",
+"scope": "github",
+"created": "2026-02-15",
+"state": "closed"
+},
+{
+"number": 1521,
+"title": "fix(install): preserve existing configs on re-install",
+"scope": "install",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1522,
+"title": "perf(ci): cut Windows CI from ~13 min to ~4 min",
+"scope": "ci",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1524,
+"title": "fix(guard): block Task tool for Mayor to enforce polecat dispatch",
+"scope": "guard",
+"created": "2026-02-16",
+"state": "closed"
+},
+{
+"number": 1529,
+"title": "fix(guard): block Task tool for Mayor via GT_ROLE check",
+"scope": "guard",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1530,
+"title": "fix(doctor): use platform-appropriate mock binaries in dolt check tests",
+"scope": "doctor",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1546,
+"title": "fix(test): use t.Setenv in tap guard test, add MergeHooks doc comment",
+"scope": "test",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1547,
+"title": "feat: promptfoo model comparison framework for patrol agents",
+"scope": null,
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1562,
+"title": "fix(await-signal): replace nonexistent bd activity with events file tailing",
+"scope": "await-signal",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1563,
+"title": "feat(config): add cost-tier presets for model selection",
+"scope": "config",
+"created": "2026-02-16",
+"state": "closed"
+},
+{
+"number": 1564,
+"title": "feat(config): add cost-tier presets for model selection",
+"scope": "config",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1568,
+"title": "feat(dolt sync): add --gc flag for ephemeral bead purge",
+"scope": "dolt sync",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1571,
+"title": "perf(ci): cache beads install and use pre-built Dolt binary",
+"scope": "ci",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1580,
+"title": "feat(mail): auto-nudge idle recipients on gt mail send",
+"scope": "mail",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1581,
+"title": "feat(cli): desire-path fixes for rig settings, crew list, mail directory",
+"scope": "cli",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1582,
+"title": "ci: add Codecov integration with test analytics",
+"scope": null,
+"created": "2026-02-16",
+"state": "closed"
+},
+{
+"number": 1585,
+"title": "feat(mail): idle-aware notification in router",
+"scope": "mail",
+"created": "2026-02-16",
+"state": "merged"
+},
+{
+"number": 1586,
+"title": "fix: regenerate embedded formulas to remove stale mol-wisp-compact",
+"scope": null,
+"created": "2026-02-16",
+"state": "closed"
+},
+{
+"number": 1655,
+"title": "fix(tmux): build keybinding prefix pattern dynamically from rigs.json",
+"scope": "tmux",
+"created": "2026-02-17",
+"state": "merged"
+},
+{
+"number": 1663,
+"title": "fix: replace hardcoded gt-/hq- prefix checks with dynamic registry lookups",
+"scope": null,
+"created": "2026-02-18",
+"state": "closed"
+},
+{
+"number": 1665,
+"title": "fix: replace hardcoded gt-/hq- prefix checks with dynamic registry lookups",
+"scope": null,
+"created": "2026-02-18",
+"state": "merged"
+},
+{
+"number": 1668,
+"title": "feat(quota): account quota rotation for rate-limit management",
+"scope": "quota",
+"created": "2026-02-18",
+"state": "closed"
+},
+{
+"number": 1688,
+"title": "fix(sling): check GT_ROLE before GT_POLECAT in polecat guard",
+"scope": "sling",
+"created": "2026-02-18",
+"state": "merged"
+},
+{
+"number": 1689,
+"title": "feat(orphans): scan polecat worktrees for unmerged branches",
+"scope": "orphans",
+"created": "2026-02-18",
+"state": "closed"
+},
+{
+"number": 1690,
+"title": "fix(rig): detect empty repos early in gt rig add",
+"scope": "rig",
+"created": "2026-02-18",
+"state": "merged"
+},
+{
+"number": 1708,
+"title": "fix(cmd): apply GT_ROLE-first polecat guard to hook.go and handoff.go",
+"scope": "cmd",
+"created": "2026-02-18",
+"state": "merged"
+},
+{
+"number": 1969,
+"title": "fix: use continuation directive after compaction instead of full re-init",
+"scope": null,
+"created": "2026-02-24",
+"state": "merged"
+},
+{
+"number": 1986,
+"title": "fix: resolve lint unparam warnings and Windows build failure",
+"scope": null,
+"created": "2026-02-24",
+"state": "closed"
+},
+{
+"number": 1997,
+"title": "fix: resolve lint unparam warnings",
+"scope": null,
+"created": "2026-02-24",
+"state": "merged"
+},
+{
+"number": 1998,
+"title": "fix: resolve Windows build failure (syscall.Flock undefined)",
+"scope": null,
+"created": "2026-02-24",
+"state": "closed"
+},
+{
+"number": 1999,
+"title": "fix(doctor): check patrol formulas via filesystem instead of bd CLI",
+"scope": "doctor",
+"created": "2026-02-25",
+"state": "merged"
+},
+{
+"number": 2000,
+"title": "fix: add deterministic git state to handoff context",
+"scope": null,
+"created": "2026-02-25",
+"state": "closed"
+},
+{
+"number": 2030,
+"title": "fix(polecat): preserve remote branch when MR is pending in merge queue",
+"scope": "polecat",
+"created": "2026-02-25",
+"state": "merged"
+},
+{
+"number": 2033,
+"title": "fix(mail): always queue mail notifications to prevent stuck nudge input",
+"scope": "mail",
+"created": "2026-02-25",
+"state": "merged"
+},
+{
+"number": 2039,
+"title": "fix(mail): validate recipient address before sending — reject unknown agents",
+"scope": "mail",
+"created": "2026-02-25",
+"state": "merged"
+},
+{
+"number": 2073,
+"title": "fix(handoff): preserve conversation context on PreCompact cycle",
+"scope": "handoff",
+"created": "2026-02-26",
+"state": "merged"
+},
+{
+"number": 2075,
+"title": "feat(quota): context-preserving keychain rotation with preemptive swap",
+"scope": "quota",
+"created": "2026-02-26",
+"state": "merged"
+},
+{
+"number": 2076,
+"title": "fix(test): mock isRigParkedFn in TestDetectWarnings_Clean",
+"scope": "test",
+"created": "2026-02-26",
+"state": "merged"
+},
+{
+"number": 2077,
+"title": "fix(ci): create GOPATH/bin before installing Dolt on Windows",
+"scope": "ci",
+"created": "2026-02-26",
+"state": "merged"
+},
+{
+"number": 2081,
+"title": "fix(test): bridge Dolt PID so integration tests find test server",
+"scope": "test",
+"created": "2026-02-26",
+"state": "merged"
+},
+{
+"number": 2088,
+"title": "fix(quota): scan both tmux sockets to find all sessions",
+"scope": "quota",
+"created": "2026-02-26",
+"state": "closed"
+},
+{
+"number": 2119,
+"title": "docs(templates): improve mail instructions in crew and polecat priming",
+"scope": "templates",
+"created": "2026-02-27",
+"state": "merged"
+},
+{
+"number": 2121,
+"title": "fix: resolve golangci-lint errors in daemon and handoff packages",
+"scope": null,
+"created": "2026-02-27",
+"state": "closed"
+},
+{
+"number": 2122,
+"title": "fix(ci): Windows test failures from backslash path separators",
+"scope": "ci",
+"created": "2026-02-27",
+"state": "merged"
+},
+{
+"number": 2123,
+"title": "test: combine CI fixes (#2122 + #2121 + #2081) — green check validation",
+"scope": null,
+"created": "2026-02-27",
+"state": "closed"
+},
+{
+"number": 2125,
+"title": "fix(mail): auto-nudge idle agents on mail delivery",
+"scope": "mail",
+"created": "2026-02-27",
+"state": "closed"
+},
+{
+"number": 2176,
+"title": "fix(quota): unify memory directories across accounts via shared symlinks",
+"scope": "quota",
+"created": "2026-02-28",
+"state": "closed"
+},
+{
+"number": 2179,
+"title": "fix(quota): add API Error rate-limit pattern to scan",
+"scope": "quota",
+"created": "2026-02-28",
+"state": "merged"
+},
+{
+"number": 2202,
+"title": "fix: scan both town and system-default tmux sockets in quota",
+"scope": null,
+"created": "2026-02-28",
+"state": "closed"
+},
+{
+"number": 2205,
+"title": "feat(quota): proactive near-limit detection before hard 429",
+"scope": "quota",
+"created": "2026-02-28",
+"state": "merged"
+},
+{
+"number": 2206,
+"title": "feat(consensus): fan-out prompt dispatch to multiple sessions",
+"scope": "consensus",
+"created": "2026-02-28",
+"state": "closed"
+},
+{
+"number": 2208,
+"title": "feat(consensus): provider-aware fan-out prompt dispatch",
+"scope": "consensus",
+"created": "2026-02-28",
+"state": "closed"
+},
+{
+"number": 2290,
+"title": "fix(mail): remove msg- ID pass-through that breaks HQ prefix validation",
+"scope": "mail",
+"created": "2026-03-03",
+"state": "closed"
+},
+{
+"number": 2292,
+"title": "fix(reaper): increase MySQL timeouts to handle large wisp tables",
+"scope": "reaper",
+"created": "2026-03-03",
+"state": "closed"
+},
+{
+"number": 2293,
+"title": "feat(crew): group crew tmux sessions into shared window groups",
+"scope": "crew",
+"created": "2026-03-03",
+"state": "closed"
+},
+{
+"number": 2294,
+"title": "fix(reaper): replace O(n*m) correlated EXISTS with LEFT JOIN anti-pattern in Scan/Reap",
+"scope": "reaper",
+"created": "2026-03-03",
+"state": "merged"
+},
+{
+"number": 2298,
+"title": "fix(ci): bump bd to v0.57.0 + add test timeout to unbreak CI",
+"scope": "ci",
+"created": "2026-03-03",
+"state": "merged"
+},
+{
+"number": 2300,
+"title": "fix(tmux): refresh cycle bindings when prefix pattern is stale",
+"scope": "tmux",
+"created": "2026-03-03",
+"state": "merged"
+},
+{
+"number": 2361,
+"title": "prime: add bd close to command quick-reference tables",
+"scope": null,
+"created": "2026-03-05",
+"state": "merged"
+},
+{
+"number": 2362,
+"title": "fix(nudge): change default delivery mode from immediate to wait-idle",
+"scope": "nudge",
+"created": "2026-03-05",
+"state": "merged"
+},
+{
+"number": 2363,
+"title": "fix: WaitForIdle false-positive idle detection during active tool calls",
+"scope": null,
+"created": "2026-03-05",
+"state": "merged"
+},
+{
+"number": 2366,
+"title": "fix(reaper): replace O(n*m) correlated subqueries with LEFT JOINs (gt-jd1z)",
+"scope": "reaper",
+"created": "2026-03-05",
+"state": "closed"
+},
+{
+"number": 2369,
+"title": "fix(reaper): update stale DefaultDatabases and use DiscoverDatabases in CLI",
+"scope": "reaper",
+"created": "2026-03-05",
+"state": "merged"
+},
+{
+"number": 2421,
+"title": "fix: convert session-hygiene from plugin.md to deterministic run.sh",
+"scope": null,
+"created": "2026-03-06",
+"state": "merged"
+},
+{
+"number": 2430,
+"title": "feat: add executable run.sh for compactor-dog plugin",
+"scope": null,
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2436,
+"title": "fix: refinery should notify mayor after successful merge",
+"scope": null,
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2437,
+"title": "fix: always delete polecat branches after merge",
+"scope": null,
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2442,
+"title": "fix: prevent tmux socket split-brain causing nudge failures",
+"scope": null,
+"created": "2026-03-07",
+"state": "merged"
+},
+{
+"number": 2457,
+"title": "fix: prevent bd from spawning orphan embedded Dolt servers (gt-t2zf)",
+"scope": null,
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2458,
+"title": "fix(nudge): recover queued nudges when agent becomes idle after WaitForIdle timeout",
+"scope": "nudge",
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2466,
+"title": "feat: add gt plugin sync to auto-deploy plugins after build",
+"scope": null,
+"created": "2026-03-07",
+"state": "merged"
+},
+{
+"number": 2467,
+"title": "fix: check rig-level metadata before town-level beads redirect",
+"scope": null,
+"created": "2026-03-07",
+"state": "merged"
+},
+{
+"number": 2476,
+"title": "fix: gt dolt sync pushes via SQL to avoid stopping server",
+"scope": null,
+"created": "2026-03-07",
+"state": "merged"
+},
+{
+"number": 2477,
+"title": "fix: include beads_prefix in gt rig list --json output",
+"scope": null,
+"created": "2026-03-07",
+"state": "merged"
+},
+{
+"number": 2479,
+"title": "fix: EnsureMetadata repairs stale dolt_server_port",
+"scope": null,
+"created": "2026-03-07",
+"state": "merged"
+},
+{
+"number": 2480,
+"title": "fix: gt prime --hook blocks forever on non-Claude runtimes",
+"scope": null,
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2487,
+"title": "fix: add --rig flag to gt crew start for consistency with stop",
+"scope": null,
+"created": "2026-03-07",
+"state": "merged"
+},
+{
+"number": 2495,
+"title": "fix: make PrefixRegistry resilient to missing rigs.json",
+"scope": null,
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2497,
+"title": "fix(nudge): deliver queued nudges via hook trigger, not raw tmux send-keys",
+"scope": "nudge",
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2498,
+"title": "docs: audit polecat lifecycle implementation status (gt-o8g8)",
+"scope": null,
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2513,
+"title": "fix: gt prime skips patrol wisps on parked/docked rigs (gt-eqa9)",
+"scope": null,
+"created": "2026-03-07",
+"state": "closed"
+},
+{
+"number": 2582,
+"title": "fix: add RoleDog case to resolveSelfTarget for gt hook",
+"scope": null,
+"created": "2026-03-09",
+"state": "closed"
+},
+{
+"number": 2583,
+"title": "fix: add RoleDog case to resolveSelfTarget for gt hook",
+"scope": null,
+"created": "2026-03-09",
+"state": "closed"
+},
+{
+"number": 2584,
+"title": "fix: gt prime skips patrol wisps on parked/docked rigs (gt-eqa9)",
+"scope": null,
+"created": "2026-03-09",
+"state": "merged"
+},
+{
+"number": 2586,
+"title": "fix: prevent bd from spawning orphan embedded Dolt servers (gt-t2zf)",
+"scope": null,
+"created": "2026-03-09",
+"state": "merged"
+},
+{
+"number": 2587,
+"title": "fix: make PrefixRegistry resilient to missing rigs.json",
+"scope": null,
+"created": "2026-03-09",
+"state": "merged"
+},
+{
+"number": 2588,
+"title": "fix: set beads.role to maintainer during gt install (gt-xnqf)",
+"scope": null,
+"created": "2026-03-09",
+"state": "merged"
+},
+{
+"number": 2589,
+"title": "fix: FormatMailBody detects run.sh and dispatches script instead of markdown",
+"scope": null,
+"created": "2026-03-09",
+"state": "merged"
+},
+{
+"number": 2613,
+"title": "fix: avoid race condition in Dolt startup readiness check",
+"scope": null,
+"created": "2026-03-09",
+"state": "merged"
+},
+{
+"number": 2615,
+"title": "fix: add dog role to identity resolution, sling target, and github-sheriff plugin",
+"scope": null,
+"created": "2026-03-09",
+"state": "closed"
+},
+{
+"number": 2616,
+"title": "fix: add dog role to identity resolution and sling target",
+"scope": null,
+"created": "2026-03-09",
+"state": "merged"
+},
+{
+"number": 2617,
+"title": "feat: github-sheriff plugin for PR categorization and status reporting",
+"scope": null,
+"created": "2026-03-09",
+"state": "closed"
+},
+{
+"number": 2619,
+"title": "feat: background nudge-queue poller for non-Claude agents",
+"scope": null,
+"created": "2026-03-09",
+"state": "closed"
+},
+{
+"number": 2620,
+"title": "feat: background nudge-queue poller for non-Claude agents",
+"scope": null,
+"created": "2026-03-09",
+"state": "closed"
+},
+{
+"number": 2626,
+"title": "fix: gt prime --hook compact path too slow for non-Claude runtimes",
+"scope": null,
+"created": "2026-03-09",
+"state": "merged"
+},
+{
+"number": 2628,
+"title": "docs: add Gas Town communication instructions to AGENTS.md",
+"scope": null,
+"created": "2026-03-10",
+"state": "merged"
+},
+{
+"number": 2629,
+"title": "fix: add RoleDog to session identity for quota rotation restart",
+"scope": null,
+"created": "2026-03-10",
+"state": "merged"
+},
+{
+"number": 2639,
+"title": "fix: add scope guardrails to stuck-agent-dog plugin",
+"scope": null,
+"created": "2026-03-10",
+"state": "merged"
+},
+{
+"number": 2640,
+"title": "fix: compactor-dog sync with DoltHub remote before/after flatten",
+"scope": null,
+"created": "2026-03-10",
+"state": "closed"
+},
+{
+"number": 2644,
+"title": "feat: add run.sh for dolt-archive plugin, fix DB name beads→bd",
+"scope": null,
+"created": "2026-03-10",
+"state": "closed"
+},
+{
+"number": 2652,
+"title": "feat: github-sheriff v2 — fix subshell loss, use gh CLI for PR categorization",
+"scope": null,
+"created": "2026-03-11",
+"state": "closed"
+},
+{
+"number": 2670,
+"title": "fix: restrict remote branch deletion to polecat branches only",
+"scope": null,
+"created": "2026-03-11",
+"state": "merged"
+},
+{
+"number": 2671,
+"title": "fix: remove unused dbName parameter in batchDeleteRows (lint)",
+"scope": null,
+"created": "2026-03-11",
+"state": "merged"
+},
+{
+"number": 2672,
+"title": "fix: move --flat fallback into Beads.run to prevent re-injection",
+"scope": null,
+"created": "2026-03-11",
+"state": "merged"
+},
+{
+"number": 2673,
+"title": "ci: verify combined #2671 + #2672 passes full CI",
+"scope": null,
+"created": "2026-03-11",
+"state": "closed"
+},
+{
+"number": 2677,
+"title": "fix: degrade wait-idle to queue for agents without prompt detection",
+"scope": null,
+"created": "2026-03-11",
+"state": "merged"
+},
+{
+"number": 2729,
+"title": "fix: exclude views from compactor-dog integrity check",
+"scope": null,
+"created": "2026-03-13",
+"state": "closed"
+},
+{
+"number": 2732,
+"title": "fix: skip Escape keystroke when nudging Gemini (cancels generation)",
+"scope": null,
+"created": "2026-03-13",
+"state": "merged"
+},
+{
+"number": 2733,
+"title": "fix: exclude views from compactor-dog integrity check",
+"scope": null,
+"created": "2026-03-13",
+"state": "merged"
+},
+{
+"number": 2735,
+"title": "fix: nudge mayor on merge failure, not just success",
+"scope": null,
+"created": "2026-03-13",
+"state": "merged"
+},
+{
+"number": 2736,
+"title": "fix: separate export statements in Gemini hook templates",
+"scope": null,
+"created": "2026-03-13",
+"state": "closed"
+},
+{
+"number": 2737,
+"title": "fix: auto-supersede old MRs when new MR created for same issue",
+"scope": null,
+"created": "2026-03-13",
+"state": "merged"
+},
+{
+"number": 2739,
+"title": "feat: inject prior attempt context when re-dispatching issue to polecat",
+"scope": null,
+"created": "2026-03-13",
+"state": "closed"
+},
+{
+"number": 2742,
+"title": "fix: resolve gt binary path in Gemini hook templates at install time",
+"scope": null,
+"created": "2026-03-13",
+"state": "merged"
+},
+{
+"number": 2745,
+"title": "fix: explicit idle-wait instruction for crew workers (Gemini loop fix)",
+"scope": null,
+"created": "2026-03-14",
+"state": "merged"
+},
+{
+"number": 2777,
+"title": "fix: DefaultDatabases references non-existent 'gt' database",
+"scope": null,
+"created": "2026-03-14",
+"state": "closed"
+},
+{
+"number": 2781,
+"title": "fix: DefaultDatabases uses 'gt' instead of 'gastown'",
+"scope": null,
+"created": "2026-03-14",
+"state": "closed"
+},
+{
+"number": 2783,
+"title": "fix: force-push to DoltHub after compaction in Go daemon",
+"scope": null,
+"created": "2026-03-14",
+"state": "closed"
+},
+{
+"number": 2785,
+"title": "fix: auto-upgrade stale Gemini hook files on agent startup",
+"scope": null,
+"created": "2026-03-14",
+"state": "merged"
+},
+{
+"number": 2811,
+"title": "fix: compactor-dog nothing-to-commit + fetch-timeout-proceeds + --set-upstream",
+"scope": null,
+"created": "2026-03-15",
+"state": "closed"
+},
+{
+"number": 2813,
+"title": "fix: wait-idle uses queue for Claude Code (tmux send-keys delivery lost)",
+"scope": null,
+"created": "2026-03-15",
+"state": "closed"
+},
+{
+"number": 2828,
+"title": "fix: bump compactor-dog default threshold from 500 to 2000",
+"scope": null,
+"created": "2026-03-15",
+"state": "closed"
+},
+{
+"number": 2949,
+"title": "fix: resolve prefix→rig mapping in doctor checks to prevent DB drops",
+"scope": null,
+"created": "2026-03-16",
+"state": "closed"
+},
+{
+"number": 3034,
+"title": "fix: resolve prefix→rig mapping in doctor checks to prevent DB drops",
+"scope": null,
+"created": "2026-03-19",
+"state": "closed"
+},
+{
+"number": 3035,
+"title": "fix: compactor-dog nothing-to-commit + fetch-timeout-proceeds + --set-upstream",
+"scope": null,
+"created": "2026-03-19",
+"state": "merged"
+},
+{
+"number": 3040,
+"title": "fix(nudge): add flock-based cross-process lock to prevent interleaved delivery",
+"scope": "nudge",
+"created": "2026-03-19",
+"state": "closed"
+},
+{
+"number": 3061,
+"title": "fix: compactor-dog log levels to prevent agent over-escalation",
+"scope": null,
+"created": "2026-03-19",
+"state": "merged"
+},
+{
+"number": 3074,
+"title": "fix(doctor): extend hooks-sync to detect stale gemini settings",
+"scope": "doctor",
+"created": "2026-03-20",
+"state": "merged"
+},
+{
+"number": 3078,
+"title": "fix(config): update Copilot CLI preset for GA release",
+"scope": "config",
+"created": "2026-03-20",
+"state": "merged"
+},
+{
+"number": 3128,
+"title": "feat: .no-sync marker to skip databases during sync",
+"scope": null,
+"created": "2026-03-21",
+"state": "closed"
+},
+{
+"number": 3240,
+"title": "fix(quota): sync tokens to swapped keychain entries after re-login",
+"scope": "quota",
+"created": "2026-03-24",
+"state": "closed"
+},
+{
+"number": 3264,
+"title": "fix: move rebase integrity check to after branch swap",
+"scope": null,
+"created": "2026-03-25",
+"state": "closed"
+},
+{
+"number": 3265,
+"title": "fix: move rebase integrity check to after branch swap",
+"scope": null,
+"created": "2026-03-25",
+"state": "merged"
+},
+{
+"number": 3266,
+"title": "fix(quota): sync tokens to swapped keychain entries after re-login",
+"scope": "quota",
+"created": "2026-03-25",
+"state": "merged"
+},
+{
+"number": 3269,
+"title": "fix: witness falls back to mail when mayor nudge fails",
+"scope": null,
+"created": "2026-03-25",
+"state": "closed"
+},
+{
+"number": 3270,
+"title": "fix: witness falls back to mail when mayor nudge fails",
+"scope": null,
+"created": "2026-03-25",
+"state": "merged"
+},
+{
+"number": 3271,
+"title": "fix: HandlePolecatDoneFromBead missing notifyMayorSlotOpen call",
+"scope": null,
+"created": "2026-03-25",
+"state": "merged"
+},
+{
+"number": 3290,
+"title": "fix: remove calls to removed `bd agent state` command (gt-3hn3)",
+"scope": null,
+"created": "2026-03-25",
+"state": "closed"
+},
+{
+"number": 3291,
+"title": "fix: resolve rig-scoped mayor/deacon to town-level address (gt-te23)",
+"scope": null,
+"created": "2026-03-26",
+"state": "merged"
+},
+{
+"number": 3422,
+"title": "fix: patrol formulas use rig-prefixed template vars for agent bead IDs",
+"scope": null,
+"created": "2026-03-29",
+"state": "closed"
+},
+{
+"number": 3480,
+"title": "fix(tmux): use bare pane ID in NudgeSession, resolve window ID in WakePane (la-imkr)",
+"scope": "tmux",
+"created": "2026-04-01",
+"state": "closed"
+},
+{
+"number": 3505,
+"title": "feat(formula): add workflow type support to gt formula run (gt-jh68)",
+"scope": "formula",
+"created": "2026-04-02",
+"state": "closed"
+},
+{
+"number": 3506,
+"title": "feat(config): set CLAUDE_CODE_EFFORT_LEVEL for all agents",
+"scope": "config",
+"created": "2026-04-02",
+"state": "merged"
+},
+{
+"number": 3548,
+"title": "fix(tmux): use bare pane ID in NudgeSession, resolve window ID in WakePane",
+"scope": "tmux",
+"created": "2026-04-06",
+"state": "closed"
+},
+{
+"number": 4164,
+"title": "fix(tmux): wake agent's window, not session's active window, on nudge",
+"scope": "tmux",
+"created": "2026-05-31",
+"state": "merged"
+},
+{
+"number": 4211,
+"title": "fix(reaper): use v49 dependency columns to stop false dangling-parent flood",
+"scope": "reaper",
+"created": "2026-06-09",
+"state": "closed"
+},
+{
+"number": 4233,
+"title": "fix(reaper): auto-close step-wisps of completed molecules",
+"scope": "reaper",
+"created": "2026-06-11",
+"state": "closed"
+},
+{
+"number": 4295,
+"title": "fix(dolt): cap managed sql-server heap with GOMEMLIMIT soft ceiling",
+"scope": "dolt",
+"created": "2026-06-17",
+"state": "closed"
+},
+{
+"number": 4498,
+"title": "fix(daemon): tolerate schema_version metadata key in children JSON",
+"scope": "daemon",
+"created": "2026-07-14",
+"state": "closed"
+},
+{
+"number": 4509,
+"title": "fix(dolt): re-enable non-blocking auto_gc to bound sql-server RSS",
+"scope": "dolt",
+"created": "2026-07-15",
+"state": "closed"
+},
+{
+"number": 4654,
+"title": "fix(plugin): skip town-disabled plugins during sync",
+"scope": "plugin",
+"created": "2026-08-06",
+"state": "open"
+},
+{
+"number": 4659,
+"title": "fix(plugins): repair github-sheriff repo detection and dedupe key",
+"scope": "plugins",
+"created": "2026-08-07",
+"state": "open"
+},
+{
+"number": 4874,
+"title": "fix(tmux): say a dead startup session died, not \"startup blocked\"",
+"scope": "tmux",
+"created": "2026-09-21",
+"state": "open"
+},
+{
+"number": 4875,
+"title": "fix(dog): stop failed dispatches resetting the stuck clocks",
+"scope": "dog",
+"created": "2026-09-21",
+"state": "open"
+},
+{
+"number": 4990,
+"title": "fix(plugin): read wisp run receipts so cooldown gates can close",
+"scope": "plugin",
+"created": "2026-11-25",
+"state": "open"
+},
+{
+"number": 4991,
+"title": "fix(plugin): stop defaulting plugin sync to a crew worktree",
+"scope": "plugin",
+"created": "2026-11-25",
+"state": "open"
+}
+]
+}

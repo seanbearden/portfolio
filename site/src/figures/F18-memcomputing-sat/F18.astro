@@ -1,0 +1,23 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import { SatSolver } from "./SatSolver";
+import { CLAUSES, VARIABLES } from "./size";
+
+const summary = `A digital memcomputing machine solving a random 3-SAT problem with ${VARIABLES} variables and ${CLAUSES} clauses, simulated in the browser. Each variable is a voltage between -1 and +1. The voltages move together until every clause is satisfied, and then the machine stops.`;
+---
+<Figure id="F18" title="A dynamical system that solves logic problems" summary={summary}>
+  <SatSolver client:visible />
+  <Fragment slot="caption">
+    <p>
+      3-SAT asks for a true-or-false setting of every variable that satisfies every three-variable clause. Here the problem is turned
+      into differential equations: each variable becomes a voltage, and each clause remembers how long it has gone unsatisfied and pushes
+      harder the longer it waits. Those memories move the system out of dead ends, and it comes to rest at a solution.
+    </p>
+    <p>
+      The equations and parameters are those of{" "}
+      <a class="underline hover:text-primary" href="https://www.nature.com/articles/s41598-020-76666-2" target="_blank" rel="noopener noreferrer">Bearden, Pei and Di Ventra (2020)</a>,
+      integrated in your browser. The instances are small, and each is built around a hidden solution so that one exists, which also makes
+      them easier than the hard cases in the paper. This shows how the method works, not how it scales.
+    </p>
+  </Fragment>
+</Figure>

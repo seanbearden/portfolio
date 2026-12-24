@@ -1,0 +1,22 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import raw from "../../../../content/data/synth/f12-bids.json";
+import { BidFrontier } from "./BidFrontier";
+import { bestBid, cents, describeBid, type F12Data } from "./model";
+
+const data = raw as F12Data;
+const best = bestBid(data);
+const summary = `A synthetic portfolio auction against ${data.rivals} rivals. ${describeBid(data, best)} That bid has the highest expected profit of those tried. ${describeBid(data, data.bids[data.bids.length - 5])}`;
+---
+<Figure id="F12" title="Bidding on a portfolio: winning is news" summary={summary} synthetic={{ generator: data.generator }}>
+  <BidFrontier client:visible />
+  <Fragment slot="caption">
+    <p>
+      A higher bid wins more often and earns less each time. The dotted line is the trap. It is the return your own estimate
+      promises, and the portfolios you win fall short of it at every bid, because rivals who also looked at the portfolio bid
+      low when it was worth less. That is the winner's curse. In this auction expected profit peaks at {cents(best.bid)}, below
+      your {cents(data.estimate)} estimate of what the portfolio is worth.
+    </p>
+    <p>Synthetic auction with {data.rivals} rivals from a seeded generator; the shape illustrates the method, not any buyer's results.</p>
+  </Fragment>
+</Figure>

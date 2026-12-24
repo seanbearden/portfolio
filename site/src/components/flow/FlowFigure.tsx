@@ -49,6 +49,8 @@ export interface FlowFigureProps {
   /** Stage height in px, wide and narrow (<560px). Reserved before hydration. */
   height?: number;
   narrowHeight?: number;
+  /** Places the nodes; the default is the two-row grid. Pass a stable function, not an inline one. */
+  layoutFn?: typeof gridLayout;
   autoplay?: boolean;
   /** Called after a user clicks a dot, so a host Guide can follow along. */
   onSelect?: (item: FlowItem | null) => void;
@@ -72,6 +74,7 @@ export function FlowFigure({
   figureId,
   height = 400,
   narrowHeight = 560,
+  layoutFn = gridLayout,
   autoplay = true,
   onSelect,
   ref,
@@ -174,7 +177,7 @@ export function FlowFigure({
         const last = tl.item.route[tl.item.route.length - 1];
         pileSizes.set(last, (pileSizes.get(last) ?? 0) + 1);
       }
-      const lay = gridLayout(schedRef.current.spec, r.width, r.height, { pileSizes });
+      const lay = layoutFn(schedRef.current.spec, r.width, r.height, { pileSizes });
       layoutRef.current = lay;
       setLayout(lay);
       paint();
@@ -183,7 +186,7 @@ export function FlowFigure({
     const ro = new ResizeObserver(resize);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, [paint, sched]);
+  }, [paint, sched, layoutFn]);
 
   // Theme: re-read token colors when the host theme or OS scheme changes.
   useEffect(

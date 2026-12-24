@@ -1,0 +1,22 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import { graph, NODES } from "./graph";
+import { GuideGraph } from "./GuideGraph";
+
+const steps = (["retrieve", "draft", "verify", "nothing_found"] as const).map((n) => `${NODES[n].label}: ${NODES[n].about}`).join(" ");
+const summary = `The graph behind Ask the Guide, this site's assistant: retrieve, draft, verify. ${steps}`;
+---
+<Figure id="F8" title="Inside Ask the Guide" summary={summary}>
+  <GuideGraph client:visible />
+  <Fragment slot="caption">
+    <p>
+      The assistant on this site is a small LangGraph, and one of its steps is a model. The rest is code, including the rule that matters
+      most: an answer with no source, or with a number its sources don't contain, never reaches the reader. Dashed arrows are choices.
+    </p>
+    <p>
+      The boxes and arrows are read from the compiled service, so the picture changes when the code does. The three requests ran through that
+      code with a scripted stand-in for the model.{" "}
+      <a class="underline hover:text-primary" href={`https://github.com/seanbearden/portfolio/blob/main/${graph.source}`} target="_blank" rel="noopener noreferrer">Read the code</a>.
+    </p>
+  </Fragment>
+</Figure>

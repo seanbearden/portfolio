@@ -1,0 +1,22 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import raw from "../../../../content/data/synth/f14-funding.json";
+import { FundingForecast } from "./FundingForecast";
+import { chanceText, describeForecast, goalChance, type F14Data } from "./model";
+
+const data = raw as F14Data;
+const summary = `A synthetic month of loan funding. ${describeForecast(data, 7, "planned")} ${describeForecast(data, 7, "extra")}`;
+const early = chanceText(goalChance(data, 7, "extra"));
+const late = chanceText(goalChance(data, 16, "extra"));
+---
+<Figure id="F14" title="Will the month reach its goal?" summary={summary} synthetic={{ generator: data.generator }}>
+  <FundingForecast client:visible />
+  <Fragment slot="caption">
+    <p>
+      The fan narrows for two reasons: fewer days are left to go wrong, and each day says more about whether this is a strong or a
+      weak month. Funding is capped by how many of the day's {data.demand} or so leads the agents can work, so staffing is a real
+      lever, but only while days remain. Adding agents after day 7 gives a chance of {early}; the same agents after day 16 give {late}.
+    </p>
+    <p>Synthetic data from a seeded generator; the shape illustrates the method, not any lender's results.</p>
+  </Fragment>
+</Figure>
