@@ -52,7 +52,7 @@ export function CohortMaturation({ initialMonths = 4 }: CohortMaturationProps) {
 
   return (
     <div className="f09">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-describedby={`${id}-readout`}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cumulative default rate by months on book, baseline and rule-change cohorts" aria-describedby={`${id}-readout`}>
         <g className="f09-axis" aria-hidden="true">
           {y.ticks(5).map((t) => (
             <g key={t}>

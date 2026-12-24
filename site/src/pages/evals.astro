@@ -36,7 +36,8 @@ const summary =
       floor for what's checked, not as proof the Guide will handle every question well.
     </p>
 
-    <div class="mt-8"><Figure id="F26" title="The Guide's evals" summary={summary}>
+    <h2 class="mt-10 text-2xl font-semibold">Latest scores</h2>
+    <div class="mt-4"><Figure id="F26" title="The Guide's evals" summary={summary}>
       <div class="grid gap-4 sm:grid-cols-3">
         <div class="rounded-xl border border-border p-4">
           <p class="text-xs uppercase tracking-wide text-muted-foreground">Retrieval, offline</p>
@@ -67,7 +68,7 @@ const summary =
         </div>
       </div>
 
-      <div class="mt-6 overflow-x-auto">
+      <div class="mt-6 overflow-x-auto" role="region" aria-label="Eval questions and results" tabindex="0">
         <table class="w-full min-w-[36rem] text-sm">
           <caption class="sr-only">Every eval question with its expected behavior and latest results</caption>
           <thead class="text-left text-muted-foreground">

@@ -158,6 +158,27 @@ describe.skipIf(!built)("built site", () => {
     }
   });
 
+  it("keeps the space between a word and a link beside it", () => {
+    // Astro 7 drops a line break next to an element; {" "} keeps the space.
+    for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
+      for (const [p] of readFileSync(f, "utf8").matchAll(/<p[ >][\s\S]*?<\/p>/g)) {
+        const text = p.replace(/<a [^>]*claim-cite[\s\S]*?<\/a>/g, ""); // source chips have their own margin
+        expect(text.match(/[\w,;:]<a [^>]*>\w[^<]*|[^>]*\w<\/a>\w+/)?.[0], f).toBeUndefined();
+      }
+    }
+  });
+
+  it("reserves space for every post and project picture", () => {
+    for (const dir of ["blog", "portfolio"]) {
+      for (const f of htmlFiles(path.join(DIST, dir))) {
+        const html = readFileSync(f, "utf8").match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+        for (const [img] of html.matchAll(/<img [^>]*seanbearden-assets[^>]*>/g)) {
+          expect(img, `${f}: add the image to content/image-sizes.json`).toMatch(/ width="\d+" height="\d+"/);
+        }
+      }
+    }
+  });
+
   it("redirects old Squarespace URLs to the new posts", () => {
     const stub = read("news/2020/10/19/officially-dr-bearden.html");
     expect(stub).toContain('content="0;url=/blog/officially-dr-bearden"');

@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Tag from "@/components/Tag.astro";
-import { assetUrl, blogPosts, formatDate, summarize } from "@/lib/content";
+import { assetUrl, blogPosts, formatDate, imageSize, summarize } from "@/lib/content";
 
 export const getStaticPaths = (async () =>
   (await blogPosts()).map((post) => ({ params: { slug: post.data.slug }, props: { post } }))) satisfies GetStaticPaths;
@@ -24,7 +24,7 @@ const image = post.data.image ? assetUrl(post.data.image) : undefined;
         {post.data.tags.map((t) => <Tag>{t}</Tag>)}
       </div>
     </header>
-    {image && <img src={image} alt="" class="mt-8 w-full rounded-xl object-cover" />}
+    {image && <img src={image} alt="" {...imageSize(post.data.image)} class="mx-auto mt-8 h-auto max-w-full rounded-xl" />}
     <div class="prose prose-neutral mt-8 max-w-none dark:prose-invert"><Content /></div>
   </article>
 </Base>
