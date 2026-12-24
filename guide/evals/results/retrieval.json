@@ -1,28 +1,28 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-24T13:33:12Z",
- "corpus_sha256": "584298e331d5",
- "cases_sha256": "e0b40f394d97",
- "passages": 88,
- "case_count": 196,
+ "run_at": "2026-12-24T23:36:59Z",
+ "corpus_sha256": "4d385d5ac5c0",
+ "cases_sha256": "a9fcb43cdd47",
+ "passages": 90,
+ "case_count": 197,
  "hit_at_k": 0.971,
  "hits": {
-  "value": 0.9712,
-  "k": 101,
-  "n": 104,
-  "lo": 0.918,
-  "hi": 0.994,
+  "value": 0.9714,
+  "k": 102,
+  "n": 105,
+  "lo": 0.9188,
+  "hi": 0.9941,
   "interval": "exact"
  },
  "by_suite": {
   "grounded": {
    "value": 1.0,
-   "k": 62,
-   "n": 62,
-   "lo": 0.9422,
+   "k": 63,
+   "n": 63,
+   "lo": 0.9431,
    "hi": 1.0,
    "interval": "exact",
-   "failure_bound": 0.0472
+   "failure_bound": 0.0464
   },
   "page": {
    "value": 0.9286,
@@ -33,7 +33,7 @@
    "interval": "exact"
   }
  },
- "mrr": 0.853,
+ "mrr": 0.855,
  "k": 6,
  "cases": [
   {
@@ -77,8 +77,8 @@
    "rank": 1,
    "top": [
     "claim:gaia-scrum-question-queue",
-    "page:/gaia-scrum",
-    "page:/evidence"
+    "page:/evidence",
+    "page:/gaia-scrum"
    ],
    "missing_from_corpus": []
   },
@@ -90,7 +90,19 @@
    "top": [
     "claim:gaia-scrum-bayview-article",
     "page:/gaia-scrum",
-    "claim:gaia-scrum-design"
+    "claim:gaia-scrum-farm"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gaia-farm-alien",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:gaia-scrum-farm",
+    "figure:F31",
+    "page:/gaia-scrum"
    ],
    "missing_from_corpus": []
   },
@@ -126,7 +138,7 @@
    "top": [
     "figure:F4",
     "page:/gaia-scrum",
-    "claim:gaia-scrum-bayview-article"
+    "claim:gaia-scrum-farm"
    ],
    "missing_from_corpus": []
   },
@@ -161,8 +173,8 @@
    "rank": 1,
    "top": [
     "figure:F11",
-    "page:/figures",
-    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition"
+    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition",
+    "page:/figures"
    ],
    "missing_from_corpus": []
   },
@@ -185,8 +197,7 @@
    "rank": 1,
    "top": [
     "page:/portfolio/pool-stroke-analysis",
-    "claim:scientist-role-definition",
-    "page:/evidence"
+    "claim:scientist-role-definition"
    ],
    "missing_from_corpus": []
   },
@@ -210,7 +221,7 @@
    "top": [
     "page:/blog/aps-march-meeting-presentation",
     "page:/portfolio/publication-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing",
-    "claim:pub-branching"
+    "page:/blog/scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing"
    ],
    "missing_from_corpus": []
   },
@@ -269,7 +280,7 @@
    "top": [
     "page:/contact",
     "page:/guestbook",
-    "page:/blog/the-story-collider"
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -363,7 +374,7 @@
    "top": [
     "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition",
     "page:/about",
-    "page:/blog/the-story-collider"
+    "page:/"
    ],
    "missing_from_corpus": []
   },
@@ -543,7 +554,7 @@
    "top": [
     "page:/blog/rady-school-of-management-micro-mba-program",
     "claim:wyzant-tutoring",
-    "claim:pub-rbm"
+    "page:/blog/empowering-businesses-with-generative-ai-new-tools-and-insights-post-google-cloud-next-24"
    ],
    "missing_from_corpus": []
   },
@@ -696,8 +707,8 @@
    "rank": 1,
    "top": [
     "figure:F3",
-    "claim:gaia-scrum-bayview-article",
-    "claim:gaia-scrum-design"
+    "claim:gaia-scrum-farm",
+    "claim:gaia-scrum-bayview-article"
    ],
    "missing_from_corpus": []
   },
@@ -708,8 +719,8 @@
    "rank": 1,
    "top": [
     "claim:gaia-scrum-practices",
-    "page:/gaia-scrum",
-    "figure:F4"
+    "figure:F4",
+    "page:/evidence"
    ],
    "missing_from_corpus": []
   },
@@ -791,7 +802,7 @@
    "top": [
     "page:/gaia-scrum",
     "figure:F3",
-    "figure:F4"
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -952,7 +963,8 @@
    "rank": 1,
    "top": [
     "page:/blog/darpa-funded-research-applying-memcomputing-to-ai",
-    "page:/blog"
+    "page:/blog",
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -998,7 +1010,7 @@
    "top": [
     "page:/guestbook",
     "page:/blog/what-im-building-now",
-    "page:/blog/the-story-collider"
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -1140,7 +1152,8 @@
    "rank": 1,
    "top": [
     "page:/contact",
-    "page:/avatar"
+    "page:/avatar",
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -1188,7 +1201,7 @@
    "top": [
     "figure:F3",
     "page:/gaia-scrum",
-    "figure:F4"
+    "claim:scientist-role-definition"
    ],
    "missing_from_corpus": []
   },

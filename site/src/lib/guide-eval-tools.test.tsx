@@ -7,6 +7,7 @@ import { GuardReplay } from "@/figures/F06-guardrail-replay/GuardReplay";
 import { scenarioViews } from "@/figures/F06-guardrail-replay/scenarios";
 import { CohortMaturation } from "@/figures/F09-cohort-maturation/CohortMaturation";
 import { F11Tree } from "@/figures/F11-underwriting-tree/F11Tree";
+import { Farm } from "@/figures/F31-farm/Farm";
 import { listFigureTools } from "./figure-tools";
 import { loadCases } from "./guide-evals";
 
@@ -33,6 +34,7 @@ it("the eval's figure tools are the ones the figures register", () => {
       <GuardReplay scenarios={scenarioViews()} repo="" />
       <CohortMaturation />
       <F11Tree />
+      <Farm />
     </>,
   );
   const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
