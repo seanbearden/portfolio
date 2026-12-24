@@ -4,7 +4,7 @@
  * The words. Sean's own: the Sun scorches the farm when the lead stakeholder
  * gets too involved; someone who comes down from the Sun to work the farm is an
  * alien, and leaves a crop circle. The roles, the canopy, the pale crops and
- * the weather come from his GAIA Scrum framework document.
+ * the weather come from his GAIA Scrum framework document, version 2.3.
  */
 export type RoleId = "sun" | "seedkeeper" | "scientist" | "stewards" | "farmers" | "weatherkeeper";
 export type SceneId = "sun" | "alien" | "weather";
@@ -20,7 +20,7 @@ export interface Role {
 export const ROLES: Role[] = [
   { id: "sun", name: "The Sun", scrum: "Stakeholders", does: "Gives the farm its energy and its purpose. The farm serves the Sun." },
   { id: "seedkeeper", name: "Seedkeeper", scrum: "Product owner", does: "Plans what gets planted, and holds the canopy that filters the sunlight." },
-  { id: "scientist", name: "Scientist", scrum: "The added role", does: "Merges AI with the way people work, and teaches the team how, so it never looks like magic." },
+  { id: "scientist", name: "Scientist", scrum: "Scrum Master and tech lead", does: "Merges AI with the way people work, and teaches the team how, so it never looks like magic." },
   { id: "stewards", name: "Stewards", scrum: "Developers", does: "Tend what grows. They review the AI's work and make the judgment calls." },
   { id: "farmers", name: "Farmers", scrum: "AI coding agents", does: "Do the plowing. They write code and open pull requests." },
   { id: "weatherkeeper", name: "Weatherkeeper", scrum: "AI monitoring", does: "Watches day and night, sorts bugs by how bad they are and raises the alarm." },
@@ -49,16 +49,16 @@ export const MOMENTS: Record<MomentId, Moment> = {
     scene: "sun",
     title: "The Sun is where it should be",
     farm: "The canopy filters the light, and everything grows.",
-    team: "Stakeholders say what matters. The product owner decides what the team takes on now and what waits.",
-    remedy: "Keep it here. The canopy holds back new scope, never contact between stakeholders and the team.",
+    team: "Stakeholders say what matters, and agreed work gets finished. The product owner plans what comes next.",
+    remedy: "Keep it here. The canopy stops a new request from quietly pushing out promised work. It never blocks contact with the team.",
   },
   "sun-close": {
     id: "sun-close",
     scene: "sun",
     title: "The Sun is too close",
     farm: "It scorches the farm.",
-    team: "The lead stakeholder gets too involved, and the team slows down.",
-    remedy: "Close the canopy. New requests wait for the next planning, or the stakeholder accepts what the change costs.",
+    team: "The lead stakeholder gets too involved. Agreed work keeps changing before it is done, and the team slows down.",
+    remedy: "Make it a trade. The stakeholder names what the new request pushes out, or moves the date knowing the cost.",
   },
   alien: {
     id: "alien",
