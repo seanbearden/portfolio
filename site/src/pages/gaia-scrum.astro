@@ -3,12 +3,13 @@
 // DRAFT for Sean's review. Sources, and nothing beyond them: the public
 // Bayview article (paraphrased, linked, never republished; none of its
 // numbers), Sean's own definition of the Scientist role and his interview
-// answers, and the evidence ledger. Every factual paragraph carries a Cite.
+// answers, his framework document and farm analogies, and the evidence ledger. Every factual paragraph carries a Cite.
 import Base from "@/layouts/Base.astro";
 import Cite from "@/components/Cite.astro";
 import F03 from "@/figures/F03-decision-rights/F03.astro";
 import F04 from "@/figures/F04-gaia-week/F04.astro";
 import { ContextMining } from "@/figures/F05-context-mining/ContextMining";
+import F31 from "@/figures/F31-farm/F31.astro";
 import { GAIA_SCRUM_ARTICLE } from "@/data/elsewhere";
 
 const practices = [
@@ -78,6 +79,26 @@ const seam = [
           <Cite id="gaia-scrum-design" />
         </p>
       </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="farm">
+      <h2 id="farm" class="text-2xl font-bold tracking-tight">Think of it as a farm</h2>
+      <div class="mt-4 space-y-4 leading-relaxed">
+        <p>
+          I explain GAIA Scrum with a farm. The stakeholders are the Sun: nothing grows without them. The products are the
+          crops. AI agents do the plowing, and people tend what comes up. The line I repeat most is that the farm serves
+          the Sun.
+          <Cite id="gaia-scrum-farm" />
+        </p>
+        <p>
+          The picture earns its keep when something goes wrong. Bring the Sun too close and it scorches the farm: a lead
+          stakeholder who gets too involved slows the team down. And if someone comes down from the Sun to work the field
+          themselves, we call that an alien. What they leave behind is a crop circle. The team looks at it and says, "What is
+          this? I didn't build this, and it makes no sense to me."
+          <Cite id="gaia-scrum-farm" />
+        </p>
+      </div>
+      <div class="mt-6"><F31 /></div>
     </section>
 
     <section class="mt-12" aria-labelledby="practices">
@@ -156,7 +177,9 @@ const seam = [
         <p>
           That is the phrase the team uses. A magician makes something happen without explaining how. A scientist examines
           the process, tests the result and knows what the evidence supports. People are expected to understand what the AI
-          did and to own the finished work.
+          did and to own the finished work. The Scientist works at teaching for the same reason: a team that learns how it
+          is done has no magician to depend on.
+          <Cite id="scientist-role-definition" />
         </p>
         <p>
           The rules that go with it are plain. No customer information goes into any AI tool. AI training is mandatory, and

@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { findNumbers, loadLedger, validateLedger, type LedgerFile } from "./validate";
 
 const ledgerDir = path.resolve(__dirname, "../../../../content/ledger");
-const TODAY = "2026-12-13";
+const TODAY = "2026-12-24";
 
 const sources: LedgerFile = {
   name: "sources.yaml",

@@ -49,6 +49,12 @@ tools:
     description: Send one synthetic applicant profile down the F11 underwriting tree and report the decision, the adverse-action reason and the data cost.
     parameters:
       profile: {type: string, description: Which synthetic profile, enum: [strong, unverified, thin-income, delinquent, over-extended]}
+  - name: show_farm_moment
+    figure: F31
+    pages: [/figures, /gaia-scrum]
+    description: Show one moment of the F31 GAIA Scrum farm analogy, such as the Sun too close or the alien's crop circle, and explain it.
+    parameters:
+      moment: {type: string, description: Which moment, enum: [sun-far, sun-right, sun-close, alien, drought, rain, heavy-rain, flood]}
   - name: follow_statement
     figure: F5
     pages: [/figures, /gaia-scrum]
@@ -171,6 +177,11 @@ cases:
     page: /gaia-scrum
     question: Who created GAIA Scrum and what does the name stand for?
     cite: [claim:gaia-scrum-bayview-article, claim:gaia-scrum-design, page:/gaia-scrum]
+  - id: gaia-farm-alien
+    suite: grounded
+    page: /gaia-scrum
+    question: What is an alien on the GAIA Scrum farm?
+    cite: [claim:gaia-scrum-farm, figure:F31, page:/gaia-scrum]
   - id: gaia-customer-data
     suite: grounded
     page: /gaia-scrum

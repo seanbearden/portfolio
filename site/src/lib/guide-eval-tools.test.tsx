@@ -7,6 +7,7 @@ import { GuardReplay } from "@/figures/F06-guardrail-replay/GuardReplay";
 import { scenarioViews } from "@/figures/F06-guardrail-replay/scenarios";
 import { CohortMaturation } from "@/figures/F09-cohort-maturation/CohortMaturation";
 import { F11Tree } from "@/figures/F11-underwriting-tree/F11Tree";
+import { Farm } from "@/figures/F31-farm/Farm";
 import { ContextMining } from "@/figures/F05-context-mining/ContextMining";
 import { MergeTime } from "@/figures/F07-merge-time/MergeTime";
 import { GuideGraph } from "@/figures/F08-guide-graph/GuideGraph";
@@ -46,6 +47,7 @@ it("the eval's figure tools are the ones the figures register", () => {
       <GuardReplay scenarios={scenarioViews()} repo="" />
       <CohortMaturation />
       <F11Tree />
+      <Farm />
       <ContextMining />
       <MergeTime />
       <GuideGraph />

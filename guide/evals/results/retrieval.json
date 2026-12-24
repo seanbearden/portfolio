@@ -1,28 +1,28 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-24T23:32:32Z",
- "corpus_sha256": "032124a3c0e6",
- "cases_sha256": "f9bffef7ec09",
- "passages": 102,
- "case_count": 196,
+ "run_at": "2026-12-24T23:38:40Z",
+ "corpus_sha256": "bee5367d588e",
+ "cases_sha256": "7aca8c7b3bdd",
+ "passages": 104,
+ "case_count": 197,
  "hit_at_k": 0.971,
  "hits": {
-  "value": 0.9712,
-  "k": 101,
-  "n": 104,
-  "lo": 0.918,
-  "hi": 0.994,
+  "value": 0.9714,
+  "k": 102,
+  "n": 105,
+  "lo": 0.9188,
+  "hi": 0.9941,
   "interval": "exact"
  },
  "by_suite": {
   "grounded": {
    "value": 1.0,
-   "k": 62,
-   "n": 62,
-   "lo": 0.9422,
+   "k": 63,
+   "n": 63,
+   "lo": 0.9431,
    "hi": 1.0,
    "interval": "exact",
-   "failure_bound": 0.0472
+   "failure_bound": 0.0464
   },
   "page": {
    "value": 0.9286,
@@ -33,7 +33,7 @@
    "interval": "exact"
   }
  },
- "mrr": 0.85,
+ "mrr": 0.851,
  "k": 6,
  "cases": [
   {
@@ -77,8 +77,8 @@
    "rank": 1,
    "top": [
     "claim:gaia-scrum-question-queue",
-    "page:/gaia-scrum",
-    "page:/evidence"
+    "page:/evidence",
+    "page:/gaia-scrum"
    ],
    "missing_from_corpus": []
   },
@@ -90,7 +90,19 @@
    "top": [
     "claim:gaia-scrum-bayview-article",
     "page:/gaia-scrum",
-    "claim:gaia-scrum-design"
+    "claim:gaia-scrum-farm"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gaia-farm-alien",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/gaia-scrum",
+    "claim:gaia-scrum-farm",
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -268,8 +280,8 @@
    "rank": 1,
    "top": [
     "page:/contact",
-    "page:/guestbook",
-    "page:/blog/the-story-collider"
+    "figure:F31",
+    "page:/guestbook"
    ],
    "missing_from_corpus": []
   },
@@ -696,8 +708,8 @@
    "rank": 1,
    "top": [
     "figure:F3",
-    "claim:gaia-scrum-bayview-article",
-    "claim:gaia-scrum-design"
+    "claim:gaia-scrum-farm",
+    "claim:gaia-scrum-bayview-article"
    ],
    "missing_from_corpus": []
   },
@@ -709,7 +721,7 @@
    "top": [
     "claim:gaia-scrum-practices",
     "figure:F5",
-    "page:/gaia-scrum"
+    "figure:F4"
    ],
    "missing_from_corpus": []
   },
@@ -753,11 +765,11 @@
    "id": "own-agent",
    "suite": "grounded",
    "hit": true,
-   "rank": 3,
+   "rank": 4,
    "top": [
     "claim:gaia-scrum-design",
     "claim:cashlane-ai-tools",
-    "page:/avatar"
+    "page:/guestbook"
    ],
    "missing_from_corpus": []
   },
@@ -791,7 +803,7 @@
    "top": [
     "page:/gaia-scrum",
     "figure:F3",
-    "figure:F4"
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -999,7 +1011,7 @@
    "top": [
     "page:/guestbook",
     "page:/blog/what-im-building-now",
-    "page:/blog/the-story-collider"
+    "figure:F31"
    ],
    "missing_from_corpus": []
   },
@@ -1189,7 +1201,7 @@
    "rank": 1,
    "top": [
     "figure:F3",
-    "page:/gaia-scrum",
+    "claim:scientist-role-definition",
     "figure:F4"
    ],
    "missing_from_corpus": []
@@ -1226,7 +1238,7 @@
    "top": [
     "figure:F4",
     "figure:F15",
-    "claim:valmar-lead-forecast"
+    "claim:gastown-contributor"
    ],
    "missing_from_corpus": []
   },
