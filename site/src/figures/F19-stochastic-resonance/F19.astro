@@ -1,0 +1,23 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import raw from "../../../../content/data/synth/f19-resonance.json";
+import { Resonance } from "./Resonance";
+import { PEAK } from "./model";
+
+const best = raw.points.reduce((a, b) => (b.snr > a.snr ? b : a));
+const summary = `A particle sits in one of two wells while a push too weak to move it across tilts them back and forth. Adding noise makes it hop, and at a middle noise level the hops follow the push. The signal-to-noise ratio rises, peaks and falls: theory puts the peak at noise ${PEAK}, and the best simulated level was ${best.d}.`;
+---
+<Figure id="F19" title="Stochastic resonance: when noise helps" summary={summary}>
+  <Resonance client:visible />
+  <Fragment slot="caption">
+    <p>
+      The push is too weak to carry the particle over the barrier, so with no noise the signal is lost. Turn the noise up and random kicks
+      start to do the lifting, most often when the push is already leaning that way. Turn it up further and the hops come at any time. The
+      best level sits where the noise is half the height of the barrier.
+    </p>
+    <p>
+      The curve is two-state linear-response theory, which assumes noise well below the barrier; the circles are simulations, and the two
+      part ways at both ends. In the well, theory leaves out the small wobble of a particle that never hops.
+    </p>
+  </Fragment>
+</Figure>

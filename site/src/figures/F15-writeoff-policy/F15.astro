@@ -1,0 +1,22 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import raw from "../../../../content/data/synth/f15-writeoff.json";
+import { CONTACT_COST, WriteoffPolicy } from "./WriteoffPolicy";
+import { describeStop, policyWeek, type F15Data } from "./model";
+
+const data = raw as F15Data;
+const week = policyWeek(data, CONTACT_COST);
+const summary = `Synthetic collections on ${data.accounts.toLocaleString("en-US")} accounts over ${data.weeks.length} weeks. ${describeStop(data, week)}`;
+---
+<Figure id="F15" title="When to stop collecting" summary={summary} synthetic={{ generator: data.generator }}>
+  <WriteoffPolicy client:visible />
+  <Fragment slot="caption">
+    <p>
+      Effort follows the accounts still open; dollars follow the accounts likely to pay, and that chance fades with time. So stopping early
+      saves more effort than money, but it does cost money. The policy writes an account off when one more contact attempt is expected to
+      bring in less than it costs: at ${CONTACT_COST} an attempt, that is after week {week}. Move the slider to see what another line would
+      trade away.
+    </p>
+    <p>Synthetic accounts and costs from a seeded generator; the shape illustrates the method, not any lender's results.</p>
+  </Fragment>
+</Figure>

@@ -1,0 +1,6 @@
+.f19-well { fill: none; stroke: var(--foreground); stroke-width: 2.5; }
+.f19-ball { fill: var(--chart-1); stroke: var(--card); stroke-width: 2; }
+.f19-path { fill: none; stroke: var(--chart-1); stroke-width: 1.3; }
+.f19-push { fill: none; stroke: var(--chart-2); stroke-width: 2; stroke-dasharray: 6 4; }
+.f19-theory { fill: none; stroke: var(--chart-1); stroke-width: 2.5; }
+.f19-sim { fill: var(--card); stroke: var(--chart-3); stroke-width: 2; }

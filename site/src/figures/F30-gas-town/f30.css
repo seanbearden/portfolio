@@ -1,0 +1,11 @@
+.f30-merged { fill: var(--chart-3); }
+.f30-closed { fill: none; stroke: var(--muted-foreground); stroke-width: 1.2; }
+.f30-open { fill: none; stroke: var(--chart-2); stroke-width: 2; }
+.f30-off { opacity: 0.3; }
+.fig-legend i.f30-key { width: 0.7rem; height: 0.7rem; border-radius: 2px; }
+.fig-legend i.f30-key-merged { background: var(--chart-3); }
+.fig-legend i.f30-key-closed { background: none; border: 1.5px solid var(--muted-foreground); }
+.f30-select { min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); color: var(--foreground); font: inherit; }
+.f30-list { position: relative; max-height: 16rem; overflow: auto; margin: 0.5rem 0 0; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.5rem; list-style: none; font-size: 0.8rem; line-height: 1.7; overflow-wrap: anywhere; }
+.f30-list a { text-decoration: underline; }
+.f30-list em { color: var(--muted-foreground); }

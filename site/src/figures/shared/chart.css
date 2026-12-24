@@ -1,0 +1,31 @@
+/* Shared look for the chart figures. Colors are the site's tokens, so light and dark follow the page. */
+.fig { font-size: 0.9rem; }
+.fig svg, .fig canvas { display: block; width: 100%; max-width: 100%; }
+.fig svg { font-family: var(--font-sans); }
+.fig-axis line { stroke: var(--border); }
+.fig-axis text, .fig-note { fill: var(--muted-foreground); font-size: 12px; }
+.fig-strong { fill: var(--foreground); font-size: 12px; font-weight: 600; }
+.fig-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.75rem; }
+.fig-slider { flex: 1 1 16rem; }
+.fig-slider input { display: block; width: 100%; min-height: 44px; accent-color: var(--gold); }
+.fig button {
+  min-height: 44px; padding: 0 1rem; border: 1px solid var(--border); border-radius: 999px;
+  background: transparent; color: var(--foreground); font: inherit; cursor: pointer;
+}
+.fig button:hover { border-color: var(--gold); }
+.fig button:disabled { opacity: 0.5; cursor: default; }
+.fig button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.fig-choice { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fig-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.75rem; padding: 0; list-style: none; color: var(--muted-foreground); font-size: 0.8rem; }
+.fig-legend i { display: inline-block; width: 1.25rem; height: 0.25rem; margin-right: 0.4rem; border-radius: 2px; vertical-align: middle; background: var(--key); }
+.fig-legend i.fig-dot { width: 0.65rem; height: 0.65rem; border-radius: 50%; }
+.fig-legend i.fig-ring { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: none; border: 2px solid var(--key); }
+.fig-readout { margin-top: 0.75rem; min-height: 3em; font-size: 0.95rem; line-height: 1.5; }
+.fig-cursor { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 4 4; }
+.fig-table { margin-top: 0.75rem; font-size: 0.8rem; }
+.fig-table summary { cursor: pointer; color: var(--muted-foreground); min-height: 24px; }
+.fig-table > div { position: relative; max-height: 18rem; margin-top: 0.5rem; overflow: auto; }
+.fig-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fig-table th, .fig-table td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--border); text-align: right; font-weight: 400; }
+.fig-table thead th { position: sticky; top: 0; background: var(--card); color: var(--muted-foreground); }
+.fig-table th:first-child { text-align: left; }

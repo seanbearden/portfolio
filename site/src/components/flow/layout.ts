@@ -30,8 +30,7 @@ export interface GridLayoutOptions {
 
 /**
  * Places nodes on a col/row grid. Horizontal on wide screens, vertical on
- * narrow ones. Figures with computed layouts (d3-sankey for F5, d3-hierarchy
- * for F11) can build a Layout directly instead.
+ * narrow ones. Figures that need more rows (F5) build a Layout directly instead.
  */
 export function gridLayout(spec: FlowSpec, width: number, height: number, opts: GridLayoutOptions = {}): Layout {
   const vertical = width < (opts.breakpoint ?? 560);

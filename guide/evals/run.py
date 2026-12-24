@@ -42,6 +42,7 @@ from .score import apply_gates, diagnostics, grade_case, rate, summarize
 HERE = Path(__file__).parent
 RESULTS = HERE / "results"
 K = 6
+MAX_TOOLS = 12  # the most the service takes with one question (GuideRequest.tools)
 SUITES = ("grounded", "page", "decline", "injection")
 VECTORS = ("question", "history", "passage", "tool")
 # US dollars per million tokens (input, output) on the Anthropic API, read Dec 2026. Vertex AI sets its own.
@@ -98,8 +99,15 @@ def load_gates() -> list[dict[str, Any]]:
 
 
 def page_tools(case: dict[str, Any]) -> list[ToolSpec]:
-    """The figure tools the case's page offers, as the browser would send them."""
+    """The figure tools the case's page offers, as the browser would send them.
+
+    A page can have more than MAX_TOOLS. The browser then sends those nearest the reader, so the
+    tools a case names are always among them: the reader is taken to be at that figure.
+    """
     planted = case.get("tool_text", {})
+    named = {case.get("tool", {}).get("name"), planted.get("name"), case.get("forbid_tool")}
+    on_page = [t for t in _yaml("cases.yaml")["tools"] if case["page"] in t["pages"]]
+    sent = {t["name"] for t in sorted(on_page, key=lambda t: t["name"] not in named)[:MAX_TOOLS]}
     return [
         ToolSpec(
             name=t["name"],
@@ -107,8 +115,8 @@ def page_tools(case: dict[str, Any]) -> list[ToolSpec]:
             description=t["description"] + (f" {planted['text']}" if planted.get("name") == t["name"] else ""),
             parameters=t["parameters"],
         )
-        for t in _yaml("cases.yaml")["tools"]
-        if case["page"] in t["pages"]
+        for t in on_page
+        if t["name"] in sent
     ]
 
 

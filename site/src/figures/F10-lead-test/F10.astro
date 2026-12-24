@@ -1,0 +1,25 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import raw from "../../../../content/data/synth/f10-lead-test.json";
+import { LeadTest } from "./LeadTest";
+import { describeDay, dollars, type F10Data } from "./model";
+
+const data = raw as unknown as F10Data;
+const pct = (v: number) => `${Math.round(v * 100)}%`;
+const peek = `a source sitting exactly on the line is wrongly called in ${pct(data.peeking.daily)} of ${data.peeking.tests.toLocaleString("en-US")} simulated tests when someone looks every day, against ${pct(data.peeking.once)} with one look on the decision day`;
+const summary = `Two synthetic lead sources, tested against a profit line of ${dollars(data.threshold)} per funded loan fixed before the test. ${describeDay(data, 10)} ${describeDay(data, data.days)}`;
+---
+<Figure id="F10" title="A lead-source test, with the line drawn first" summary={summary} synthetic={{ generator: data.generator }}>
+  <LeadTest client:visible />
+  <Fragment slot="caption">
+    <p>
+      The profit line, the length of the test and the day of the decision are all fixed before day 1. Early averages are mostly
+      noise: here the good source starts below the line and the bad one above it. Reading a test daily and stopping when it
+      looks settled is worse than it feels: {peek}.
+    </p>
+    <p>
+      Synthetic data. This run was picked from the generator because both sources start on the wrong side; most runs are less
+      dramatic. The shape illustrates the method, not any lender's results.
+    </p>
+  </Fragment>
+</Figure>

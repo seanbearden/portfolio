@@ -1,0 +1,5 @@
+.f15-effort { fill: var(--chart-1); }
+.f15-dollars { fill: var(--chart-3); }
+.f15-effort, .f15-dollars { transition: fill-opacity 0.25s; }
+.f15-off { fill-opacity: 0.18; }
+@media (prefers-reduced-motion: reduce) { .f15-effort, .f15-dollars { transition: none; } }

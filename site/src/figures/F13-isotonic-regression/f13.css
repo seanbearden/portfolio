@@ -1,0 +1,6 @@
+.f13-car { fill: var(--chart-5); stroke: var(--card); stroke-width: 1.5; }
+.f13-gap { stroke: var(--chart-5); stroke-opacity: 0.45; stroke-width: 1; }
+.f13-block { stroke: var(--chart-1); stroke-width: 3; transition: stroke 0.2s; }
+.f13-block.f13-next { stroke: var(--chart-4); stroke-width: 4; stroke-dasharray: 5 3; }
+.f13-block.f13-new { stroke: var(--chart-2); stroke-width: 6; }
+@media (prefers-reduced-motion: reduce) { .f13-block { transition: none; } }

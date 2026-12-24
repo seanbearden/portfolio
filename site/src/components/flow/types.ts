@@ -8,7 +8,7 @@
  * just different values of t.
  *
  * Layout is separate from the model (layout.ts): F1 uses a hand-placed grid,
- * F5 can hand the engine d3-sankey coordinates and F11 d3-hierarchy ones.
+ * F5 hands FlowFigure its own `layout`.
  */
 
 export type NodeId = string;
@@ -50,6 +50,8 @@ export interface FlowEdge {
   duration?: number;
   /** Curvature as a fraction of the edge length; sign picks the side. */
   bend?: number;
+  /** Stroke width in px for a band whose thickness carries a count (F5). Default by kind. */
+  width?: number;
 }
 
 export type Outcome = "done" | "dropped" | "waiting";
