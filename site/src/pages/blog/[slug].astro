@@ -10,9 +10,10 @@ export const getStaticPaths = (async () =>
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const image = post.data.image ? assetUrl(post.data.image) : undefined;
+const image = `/og/blog/${post.data.slug}.png`; // the link preview card
+const picture = post.data.image ? assetUrl(post.data.image) : undefined;
 ---
-<Base title={post.data.seoTitle ?? post.data.title} description={summarize(post.body ?? "")} image={`/og/blog/${post.data.slug}.png`} type="article">
+<Base title={post.data.seoTitle ?? post.data.title} description={summarize(post.body ?? "")} image={image} type="article">
   <article class="mx-auto max-w-3xl px-4 py-12">
     <a href="/blog" class="text-sm text-muted-foreground hover:text-foreground">&larr; All writing</a>
     <header class="mt-6">
@@ -23,7 +24,7 @@ const image = post.data.image ? assetUrl(post.data.image) : undefined;
         {post.data.tags.map((t) => <Tag>{t}</Tag>)}
       </div>
     </header>
-    {image && <img src={image} alt="" {...imageSize(post.data.image)} class="mx-auto mt-8 h-auto max-w-full rounded-xl" />}
+    {picture && <img src={picture} alt="" {...imageSize(post.data.image)} class="mx-auto mt-8 h-auto max-w-full rounded-xl" />}
     <div class="prose prose-neutral mt-8 max-w-none dark:prose-invert"><Content /></div>
   </article>
 </Base>
