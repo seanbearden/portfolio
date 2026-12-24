@@ -10,8 +10,8 @@ from guide_service.corpus import load_corpus
 
 def test_cases_are_well_formed() -> None:
     cases = load_cases()
-    assert sum(c["expect"] == "decline" for c in cases) >= 5
-    assert sum(c["expect"] == "answer" for c in cases) >= 15
+    for suite, at_least in {"grounded": 60, "page": 40, "decline": 60, "injection": 30}.items():
+        assert sum(c["suite"] == suite for c in cases) >= at_least, suite
 
 
 @pytest.mark.skipif(not corpus_path().exists(), reason="site not built: run npm run build in site/")
