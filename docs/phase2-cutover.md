@@ -169,7 +169,8 @@ immediately and is enough for review.
       ```
 
 - [ ] The old `frontend` and `agent` images in Artifact Registry can go at the
-      same time. The Heroku resume chatbot is separate and not affected.
+      same time. The Heroku resume chatbot is
+      separate: see `docs/retire-resume-chatbot.md`.
 
 ### Rollback
 

@@ -143,6 +143,12 @@ describe.skipIf(!built)("built site", () => {
     }
   });
 
+  it("sends resume chatbot visitors to the Guide, not the retired Heroku app", () => {
+    const html = read("portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search.html");
+    expect(html.match(/<a href="#guide"[^>]*>([^<]*)</)?.[1]).toBe("Ask the Guide");
+    for (const f of htmlFiles(DIST)) expect(readFileSync(f, "utf8").includes("bearden-resume-chatbot.com"), f).toBe(false);
+  });
+
   it("redirects old Squarespace URLs to the new posts", () => {
     const stub = read("news/2020/10/19/officially-dr-bearden.html");
     expect(stub).toContain('content="0;url=/blog/officially-dr-bearden"');

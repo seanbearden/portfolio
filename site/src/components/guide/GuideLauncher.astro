@@ -32,10 +32,16 @@
   }
 
   btn.addEventListener("click", open);
+  // A link to #guide opens the panel, on this page or arriving from another site.
+  document.addEventListener("click", (e) => {
+    if (!(e.target as Element).closest?.('a[href="#guide"]')) return;
+    e.preventDefault();
+    void open();
+  });
   // Reaching for the button is the earliest sign a question is coming: wake the service now.
   // Not on page load, which would keep an instance running for every visitor and crawler.
   for (const ev of ["pointerenter", "focus", "touchstart"]) btn.addEventListener(ev, () => void warmUp(), { once: true, passive: true });
-  if (loadState().open) open();
+  if (loadState().open || location.hash === "#guide") open();
 </script>
 
 <style is:global>

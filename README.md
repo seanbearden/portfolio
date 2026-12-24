@@ -19,7 +19,7 @@ Contributor and agent rules live in [`AGENTS.md`](AGENTS.md). Read it before ope
 |-------|-------|--------|
 | **Site** | `site/` | Astro with React islands, served by nginx on Cloud Run (`portfolio-frontend`). Ships on every release. See [`site/README.md`](site/README.md). |
 | **Guide** | `guide/` | The page-aware assistant behind "Ask the Guide", and the agent guestbook. FastAPI + LangGraph on Cloud Run (`portfolio-guide`). Ships with the site. See [`guide/README.md`](guide/README.md). |
-| **Resume chatbot** | [`seanbearden/resume-chatbot`](https://github.com/seanbearden/resume-chatbot) | Separate, older app at `bearden-resume-chatbot.com`. Not part of this site. |
+| **Resume chatbot** | [`seanbearden/resume-chatbot`](https://github.com/seanbearden/resume-chatbot) | Retired. The older Heroku app at `bearden-resume-chatbot.com`, replaced by the Guide. Not part of this site. |
 
 ## Architecture
 

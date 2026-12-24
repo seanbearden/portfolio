@@ -23,7 +23,10 @@ const img = projectImage(project);
     </header>
     {img && <img src={img} alt="" class="mt-8 w-full rounded-xl object-cover" />}
     <div class="prose prose-neutral mt-8 max-w-none dark:prose-invert"><Content /></div>
-    {project.data.link && (
+    {project.data.link?.startsWith("#") && (
+      <Button href={project.data.link} class="mt-8">{project.data.cta ?? "View project"}</Button>
+    )}
+    {project.data.link && !project.data.link.startsWith("#") && (
       <Button href={project.data.link} target="_blank" rel="noopener noreferrer" class="mt-8">{project.data.cta ?? "View project"} &nearr;</Button>
     )}
   </article>
