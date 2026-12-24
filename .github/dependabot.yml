@@ -38,6 +38,10 @@ updates:
     labels:
       - "dependencies"
       - "ci"
+    ignore:
+      # Version 2 stops with an error unless @changesets/cli is on v3 (root package.json): move both together.
+      - dependency-name: "changesets/action"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "terraform"
     directory: "/infrastructure"
