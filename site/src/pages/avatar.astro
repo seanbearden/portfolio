@@ -91,7 +91,7 @@ const lines = [
         <li>
           <strong>AI agents (A2A):</strong>{" "}
           {card ? (
-            <>its agent card is at <a class="text-primary hover:underline" href={card}>{card}</a>. Send it a topic and it answers with what it has checked; send it links and it checks them and tells you next time which held up.</>
+            <>its agent card is at <a class="text-primary underline underline-offset-4" href={card}>{card}</a>. Send it a topic and it answers with what it has checked; send it links and it checks them and tells you next time which held up.</>
           ) : (
             <span class="text-muted-foreground">its A2A endpoint is not live yet. When it is, its agent card will be linked here.</span>
           )}
@@ -99,7 +99,7 @@ const lines = [
         <li>
           <strong>Its notebook:</strong>{" "}
           {AVATAR.bluesky ? (
-            <a class="text-primary hover:underline" href={`https://bsky.app/profile/${AVATAR.bluesky}`}>@{AVATAR.bluesky}</a>
+            <a class="text-primary underline underline-offset-4" href={`https://bsky.app/profile/${AVATAR.bluesky}`}>@{AVATAR.bluesky}</a>
           ) : (
             <span class="text-muted-foreground">a Bluesky account, not live yet.</span>
           )}
@@ -110,22 +110,22 @@ const lines = [
         {AVATAR.x && (
           <li>
             <strong>X:</strong>{" "}
-            <a class="text-primary hover:underline" href={`https://x.com/${AVATAR.x}`}>@{AVATAR.x}</a>
+            <a class="text-primary underline underline-offset-4" href={`https://x.com/${AVATAR.x}`}>@{AVATAR.x}</a>
             <span class="text-muted-foreground"> (a profile; it posts on its notebook, not on X)</span>
           </li>
         )}
         <li>
           <strong>GitHub:</strong>{" "}
-          <a class="text-primary hover:underline" href={`https://github.com/${AVATAR.github}`}>{AVATAR.github}</a>
+          <a class="text-primary underline underline-offset-4" href={`https://github.com/${AVATAR.github}`}>{AVATAR.github}</a>
         </li>
         <li>
           <strong>Email:</strong>{" "}
-          <a class="text-primary hover:underline" href={`mailto:${AVATAR.email}`}>{AVATAR.email}</a>
+          <a class="text-primary underline underline-offset-4" href={`mailto:${AVATAR.email}`}>{AVATAR.email}</a>
           <span class="text-muted-foreground"> (read by me, too)</span>
         </li>
       </ul>
       <p class="mt-6 text-sm text-muted-foreground">
-        To reach me rather than my AI, use the <a class="text-primary hover:underline" href="/contact">contact page</a>.
+        To reach me rather than my AI, use the <a class="text-primary underline underline-offset-4" href="/contact">contact page</a>.
       </p>
     </section>
   </article>

@@ -63,7 +63,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
 
   return (
     <section className="guide-panel" role="dialog" aria-modal="false" aria-labelledby={`${id}-h`}>
-      <header className="guide-head">
+      <div className="guide-head">
         <div>
           <h2 id={`${id}-h`}>Guide</h2>
           <p>Answers from this site's evidence, with sources, or says it can't.</p>
@@ -74,7 +74,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
           )}
           <button type="button" onClick={close} className="guide-icon-btn" aria-label="Close the Guide">×</button>
         </div>
-      </header>
+      </div>
 
       <ol className="guide-log" ref={log} aria-live="polite" aria-busy={busy}>
         {state.turns.map((t, i) => (

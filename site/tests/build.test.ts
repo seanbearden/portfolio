@@ -115,6 +115,30 @@ describe.skipIf(!built)("built site", () => {
       if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
     }
     expect(titles.size).toBeGreaterThan(30);
+    // The home page is built as index.html, and /index redirects to /.
+    expect(read("index.html")).toContain('<link rel="canonical" href="https://seanbearden.com/"');
+    expect(read("index.html")).toContain('<meta property="og:url" content="https://seanbearden.com/"');
+  });
+
+  it("keeps the space between a word and a link beside it", () => {
+    // Astro 7 drops a line break next to an element; {" "} keeps the space.
+    for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
+      for (const [p] of readFileSync(f, "utf8").matchAll(/<p[ >][\s\S]*?<\/p>/g)) {
+        const text = p.replace(/<a [^>]*claim-cite[\s\S]*?<\/a>/g, ""); // source chips have their own margin
+        expect(text.match(/[\w,;:]<a [^>]*>\w[^<]*|[^>]*\w<\/a>\w+/)?.[0], f).toBeUndefined();
+      }
+    }
+  });
+
+  it("reserves space for every post and project picture", () => {
+    for (const dir of ["blog", "portfolio"]) {
+      for (const f of htmlFiles(path.join(DIST, dir))) {
+        const html = readFileSync(f, "utf8").match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+        for (const [img] of html.matchAll(/<img [^>]*seanbearden-assets[^>]*>/g)) {
+          expect(img, `${f}: add the image to content/image-sizes.json`).toMatch(/ width="\d+" height="\d+"/);
+        }
+      }
+    }
   });
 
   it("gives every page a preview image, so shared links show a picture", () => {

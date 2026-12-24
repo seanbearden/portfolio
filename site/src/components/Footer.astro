@@ -3,7 +3,8 @@ import SocialLinks from "./SocialLinks.astro";
 import { pdfUrl, RESUME_URL } from "@/lib/content";
 const year = new Date().getUTCFullYear();
 ---
-<footer class="mt-auto border-t border-border/50 bg-card/30 py-8">
+{/* The bottom padding keeps the last row clear of the fixed "Ask the Guide" button. */}
+<footer class="mt-auto border-t border-border/50 bg-card/30 pt-8 pb-24">
   <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-4 sm:flex-row sm:justify-between">
     <p class="text-sm text-muted-foreground">&copy; {year} Sean Bearden</p>
     <ul class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
