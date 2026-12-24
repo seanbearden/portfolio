@@ -33,4 +33,16 @@ const portfolio = defineCollection({
   }),
 });
 
-export const collections = { blog, portfolio };
+// The GAIA Scrum framework document, shown at /gaia-scrum/framework.
+const gaiaScrum = defineCollection({
+  loader: glob({ base: "../content/gaia-scrum", pattern: "*.md", generateId: ({ data }) => String(data.slug) }),
+  schema: z.object({
+    title: z.string(),
+    version: z.string(),
+    status: z.string().optional(),
+    date: z.coerce.date(),
+    slug: z.string(),
+  }),
+});
+
+export const collections = { blog, portfolio, gaiaScrum };

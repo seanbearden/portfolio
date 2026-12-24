@@ -61,6 +61,16 @@ describe.skipIf(!built)("built site", () => {
     for (const l of links.filter((l) => l.includes("/blog/"))) expect(l).toMatch(/\/blog\/[a-z0-9-]+$/);
   });
 
+  it("publishes the full GAIA Scrum document as a marked draft, with working contents links", () => {
+    const html = read("gaia-scrum/framework.html");
+    expect(html).toContain("draft for review");
+    const nav = html.match(/<nav[^>]*aria-labelledby="contents"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    const targets = [...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    expect(targets.length).toBe(14); // 13 sections and the revision notes
+    for (const id of targets) expect(html, id).toContain(`id="${id}"`);
+    expect(read("gaia-scrum.html")).toContain('href="/gaia-scrum/framework"');
+  });
+
   it("builds the pool stroke case study with chapters, transcript and a click-to-load player", () => {
     const html = read("portfolio/pool-stroke-analysis.html");
     expect(html).toContain("What the camera found");
