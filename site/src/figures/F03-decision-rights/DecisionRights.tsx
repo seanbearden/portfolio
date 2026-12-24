@@ -37,7 +37,7 @@ export function DecisionRights() {
         ))}
       </div>
       <p className="f03-hint">Scroll the table sideways for merge, deploy and delete.</p>
-      <div className="f03-scroll">
+      <div className="f03-scroll" role="region" aria-label="Decision rights table" tabIndex={0}>
         <table>
           <caption className="sr-only">Decision rights by role and action</caption>
           <thead>

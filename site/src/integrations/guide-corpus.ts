@@ -20,6 +20,18 @@ export interface CorpusPassage {
   text: string;
   url: string;
   pages: string[];
+  /** The evidence MCP server (guide/guide_service/evidence_mcp.py) serves "public" passages only. */
+  visibility: "public" | "synthetic-only";
+  /** Claims only: what /evidence shows for the claim, as data. */
+  detail?: ClaimDetail;
+}
+
+export interface ClaimDetail {
+  period: string;
+  strength: string;
+  skills: string[];
+  figures: { value: string; as_of: string }[];
+  sources: { title: string; url?: string; read: string }[];
 }
 
 const BODY_CAP = 1500;
@@ -50,7 +62,8 @@ export function routeOf(distDir: string, file: string): string {
 
 export function claimPassages(l: Ledger): CorpusPassage[] {
   return publicClaims(l).map((c) => {
-    const sources = c.evidence.map((id) => l.sources.get(id)).filter((s) => s !== undefined).map((s) => sourceLabel(s).text);
+    const read = c.evidence.map((id) => l.sources.get(id)).filter((s) => s !== undefined);
+    const sources = read.map((s) => sourceLabel(s).text);
     const figures = (c.figures ?? []).map((f) => `${f.value} (as of ${f.as_of})`);
     const text = [
       c.claim,
@@ -61,7 +74,15 @@ export function claimPassages(l: Ledger): CorpusPassage[] {
       figures.length ? `Figures: ${figures.join("; ")}.` : "",
       sources.length ? `Sources: ${sources.join("; ")}.` : "",
     ].filter(Boolean).join(" ");
-    return { id: `claim:${c.id}`, kind: "claim", title: c.claim, text, url: `/evidence#${c.id}`, pages: ["/evidence"] };
+    const detail: ClaimDetail = {
+      period: formatPeriod(c.period),
+      strength: STRENGTH_LABEL[c.strength],
+      skills: c.skills,
+      figures: (c.figures ?? []).map((f) => ({ value: f.value, as_of: f.as_of })),
+      sources: read.map((s) => ({ title: sourceLabel(s).text, url: sourceLabel(s).href, read: s.retrieved })),
+    };
+    const visibility = c.visibility === "public" ? "public" : "synthetic-only";
+    return { id: `claim:${c.id}`, kind: "claim", title: c.claim, text, url: `/evidence#${c.id}`, pages: ["/evidence"], visibility, detail };
   });
 }
 
@@ -76,7 +97,7 @@ export function pagePassages(html: string, route: string, opts: { descriptionOnl
   let body = [...prose.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => decode(m[1])).filter((t) => t.length > 30).join(" ");
   if (body.length > BODY_CAP) body = `${body.slice(0, body.lastIndexOf(" ", BODY_CAP))} …`;
   const text = [description, headings.length ? `Sections: ${headings.join("; ")}.` : "", opts.descriptionOnly ? "" : body].filter(Boolean).join(" ");
-  const out: CorpusPassage[] = [{ id: `page:${route}`, kind: "page", title, text, url: route, pages: [route] }];
+  const out: CorpusPassage[] = [{ id: `page:${route}`, kind: "page", title, text, url: route, pages: [route], visibility: "public" }];
   if (opts.descriptionOnly) return out;
   for (const m of main.matchAll(/<figure([^>]*data-figure="(F\d+)"[^>]*)>([\s\S]*?)<\/figure>/g)) {
     const [, attrs, fid, body] = m;
@@ -85,7 +106,7 @@ export function pagePassages(html: string, route: string, opts: { descriptionOnl
     const ftitle = decode(body.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1] ?? body.match(/<span class="flow-title"[^>]*>([^<]*)/)?.[1] ?? fid).replace(new RegExp(`^${fid}\\s*`), "");
     const summary = decode(body.match(/<p class="sr-only">([\s\S]*?)<\/p>/)?.[1] ?? body.match(/<p id="[^"]*-desc">([\s\S]*?)<\/p>/)?.[1] ?? "");
     const caption = decode(body.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)?.[1] ?? "");
-    out.push({ id: `figure:${fid}`, kind: "figure", title: `${fid}: ${ftitle}`, text: [captionOnly || caption.startsWith(summary.slice(0, 60)) ? "" : summary, caption].filter(Boolean).join(" "), url: `${route}#${fid}`, pages: [route] });
+    out.push({ id: `figure:${fid}`, kind: "figure", title: `${fid}: ${ftitle}`, text: [captionOnly || caption.startsWith(summary.slice(0, 60)) ? "" : summary, caption].filter(Boolean).join(" "), url: `${route}#${fid}`, pages: [route], visibility: "public" });
   }
   return out;
 }
@@ -103,6 +124,12 @@ export const MIN_PAGE_TEXT = 80;
 export function pagesWithoutPassage(routes: string[], passages: CorpusPassage[]): string[] {
   const text = new Map(passages.filter((p) => p.kind === "page").map((p) => [p.url, p.text]));
   return routes.filter((r) => hasGuidePassage(r) && (text.get(r)?.length ?? 0) < MIN_PAGE_TEXT).sort();
+}
+
+/** A page or figure that quotes a synthetic-only claim word for word takes that claim's mark. */
+export function markQuotedClaims(passages: CorpusPassage[]): void {
+  const withheld = passages.filter((p) => p.kind === "claim" && p.visibility !== "public");
+  for (const p of passages) if (p.kind !== "claim" && withheld.some((c) => p.text.includes(c.title))) p.visibility = "synthetic-only";
 }
 
 /** Merges figure passages that appear on several pages (home and /figures). */
@@ -130,6 +157,7 @@ export function buildCorpus(distDir: string, l: Ledger = ledger()): { version: 1
     for (const c of claims) if (route !== "/evidence" && html.includes(`/evidence#${c.id.slice(6)}"`)) c.pages.push(route);
   }
   const passages = [...claims, ...[...byId.values()].sort((a, b) => a.id.localeCompare(b.id))];
+  markQuotedClaims(passages);
   return { version: 1, passages };
 }
 

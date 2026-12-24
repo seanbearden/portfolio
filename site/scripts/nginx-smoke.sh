@@ -26,7 +26,7 @@ sleep 0.5
 fail=0
 check() { # check <path> <expected status> [header regex]
   local out status
-  out="$(curl -s -o /dev/null -D - "http://127.0.0.1:8099$1")"
+  out="$(curl -s --path-as-is -o /dev/null -D - "http://127.0.0.1:8099$1")"
   status="$(printf '%s' "$out" | head -1 | tr -d '\r' | cut -d' ' -f2)"
   if [[ "$status" != "$2" ]] || { [[ -n "${3:-}" ]] && ! printf '%s' "$out" | grep -qiE "$3"; }; then
     echo "FAIL $1: got $status, wanted $2 ${3:-}"; fail=1
@@ -41,6 +41,14 @@ check /index.html                       301 "location: /"
 check /about/                           301 "location: /about"
 check /about/                           301 "content-security-policy: default-src 'none'"
 check "/blog/?page=2"                   301 "location: /blog\?page=2"
+check "/about.html?utm=x"               301 "location: /about\?utm=x"
+# Decoded paths in a Location header: no open redirect, no header injection.
+check "/%5Cevil.com/"                   404
+check "/%5Cevil.com.html"               404
+check "/%5Cevil.com/index.html"         404
+check "/a%0d%0aX-Injected:1/"           404
+check "/a%0dX-Injected:1.html"          404
+check /404                              404 "content-type: text/html"
 check /index                            301 "location: /"
 check /sitemap.xml                      301 "content-security-policy: default-src 'none'"
 news="$(cd "$here/dist" && find news -name '*.html' | head -1)"
@@ -62,8 +70,11 @@ check /.well-known/agent-guestbook.json 200 "application/json"
 check /.well-known/agent-guestbook.json 200 "cache-control: no-cache, no-store, must-revalidate"
 asset="$(cd "$here/dist" && ls _astro/*.css | head -1)"
 check "/$asset"                         200 "immutable"
+script="$(cd "$here/dist" && ls _astro/*.js | head -1)"
+check "/$script"                        200 "immutable"
 check /_astro/nope.js                   404
-if curl -s "http://127.0.0.1:8099/" | grep -q "script-src"; then :; else echo "FAIL: page has no meta CSP"; fail=1; fi
+# grep reads to the end (no -q): stopping early breaks curl's pipe, which pipefail reports as a failure.
+if curl -s "http://127.0.0.1:8099/" | grep "script-src" >/dev/null; then :; else echo "FAIL: page has no meta CSP"; fail=1; fi
 if curl -s -D - -o /dev/null "http://127.0.0.1:8099/" | grep -i "^content-security-policy" | grep -qE "script-src|default-src"; then
   echo "FAIL: header CSP must not carry script-src or default-src (it would block island scripts)"; fail=1
 fi
@@ -82,5 +93,12 @@ if [[ -n "${CHECK_GUIDE:-}" ]]; then
   got="$(curl -s -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
     -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' http://127.0.0.1:8099/mcp)"
   if [[ "$got" == *'"sign_guestbook"'* && "$got" == *'"read_guestbook"'* ]]; then echo "ok   POST /mcp -> tools/list"; else echo "FAIL POST /mcp: $got"; fail=1; fi
+  # The evidence server: two read-only tools, and a search that finds something in the built corpus.
+  mcp() { curl -s -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d "$1" http://127.0.0.1:8099/mcp/evidence; }
+  got="$(mcp '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')"
+  if [[ "$got" == *'"search_evidence"'* && "$got" == *'"get_claim"'* && "$got" != *guestbook* ]]; then echo "ok   POST /mcp/evidence -> tools/list"; else echo "FAIL POST /mcp/evidence: $got"; fail=1; fi
+  got="$(mcp '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_evidence","arguments":{"query":"orchestration","kind":"claim"}}}')"
+  if [[ "$got" == *'claim:'* ]]; then echo "ok   POST /mcp/evidence -> search_evidence"; else echo "FAIL search_evidence: $got"; fail=1; fi
+  check /mcp/evidence 405 "no-store"
 fi
 exit $fail

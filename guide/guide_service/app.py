@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 import time
 from collections import defaultdict, deque
 from collections.abc import AsyncIterator, Awaitable, Callable
@@ -20,6 +21,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 from .corpus import Corpus, load_corpus
+from .evidence_mcp import EvidenceMount
 from .graph import build_graph
 from .guestbook.api import GuestbookMount
 from .model import Answerer, ChatAnswerer, GuideBusy, ToolSpec, backend_name, model_label, model_name
@@ -58,21 +60,33 @@ class GuideRequest(BaseModel):
 
 class RateLimiter:
     """Sliding window per client plus a daily cap. Per instance: Cloud Run's
-    max-instances bounds the total, so the cap is approximate by design."""
+    max-instances bounds the total, so the cap is approximate by design.
+
+    Requests run on a thread pool, hence the lock. Idle clients are dropped once
+    MAX_CLIENTS are held, so a stream of new addresses cannot grow memory without bound."""
+
+    MAX_CLIENTS = 5000
 
     def __init__(self, per_window: int, window_s: float, daily_cap: int) -> None:
         self.per_window, self.window_s, self.daily_cap = per_window, window_s, daily_cap
         self.hits: dict[str, deque[float]] = defaultdict(deque)
         self.day = time.strftime("%Y-%m-%d", time.gmtime())
         self.today = 0
+        self._lock = threading.Lock()
 
     def allow(self, key: str, now: float | None = None) -> bool:
-        now = time.time() if now is None else now
+        with self._lock:
+            return self._allow(key, time.time() if now is None else now)
+
+    def _allow(self, key: str, now: float) -> bool:
         day = time.strftime("%Y-%m-%d", time.gmtime(now))
         if day != self.day:
             self.day, self.today = day, 0
         if self.today >= self.daily_cap:
             return False
+        if len(self.hits) >= self.MAX_CLIENTS and key not in self.hits:
+            for k in [k for k, seen in self.hits.items() if not seen or now - seen[-1] > self.window_s]:
+                del self.hits[k]
         q = self.hits[key]
         while q and now - q[0] > self.window_s:
             q.popleft()
@@ -109,6 +123,17 @@ def figure_titles() -> list[tuple[str, str, str]]:
 # it takes figure titles from the corpus, and the Guide's answer path never reads an entry.
 guestbook = GuestbookMount(figure_titles)
 
+# The read-only evidence server (/mcp/evidence). It calls no model, so it has its own, looser limit
+# and never uses up a visitor's questions to the Guide.
+evidence_limiter = RateLimiter(
+    per_window=int(os.environ.get("EVIDENCE_PER_10MIN", "120")),
+    window_s=600,
+    daily_cap=int(os.environ.get("EVIDENCE_DAILY_CAP", "20000")),
+)
+evidence = EvidenceMount(
+    lambda: get_corpus(), lambda request: evidence_limiter.allow(client_key(request) if request is not None else "mcp")
+)
+
 _ready: dict[str, Any] = {"corpus": False, "model": False, "startup_ms": None}
 
 
@@ -135,14 +160,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # uvicorn opens the port only after this returns, so Cloud Run's startup probe covers the loading.
     t0 = time.perf_counter()
     steps = warm()
-    async with guestbook.lifespan(app):
+    async with guestbook.lifespan(app), evidence.lifespan(app):
         _ready["startup_ms"] = round((time.perf_counter() - t0) * 1000, 1)
         # cpu_s_since_process_start is mostly imports: on one vCPU it is close to the wall time they took.
         log.info(
             "startup %s",
             {
                 **steps,
-                "guestbook_ms": round(_ready["startup_ms"] - sum(steps.values()), 1),
+                "mcp_ms": round(_ready["startup_ms"] - sum(steps.values()), 1),
                 "total_ms": _ready["startup_ms"],
                 "cpu_s_since_process_start": round(time.process_time(), 2),
             },
@@ -152,6 +177,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="seanbearden.com Guide", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 guestbook.attach(app)
+evidence.attach(app)
 
 
 @app.middleware("http")

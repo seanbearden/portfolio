@@ -87,6 +87,16 @@ describe.skipIf(!built)("built site", () => {
     expect(read("llms.txt")).toContain("/.well-known/agent-guestbook.json");
   });
 
+  it("marks every corpus passage, so the evidence MCP server can serve the public ones only", () => {
+    type P = { id: string; visibility?: string; detail?: { sources: { title: string; read: string }[] } };
+    const { passages } = JSON.parse(read("guide/corpus.json")) as { passages: P[] };
+    const mark = new Map(passages.map((p) => [p.id, p.visibility]));
+    for (const p of passages) expect(["public", "synthetic-only"], p.id).toContain(p.visibility);
+    for (const c of publicClaims()) expect(mark.get(`claim:${c.id}`), c.id).toBe(c.visibility);
+    for (const p of passages.filter((p) => p.id.startsWith("claim:"))) expect(p.detail?.sources.length, p.id).toBeGreaterThan(0);
+    expect(read("llms.txt")).toContain("https://seanbearden.com/mcp/evidence");
+  });
+
   it("gives Sean's AI a home that says what it is and is linked from every page", () => {
     const page = read("avatar.html");
     expect(page).toContain("It is not me, and it never pretends to be.");
@@ -148,6 +158,27 @@ describe.skipIf(!built)("built site", () => {
       for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
         const hash = createHash("sha256").update(m[1]).digest("base64");
         expect(csp, `${f}: inline script not hashed`).toContain(`sha256-${hash}`);
+      }
+    }
+  });
+
+  it("keeps the space between a word and a link beside it", () => {
+    // Astro 7 drops a line break next to an element; {" "} keeps the space.
+    for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
+      for (const [p] of readFileSync(f, "utf8").matchAll(/<p[ >][\s\S]*?<\/p>/g)) {
+        const text = p.replace(/<a [^>]*claim-cite[\s\S]*?<\/a>/g, ""); // source chips have their own margin
+        expect(text.match(/[\w,;:]<a [^>]*>\w[^<]*|[^>]*\w<\/a>\w+/)?.[0], f).toBeUndefined();
+      }
+    }
+  });
+
+  it("reserves space for every post and project picture", () => {
+    for (const dir of ["blog", "portfolio"]) {
+      for (const f of htmlFiles(path.join(DIST, dir))) {
+        const html = readFileSync(f, "utf8").match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+        for (const [img] of html.matchAll(/<img [^>]*seanbearden-assets[^>]*>/g)) {
+          expect(img, `${f}: add the image to content/image-sizes.json`).toMatch(/ width="\d+" height="\d+"/);
+        }
       }
     }
   });

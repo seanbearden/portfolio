@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import homeJson from "../../../content/home.json";
+import imageSizes from "../../../content/image-sizes.json";
 import publicationsJson from "../../../content/publications.json";
 
 export interface Experience { company: string; role: string; period: string; highlights: string[] }
@@ -33,6 +34,15 @@ export function assetUrl(filename: string | undefined, base = ASSETS_BASE): stri
   return `${base}/images/${filename}`;
 }
 
+/**
+ * Pixel size of an image in the bucket, from content/image-sizes.json, so a page reserves its
+ * space before it loads and never stretches it past its own size. Unknown images get no size.
+ */
+export function imageSize(filename: string | undefined): { width: number; height: number } | undefined {
+  const s = filename ? (imageSizes as Record<string, number[]>)[filename] : undefined;
+  return s && { width: s[0], height: s[1] };
+}
+
 export function pdfUrl(filename: string, base = ASSETS_BASE): string {
   return `${base}/pdfs/${filename}`;
 }
@@ -50,6 +60,11 @@ export function extractYouTubeId(url: string | undefined): string | null {
 
 export function youtubeThumbnail(id: string): string {
   return `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+}
+
+/** The public path of a page: "/about" for "/about.html", "/" for the home page (built as "/index.html"). */
+export function routePath(pathname: string): string {
+  return pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1") || "/";
 }
 
 /** Plain-text summary of a Markdown body, for excerpts and meta descriptions. */
