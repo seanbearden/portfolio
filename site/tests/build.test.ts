@@ -97,6 +97,15 @@ describe.skipIf(!built)("built site", () => {
     expect(read("llms.txt")).toContain("https://seanbearden.com/avatar");
   });
 
+  it("sends resume chatbot visitors to the Guide, not the retired Heroku app", () => {
+    const html = read("portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search.html");
+    expect(html.match(/<a href="#guide"[^>]*>([^<]*)</)?.[1]).toBe("Ask the Guide");
+    for (const f of htmlFiles(DIST)) {
+      const hosts = [...readFileSync(f, "utf8").matchAll(/href="(https?:[^"]+)"/g)].map((m) => new URL(m[1]).hostname.replace(/^www\./, ""));
+      expect(hosts, f).not.toContain("bearden-resume-chatbot.com");
+    }
+  });
+
   it("renders the page text as HTML, with no client-side rendering needed", () => {
     const about = read("about.html");
     expect(about).toContain("<h1");
@@ -140,15 +149,6 @@ describe.skipIf(!built)("built site", () => {
         const hash = createHash("sha256").update(m[1]).digest("base64");
         expect(csp, `${f}: inline script not hashed`).toContain(`sha256-${hash}`);
       }
-    }
-  });
-
-  it("sends resume chatbot visitors to the Guide, not the retired Heroku app", () => {
-    const html = read("portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search.html");
-    expect(html.match(/<a href="#guide"[^>]*>([^<]*)</)?.[1]).toBe("Ask the Guide");
-    for (const f of htmlFiles(DIST)) {
-      const hosts = [...readFileSync(f, "utf8").matchAll(/href="(https?:[^"]+)"/g)].map((m) => new URL(m[1]).hostname.replace(/^www\./, ""));
-      expect(hosts, f).not.toContain("bearden-resume-chatbot.com");
     }
   });
 
