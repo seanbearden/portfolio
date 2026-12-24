@@ -23,8 +23,10 @@ import { home } from "@/lib/content";
     const link = document.querySelector<HTMLAnchorElement>("[data-copy-email]");
     const status = document.querySelector<HTMLElement>("[data-copy-status]");
     link?.addEventListener("click", () => {
-      navigator.clipboard?.writeText(link.dataset.copyEmail ?? "").catch(() => {});
-      if (status) status.textContent = "Email copied to clipboard.";
+      const say = (text: string) => { if (status) status.textContent = text; };
+      // No clipboard on plain http or when permission is refused: don't claim a copy that didn't happen.
+      const copied = navigator.clipboard?.writeText(link.dataset.copyEmail ?? "") ?? Promise.reject(new Error("no clipboard"));
+      copied.then(() => say("Email copied to clipboard."), () => say("Could not copy the address. Select it above to copy it."));
     });
   }
 </script>

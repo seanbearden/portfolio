@@ -4,7 +4,7 @@ date: 2020-04-29
 slug: story-colliders-online-story-hour
 oldUrl: "/news/2020/4/29/online-story-hour-social-skills"
 tags: ["Story Collider"]
-image: story_collider_virtual.jpg
+image: story_collider_virtual-web.webp
 ---
 
 **Tags:** Story Collider

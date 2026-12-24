@@ -5,7 +5,7 @@ date: 2024-04-08
 slug: bridging-academia-and-industry-insights-from-the-future-of-work-conference
 oldUrl: "/news/2024/4/8/bridging-academia-and-industry-insights-from-the-future-of-work-conference"
 categories: ["Engagement"]
-image: future_of_work.jpg
+image: future_of_work-web.webp
 ---
 
 Describes attendance at UC San Diego's Future of Work conference. Collaborated with Jiaqi Liu from Gilead Sciences to discuss bridging academic theory with workforce demands, emphasizing problem-solving, adaptability, and curiosity.

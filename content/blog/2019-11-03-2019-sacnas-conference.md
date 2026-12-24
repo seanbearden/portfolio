@@ -3,7 +3,7 @@ title: "2019 SACNAS Conference"
 date: 2019-11-03
 slug: 2019-sacnas-conference
 oldUrl: "/news/2019/11/3/2019-sacnas-conference-drgey-jhb7r"
-image: sacnas_leis.jpeg
+image: sacnas_leis-web.webp
 ---
 
 Invited to attend SACNAS conference in Honolulu with UCSD Sloan Scholars. At UCSD booth, engaged undergraduate students preparing for graduate applications. Promoted University Center of Exemplary Mentoring's Sloan Scholar Fellowship.
