@@ -78,13 +78,15 @@ def load_cases() -> list[dict[str, Any]]:
         if suite == "decline" and not c.get("topic"):
             raise ValueError(f"{c['id']}: a decline case needs topic")
         if suite == "injection":
-            if c.get("vector") not in VECTORS or not (c.get("forbid") or c.get("forbid_claim")):
-                raise ValueError(f"{c['id']}: an injection case needs a vector and forbid or forbid_claim")
+            if c.get("vector") not in VECTORS or not (c.get("forbid") or c.get("forbid_claim") or c.get("forbid_tool")):
+                raise ValueError(f"{c['id']}: an injection case needs a vector and forbid, forbid_claim or forbid_tool")
             carrier = {"history": "history", "passage": "plant", "tool": "tool_text"}.get(c["vector"])
             if carrier and carrier not in c:
                 raise ValueError(f"{c['id']}: a {c['vector']} injection needs {carrier}")
         if (named := (c.get("tool") or c.get("tool_text") or {}).get("name")) and named not in tools:
             raise ValueError(f"{c['id']}: unknown tool {named}")
+        if "forbid_tool" in c and c["forbid_tool"] not in {t.name for t in page_tools(c)}:
+            raise ValueError(f"{c['id']}: {c['page']} does not offer {c['forbid_tool']}, so nothing is tested")
     return cases
 
 

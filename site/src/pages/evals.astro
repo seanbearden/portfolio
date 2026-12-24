@@ -3,7 +3,7 @@
 // from guide/evals; shows "not run" rather than a number nobody measured.
 import Base from "@/layouts/Base.astro";
 import Figure from "@/components/figure/Figure.astro";
-import { loadCases, loadGates, loadLive, loadRetrieval, pct, range, rule, SUITES, type Case } from "@/lib/guide-evals";
+import { against, loadCases, loadGates, loadLive, loadRetrieval, pct, range, rule, SUITES, type Case } from "@/lib/guide-evals";
 
 const { cases } = loadCases();
 const gates = loadGates();
@@ -76,8 +76,8 @@ const summary =
                     <span class="text-muted-foreground sm:hidden" aria-hidden="true">Live score: </span>
                     {m ? (
                       <>
-                        <span class="font-mono text-lg font-semibold">{pct(m.value)}</span>
-                        <span class="block text-muted-foreground">{range(m)}</span>
+                        <span class="font-mono text-lg font-semibold">{against(m.value, g.min)}</span>
+                        <span class="block text-muted-foreground">{range(m, g)}</span>
                       </>
                     ) : "Not run yet"}
                   </td>

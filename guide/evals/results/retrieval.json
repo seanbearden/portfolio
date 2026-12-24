@@ -1,10 +1,10 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-24T12:09:51Z",
+ "run_at": "2026-12-24T12:29:01Z",
  "corpus_sha256": "f19a4f8da402",
- "cases_sha256": "e511adabfa1f",
+ "cases_sha256": "e0b40f394d97",
  "passages": 88,
- "case_count": 194,
+ "case_count": 196,
  "hit_at_k": 0.971,
  "hits": {
   "value": 0.9712,

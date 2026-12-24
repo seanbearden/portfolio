@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } fro
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { evalsDir, loadCases, loadGates, loadLive, pct, range, rule, SUITES, type Rate } from "./guide-evals";
+import { against, evalsDir, loadCases, loadGates, loadLive, pct, range, rule, SUITES, type Rate } from "./guide-evals";
 
 function dirWith(live: object): string {
   const dir = mkdtempSync(path.join(tmpdir(), "evals-"));
@@ -35,6 +35,12 @@ describe("guide evals data", () => {
 
   it("never rounds a miss up to 100%", () => {
     expect([pct(1), pct(0.9996), pct(0.98), pct(0.9712)]).toEqual(["100%", "99.9%", "98%", "97.1%"]);
+  });
+
+  it("never shows a missed pass mark as met", () => {
+    expect([against(192 / 196, 0.98), against(0.98, 0.98), against(0.9712, 0.98), against(0.97, undefined)]).toEqual(["97.96%", "98%", "97.1%", "97%"]);
+    const r: Rate = { value: 0.9, k: 54, n: 60, lo: 0.7996, hi: 0.96, interval: "exact" };
+    expect(range(r, { ...loadGates()[0], lower_min: 0.8 })).toBe("54 of 60; likely range 79.96% to 96%");
   });
 
   it("says what zero failures does and does not show", () => {
