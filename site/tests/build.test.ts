@@ -72,6 +72,16 @@ describe.skipIf(!built)("built site", () => {
     for (const p of corpus.passages) expect(p.text.length, p.id).toBeGreaterThan(20);
   });
 
+  it("keeps the Fit Brief page unlisted: nothing in the build points a visitor to it", () => {
+    const page = read("fit.html");
+    expect(page).toContain('<meta name="robots" content="noindex"');
+    expect(page).not.toMatch(/rel="canonical"|og:url/); // the file's own address is a 404
+    for (const f of readdirSync(DIST).filter((n) => /^sitemap.*\.xml$/.test(n))) expect(read(f), f).not.toContain("/fit<");
+    expect(read("guide/corpus.json")).not.toContain('"/fit"');
+    expect(read("llms.txt")).not.toContain("/fit");
+    for (const f of htmlFiles(DIST)) expect(readFileSync(f, "utf8"), f).not.toMatch(/href="\/fit[\/"]/);
+  });
+
   it("leaves the agent guestbook findable but out of the navigation, with no entry in the build", () => {
     const page = read("guestbook.html");
     expect(page).toContain("Entries are self-reported.");
@@ -112,7 +122,8 @@ describe.skipIf(!built)("built site", () => {
       expect(t, f).toBeTruthy();
       titles.add(t!);
       const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-      if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
+      if (f.endsWith(`${path.sep}fit.html`)) expect(canon, f).toBeUndefined(); // one file for every unlisted brief
+      else if (!f.endsWith("404.html")) expect(canon, f).toMatch(/^https:\/\/seanbearden\.com(\/[a-z0-9/-]*)?$/);
     }
     expect(titles.size).toBeGreaterThan(30);
   });

@@ -90,8 +90,8 @@ export function pagePassages(html: string, route: string, opts: { descriptionOnl
   return out;
 }
 
-/** Old /news/ redirect stubs and the 404 page say nothing a reader could ask about. */
-export const hasGuidePassage = (route: string) => !route.startsWith("/news/") && route !== "/404";
+/** Old /news/ redirect stubs and the 404 page say nothing a reader could ask about; /fit is the unlisted Fit Brief shell. */
+export const hasGuidePassage = (route: string) => !route.startsWith("/news/") && route !== "/404" && route !== "/fit";
 
 export const MIN_PAGE_TEXT = 80;
 

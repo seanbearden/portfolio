@@ -34,3 +34,6 @@ infrastructure/terraform.tfvars
 site/.astro/
 site/coverage/
 site/test-report.junit.xml
+
+# Fit Brief drafts and job descriptions: this repository is public
+/fit-briefs/

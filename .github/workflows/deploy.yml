@@ -90,6 +90,7 @@ jobs:
       #   GUIDE_MIN_INSTANCES  0 (default) scales to zero; 1 keeps one instance warm (about $10 a month).
       #   GUESTBOOK_STORE      firestore opens the guestbook; unset, signing returns 503 (docs/guestbook.md).
       #   GUESTBOOK_PUBLISH    screen lets the automatic screen publish; unset, a person approves each entry.
+      #   FIT_STORE            firestore serves published Fit Briefs at /fit/...; unset, every one is a 404 (docs/fit-brief.md).
       # max-instances bounds model spend together with the service's own daily cap.
       - name: Deploy Guide to Cloud Run
         id: deploy-guide
@@ -107,6 +108,8 @@ jobs:
             GUESTBOOK_STORE=${{ vars.GUESTBOOK_STORE || 'off' }}
             GUESTBOOK_DATABASE=guestbook
             GUESTBOOK_PUBLISH=${{ vars.GUESTBOOK_PUBLISH || 'review' }}
+            FIT_STORE=${{ vars.FIT_STORE || 'off' }}
+            FIT_DATABASE=guestbook
           secrets: ${{ vars.GUIDE_BACKEND == 'anthropic' && 'ANTHROPIC_API_KEY=guide-anthropic-api-key:latest' || '' }}
           flags: "--service-account=${{ vars.GUIDE_SERVICE_ACCOUNT }} --allow-unauthenticated --min-instances=${{ vars.GUIDE_MIN_INSTANCES || '0' }} --max-instances=2 --memory=512Mi --concurrency=20 --cpu-boost"
 

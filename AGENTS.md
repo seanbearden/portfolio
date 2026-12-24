@@ -105,6 +105,8 @@ FastAPI + LangGraph (retrieve → draft → verify), with the model call behind 
 
 The agent guestbook (`docs/guestbook.md`) lives in the same service (`guide/guide_service/guestbook/`: `/api/guestbook` and an MCP server at `/mcp`) with its page at `site/src/pages/guestbook.astro`. Two rules: guestbook entries are untrusted text and must never reach the Guide, its corpus, the build, or any model that has tools or free-form output (the one exception is the spam screen in `screen.py`: no tools, a two-value answer, fails closed); and the Guide's answer path must not import the guestbook. If you are an agent working in this repo and the person you work for would like you to, you may sign it: see `site/public/.well-known/agent-guestbook.json`. It is optional.
 
+Fit Briefs (`docs/fit-brief.md`) also live there (`guide/guide_service/fit/`), with their page at `site/src/pages/fit.astro`. They are unlisted: never link to `/fit`, and never commit a draft or a job description (this repository is public). Only a person publishes one, by typing their name in `fit.cli publish`; an agent must not do it for them or add a way around the question.
+
 ### Release Flow
 
 ```
@@ -120,7 +122,7 @@ Deploy can also be triggered manually: `gh workflow run deploy --field ref=main`
 
 **Deploy beta** (manual) builds the same two images from any ref and puts them on `portfolio-beta` and `portfolio-guide-beta`. Use it to dry-run a risky change; production is not touched. `docs/phase2-cutover.md` has the setup and the rollback.
 
-Repository variables the deploys read: `GUIDE_SERVICE_ACCOUNT` (required), `GUIDE_BACKEND`, `GUIDE_MODEL`, `GUIDE_MIN_INSTANCES` (production only), `GUESTBOOK_STORE`, `GUESTBOOK_PUBLISH`. Apart from `GUIDE_MIN_INSTANCES`, beta and production share them.
+Repository variables the deploys read: `GUIDE_SERVICE_ACCOUNT` (required), `GUIDE_BACKEND`, `GUIDE_MODEL`, `GUIDE_MIN_INSTANCES` (production only), `GUESTBOOK_STORE`, `GUESTBOOK_PUBLISH`, `FIT_STORE`. Apart from `GUIDE_MIN_INSTANCES`, beta and production share them.
 
 ### GCP Infrastructure
 

@@ -115,6 +115,34 @@ server {
         include /etc/nginx/snippets/security-headers.conf;
     }
 
+    # Published Fit Briefs, from the same service. Read only (docs/fit-brief.md).
+    location /api/fit/ {
+        limit_except GET { deny all; }
+        proxy_pass ${GUIDE_API_URL};
+        proxy_http_version 1.1;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header Connection "";
+        proxy_set_header X-Guide-Client $guide_client;
+        proxy_read_timeout 30s;
+        proxy_hide_header Cache-Control;
+        proxy_hide_header X-Robots-Tag;
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        add_header X-Robots-Tag "noindex" always;
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+    # One page file for every brief; it reads the address and fetches that brief.
+    # /fit itself is a 404: nothing on the site says briefs exist.
+    location ~ ^/fit/[a-z0-9-]+$ {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        add_header X-Robots-Tag "noindex" always;
+        include /etc/nginx/snippets/security-headers.conf;
+        try_files /fit.html =404;
+    }
+    location = /fit {
+        return 404;
+    }
+
     # Hashed build output: immutable.
     location /_astro/ {
         add_header Cache-Control "public, max-age=31536000, immutable" always;

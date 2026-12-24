@@ -1,0 +1,15 @@
+---
+// The page behind every /fit/{slug} address (nginx serves this one file for all of them). It holds no brief:
+// the island reads the address and fetches the brief a person approved. Unlisted: out of the navigation,
+// the sitemap, the Guide's corpus and search. See docs/fit-brief.md.
+import Base from "@/layouts/Base.astro";
+import { FitBrief } from "@/components/fit/FitBrief";
+---
+<Base title="Fit brief" description="One role's requirements, set against Sean Bearden's evidence ledger." unlisted>
+  <div class="mx-auto max-w-4xl px-4 py-12">
+    <FitBrief client:only="react">
+      <p slot="fallback" class="text-muted-foreground">Loading the brief.</p>
+    </FitBrief>
+    <noscript><p class="mt-4">This page needs JavaScript to load the brief.</p></noscript>
+  </div>
+</Base>
