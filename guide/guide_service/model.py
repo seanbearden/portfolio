@@ -123,8 +123,12 @@ def model_label(model: str) -> str:
     return f"Claude {family.capitalize()} {major}{'.' + minor if minor else ''}"
 
 
-def make_chat_model(backend: str | None = None, model: str | None = None, max_tokens: int = 4000) -> BaseChatModel:
+def make_chat_model(
+    backend: str | None = None, model: str | None = None, max_tokens: int = 4000, effort: str | None = None, timeout: float = TIMEOUT_S
+) -> BaseChatModel:
     """The configured chat model. One retry and a short timeout on every backend.
+
+    ``effort`` overrides GUIDE_EFFORT and ``timeout`` the visitor's 20 s, for callers nobody is waiting on.
 
     Provider packages are imported here, so only the one in use is loaded.
     """
@@ -139,7 +143,7 @@ def make_chat_model(backend: str | None = None, model: str | None = None, max_to
             vertexai=True,
             project=os.environ["GUIDE_GCP_PROJECT"],
             location=os.environ.get("GUIDE_VERTEX_REGION", "global"),
-            timeout=TIMEOUT_S,
+            timeout=timeout,
             max_retries=MAX_RETRIES,
             max_output_tokens=max_tokens,
         )
@@ -148,18 +152,18 @@ def make_chat_model(backend: str | None = None, model: str | None = None, max_to
     from langchain_anthropic import ChatAnthropic
 
     # Effort is a Claude 4.6+ setting. GUIDE_EFFORT= (empty) leaves it out for a model that rejects it.
-    effort = os.environ.get("GUIDE_EFFORT", "low").strip()
+    effort = os.environ.get("GUIDE_EFFORT", "low").strip() if effort is None else effort
     common: dict[str, Any] = {"model": model, "max_tokens": max_tokens, **({"output_config": {"effort": effort}} if effort else {})}
     if backend == "anthropic":
         # Reads ANTHROPIC_API_KEY, which Cloud Run mounts from Secret Manager. Never logged.
         if not os.environ.get("ANTHROPIC_API_KEY"):
             raise RuntimeError("GUIDE_BACKEND=anthropic needs ANTHROPIC_API_KEY")
-        return ChatAnthropic(timeout=TIMEOUT_S, max_retries=MAX_RETRIES, **common)
+        return ChatAnthropic(timeout=timeout, max_retries=MAX_RETRIES, **common)
     # Claude on Vertex AI: LangChain's Anthropic model over the SDK's Vertex client (ADC auth).
     client = anthropic.AnthropicVertex(
         project_id=os.environ["GUIDE_GCP_PROJECT"],
         region=os.environ.get("GUIDE_VERTEX_REGION", "global"),
-        timeout=TIMEOUT_S,
+        timeout=timeout,
         max_retries=MAX_RETRIES,
     )
     return ChatAnthropic(client=client, **common)

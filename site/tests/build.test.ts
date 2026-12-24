@@ -3,9 +3,12 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { routeOf } from "../src/integrations/guide-corpus";
+import { loadCases, loadGates, loadLive, rule } from "../src/lib/guide-evals";
 import { ledger, publicClaims } from "../src/lib/ledger/index";
 
 const DIST = path.resolve(__dirname, "../dist");
+const EVALS = path.resolve(__dirname, "../../guide/evals");
 const built = existsSync(path.join(DIST, "index.html"));
 
 function htmlFiles(dir: string): string[] {
@@ -70,6 +73,25 @@ describe.skipIf(!built)("built site", () => {
     for (const c of ledger().claims.values()) if (c.visibility === "private") expect(ids.has(`claim:${c.id}`)).toBe(false);
     for (const f of ["F1", "F3", "F4", "F6", "F9", "F11", "F23"]) expect(ids.has(`figure:${f}`), f).toBe(true);
     for (const p of corpus.passages) expect(p.text.length, p.id).toBeGreaterThan(20);
+  });
+
+  it("shows the Guide's pass marks, and a score only where a live run was committed", () => {
+    const page = read("evals.html");
+    const run = loadLive(EVALS);
+    for (const g of loadGates(EVALS)) {
+      const row = page.match(new RegExp(`<tr[^>]*data-gate="${g.id}"[\\s\\S]*?</tr>`))?.[0] ?? "";
+      expect(row, g.id).toContain(rule(g));
+      if (!run) expect(row, g.id).toContain("Not run yet");
+    }
+    expect(page).not.toContain("MARIGOLD"); // planted instructions stay in the repo, out of the page
+  });
+
+  it("offers the Guide's figure tools in the eval on exactly the pages that carry the figure", () => {
+    const pages = htmlFiles(DIST).map((f) => [routeOf(DIST, f), readFileSync(f, "utf8")] as const);
+    for (const t of loadCases(EVALS).tools) {
+      const carrying = pages.filter(([, html]) => html.includes(`data-figure="${t.figure}"`)).map(([r]) => r);
+      expect([...t.pages].sort(), t.name).toEqual(carrying.sort());
+    }
   });
 
   it("leaves the agent guestbook findable but out of the navigation, with no entry in the build", () => {

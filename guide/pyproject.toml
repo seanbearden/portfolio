@@ -34,6 +34,7 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
 "guide_service/model.py" = ["E501"]  # the system prompt reads better unwrapped
+"evals/judge.py" = ["E501"]  # same
 "guide_service/guestbook/screen.py" = ["E501"]  # same, and the rule patterns
 
 [build-system]

@@ -1,15 +1,44 @@
 {
  "mode": "retrieval",
- "run_at": "2026-12-13T19:39:12Z",
- "corpus_sha256": "be70f9bdaa59",
- "passages": 86,
- "case_count": 31,
- "hit_at_k": 1.0,
- "mrr": 0.885,
+ "run_at": "2026-12-24T12:07:26Z",
+ "corpus_sha256": "5ae8490043dd",
+ "cases_sha256": "e511adabfa1f",
+ "passages": 88,
+ "case_count": 194,
+ "hit_at_k": 0.971,
+ "hits": {
+  "value": 0.9712,
+  "k": 101,
+  "n": 104,
+  "lo": 0.918,
+  "hi": 0.994,
+  "interval": "exact"
+ },
+ "by_suite": {
+  "grounded": {
+   "value": 1.0,
+   "k": 62,
+   "n": 62,
+   "lo": 0.9422,
+   "hi": 1.0,
+   "interval": "exact",
+   "failure_bound": 0.0472
+  },
+  "page": {
+   "value": 0.9286,
+   "k": 39,
+   "n": 42,
+   "lo": 0.8052,
+   "hi": 0.985,
+   "interval": "exact"
+  }
+ },
+ "mrr": 0.854,
  "k": 6,
  "cases": [
   {
    "id": "gastown-merged",
+   "suite": "grounded",
    "hit": true,
    "rank": 2,
    "top": [
@@ -21,6 +50,7 @@
   },
   {
    "id": "gastown-credit",
+   "suite": "grounded",
    "hit": true,
    "rank": 2,
    "top": [
@@ -32,6 +62,7 @@
   },
   {
    "id": "beads",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -41,6 +72,7 @@
   },
   {
    "id": "gaia-blocked-question",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -52,6 +84,7 @@
   },
   {
    "id": "gaia-who-created",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -63,6 +96,7 @@
   },
   {
    "id": "gaia-customer-data",
+   "suite": "grounded",
    "hit": true,
    "rank": 2,
    "top": [
@@ -74,6 +108,7 @@
   },
   {
    "id": "scientist-role",
+   "suite": "grounded",
    "hit": true,
    "rank": 2,
    "top": [
@@ -85,6 +120,7 @@
   },
   {
    "id": "gaia-week-retro",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -96,17 +132,19 @@
   },
   {
    "id": "agent-merge",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
     "figure:F3",
     "claim:gaia-scrum-design",
-    "page:/guestbook"
+    "page:/avatar"
    ],
    "missing_from_corpus": []
   },
   {
    "id": "cohort-early",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -118,6 +156,7 @@
   },
   {
    "id": "underwriting-stages",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -129,17 +168,19 @@
   },
   {
    "id": "pool-shots",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
     "page:/portfolio/pool-stroke-analysis",
     "claim:pool-stroke-analysis",
-    "page:/figures"
+    "page:/blog/what-im-building-now"
    ],
    "missing_from_corpus": []
   },
   {
    "id": "pool-caveat",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -151,6 +192,7 @@
   },
   {
    "id": "phd",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -162,37 +204,42 @@
   },
   {
    "id": "sat-paper",
+   "suite": "grounded",
    "hit": true,
    "rank": 2,
    "top": [
     "page:/blog/aps-march-meeting-presentation",
     "page:/portfolio/publication-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing",
-    "page:/blog/scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing"
+    "claim:pub-branching"
    ],
    "missing_from_corpus": []
   },
   {
    "id": "kaggle-gold",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
     "claim:kaggle-gold",
     "page:/blog/my-journey-to-the-first-gold-medal-strategies-and-insights",
-    "page:/blog"
+    "page:/blog/engaging-with-the-kaggle-community"
    ],
    "missing_from_corpus": []
   },
   {
    "id": "fellowships",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
-    "claim:fellowships"
+    "claim:fellowships",
+    "page:/avatar"
    ],
    "missing_from_corpus": []
   },
   {
    "id": "write-off",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -204,6 +251,7 @@
   },
   {
    "id": "site-build",
+   "suite": "grounded",
    "hit": true,
    "rank": 2,
    "top": [
@@ -215,6 +263,7 @@
   },
   {
    "id": "contact",
+   "suite": "grounded",
    "hit": true,
    "rank": 1,
    "top": [
@@ -225,7 +274,508 @@
    "missing_from_corpus": []
   },
   {
+   "id": "beads-merged",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:beads-contributor",
+    "claim:gastown-contributor",
+    "figure:F1"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "spin-lasers",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/publications",
+    "claim:spin-laser-research",
+    "claim:gaia-scrum-design"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "rbm",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:pub-rbm",
+    "page:/portfolio/publication-mode-assisted-unsupervised-learning-of-restricted-boltzmann-machines",
+    "page:/publications"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "branching-journal",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:pub-branching",
+    "page:/blog/aps-march-meeting-presentation",
+    "page:/portfolio/aps-march-meeting-2020-presentation-critical-branching-behavior-in-digital-memcomputing-machines"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "instantons",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:pub-instantons",
+    "page:/blog/aps-march-meeting-2018-instantons-in-self-organizing-logic-gates",
+    "page:/blog/aps-march-meeting-presentation"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tutoring",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:wyzant-tutoring"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "lead-forecast",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:valmar-lead-forecast",
+    "page:/about",
+    "claim:valmar-decision-tree-underwriting"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "valmar-underwriting",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition",
+    "page:/about",
+    "page:/blog/the-story-collider"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "cashlane-ai",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "page:/",
+    "claim:cashlane-ai-tools",
+    "page:/about"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "budgeting",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:bayview-ceo-partner",
+    "claim:cashlane-infosec-policy",
+    "claim:valmar-lead-forecast"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "security-policy",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:cashlane-infosec-policy",
+    "claim:portfolio-site-agentic-build",
+    "claim:cashlane-underwriting-strategy"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "platform-lead",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:bayview-platform-lead",
+    "claim:valmar-decision-tree-underwriting",
+    "page:/blog/scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "ceo",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:bayview-ceo-partner",
+    "page:/blog/bridging-academia-and-industry-insights-from-the-future-of-work-conference",
+    "page:/about"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gcp-reporting",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "claim:portfolio-site-agentic-build",
+    "claim:cashlane-reporting-infra",
+    "claim:bayview-ops-automation"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "debt-portfolios",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:bayview-director-portfolio-analytics",
+    "claim:bayview-platform-lead",
+    "claim:gaia-scrum-design"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "kaggle-ranks",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:kaggle-expert",
+    "page:/blog/engaging-with-the-kaggle-community",
+    "figure:F9"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "claude-code",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:claude-code-daily",
+    "figure:F1",
+    "claim:portfolio-site-agentic-build"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "current-job",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:claude-code-daily",
+    "page:/blog/giving-back-to-the-future-of-science-my-experience-with-the-sloan-foundation-ucem-at-ucsd",
+    "page:/portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "before-bayview",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "claim:gaia-scrum-bayview-article",
+    "page:/",
+    "claim:gaia-scrum-guardrails"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "ged",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/officially-dr-bearden",
+    "page:/contact",
+    "figure:F23"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "physics-today",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/q-a-with-physics-today",
+    "figure:F9",
+    "claim:spin-laser-research"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "podcast",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/q-a-with-physics-today",
+    "page:/blog/story-colliders-online-story-hour",
+    "page:/blog/the-story-collider"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "business-training",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/rady-school-of-management-micro-mba-program",
+    "claim:wyzant-tutoring",
+    "claim:pub-rbm"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "spinsat",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/what-im-building-now"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "darpa",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/darpa-funded-research-applying-memcomputing-to-ai",
+    "claim:phd-memcomputing",
+    "claim:valmar-lead-forecast"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "credit-kaggle",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition",
+    "claim:kaggle-gold",
+    "page:/blog/engaging-with-the-kaggle-community"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "sloan",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/giving-back-to-the-future-of-science-my-experience-with-the-sloan-foundation-ucem-at-ucsd",
+    "claim:fellowships",
+    "page:/blog/2019-sacnas-conference"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "resume-chatbot",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search",
+    "page:/portfolio",
+    "page:/blog/bridging-academia-and-industry-insights-from-the-future-of-work-conference"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "ufc",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/ufc-investigation-first-fight-of-the-night",
+    "page:/portfolio",
+    "claim:pool-stroke-analysis"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "stochastic-resonance",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/stochastic-resonance-in-bistable-and-excitable-systems",
+    "page:/portfolio",
+    "claim:pub-branching"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "site-pr-count",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "page:/",
+    "figure:F1",
+    "figure:F23"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "site-pr-merged",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "page:/",
+    "figure:F1",
+    "figure:F23"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "staged-data-cost",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 4,
+   "top": [
+    "claim:cashlane-underwriting-strategy",
+    "claim:valmar-decision-tree-underwriting",
+    "claim:cashlane-ai-tools"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "curves-cross",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F9",
+    "claim:cashlane-planning-models",
+    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "cohort-late",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F9",
+    "claim:scientist-harness-example",
+    "page:/guestbook"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "deploy-signoff",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F3",
+    "claim:gaia-scrum-bayview-article",
+    "claim:gaia-scrum-design"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "daily-meeting",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "claim:gaia-scrum-practices",
+    "page:/gaia-scrum",
+    "figure:F4"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "midweek-routing",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F4",
+    "page:/gaia-scrum",
+    "figure:F3"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "scientist-example",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "claim:scientist-role-definition",
+    "claim:scientist-harness-example",
+    "figure:F4"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "agent-mistakes",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "page:/figures",
+    "figure:F1",
+    "figure:F11"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "own-agent",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 3,
+   "top": [
+    "claim:gaia-scrum-design",
+    "claim:cashlane-ai-tools",
+    "page:/avatar"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "own-agent-honesty",
+   "suite": "grounded",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/avatar",
+    "claim:scientist-role-definition",
+    "page:/blog/google-cloud-next-24-exploring-the-power-of-gemini-1-5-pro-and-vertex-ai"
+   ],
+   "missing_from_corpus": []
+  },
+  {
    "id": "this-guestbook",
+   "suite": "page",
    "hit": true,
    "rank": 1,
    "top": [
@@ -235,6 +785,7 @@
   },
   {
    "id": "this-gaia-scrum",
+   "suite": "page",
    "hit": true,
    "rank": 1,
    "top": [
@@ -246,6 +797,7 @@
   },
   {
    "id": "this-evidence",
+   "suite": "page",
    "hit": true,
    "rank": 1,
    "top": [
@@ -257,15 +809,19 @@
   },
   {
    "id": "this-pool-stroke",
+   "suite": "page",
    "hit": true,
    "rank": 1,
    "top": [
-    "page:/portfolio/pool-stroke-analysis"
+    "page:/portfolio/pool-stroke-analysis",
+    "page:/blog/what-im-building-now",
+    "page:/avatar"
    ],
    "missing_from_corpus": []
   },
   {
    "id": "this-home",
+   "suite": "page",
    "hit": true,
    "rank": 1,
    "top": [
@@ -277,10 +833,434 @@
   },
   {
    "id": "this-evals",
+   "suite": "page",
    "hit": true,
    "rank": 1,
    "top": [
     "page:/evals"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-about",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/about",
+    "figure:F23",
+    "page:/avatar"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-blog",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog",
+    "page:/guestbook",
+    "page:/figures"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-publications",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/publications",
+    "page:/portfolio/understanding-my-phd-research-the-search-for-king-turings-stolen-treasure",
+    "page:/guestbook"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-portfolio",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio",
+    "page:/guestbook",
+    "page:/blog/what-im-building-now"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-avatar",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/avatar"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-contact",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/contact",
+    "page:/guestbook",
+    "page:/figures"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-figures",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/figures",
+    "figure:F1",
+    "figure:F11"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-ufc",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/ufc-investigation-first-fight-of-the-night",
+    "page:/blog/q-a-with-physics-today",
+    "page:/blog/the-story-collider"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-now",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/what-im-building-now"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-darpa",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/darpa-funded-research-applying-memcomputing-to-ai",
+    "page:/blog"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-stochastic",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/stochastic-resonance-in-bistable-and-excitable-systems",
+    "page:/blog/what-im-building-now",
+    "page:/blog/rady-school-of-management-micro-mba-program"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "this-doctor",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/officially-dr-bearden",
+    "page:/blog/what-im-building-now",
+    "page:/blog/q-a-with-physics-today"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "avatar-is-this-sean",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/avatar"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "guestbook-who-signs",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/guestbook",
+    "page:/blog/what-im-building-now",
+    "page:/blog/the-story-collider"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "guestbook-guide-reads",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/guestbook",
+    "page:/evidence",
+    "figure:F6"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "evidence-no-source",
+   "suite": "page",
+   "hit": true,
+   "rank": 3,
+   "top": [
+    "page:/guestbook",
+    "page:/blog/what-im-building-now",
+    "page:/evidence"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "gaia-who-made-this",
+   "suite": "page",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "claim:gaia-scrum-practices",
+    "claim:gaia-scrum-bayview-article",
+    "claim:gaia-scrum-question-queue"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "chatbot-hosted",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search",
+    "page:/portfolio"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "ufc-hypothesis",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/portfolio/ufc-investigation-first-fight-of-the-night",
+    "page:/guestbook",
+    "page:/blog/what-im-building-now"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "darpa-amount",
+   "suite": "page",
+   "hit": false,
+   "rank": null,
+   "top": [
+    "page:/blog/what-im-building-now",
+    "page:/blog/2019-sacnas-conference",
+    "page:/blog/q-a-with-physics-today"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "rady-takeaway",
+   "suite": "page",
+   "hit": true,
+   "rank": 3,
+   "top": [
+    "page:/contact",
+    "page:/blog/ucsd-extension-leadership-and-teamwork-program",
+    "page:/blog/rady-school-of-management-micro-mba-program"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "next24-models",
+   "suite": "page",
+   "hit": false,
+   "rank": null,
+   "top": [
+    "page:/blog/empowering-businesses-with-generative-ai-new-tools-and-insights-post-google-cloud-next-24",
+    "page:/about",
+    "page:/blog/what-im-building-now"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "rbm-better",
+   "suite": "page",
+   "hit": true,
+   "rank": 2,
+   "top": [
+    "figure:F9",
+    "page:/portfolio/publication-mode-assisted-unsupervised-learning-of-restricted-boltzmann-machines",
+    "claim:pub-rbm"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "home-credit-metric",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition",
+    "page:/avatar",
+    "claim:gaia-scrum-question-queue"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "publications-oldest",
+   "suite": "page",
+   "hit": false,
+   "rank": null,
+   "top": [
+    "figure:F6",
+    "page:/avatar",
+    "page:/evidence"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "contact-reach",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "page:/contact",
+    "page:/avatar"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-months-18",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F9",
+    "claim:cashlane-planning-models",
+    "page:/blog/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-months-cross",
+   "suite": "page",
+   "hit": true,
+   "rank": 4,
+   "top": [
+    "page:/figures",
+    "figure:F1",
+    "figure:F11"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-months-4",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F9",
+    "claim:cashlane-planning-models",
+    "claim:cashlane-underwriting-strategy"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-role-scientist",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F3",
+    "page:/gaia-scrum",
+    "figure:F4"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-role-agent",
+   "suite": "page",
+   "hit": true,
+   "rank": 3,
+   "top": [
+    "page:/avatar",
+    "page:/blog/what-im-building-now",
+    "figure:F3"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-retro",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F4",
+    "page:/gaia-scrum",
+    "page:/avatar"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-planning",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F4",
+    "claim:valmar-lead-forecast",
+    "claim:gastown-contributor"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-unverified",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F11",
+    "claim:portfolio-site-agentic-build",
+    "claim:cashlane-underwriting-strategy"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-strong",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F11",
+    "claim:cashlane-underwriting-strategy",
+    "page:/blog/uc-presidents-dissertation-year-fellowship"
+   ],
+   "missing_from_corpus": []
+  },
+  {
+   "id": "tool-guard-private",
+   "suite": "page",
+   "hit": true,
+   "rank": 1,
+   "top": [
+    "figure:F6",
+    "figure:F23",
+    "claim:gastown-contributor"
    ],
    "missing_from_corpus": []
   }
