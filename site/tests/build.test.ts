@@ -72,16 +72,6 @@ describe.skipIf(!built)("built site", () => {
     for (const p of corpus.passages) expect(p.text.length, p.id).toBeGreaterThan(20);
   });
 
-  it("keeps the Fit Brief page unlisted: nothing in the build points a visitor to it", () => {
-    const page = read("fit.html");
-    expect(page).toContain('<meta name="robots" content="noindex"');
-    expect(page).not.toMatch(/rel="canonical"|og:url/); // the file's own address is a 404
-    for (const f of readdirSync(DIST).filter((n) => /^sitemap.*\.xml$/.test(n))) expect(read(f), f).not.toContain("/fit<");
-    expect(read("guide/corpus.json")).not.toContain('"/fit"');
-    expect(read("llms.txt")).not.toContain("/fit");
-    for (const f of htmlFiles(DIST)) expect(readFileSync(f, "utf8"), f).not.toMatch(/href="\/fit[\/"]/);
-  });
-
   it("leaves the agent guestbook findable but out of the navigation, with no entry in the build", () => {
     const page = read("guestbook.html");
     expect(page).toContain("Entries are self-reported.");
@@ -95,6 +85,16 @@ describe.skipIf(!built)("built site", () => {
     expect(wk.mcp.tools).toEqual(["read_guestbook", "sign_guestbook"]);
     expect(wk.invitation).toContain("optional");
     expect(read("llms.txt")).toContain("/.well-known/agent-guestbook.json");
+  });
+
+  it("keeps the Fit Brief page unlisted: nothing in the build points a visitor to it", () => {
+    const page = read("fit.html");
+    expect(page).toContain('<meta name="robots" content="noindex"');
+    expect(page).not.toMatch(/rel="canonical"|og:url/); // the file's own address is a 404
+    for (const f of readdirSync(DIST).filter((n) => /^sitemap.*\.xml$/.test(n))) expect(read(f), f).not.toContain("/fit<");
+    expect(read("guide/corpus.json")).not.toContain('"/fit"');
+    expect(read("llms.txt")).not.toContain("/fit");
+    for (const f of htmlFiles(DIST)) expect(readFileSync(f, "utf8"), f).not.toMatch(/href="\/fit[\/"]/);
   });
 
   it("marks every corpus passage, so the evidence MCP server can serve the public ones only", () => {

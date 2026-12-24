@@ -100,7 +100,7 @@ def backend_name(name: str | None = None) -> str:
     """Which API serves the model: ``name``, else GUIDE_BACKEND, default vertex. Same prompt and same checks either way."""
     name = (name or os.environ.get("GUIDE_BACKEND", "vertex")).strip().lower() or "vertex"
     if name not in BACKENDS:
-        raise ValueError(f"GUIDE_BACKEND must be one of {', '.join(BACKENDS)}, not {name!r}")
+        raise ValueError(f"GUIDE_BACKEND (and FIT_BACKEND, if set) must be one of {', '.join(BACKENDS)}, not {name!r}")
     return name
 
 

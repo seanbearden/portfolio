@@ -181,7 +181,8 @@ guestbook.attach(app)
 evidence.attach(app)
 
 # Published Fit Briefs (/api/fit/{slug}): read only, no model. Generous for a reader, useless for guessing addresses.
-fit_limiter = RateLimiter(per_window=60, window_s=600, daily_cap=5000)
+# The daily cap is over twice what one address can send in a day (8,640), so no single client can close every brief.
+fit_limiter = RateLimiter(per_window=60, window_s=600, daily_cap=20_000)
 fit = FitMount(lambda request: fit_limiter.allow(client_key(request)))
 app.include_router(fit.router)
 

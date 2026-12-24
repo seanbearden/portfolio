@@ -435,6 +435,11 @@ def test_guessing_is_stopped_before_the_store(served: tuple[TestClient, MemorySt
     assert codes.count(404) == 60 == len(reads) and codes[-1] == 429
 
 
+def test_one_client_cannot_use_up_the_day_for_everyone() -> None:
+    lim = app_module.fit_limiter
+    assert lim.per_window * 86_400 / lim.window_s * 2 <= lim.daily_cap
+
+
 def test_slugs() -> None:
     a, b = new_slug("Acme, Inc.", "Head of AI / ML"), new_slug("Acme, Inc.", "Head of AI / ML")
     assert a != b and a.startswith("acme-inc-head-of-ai-ml-") and SLUG.match(a)
