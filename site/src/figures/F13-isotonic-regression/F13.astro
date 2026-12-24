@@ -1,0 +1,22 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import raw from "../../../../content/data/synth/f13-vehicles.json";
+import { Isotonic } from "./Isotonic";
+import { pavaSteps } from "./pava";
+
+const steps = pavaSteps(raw.points.map((p) => p.price));
+const blocks = steps[steps.length - 1].blocks.length;
+const summary = `Isotonic regression of price on mileage for ${raw.points.length} synthetic cars. Wherever a car with more miles is priced above the one before it, the two are averaged into one block. After ${steps.length - 1} merges, ${blocks} blocks remain and price never rises with mileage.`;
+---
+<Figure id="F13" title="Isotonic regression, one merge at a time" summary={summary} synthetic={{ generator: raw.generator }}>
+  <Isotonic client:visible />
+  <Fragment slot="caption">
+    <p>
+      A car should not be worth more because it has more miles, but noisy prices say otherwise. The pool-adjacent-violators
+      algorithm finds a neighbouring pair in the wrong order, replaces both with their average, and repeats. What is left is the
+      least-squares fit among all curves that never rise: no bandwidth, no polynomial, only the direction you are willing to
+      assume. The same step turns raw model scores into calibrated probabilities.
+    </p>
+    <p>Synthetic cars from a seeded generator; the prices describe no real market.</p>
+  </Fragment>
+</Figure>

@@ -1,0 +1,20 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import { AprCalculator, DEFAULT } from "./AprCalculator";
+import { describeLoan } from "./apr";
+
+const summary = `An APR calculator that shows its work, by the actuarial method of Regulation Z, Appendix J. Example: ${describeLoan(DEFAULT)}`;
+---
+<Figure id="F20" title="Finding an APR, round by round" summary={summary}>
+  <AprCalculator client:visible />
+  <Fragment slot="caption">
+    <p>
+      The APR is the one rate at which the payments, discounted back to today, are worth exactly the amount financed. No formula gives
+      it directly. <a class="underline hover:text-primary" href="https://www.consumerfinance.gov/rules-policy/regulations/1026/j/" target="_blank" rel="noopener noreferrer">Appendix J of Regulation Z</a>
+      finds it by trying a rate, trying one a tenth of a point higher, and drawing a straight line through the two to the next guess.
+    </p>
+    <p>
+      One advance, equal payments, first payment one full period later. A teaching tool: do not use it for loan disclosures.
+    </p>
+  </Fragment>
+</Figure>

@@ -1,0 +1,11 @@
+.f20-form { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.f20-field span { display: block; margin-bottom: 0.25rem; color: var(--muted-foreground); font-size: 0.8rem; }
+.f20-field input {
+  width: 100%; min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--muted-foreground); border-radius: var(--radius-md);
+  background: var(--background); color: var(--foreground); font: inherit; font-variant-numeric: tabular-nums;
+}
+.f20-result { margin: 1rem 0; min-height: 4.5em; line-height: 1.5; }
+.f20-result strong { margin-right: 0.25rem; font-family: var(--font-heading); font-size: 1.75rem; }
+.f20-hop { fill: none; stroke: var(--chart-4); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.f20-try { fill: var(--card); stroke: var(--chart-4); stroke-width: 2; }
+.f20-now { fill: var(--chart-4); stroke: var(--card); stroke-width: 2; }

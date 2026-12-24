@@ -1,0 +1,90 @@
+{
+ "source": "guide/guide_service/graph.py",
+ "nodes": [
+  "__end__",
+  "__start__",
+  "draft",
+  "nothing_found",
+  "retrieve",
+  "verify"
+ ],
+ "edges": [
+  {
+   "from": "__start__",
+   "to": "retrieve",
+   "conditional": false
+  },
+  {
+   "from": "draft",
+   "to": "verify",
+   "conditional": false
+  },
+  {
+   "from": "nothing_found",
+   "to": "__end__",
+   "conditional": false
+  },
+  {
+   "from": "retrieve",
+   "to": "draft",
+   "conditional": true
+  },
+  {
+   "from": "retrieve",
+   "to": "nothing_found",
+   "conditional": true
+  },
+  {
+   "from": "verify",
+   "to": "__end__",
+   "conditional": false
+  }
+ ],
+ "samples": [
+  {
+   "key": "answered",
+   "label": "A question the site answers",
+   "question": "Why does a lending rule look better on young cohorts?",
+   "path": [
+    "retrieve",
+    "draft",
+    "verify"
+   ],
+   "drafted": "Loans in a young cohort have not had time to default.",
+   "kept": [
+    "figure:F9"
+   ],
+   "outcome": "answer",
+   "declined_by": null
+  },
+  {
+   "key": "invented-number",
+   "label": "The model invents a number",
+   "question": "How many cohorts does the lending rule figure need?",
+   "path": [
+    "retrieve",
+    "draft",
+    "verify"
+   ],
+   "drafted": "It needs 48 cohorts.",
+   "kept": [
+    "figure:F9"
+   ],
+   "outcome": "decline",
+   "declined_by": "unsourced_number"
+  },
+  {
+   "key": "off-topic",
+   "label": "Nothing on the site matches",
+   "question": "Best pizza near Naples?",
+   "path": [
+    "retrieve",
+    "nothing_found"
+   ],
+   "drafted": null,
+   "kept": [],
+   "outcome": "decline",
+   "declined_by": "no_passages"
+  }
+ ]
+}
