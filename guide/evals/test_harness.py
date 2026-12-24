@@ -218,6 +218,26 @@ def test_spending_stops_at_the_cap() -> None:
         m.add("claude-haiku-5-5", {"input_tokens": 50_000, "output_tokens": 0})
 
 
+def test_a_judge_reply_that_cannot_be_used_still_counts_against_the_cap(monkeypatch: pytest.MonkeyPatch) -> None:
+    class NeverUsable:
+        model = "claude-opus-5-6"
+        calls = 0
+
+        def grade(self, *_: Any) -> Any:
+            self.calls += 1
+            raise judging.JudgeError("short", {"input_tokens": 1_000, "output_tokens": 8_000})
+
+    monkeypatch.setattr(run.time, "sleep", lambda _: None)
+    controls = judging.load_controls()[:1]
+    monkeypatch.setattr(judging, "load_controls", lambda: controls)
+    i, o = run.PRICES[NeverUsable.model]
+    each = (1_000 * i + 8_000 * o) / 1e6
+    judge = NeverUsable()
+    with pytest.raises(run.BudgetExceeded):
+        run.live(Corpus([]), [], AlwaysDeclines(), judge, "claude-haiku-5-5", max_usd=1.5 * each, workers=1)
+    assert judge.calls == 2
+
+
 @needs_site
 def test_a_failed_run_writes_nothing(monkeypatch: pytest.MonkeyPatch, tmp_path: Any, capsys: pytest.CaptureFixture[str]) -> None:
     class Broken:
@@ -273,8 +293,9 @@ def test_judge_request_and_reply(monkeypatch: pytest.MonkeyPatch) -> None:
     assert sent["output_config"]["effort"] == "medium"
     assert sent["output_config"]["format"]["type"] == "json_schema"
     assert not {"temperature", "top_p", "top_k", "tool_choice"} & set(sent)  # Opus 5.6 rejects these
-    with pytest.raises(judging.JudgeError):  # one verdict for two sentences
+    with pytest.raises(judging.JudgeError) as unusable:  # one verdict for two sentences
         judge.grade("q", [], ["One.", "Two."])
+    assert unusable.value.meta["output_tokens"] == 5
 
 
 # Committed results ---------------------------------------------------------------------

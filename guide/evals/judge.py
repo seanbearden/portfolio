@@ -81,7 +81,13 @@ class Judge(Protocol):
 
 
 class JudgeError(Exception):
-    """The judge gave no usable verdict. Worth a retry; never scored as a verdict."""
+    """The judge gave no usable verdict. Worth a retry; never scored as a verdict.
+
+    ``meta`` is the call's metadata: a reply that cannot be used is still paid for."""
+
+    def __init__(self, message: str, meta: dict[str, Any] | None = None) -> None:
+        super().__init__(message)
+        self.meta = meta or {}
 
 
 class ChatJudge:
@@ -97,7 +103,7 @@ class ChatJudge:
         meta = call_meta(out["raw"])
         got = out.get("parsed")
         if not isinstance(got, Verdicts) or [v.sentence for v in got.verdicts] != list(range(1, len(sentences) + 1)):
-            raise JudgeError(f"no usable verdict (stop_reason {meta['stop_reason']})")
+            raise JudgeError(f"no usable verdict (stop_reason {meta['stop_reason']})", meta)
         return [v.model_dump(exclude={"sentence"}) for v in got.verdicts], meta
 
 

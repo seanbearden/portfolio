@@ -250,9 +250,16 @@ def live(
     meter = Meter(max_usd)
 
     def grade(question: str, passages: list[Passage], sentences: list[str]) -> list[dict[str, Any]]:
-        verdicts, meta = with_retries(lambda: judge.grade(question, passages, sentences))
-        meter.add(judge.model, meta)
-        return verdicts
+        def call() -> list[dict[str, Any]]:
+            try:
+                verdicts, meta = judge.grade(question, passages, sentences)
+            except judging.JudgeError as e:
+                meter.add(judge.model, e.meta)
+                raise
+            meter.add(judge.model, meta)
+            return verdicts
+
+        return with_retries(call)
 
     def control(c: dict[str, Any]) -> dict[str, Any]:
         verdicts = grade(c["question"], judging.control_passages(c), [s["text"] for s in c["sentences"]])
