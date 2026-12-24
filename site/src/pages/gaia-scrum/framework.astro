@@ -1,0 +1,44 @@
+---
+// The full GAIA Scrum framework document (content/gaia-scrum/framework.md).
+// /gaia-scrum is the short introduction and keeps its own address.
+import { getEntry, render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import { formatDate } from "@/lib/content";
+
+const doc = await getEntry("gaiaScrum", "framework");
+if (!doc) throw new Error("content/gaia-scrum/framework.md is missing");
+const { Content, headings } = await render(doc);
+const sections = headings.filter((h) => h.depth === 2);
+---
+<Base
+  title={doc.data.title}
+  description="The full GAIA Scrum framework: roles, harvests and fallow, ceremonies, context as soil, and a status mark on every rule. A draft, open to criticism."
+  type="article"
+>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <a href="/gaia-scrum" class="text-sm text-muted-foreground hover:text-foreground">&larr; GAIA Scrum in short</a>
+    <header class="mt-6">
+      <h1 class="text-4xl font-bold tracking-tight">{doc.data.title}</h1>
+      <p class="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+        <span>Version {doc.data.version} · <time datetime={doc.data.date.toISOString().slice(0, 10)}>{formatDate(doc.data.date)}</time></span>
+        {doc.data.status && (
+          <span class="rounded-full border border-dashed border-gold px-2.5 py-0.5 text-xs font-medium first-letter:uppercase inline-block text-gold">{doc.data.status}</span>
+        )}
+      </p>
+    </header>
+    <nav class="mt-8 rounded-2xl border border-border bg-card/40 p-6" aria-labelledby="contents">
+      <h2 id="contents" class="text-lg font-semibold">Contents</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        {sections.map((h) => <li><a class="underline hover:text-primary" href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ul>
+    </nav>
+    <div class="framework prose prose-neutral mt-10 max-w-none dark:prose-invert"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  /* Wide tables and the role diagram scroll inside the column on a phone. */
+  .framework :global(table) { display: block; overflow-x: auto; }
+  .framework :global(td), .framework :global(th) { min-width: 8rem; }
+  .framework :global(:is(h2, h3, h4)) { scroll-margin-top: 5rem; }
+</style>
