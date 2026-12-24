@@ -4,7 +4,7 @@ seoTitle: "Solving Boolean Satisfiability with Digital Memcomputing"
 date: 2020-11-12
 slug: scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing
 oldUrl: "/news/2020/11/12/scientific-reports-efficient-solution-of-boolean-satisfiability-problems-with-digital-memcomputing"
-image: memcomputing_circuit.png
+image: memcomputing_circuit-web.webp
 ---
 
 Announces publication in Scientific Reports. Introduces memory-assisted physical system (digital memcomputing machine) demonstrating polynomial scalability for hard SAT instances.

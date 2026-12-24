@@ -158,6 +158,8 @@
     }
   body {
     @apply bg-background text-foreground;
+    /* A long URL or word wraps instead of widening a phone screen. */
+    overflow-wrap: break-word;
     }
   html {
     @apply font-sans;

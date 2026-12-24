@@ -114,13 +114,13 @@ claims:
     figures:
       - { value: "11", source: gh-beads-prs, as_of: 2026-12-13 }
       - { value: "21", source: gh-beads-prs, as_of: 2026-12-13 }
-    notes: Same framing rules as Gas Town. First-PR month not checked for Beads; period start copied from Gas Town.
+    notes: Same framing rules as Gas Town. First pull request opened 2026-02-07 (GitHub search, 2026-12-24).
 
   - id: portfolio-site-agentic-build
     claim: Runs this site as a public, agent-built codebase on Google Cloud Run with Terraform, Changesets releases and security scanning in CI.
-    period: { start: 2025-01, end: present }
+    period: { start: 2026-04, end: present }
     skills: [Cloud Run, Terraform, GitHub Actions, Claude Code]
     strength: shipped-demo
     visibility: public
     evidence: [repo-portfolio]
-    notes: Period start is a guess from the Squarespace migration; check git history before quoting dates.
+    notes: Period start is the month the GitHub repository was created (2026-04-05); its first pull requests, in figure F1, are from the same month.

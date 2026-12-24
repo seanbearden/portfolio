@@ -6,7 +6,7 @@ slug: delving-into-the-home-credit-credit-risk-model-stability-kaggle-competitio
 oldUrl: "/news/2024/2/7/delving-into-the-home-credit-credit-risk-model-stability-kaggle-competition"
 categories: ["Professional Development"]
 tags: ["Kaggle", "Data Science"]
-image: home_credit_dalle.webp
+image: home_credit_dalle-web.webp
 ---
 
 Participating in Kaggle's Home Credit competition, drawing on professional experience from Valmar Holdings in loan underwriting and risk assessment.
