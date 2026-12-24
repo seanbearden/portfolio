@@ -50,6 +50,22 @@ claims:
     evidence: [bayview-gaia-scrum-article]
     notes: Paraphrase of the public article. "Scientists, not magicians" is the team's phrase, quoted from it.
 
+  - id: gaia-scrum-farm
+    claim: Explains GAIA Scrum as a farm. The Sun is the stakeholders, crops are products, AI coding agents do the plowing, and people tend what grows.
+    period: { start: 2026-04, end: present }
+    skills: [GAIA Scrum, Scrum, teaching]
+    strength: production
+    visibility: public
+    evidence: [sean-gaia-scrum-framework, sean-farm-analogies]
+    notes: >
+      Roles, canopy, pale crops, drought and rain are in the framework document; period start is the date of its
+      first version on Sean's machine. The alien and the crop circle are Sean's own analogies and are not in the
+      framework document yet. His words (Dec 24 2026): "the sun in the analogy, if it gets too close to the farm,
+      it'll scorch the farm, which means if the lead stakeholder starts to get too involved in the farm, it'll
+      actually slow down the productivity" and "if someone comes down from the sky, from the sun, and lands on
+      the farm to work on the farm, we call that an alien. And the result of their work will be a crop circle."
+      What the crop circle means beyond that is not stated; do not add a meaning.
+
   - id: scientist-role-definition
     claim: Defines the Scientist role in GAIA Scrum, which merges AI with human workflows by finding the issues that cause the most friction and either adding AI or improving the AI already there.
     period: { start: 2025-04, end: present }

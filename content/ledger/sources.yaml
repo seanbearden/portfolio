@@ -32,6 +32,16 @@ sources:
     title: Sean created GAIA Scrum and proposed it to Bayview, which adopted it
     ref: project chat, 2026-12-13
     retrieved: 2026-12-13
+  sean-gaia-scrum-framework:
+    kind: sean-statement
+    title: Sean's GAIA Scrum framework document, versions 1.1 to 2.0 (not published)
+    ref: GAIA_SCRUM.md, sections 2, 4.1 and 6
+    retrieved: 2026-12-24
+  sean-farm-analogies:
+    kind: sean-statement
+    title: Sean's description of the Sun that scorches the farm, the alien and the crop circle
+    ref: project chat, 2026-12-24
+    retrieved: 2026-12-24
   gh-gastown-prs:
     kind: github-search
     title: "GitHub search: author:seanbearden repo:gastownhall/gastown is:pr"

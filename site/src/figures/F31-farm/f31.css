@@ -1,0 +1,42 @@
+.f31 { display: grid; gap: 0.9rem; font-size: 0.9rem; }
+.f31 button { cursor: pointer; }
+.f31-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.f31-tabs button, .f31-control > button {
+  min-height: 44px; padding: 0.35rem 0.9rem; border-radius: 0.6rem;
+  border: 1px solid var(--border); background: transparent; color: var(--foreground);
+}
+.f31-tabs button[aria-pressed="true"], .f31-roles button[aria-pressed="true"] {
+  border-color: var(--gold); background: color-mix(in oklch, var(--gold-fill) 20%, transparent);
+}
+.f31-screen { position: relative; }
+.f31-screen canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 368 / 236; image-rendering: pixelated;
+  border-radius: 0.75rem; border: 1px solid var(--border); background: #c9d3bd;
+}
+.f31-pause {
+  position: absolute; right: 0.5rem; bottom: 0.5rem; min-height: 44px; min-width: 4.25rem; padding: 0 0.75rem;
+  border-radius: 0.6rem; border: 1px solid #f2efe6; background: #2b1b2ed9; color: #fff6e6; font-size: 0.8rem;
+}
+@media (prefers-reduced-motion: reduce) { .f31-pause { display: none; } }
+.f31-control { min-height: 5rem; display: grid; align-content: center; justify-items: start; }
+.f31-control label { display: grid; width: 100%; gap: 0.1rem; }
+.f31-control input { width: 100%; height: 32px; accent-color: var(--gold); cursor: pointer; }
+.f31-ends { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted-foreground); }
+.f31-says { border-left: 3px solid var(--gold); padding: 0.1rem 0 0.1rem 1rem; }
+@media (min-width: 40rem) { .f31-says { min-height: 10rem; } }
+.f31-says h4 { font-size: 1.1rem; font-weight: 600; }
+.f31-says dl { display: grid; gap: 0.75rem; margin-top: 0.5rem; line-height: 1.45; }
+@media (min-width: 40rem) { .f31-says dl { grid-template-columns: repeat(3, 1fr); } }
+.f31-says dt { font-size: 0.78rem; color: var(--muted-foreground); }
+.f31-who { font-weight: 600; margin-top: 0.5rem; }
+.f31-roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+@media (min-width: 34rem) { .f31-roles { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 48rem) { .f31-roles { grid-template-columns: repeat(3, 1fr); } }
+.f31-roles button {
+  display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; column-gap: 0.4rem;
+  width: 100%; height: 100%; text-align: left; padding: 0.6rem 0.8rem; border-radius: 0.6rem;
+  border: 1px solid var(--border); background: transparent; color: var(--foreground);
+}
+.f31-name { font-weight: 600; }
+.f31-scrum { font-size: 0.78rem; color: var(--gold); }
+.f31-does { flex-basis: 100%; margin-top: 0.2rem; line-height: 1.4; color: var(--muted-foreground); }

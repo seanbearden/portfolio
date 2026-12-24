@@ -68,7 +68,7 @@ describe.skipIf(!built)("built site", () => {
     const ids = new Set(corpus.passages.map((p) => p.id));
     for (const c of publicClaims()) expect(ids.has(`claim:${c.id}`), c.id).toBe(true);
     for (const c of ledger().claims.values()) if (c.visibility === "private") expect(ids.has(`claim:${c.id}`)).toBe(false);
-    for (const f of ["F1", "F3", "F4", "F6", "F9", "F11", "F23"]) expect(ids.has(`figure:${f}`), f).toBe(true);
+    for (const f of ["F1", "F3", "F4", "F6", "F9", "F11", "F23", "F31"]) expect(ids.has(`figure:${f}`), f).toBe(true);
     for (const p of corpus.passages) expect(p.text.length, p.id).toBeGreaterThan(20);
   });
 

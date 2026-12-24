@@ -1,0 +1,19 @@
+---
+import Figure from "@/components/figure/Figure.astro";
+import Cite from "@/components/Cite.astro";
+import { Farm } from "./Farm";
+import { MOMENT_IDS, ROLES, describeMoment } from "./moments";
+
+const summary =
+  "The GAIA Scrum farm. Who is who: " + ROLES.map((r) => `${r.name} is ${r.scrum.toLowerCase()}`).join("; ") + ". " +
+  MOMENT_IDS.map(describeMoment).join(" ");
+---
+<Figure id="F31" title="The GAIA Scrum farm" summary={summary} draft>
+  <Farm client:visible />
+  <Fragment slot="caption">
+    <p>
+      Move the Sun, land the alien or change the weather. Pick a role to find it on the farm. The farm is for explaining
+      the ideas; when something breaks, the team uses plain engineering terms.<Cite id="gaia-scrum-farm" />
+    </p>
+  </Fragment>
+</Figure>
