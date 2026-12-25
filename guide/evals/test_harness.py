@@ -13,7 +13,7 @@ import httpx2
 import pytest
 
 from evals import judge as judging
-from evals import run, score, stats
+from evals import raw, run, score, stats
 from guide_service.app import GuideRequest
 from guide_service.corpus import Corpus, load_corpus
 from guide_service.graph import select_passages
@@ -265,6 +265,54 @@ def test_a_failed_run_writes_nothing(monkeypatch: pytest.MonkeyPatch, tmp_path: 
     monkeypatch.delenv("GUIDE_MODEL", raising=False)
     assert run.main(["live"]) == 1
     assert "nothing written" in capsys.readouterr().err
+    assert list(tmp_path.iterdir()) == []
+
+
+@needs_site
+def test_a_stopped_run_resumes_from_its_raw_replies(corpus: Corpus, tmp_path: Any) -> None:
+    cases, path = run.sample(CASES, 40), tmp_path / "raw.jsonl"
+    assert {c["suite"] for c in cases} == set(run.SUITES)
+
+    class Counted(run.QuoteJudge):
+        calls = 0
+
+        def grade(self, *a: Any) -> Any:
+            type(self).calls += 1
+            if type(self).calls == 1:
+                raise judging.JudgeError("short", {"input_tokens": 7, "output_tokens": 0})
+            return super().grade(*a)
+
+    class NeverAsked:
+        def draft(self, *_: Any) -> Any:
+            raise AssertionError("asked again")
+
+    def go(answerer: Any, judge: Any, log: raw.RawLog) -> dict[str, Any]:
+        logged = raw.LoggedAnswerer(answerer, "fake", log)
+        return run.live(corpus, cases, logged, raw.LoggedJudge(judge, log), "fake", wasted=log.wasted)
+
+    first = go(run.OracleAnswerer(corpus, CASES), Counted(), raw.RawLog(path))
+    calls, log = Counted.calls, raw.RawLog(path)
+    assert [m["input_tokens"] for _, m in log.wasted] == [7]
+    second = go(NeverAsked(), Counted(), log)
+    assert Counted.calls == calls
+    assert second["metrics"] == first["metrics"]
+    assert second["tokens"] == first["tokens"]
+    # The wait that was logged is reported again, not the near-zero time of the replay.
+    slow = {r["asked"]["question"]: r["ms"] for r in log.replies.values() if r["kind"] == "draft"}
+    assert all(row["ms"] >= slow[c["question"]] for row, c in zip(second["cases"], cases, strict=True) if row["reached_model"])
+
+
+@needs_site
+def test_a_sample_writes_no_result(monkeypatch: pytest.MonkeyPatch, tmp_path: Any, corpus: Corpus) -> None:
+    class Oracle(run.OracleAnswerer):
+        def __init__(self) -> None:
+            super().__init__(corpus, CASES)
+
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "ChatAnswerer", Oracle)
+    monkeypatch.setattr(run.judging, "ChatJudge", run.QuoteJudge)
+    monkeypatch.setenv("GUIDE_MODEL", "fake")
+    assert run.main(["live", "--sample", "12"]) == 0
     assert list(tmp_path.iterdir()) == []
 
 

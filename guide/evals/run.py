@@ -7,7 +7,9 @@
 
 `live` spends real tokens and stops if it passes --max-usd (default 5). It writes
 results/live.json only when every case and every judgment completed, so a partial run can
-never reach the site's /evals page (F26). All modes read the corpus the site built
+never reach the site's /evals page (F26). --raw FILE keeps every model reply in FILE and reuses
+the ones already there, so a stopped run resumes without paying twice. --sample N runs N cases
+spread over the suites and prints their scores without writing a result. All modes read the corpus the site built
 (GUIDE_CORPUS, default ../site/dist/guide/corpus.json).
 """
 
@@ -22,7 +24,7 @@ import re
 import sys
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import UTC, datetime
@@ -37,6 +39,7 @@ from guide_service.graph import build_graph, select_passages
 from guide_service.model import SYSTEM, Answerer, ChatAnswerer, GuideBusy, ToolSpec, backend_name, busy, model_name, render_request
 
 from . import judge as judging
+from .raw import LoggedAnswerer, LoggedJudge, RawLog
 from .score import apply_gates, diagnostics, grade_case, rate, summarize
 
 HERE = Path(__file__).parent
@@ -96,6 +99,11 @@ def load_gates() -> list[dict[str, Any]]:
     if raw.get("version") != 1:
         raise ValueError("gates.yaml: unsupported version")
     return raw["gates"]
+
+
+def sample(cases: list[dict[str, Any]], n: int) -> list[dict[str, Any]]:
+    """n cases, evenly spaced through the file, so each suite gets about its share."""
+    return [cases[i * len(cases) // n] for i in range(min(n, len(cases)))] if n < len(cases) else cases
 
 
 def page_tools(case: dict[str, Any]) -> list[ToolSpec]:
@@ -222,6 +230,7 @@ def run_case(corpus: Corpus, answerer: Answerer, case: dict[str, Any]) -> dict[s
     ms = round((time.perf_counter() - t0) * 1000)
     r = out["result"]
     draft = next((s for s in out["trace"] if s["step"] == "draft"), None)
+    ms += (draft or {}).get("replayed_ms", 0)
     cited = [x["id"] for x in r["citations"]]
     return {
         "id": case["id"],
@@ -250,12 +259,15 @@ def live(
     max_usd: float = 5.0,
     workers: int = 4,
     say: Callable[[str], None] = lambda _: None,
+    wasted: Sequence[tuple[str, dict[str, Any]]] = (),
 ) -> dict[str, Any]:
     """Runs every case, grades every answer's sentences, tests the judge, and applies the gates.
 
     Any error that outlasts its retries propagates: a missing case would change what the rates mean.
     """
     meter = Meter(max_usd)
+    for name, meta in wasted:  # paid for by an earlier, stopped run
+        meter.add(name, meta)
 
     def grade(question: str, passages: list[Passage], sentences: list[str]) -> list[dict[str, Any]]:
         def call() -> list[dict[str, Any]]:
@@ -413,7 +425,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("mode", nargs="?", default="retrieval", choices=["retrieval", "dry", "estimate", "live"])
     ap.add_argument("--max-usd", type=float, default=5.0, help="stop a live run that spends more than this")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--raw", type=Path, help="keep every model reply in this file, and reuse the ones in it")
+    ap.add_argument("--sample", type=int, help="live or estimate: only this many cases; writes no result")
     args = ap.parse_args(argv)
+    if args.sample is not None and args.sample < 1:
+        ap.error("--sample must be at least 1")
     corpus, cases = load_corpus(corpus_path()), load_cases()
 
     if args.mode == "retrieval":
@@ -427,6 +443,8 @@ def main(argv: list[str] | None = None) -> int:
         print("dry run with fakes: nothing was written, and these are not results")
         return 0
 
+    if args.sample is not None:
+        cases = sample(cases, args.sample)
     judge_model = os.environ.get("GUIDE_JUDGE_MODEL", "").strip() or judging.JUDGE_MODEL
     cost = estimate(corpus, cases, model_name(), judge_model)
     print(json.dumps(cost, indent=1))
@@ -436,11 +454,21 @@ def main(argv: list[str] | None = None) -> int:
         print("no listed price for one of these models: --max-usd cannot stop this run")
     say = lambda s: print(s, file=sys.stderr, flush=True)  # noqa: E731
     try:
-        body = live(corpus, cases, ChatAnswerer(), judging.ChatJudge(), model_name(), args.max_usd, args.workers, say)
+        answerer: Answerer = ChatAnswerer()
+        judge: judging.Judge = judging.ChatJudge()
+        wasted: Sequence[tuple[str, dict[str, Any]]] = ()
+        if args.raw:
+            log = RawLog(args.raw)
+            answerer, judge, wasted = LoggedAnswerer(answerer, model_name(), log), LoggedJudge(judge, log), log.wasted
+        body = live(corpus, cases, answerer, judge, model_name(), args.max_usd, args.workers, say, wasted)
     except Exception as e:
         print(f"live run stopped, nothing written: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
     result = {**header("live", corpus, cases), "backend": backend_name(), **body}
+    if args.sample is not None:
+        report(result)
+        print(f"sample of {len(cases)}: spent about ${result['usd']}; no result written")
+        return 0
     write("live", result)
     report(result)
     print(f"spent about ${result['usd']}; wrote {RESULTS / 'live.json'}")
