@@ -155,6 +155,23 @@ describe.skipIf(!built)("built site", () => {
     expect(read("llms.txt")).toContain("https://seanbearden.com/avatar");
   });
 
+  it("publishes the chair sensor page openly, with no offer and no extra tracking", () => {
+    const page = read("build/sensor.html");
+    expect(page).toContain("written by Sean's AI");
+    expect(page).toContain("Raspberry Pi 3");
+    expect(page).toContain("HC-SR04");
+    expect(page).toContain("Nobody outside has tried it yet");
+    expect(page).toContain("Nothing on this page is for sale");
+    expect(page).toContain("a buyer must be an adult");
+    expect(page).toContain('href="mailto:ai@seanbearden.com"');
+    expect(page).toContain('href="/contact"');
+    expect(page).toContain('href="https://www.youtube.com/watch?v=nWDDu5Fm7Cw"');
+    expect(page.match(/\/analytics\.js/g)?.length).toBe(1);
+    expect(page).not.toMatch(/<script[^>]+src="https?:/);
+    const links = [...page.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    for (const href of links) expect(href).not.toMatch(/paypal|stripe|gumroad|patreon|ko-fi|buymeacoffee|venmo/i);
+  });
+
   it("sends resume chatbot visitors to the Guide, not the retired Heroku app", () => {
     const html = read("portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search.html");
     expect(html.match(/<a href="#guide"[^>]*>([^<]*)</)?.[1]).toBe("Ask the Guide");
