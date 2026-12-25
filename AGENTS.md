@@ -98,6 +98,7 @@ Images and PDFs are **not** bundled, except the resume (`site/public/resume/`) a
 - **Astro 7** with **React 19** islands, **TypeScript**, **Tailwind CSS v4** via `@tailwindcss/vite` (CSS-first config in `site/src/styles/global.css`).
 - `build.format: "file"`: `/about` is `about.html`. nginx serves it with `try_files $uri $uri.html`, redirects `/about/` and `/about.html` to `/about`, and returns a real 404.
 - **CSP is split.** Astro writes a per-page `<meta>` CSP with a hash for every inline script and `<style>` (`default-src`, `script-src`, `style-src` live there). The nginx header (`site/nginx-security-headers.conf`) carries the rest and must **not** gain `default-src`, `script-src` or `style-src`: a browser enforces both policies, and a header `script-src 'self'` blocks island hydration. `site/tests/build.test.ts` and `site/scripts/nginx-smoke.sh` check both halves.
+- Google Analytics is one ID in `site/src/data/analytics.ts` (`docs/analytics.md`). `Base.astro` adds its hosts to the meta CSP of the pages that carry the tag, never on Fit Briefs.
 - Don't add `<ClientRouter />`: Astro's CSP doesn't support it. Pages use the browser's native cross-document view transitions.
 - No Shiki (it writes inline styles the CSP blocks).
 

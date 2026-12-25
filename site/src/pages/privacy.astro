@@ -1,0 +1,40 @@
+---
+import Base from "@/layouts/Base.astro";
+import { GA_MEASUREMENT_ID } from "@/data/analytics";
+const link = "text-primary underline-offset-4 hover:underline";
+---
+<Base title="Privacy" description="What seanbearden.com records about a visit, who processes it, and how to opt out.">
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="text-4xl font-bold tracking-tight">Privacy</h1>
+    <p class="mt-4 leading-relaxed text-muted-foreground">What this site records about a visit, and how to opt out.</p>
+
+    <section class="mt-10" aria-labelledby="analytics">
+      <h2 id="analytics" class="text-2xl font-semibold">Google Analytics</h2>
+      {GA_MEASUREMENT_ID ? (
+        <>
+          <p class="mt-4 leading-relaxed">
+            This site uses Google Analytics to see which pages people read, how they arrived, and what they click, download or play.
+            It sets cookies to tell a returning browser from a new one. Advertising features are turned off.
+          </p>
+          <p class="mt-4 leading-relaxed">
+            In the EU, Iceland, Liechtenstein, Norway, the UK and Switzerland it sets no analytics cookies. Google still receives a signal, without a cookie, that a page was viewed.
+          </p>
+          <p class="mt-4 leading-relaxed">
+            Google processes this data: <a class={link} href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.
+            To opt out on every site, install <a class={link} href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a> or block the script; every page works without it.
+          </p>
+        </>
+      ) : (
+        <p class="mt-4 leading-relaxed">This site does not use Google Analytics or any other analytics script.</p>
+      )}
+    </section>
+
+    <section class="mt-10" aria-labelledby="logs">
+      <h2 id="logs" class="text-2xl font-semibold">Server logs</h2>
+      <p class="mt-4 leading-relaxed">
+        The site runs on Google Cloud, which logs each request: the time, the page, the address it came from, the page that linked here, and the browser or bot that asked.
+        The logs are used to keep the site running and to count visits.
+      </p>
+    </section>
+  </div>
+</Base>

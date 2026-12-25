@@ -3,6 +3,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import GuideLauncher from "@/components/guide/GuideLauncher.astro";
 import { home, summarize } from "@/lib/content";
+import { GA_DIRECTIVES, GA_MEASUREMENT_ID, GA_SCRIPT } from "@/data/analytics";
 import "@/styles/global.css";
 
 interface Props {
@@ -33,6 +34,13 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/^\/
 // or project has a card with its own title. Cards are drawn at build time (lib/social-card.tsx).
 const ogImage = new URL(image ?? "/og/default.png", Astro.site).href;
 const ogImageAlt = props.imageAlt ?? (image ? title : `${SITE_TITLE}, ${home.hero.headline}`);
+// Unlisted pages (Fit Briefs) are never measured: their address is private.
+const measured = GA_MEASUREMENT_ID !== "" && !unlisted;
+if (measured) {
+  Astro.csp?.insertScriptResource("'self'");
+  Astro.csp?.insertScriptResource(GA_SCRIPT);
+  for (const directive of GA_DIRECTIVES) Astro.csp?.insertDirective(directive);
+}
 ---
 <!doctype html>
 <html lang="en">
@@ -40,6 +48,7 @@ const ogImageAlt = props.imageAlt ?? (image ? title : `${SITE_TITLE}, ${home.her
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline src="/theme-init.js"></script>
+    {measured && <script is:inline src="/analytics.js" data-id={GA_MEASUREMENT_ID}></script>}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {!unlisted && <link rel="canonical" href={canonical} />}
