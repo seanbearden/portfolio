@@ -5,6 +5,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { routeOf } from "../src/integrations/guide-corpus";
 import { loadCases, loadGates, loadLive, rule } from "../src/lib/guide-evals";
+import { GA_MEASUREMENT_ID } from "../src/data/analytics";
 import { ledger, publicClaims } from "../src/lib/ledger/index";
 
 const DIST = path.resolve(__dirname, "../dist");
@@ -227,6 +228,23 @@ describe.skipIf(!built)("built site", () => {
       for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
         const hash = createHash("sha256").update(m[1]).digest("base64");
         expect(csp, `${f}: inline script not hashed`).toContain(`sha256-${hash}`);
+      }
+    }
+  });
+
+  it("carries Google Analytics and its CSP hosts on public pages only, and only with an ID set", () => {
+    expect(GA_MEASUREMENT_ID).toMatch(/^(G-[A-Z0-9]{6,12})?$/);
+    for (const f of htmlFiles(DIST).filter((f) => !f.includes(`${path.sep}news${path.sep}`))) {
+      const html = readFileSync(f, "utf8");
+      const csp = html.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/)![1];
+      const directive = (name: string) => csp.split(";").map((d) => d.trim()).filter((d) => d.startsWith(`${name} `));
+      const on = GA_MEASUREMENT_ID !== "" && path.basename(f) !== "fit.html";
+      expect(html.includes('src="/analytics.js"'), f).toBe(on);
+      for (const name of ["script-src", "img-src", "connect-src"]) {
+        // A browser ignores a repeated directive, so each must appear once with every host in it.
+        expect(directive(name), `${f} ${name}`).toHaveLength(1);
+        expect(directive(name)[0]).toContain("'self'");
+        expect(directive(name)[0].includes("https://www.googletagmanager.com"), `${f} ${name}`).toBe(on);
       }
     }
   });

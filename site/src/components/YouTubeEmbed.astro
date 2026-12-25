@@ -42,6 +42,8 @@ const { id, title } = Astro.props;
       frame.className = "absolute inset-0 h-full w-full";
       box.querySelector(".yt-poster")?.remove();
       box.append(frame);
+      // Analytics cannot see into the player, so a play is counted here (docs/analytics.md).
+      (window as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "video_start", { video_title: frame.title, video_provider: "youtube" });
     }
     frame.src = src;
   }
