@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.9.0
+
+### Minor Changes
+
+- [#348](https://github.com/seanbearden/portfolio/pull/348) [`76dea9b`](https://github.com/seanbearden/portfolio/commit/76dea9ba49ea23c53303e733998eb3db7d5c1690) Thanks [@seanbearden](https://github.com/seanbearden)! - Count visits with Google Analytics, without cookies in Europe, and add a privacy page that says what the site records.
+
 ## 0.8.0
 
 ### Minor Changes
