@@ -176,6 +176,12 @@ server {
         include /etc/nginx/snippets/redirect-headers.conf;
         return 301 /sitemap-index.xml;
     }
+    # The avatar on a borrowed screen: a short address to type on a TV. The page is the avatar's
+    # own service. 302: the service can move, and a browser keeps a 301 for good.
+    location = /here {
+        include /etc/nginx/snippets/redirect-headers.conf;
+        return 302 https://avatar-video-198430380589.us-central1.run.app/here;
+    }
     # try_files would serve index.html for /index: a second URL for the home page.
     location = /index {
         include /etc/nginx/snippets/redirect-headers.conf;
