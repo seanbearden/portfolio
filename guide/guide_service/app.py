@@ -18,12 +18,15 @@ from functools import lru_cache
 from typing import Annotated, Any, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from .corpus import Corpus, load_corpus
+from .corpus import Corpus, CorpusError, load_corpus
 from .evidence_mcp import EvidenceMount
 from .fit.api import FitMount
-from .graph import build_graph
+from .graph import build_graph, decline
 from .guestbook.api import GuestbookMount
 from .model import Answerer, ChatAnswerer, GuideBusy, ToolSpec, backend_name, model_label, model_name
 
@@ -53,7 +56,7 @@ class Tool(BaseModel):
 
 
 class GuideRequest(BaseModel):
-    question: Annotated[str, Field(min_length=1, max_length=500)]
+    question: Annotated[str, Field(min_length=1, max_length=500, pattern=r"\S")]  # not only whitespace
     page: Annotated[str, Field(max_length=200, pattern=r"^/[A-Za-z0-9/_.-]*$")] = "/"
     history: Annotated[list[Turn], Field(max_length=6)] = []
     tools: Annotated[list[Tool], Field(max_length=12)] = []
@@ -201,6 +204,28 @@ async def time_request(request: Request, call_next: Callable[[Request], Awaitabl
     if ms >= 1000 or request.url.path == "/api/guide":
         log.info("request %s", {"path": request.url.path, "status": response.status_code, "ms": ms})
     return response
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError) -> Response:
+    """FastAPI's 422 repeats the input, and fails with a 500 when that is a lone surrogate or NaN. Then leave it out."""
+    try:
+        return await request_validation_exception_handler(request, exc)
+    except ValueError:
+        return JSONResponse({"detail": [{"type": e["type"], "msg": e["msg"]} for e in exc.errors()]}, status_code=422)
+
+
+@app.exception_handler(CorpusError)
+async def no_corpus(request: Request, exc: CorpusError) -> Response:
+    """With no corpus there is nothing to cite, so the Guide declines every question.
+
+    Only the question route: health still fails, so a deploy's smoke test catches a bad corpus.
+    """
+    if request.url.path != "/api/guide":
+        raise exc
+    log.error("guide has no corpus", exc_info=exc)
+    trace = [{"step": "verify", "outcome": "decline", "declined_by": "no_corpus"}]
+    return JSONResponse({**decline("no_corpus"), "trace": trace, "ms": 0})
 
 
 def client_key(request: Request) -> str:
