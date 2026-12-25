@@ -30,7 +30,17 @@ function plain(s: string): string {
 }
 
 /** The file as written, and again with markup removed, so tags cannot split what is searched for. */
-const views = (text: string) => [plain(text), plain(text.replace(/<br\s*\/?>/gi, " ").replace(TAGS, ""))];
+const views = (text: string) => [plain(text), plain(stripTags(text.replace(/<br\s*\/?>/gi, " ")))];
+
+/** Removes markup until none is left: one pass over `<<b>b>` would leave a new tag behind. The result is only searched, never served. */
+function stripTags(text: string): string {
+  let before: string;
+  do {
+    before = text;
+    text = text.replace(TAGS, "");
+  } while (text !== before);
+  return text;
+}
 
 /** A claim id linked, prefixed or quoted. A longer id that starts the same way does not count. */
 const namesId = (text: string, id: string) => new RegExp(`(?:#|claim:)${id}(?![a-z0-9_-])|(["'\`])${id}\\1`).test(text);
