@@ -6,11 +6,49 @@ import { buildLedger, LEDGER_DIR } from "../lib/ledger/index";
 import { loadLedger, validateLedger } from "../lib/ledger/validate";
 import { HOME_HIDDEN_CLAIMS } from "../data/home-hidden";
 
+/** Everything in dist/ a reader can open as text. Images and PDFs are binary and are not searched. */
+const TEXT_FILE = /\.(html|xml|txt|json|webmanifest|md|svg|css|js|mjs|map)$/i;
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", lbrace: "{", lcub: "{", rbrace: "}", rcub: "}", colon: ":" };
+const TAGS = /<!--[\s\S]*?-->|<\/?[a-z](?:[^<>"']|"[^"]*"|'[^']*')*>/gi;
+
+const char = (code: number, was: string) => (code <= 0x10ffff ? String.fromCodePoint(code) : was);
+
+/** One spelling for comparison: entities, JSON and URL escapes undone, quotes straight, space collapsed, lower case. */
+function plain(s: string): string {
+  return s
+    .replace(/\\u([0-9a-f]{4})/gi, (m, hex) => char(parseInt(hex, 16), m))
+    .replace(/\\(["'/])/g, "$1")
+    .replace(/&(?:#x([0-9a-f]+)|#(\d+)|([a-z]+));/gi, (m, hex, dec, name) =>
+      hex ? char(parseInt(hex, 16), m) : dec ? char(Number(dec), m) : (ENTITIES[name.toLowerCase()] ?? m),
+    )
+    .replace(/%(20|3a|7b|7d)/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+/** The file as written, and again with markup removed, so tags cannot split what is searched for. */
+const views = (text: string) => [plain(text), plain(text.replace(/<br\s*\/?>/gi, " ").replace(TAGS, ""))];
+
+/** A claim id linked, prefixed or quoted. A longer id that starts the same way does not count. */
+const namesId = (text: string, id: string) => new RegExp(`(?:#|claim:)${id}(?![a-z0-9_-])|(["'\`])${id}\\1`).test(text);
+
+/** The id, or a distinctive 40-character slice of the sentence. */
+const shows = (seen: string[], id: string, claim?: string) =>
+  seen.some((t) => namesId(t, id) || (claim !== undefined && t.includes(plain(claim).slice(0, 40))));
+
+/** `{claim:`, however spaced or capitalised. */
+const MARKER = /\{\s*claim\s*:/;
+/** Scripts hold objects like `{claim:e}`, so there only a whole marker with a hyphenated id counts. */
+const SCRIPT_MARKER = /\{claim:[a-z0-9]+(?:-[a-z0-9]+)+\}/;
+
 function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
     const p = path.join(dir, n);
     if (statSync(p).isDirectory()) return htmlFiles(p);
-    return /\.(html|xml|txt|json)$/.test(n) ? [p] : [];
+    return TEXT_FILE.test(n) ? [p] : [];
   });
 }
 
@@ -20,14 +58,10 @@ export function findPrivateLeaks(distDir: string, ledgerDir = LEDGER_DIR): strin
   const secrets = [...claims.values()].filter((c) => c.visibility === "private");
   const leaks: string[] = [];
   for (const f of htmlFiles(distDir)) {
-    const text = readFileSync(f, "utf8");
-    for (const c of secrets) {
-      // The id or a distinctive 40-character slice of the sentence.
-      const probe = c.claim.slice(0, 40);
-      if (text.includes(`#${c.id}`) || text.includes(`"${c.id}"`) || text.includes(probe))
-        leaks.push(`${path.relative(distDir, f)}: ${c.id}`);
-    }
-    if (text.includes("{claim:")) leaks.push(`${path.relative(distDir, f)}: unresolved {claim:...} marker`);
+    const seen = views(readFileSync(f, "utf8"));
+    for (const c of secrets) if (shows(seen, c.id, c.claim)) leaks.push(`${path.relative(distDir, f)}: ${c.id}`);
+    const marker = /\.m?js$/i.test(f) ? SCRIPT_MARKER : MARKER;
+    if (seen.some((t) => marker.test(t))) leaks.push(`${path.relative(distDir, f)}: unresolved {claim:...} marker`);
   }
   return leaks;
 }
@@ -35,10 +69,8 @@ export function findPrivateLeaks(distDir: string, ledgerDir = LEDGER_DIR): strin
 /** Claims kept off the home page that the built home page still shows, by id. */
 export function findHomeHidden(homeHtml: string, ledgerDir = LEDGER_DIR, hidden = HOME_HIDDEN_CLAIMS): string[] {
   const { claims } = buildLedger(loadLedger(ledgerDir));
-  return hidden.filter((id) => {
-    const c = claims.get(id);
-    return homeHtml.includes(`#${id}`) || (c !== undefined && homeHtml.includes(c.claim.slice(0, 40)));
-  });
+  const seen = views(homeHtml);
+  return hidden.filter((id) => shows(seen, id, claims.get(id)?.claim));
 }
 
 /**
