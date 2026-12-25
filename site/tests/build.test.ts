@@ -244,7 +244,7 @@ describe.skipIf(!built)("built site", () => {
         // A browser ignores a repeated directive, so each must appear once with every host in it.
         expect(directive(name), `${f} ${name}`).toHaveLength(1);
         expect(directive(name)[0]).toContain("'self'");
-        expect(directive(name)[0].includes("https://www.googletagmanager.com"), `${f} ${name}`).toBe(on);
+        expect(directive(name)[0].split(" ").includes("https://www.googletagmanager.com"), `${f} ${name}`).toBe(on);
       }
     }
   });
