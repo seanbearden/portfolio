@@ -203,6 +203,12 @@ renders the set, the gates and the committed results.
 .venv/bin/python -m evals.run live        # real model and judge; about $3 at Dec 2026 prices
 ```
 
+Two options for `live`: `--sample 20` runs 20 cases spread over the suites and prints
+the scores and the cost without writing a result; `--raw FILE` appends every model
+reply to `FILE` and reuses the replies already in it, so a sample can grow into the
+full run, and a stopped run can resume, without paying for a reply twice. Start a new
+file for a new run: an old one replays the old answers.
+
 `live` stops at `--max-usd` (default 5) and writes `results/live.json` only when
 every case and judgment completed. Commit that file to show the scores. Run it
 again when the model, the prompt, the checks or the questions change; the page
