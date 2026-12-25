@@ -12,9 +12,10 @@ describe("F5 context mining", () => {
       const { tally } = frameAt(sched, meetingLayout(spec, w, 460), sched.end);
       expect(tally.restAt.get("out")).toBe(c.talk + c.rejected);
       expect(tally.restAt.get("queue")).toBe(c.question);
-      expect(tally.restAt.get("record")).toBe(c.decision + c.task);
+      expect(tally.restAt.get("record")).toBe(c.decision);
+      expect(tally.restAt.get("backlog")).toBe(c.task);
     }
-    for (const it of spec.items) if (["record", "queue"].includes(it.route.at(-1)!)) expect(it.route).toContain("lead");
+    for (const it of spec.items) if (["record", "backlog", "queue"].includes(it.route.at(-1)!)) expect(it.route).toContain("lead");
   });
   it("keeps every node and label inside the stage, and nodes apart", () => {
     for (const w of [300, 340, 560, 800]) {

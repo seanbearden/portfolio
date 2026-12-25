@@ -4,15 +4,19 @@ import { GAIA_SCRUM_ARTICLE } from "@/data/elsewhere";
 import { GaiaWeek } from "./GaiaWeek";
 import { WEEK, describeEvent } from "./week";
 
-const summary = "A GAIA Scrum sprint week. " + WEEK.map((e) => describeEvent(e.id)).join(" ");
+const summary = "A GAIA Scrum week. " + WEEK.map((e) => describeEvent(e.id)).join(" ");
 ---
 <Figure id="F4" title="A GAIA Scrum week" summary={summary} draft>
   <GaiaWeek client:visible />
   <Fragment slot="caption">
     <p>
-      GAIA Scrum is Generative AI Augmented Scrum. The ceremonies are ordinary Scrum. What changes is the work around them: AI prepares the room beforehand and files
-      the paperwork after, so the meeting is spent on decisions only people make. Retro closes the loop: the friction the
-      team names, once the data confirms it, is the first thing next planning reads.
+      GAIA Scrum is Generative AI Augmented Scrum. Most of these meetings are ordinary Scrum. What changes is the work around them: AI prepares the room beforehand and
+      drafts the paperwork after, and people make the decisions. The Conveyor is new. It is where what stakeholders said
+      becomes work an agent can carry out.
+    </p>
+    <p>
+      This is the one-week cycle; two weeks also works. Parts of it are in full use and parts only in some use. The <a href="/gaia-scrum/framework">framework document</a>{" "}
+      marks which.
     </p>
     <p>
       Public write-up: <a href={GAIA_SCRUM_ARTICLE.url} rel="noopener">{GAIA_SCRUM_ARTICLE.title}</a> ({GAIA_SCRUM_ARTICLE.publisher}).

@@ -1,10 +1,12 @@
 /**
- * F4: one GAIA Scrum sprint week, event by event: what AI prepares before,
- * what humans decide in the room, what AI files after. DRAFT: written from
- * plan v3 and Sean's Scientist interview answers (Dec 13 2026), including his
- * worked example (team-reported harness friction, confirmed by a dip in PRs
- * opened and issues closed). The daily meeting follows the public Bayview article.
- * Sean corrects the rest on beta.
+ * F4: one GAIA Scrum cycle on the recommended one-week cadence, event by event:
+ * what AI prepares before, what humans decide in the room, what AI files after.
+ * DRAFT until Sean confirms the words. Follows framework version 2.3
+ * (content/gaia-scrum/framework.md): section 7 for the ceremonies, 10 for how
+ * rulings are filed, 4.3 and 4.5 for who does what. Two things come from
+ * elsewhere: the daily meeting and its queue of questions from the public
+ * Bayview article, and the Scientist checking friction against data from
+ * Sean's interview answers (Dec 13 2026).
  */
 export interface GaiaEvent {
   id: string;
@@ -19,55 +21,76 @@ export const WEEK: GaiaEvent[] = [
   {
     id: "planning",
     day: "Monday",
-    name: "Sprint planning",
+    name: "Planning",
     before: [
-      "A backlog digest, with last retro's friction item on top and the data that confirmed it.",
-      "Two or three sprint-goal options, each sized against recent throughput.",
+      "Where each product stands against its next go-live date.",
+      "What the last review settled, already checked by a person and in the backlog.",
+      "Where bugs keep coming back.",
     ],
     decide: [
-      "The product owner and team set the sprint goal and pull the work.",
-      "For the friction fix, the Scientist picks how it works: a tool, a model, a guardrail, or no AI.",
+      "The product owner, the Scientist and the developers set the priorities for the week.",
+      "Each decision a developer brings is settled in the room, or sent to the person who can settle it, with a date.",
+      "A request that would push out promised work goes to the stakeholders as a trade.",
     ],
-    after: ["Tickets with acceptance criteria.", "Task specs for the work agents will take."],
+    after: ["Settled work, sorted: ready for an agent, or held for a person with the reason shown."],
   },
   {
-    // From the public Bayview article (ledger source bayview-gaia-scrum-article), not a guess.
     id: "huddle",
     day: "Every day",
-    name: "Daily meeting",
+    name: "Daily sync",
     before: [
-      "Yesterday's activity, the open questions, and the decisions that need a lead, organized before anyone sits down.",
-      "Each open question arrives written up by the person who hit it: the options, and the one they recommend.",
+      "A brief: what shipped, what broke, what needs a person.",
+      "The open questions, each written up by the person who hit it, with the options and the one they recommend.",
     ],
-    decide: ["Decisions go first on the agenda, not status.", "Leads answer the queued questions; nobody waited on them to keep working."],
-    after: ["Each decision is filed on the task it concerns, in the one record the whole team reads."],
+    decide: [
+      "Decisions go first, not status. The brief already covered status.",
+      "Leads answer the queued questions; nobody waited on them to keep working.",
+    ],
+    after: ["Each decision, filed on the task it concerns, in the one record the whole team reads."],
   },
   {
-    id: "routing",
-    day: "Wednesday",
-    name: "Mid-week routing",
-    before: ["Review load per person, and which open items are agent-ready."],
-    decide: ["The Scientist routes the rest of the sprint: what goes to agents, what stays with people, so reviews do not pile up."],
-    after: ["A routing log, so next sprint can see what was handed off and how it went."],
+    id: "questions",
+    day: "All week",
+    name: "Stakeholder questions",
+    before: ["The list of business questions developers have raised, minus the ones the shared record already answers."],
+    decide: [
+      "The product owner and the Scientist send each question to the stakeholder who knows, with options and an example of each.",
+      "Stakeholders answer in a meeting. A written questionnaire reads as homework.",
+    ],
+    after: ["Settled answers, in one shared reference that people and agents read."],
+  },
+  {
+    id: "conveyor",
+    day: "Midweek",
+    name: "The Conveyor",
+    before: ["What stakeholders said, drafted into requests and rulings and checked against the recording."],
+    decide: [
+      "The product owner and the Scientist, just the two of them, turn it into work an agent can carry out.",
+      "They close stale items and write up the decisions stakeholders still have to make.",
+    ],
+    after: ["Finished items, sorted again: settled work to an agent, unsettled work held until its owner accepts a spec."],
   },
   {
     id: "review",
     day: "Friday",
-    name: "Sprint review",
-    before: ["Demo notes drawn from merged pull requests, with each change linked to its ticket.", "A draft of release notes."],
-    decide: ["Stakeholders and the product owner accept or reject the increment.", "A named human decides whether it ships."],
-    after: ["Accepted items closed; rejected ones back on the backlog with the reason."],
+    name: "Review",
+    before: ["The state of each product against what its next go-live still lacks."],
+    decide: [
+      "Developers show the product working, and stakeholders react to it.",
+      "Stakeholders rule on what blocks the go-live. Each ruling is said aloud and read back at the end.",
+    ],
+    after: ["A draft of every ruling from the transcript. It counts once a person has checked it against the recording."],
   },
   {
     id: "retro",
     day: "Friday",
     name: "Retrospective",
-    before: ["Friction signals from the sprint: pull requests opened, issues closed, rework, and review wait times."],
+    before: ["Signals from the week: rework, how long reviews waited, and what monitoring caught or missed."],
     decide: [
-      "The team names its worst friction.",
+      "The team, without the stakeholders, names its worst friction.",
       "The Scientist checks it against the data before anything changes.",
     ],
-    after: ["One friction item, with its evidence, at the top of next sprint's planning digest."],
+    after: ["A carry-over list. At the next retrospective each item is acted on or dropped, never carried in silence."],
   },
 ];
 

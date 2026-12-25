@@ -6,11 +6,11 @@ import "./f04.css";
 const COLS = [
   { key: "before", label: "AI prepares" },
   { key: "decide", label: "Humans decide" },
-  { key: "after", label: "AI files" },
+  { key: "after", label: "AI files or drafts" },
 ] as const;
 
 /**
- * F4: a sprint week as a timeline. Every event renders in full (no-JS readers
+ * F4: a GAIA Scrum week as a timeline. Every event renders in full (no-JS readers
  * get the whole week); the island adds the day rail, marks the event in view,
  * and lets the Guide jump to an event.
  */
@@ -41,8 +41,8 @@ export function GaiaWeek() {
       registerFigureTool({
         figure: "F4",
         name: "go_to_day",
-        description: "Scroll the F4 GAIA week timeline to one sprint event and describe it.",
-        parameters: { event: { type: "string", description: "Sprint event", enum: EVENT_IDS } },
+        description: "Scroll the F4 GAIA week timeline to one event and describe it.",
+        parameters: { event: { type: "string", description: "Event", enum: EVENT_IDS } },
         run: ({ event }) => {
           go(event as string);
           return describeEvent(event as string);
@@ -53,7 +53,7 @@ export function GaiaWeek() {
 
   return (
     <div className="f04">
-      <nav className="f04-rail" aria-label="Sprint events">
+      <nav className="f04-rail" aria-label="Events in the week">
         {WEEK.map((e) => (
           <button key={e.id} type="button" aria-current={active === e.id ? "step" : undefined} onClick={() => go(e.id)}>
             <span className="f04-day">{e.day}</span>
