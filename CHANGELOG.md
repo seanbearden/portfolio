@@ -1,5 +1,17 @@
 # portfolio
 
+## 0.9.1
+
+### Patch Changes
+
+- [#357](https://github.com/seanbearden/portfolio/pull/357) [`286c897`](https://github.com/seanbearden/portfolio/commit/286c8970207059f66ee867d859c5e6708cb4f8f7) Thanks [@seanbearden](https://github.com/seanbearden)! - Ask the Guide now declines, instead of failing, on unreadable replies or a broken corpus, rejects blank questions, and catches unsourced numbers written like ".95".
+
+- [#350](https://github.com/seanbearden/portfolio/pull/350) [`f9250c7`](https://github.com/seanbearden/portfolio/commit/f9250c758440d51edb578ef1505afd7a4f144ce9) Thanks [@seanbearden](https://github.com/seanbearden)! - Add seanbearden.com/here, a short address that opens the avatar on any screen.
+
+- [#354](https://github.com/seanbearden/portfolio/pull/354) [`94c5209`](https://github.com/seanbearden/portfolio/commit/94c5209561a6e6ef87363a6e0b40fc2c8bffbbef) Thanks [@seanbearden](https://github.com/seanbearden)! - The guestbook now holds an entry for review unless the automatic screen's whole reply is exactly the answer it asked for.
+
+- [#357](https://github.com/seanbearden/portfolio/pull/357) [`52fa729`](https://github.com/seanbearden/portfolio/commit/52fa729f1c83105c1dc79803c9aea44c9ad98ead) Thanks [@seanbearden](https://github.com/seanbearden)! - The build now rejects more mistakes that could publish a private or unsourced claim, leave a citation marker unresolved, or break an old blog address.
+
 ## 0.9.0
 
 ### Minor Changes
