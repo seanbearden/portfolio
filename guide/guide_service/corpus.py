@@ -74,6 +74,10 @@ def tokenize(text: str) -> list[str]:
     return [t for t in _TOKEN.findall(text.lower()) if t not in _STOP]
 
 
+class CorpusError(ValueError):
+    """The corpus file is missing or cannot be read as a corpus."""
+
+
 @dataclass(frozen=True)
 class Passage:
     id: str  # "claim:gastown-contributor", "page:/about", "figure:F9"
@@ -137,6 +141,13 @@ class Corpus:
 
 
 def load_corpus(path: str | Path) -> Corpus:
+    try:
+        return _read_corpus(path)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as e:
+        raise CorpusError(f"cannot load the corpus at {path}: {type(e).__name__}: {e}") from e
+
+
+def _read_corpus(path: str | Path) -> Corpus:
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     if raw.get("version") != 1:
         raise ValueError(f"unsupported corpus version {raw.get('version')!r}")
@@ -153,4 +164,6 @@ def load_corpus(path: str | Path) -> Corpus:
         )
         for e in raw["passages"]
     ]
+    if not all(isinstance(p.id, str) and p.id for p in passages):
+        raise ValueError("every passage needs a non-empty string id")
     return Corpus(passages)
