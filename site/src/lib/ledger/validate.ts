@@ -29,6 +29,16 @@ export const SCHEMA_VERSION = 1;
 /** Figures older than this many days produce a warning, not a failure. */
 export const STALE_DAYS = 180;
 
+/** Every field the schema knows. Anything else is a typo or a wish (`private: true`) that nothing would honour. */
+const FIELDS = {
+  sourcesFile: ["version", "sources"],
+  claimsFile: ["version", "claims"],
+  source: ["kind", "title", "ref", "retrieved", "note"],
+  claim: ["id", "claim", "period", "skills", "strength", "visibility", "evidence", "figures", "notes"],
+  period: ["start", "end"],
+  figure: ["value", "source", "as_of"],
+};
+
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PERIOD_RE = /^\d{4}(?:-(0[1-9]|1[0-2]))?$/;
@@ -64,8 +74,10 @@ export interface LedgerReport {
 
 type Rec = Record<string, unknown>;
 const isRec = (v: unknown): v is Rec => typeof v === "object" && v !== null && !Array.isArray(v);
-const asStr = (v: unknown): string | undefined =>
-  typeof v === "string" ? v : typeof v === "number" ? String(v) : undefined;
+const asStr = (v: unknown): string | undefined => (typeof v === "string" ? v : undefined);
+/** For period only: YAML reads a bare year (`start: 2024`) as a number. */
+const asPeriod = (v: unknown): string | undefined => (typeof v === "number" ? String(v) : asStr(v));
+const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
 
 function daysBetween(isoA: string, isoB: string): number {
   return (Date.parse(isoB) - Date.parse(isoA)) / 86_400_000;
@@ -79,12 +91,17 @@ export function validateLedger(files: LedgerFile[], today: string): LedgerReport
   const usedSources = new Set<string>();
   let claimCount = 0;
 
+  const knownOnly = (rec: Rec, known: string[], at: string) => {
+    for (const key of Object.keys(rec)) if (!known.includes(key)) errors.push(`${at}: unknown field "${key}"`);
+  };
+
   const sourceFile = files.find((f) => f.name === "sources.yaml");
   if (!sourceFile) {
     errors.push("sources.yaml is missing");
   } else if (!isRec(sourceFile.data) || !isRec(sourceFile.data.sources)) {
     errors.push("sources.yaml: expected a top-level `sources` map");
   } else {
+    knownOnly(sourceFile.data, FIELDS.sourcesFile, "sources.yaml");
     if (sourceFile.data.version !== SCHEMA_VERSION)
       errors.push(`sources.yaml: version must be ${SCHEMA_VERSION}`);
     for (const [id, src] of Object.entries(sourceFile.data.sources)) {
@@ -94,9 +111,11 @@ export function validateLedger(files: LedgerFile[], today: string): LedgerReport
         errors.push(`${at}: must be a map`);
         continue;
       }
+      knownOnly(src, FIELDS.source, at);
+      if (src.note !== undefined && !asStr(src.note)) errors.push(`${at}: note must be text`);
       if (!SOURCE_KINDS.includes(src.kind as (typeof SOURCE_KINDS)[number]))
         errors.push(`${at}: kind must be one of ${SOURCE_KINDS.join(", ")}`);
-      for (const key of ["title", "ref"]) if (!asStr(src[key])) errors.push(`${at}: missing ${key}`);
+      for (const key of ["title", "ref"]) if (!isText(src[key])) errors.push(`${at}: missing ${key}`);
       const retrieved = asStr(src.retrieved);
       if (!retrieved || !DATE_RE.test(retrieved)) errors.push(`${at}: retrieved must be YYYY-MM-DD`);
       else if (retrieved > today) errors.push(`${at}: retrieved ${retrieved} is in the future`);
@@ -111,6 +130,7 @@ export function validateLedger(files: LedgerFile[], today: string): LedgerReport
       errors.push(`${file.name}: expected a top-level \`claims\` list`);
       continue;
     }
+    knownOnly(doc, FIELDS.claimsFile, file.name);
     if (doc.version !== SCHEMA_VERSION) errors.push(`${file.name}: version must be ${SCHEMA_VERSION}`);
 
     doc.claims.forEach((raw, i) => {
@@ -119,10 +139,13 @@ export function validateLedger(files: LedgerFile[], today: string): LedgerReport
         errors.push(`${file.name}[${i}]: claim must be a map`);
         return;
       }
-      const id = asStr(raw.id) ?? `#${i}`;
+      // Name the claim by whatever id was written, else by its position.
+      const id = String(raw.id ?? "") || `#${i}`;
       const at = `${file.name}: ${id}`;
+      knownOnly(raw, FIELDS.claim, at);
+      if (raw.notes !== undefined && typeof raw.notes !== "string") errors.push(`${at}: notes must be text`);
 
-      if (!ID_RE.test(id)) errors.push(`${at}: id must be kebab-case`);
+      if (typeof raw.id !== "string" || !ID_RE.test(raw.id)) errors.push(`${at}: id must be kebab-case`);
       else if (claimIds.has(id)) errors.push(`${at}: duplicate id`);
       claimIds.add(id);
 
@@ -131,15 +154,19 @@ export function validateLedger(files: LedgerFile[], today: string): LedgerReport
 
       if (!isRec(raw.period)) errors.push(`${at}: missing period {start, end}`);
       else {
-        const start = asStr(raw.period.start);
-        const end = asStr(raw.period.end);
+        knownOnly(raw.period, FIELDS.period, `${at}: period`);
+        const start = asPeriod(raw.period.start);
+        const end = asPeriod(raw.period.end);
         if (!start || !PERIOD_RE.test(start)) errors.push(`${at}: period.start must be YYYY or YYYY-MM`);
         if (!end || (end !== "present" && !PERIOD_RE.test(end)))
           errors.push(`${at}: period.end must be YYYY, YYYY-MM or present`);
-        if (start && end && end !== "present" && end < start) errors.push(`${at}: period ends before it starts`);
+        // Compare at the coarser precision: 2024-05 to 2024 is within one year, not backwards.
+        const n = Math.min(start?.length ?? 0, end?.length ?? 0);
+        if (start && end && end !== "present" && end.slice(0, n) < start.slice(0, n)) errors.push(`${at}: period ends before it starts`);
       }
 
       if (!Array.isArray(raw.skills) || raw.skills.length === 0) errors.push(`${at}: skills must be a non-empty list`);
+      else if (!raw.skills.every(isText)) errors.push(`${at}: every skill must be text`);
       if (!STRENGTHS.includes(raw.strength as (typeof STRENGTHS)[number]))
         errors.push(`${at}: strength must be one of ${STRENGTHS.join(", ")}`);
       if (!VISIBILITIES.includes(raw.visibility as (typeof VISIBILITIES)[number]))
@@ -164,6 +191,7 @@ export function validateLedger(files: LedgerFile[], today: string): LedgerReport
           errors.push(`${at}: figures[${j}] must be a map`);
           return;
         }
+        knownOnly(fig, FIELDS.figure, `${at}: figures[${j}]`);
         const value = asStr(fig.value);
         const source = asStr(fig.source);
         const asOf = asStr(fig.as_of);
@@ -203,5 +231,12 @@ export function loadLedger(dir: string): LedgerFile[] {
     .readdirSync(dir)
     .filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"))
     .sort()
-    .map((name) => ({ name, data: parse(fs.readFileSync(path.join(dir, name), "utf8")) }));
+    .map((name) => {
+      try {
+        return { name, data: parse(fs.readFileSync(path.join(dir, name), "utf8")) };
+      } catch (e) {
+        // The parser quotes the offending line (a repeated key, say) but not which file it is in.
+        throw new Error(`${name}: ${(e as Error).message}`);
+      }
+    });
 }

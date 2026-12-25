@@ -4,11 +4,13 @@ Every claim the site makes about Sean's work lives here, with a date and a sourc
 Pages, figures, the Guide, Fit Briefs, the resume PDF and `llms.txt` read from this
 ledger instead of restating facts by hand.
 
-The build fails (`frontend/plugins/ledger.ts`, run by `npm run build`) when:
+The build fails (`site/src/integrations/ledger.ts`, run by `npm run build`) when:
 
 - a number in a claim has no `figures` entry naming its source and the date it was checked;
 - a claim or figure cites a source id that `sources.yaml` does not define;
-- a field is missing, an enum is misspelled, a date is malformed, or an id repeats.
+- a field is missing, unknown or of the wrong type, an enum is misspelled, a date is malformed, or an id repeats.
+
+A claim is kept off the site with `visibility: private`. There is no `private:` field; writing one fails the build.
 
 A year standing alone (`2020`) is not a figure. A number glued to a word (`MAX-2-SAT`, `F29`) is not either.
 
