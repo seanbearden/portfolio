@@ -1,5 +1,35 @@
 # portfolio
 
+## 0.8.0
+
+### Minor Changes
+
+- [#330](https://github.com/seanbearden/portfolio/pull/330) [`d79d97d`](https://github.com/seanbearden/portfolio/commit/d79d97d4333bfc558c4071ab14d755235b491fdb) Thanks [@seanbearden](https://github.com/seanbearden)! - Ask about Sean's work from your own AI assistant: a read-only MCP server at `/mcp/evidence` searches the site's public evidence and returns each claim with its dates and sources.
+
+- [#334](https://github.com/seanbearden/portfolio/pull/334) [`082d317`](https://github.com/seanbearden/portfolio/commit/082d317cc36dca7fba41e0fe7c9ca593b3b2bf94) Thanks [@seanbearden](https://github.com/seanbearden)! - Add unlisted briefs that set one role's requirements against the evidence ledger, with the gaps and the case against on the page
+
+- [#339](https://github.com/seanbearden/portfolio/pull/339) [`ead82cf`](https://github.com/seanbearden/portfolio/commit/ead82cfe4b3abc370030d1cea03b8cb97e7e14bc) Thanks [@seanbearden](https://github.com/seanbearden)! - The full GAIA Scrum framework document, version 2.3 (a draft open to criticism), is now on the site at /gaia-scrum/framework.
+
+- [#338](https://github.com/seanbearden/portfolio/pull/338) [`986c39b`](https://github.com/seanbearden/portfolio/commit/986c39b7a814cff4f5fda01132dcd3d401bfb886) Thanks [@seanbearden](https://github.com/seanbearden)! - The GAIA Scrum page now explains the framework as a farm you can play with: move the Sun until it scorches the crops, land the alien that leaves a crop circle, and change the weather.
+
+- [#335](https://github.com/seanbearden/portfolio/pull/335) [`af0884d`](https://github.com/seanbearden/portfolio/commit/af0884d02aa4e97d55bcf71ba3bbe772ad8d1a88) Thanks [@seanbearden](https://github.com/seanbearden)! - The Guide's test page now shows 196 questions in four groups, the pass marks set before any live run, and an uncertainty range on every score.
+
+- [#329](https://github.com/seanbearden/portfolio/pull/329) [`f6e82db`](https://github.com/seanbearden/portfolio/commit/f6e82dbe43b63b02a4433975551090483a9b9b42) Thanks [@seanbearden](https://github.com/seanbearden)! - Links shared on LinkedIn, X or Slack now show a designed preview card: one with name and role for the site, and one with its own title for each post and project. The home page also names its proper address instead of /index.
+
+- [#333](https://github.com/seanbearden/portfolio/pull/333) [`9881bab`](https://github.com/seanbearden/portfolio/commit/9881baba1b44319f561d2440d6dd1d308c4c3ca7) Thanks [@seanbearden](https://github.com/seanbearden)! - The Resume Chatbot project page now opens the Guide, which replaced the old Heroku chatbot. A link ending in #guide opens the Guide on any page.
+
+- [#336](https://github.com/seanbearden/portfolio/pull/336) [`d3c645e`](https://github.com/seanbearden/portfolio/commit/d3c645e90026452b88a25dd71e1a57ceaeaca04e) Thanks [@seanbearden](https://github.com/seanbearden)! - A new lab page and the site's remaining interactive figures: lending methods on synthetic data, an APR calculator, a memcomputing solver, stochastic resonance, a look inside Ask the Guide, and the pool shots behind the stroke film.
+
+### Patch Changes
+
+- [#341](https://github.com/seanbearden/portfolio/pull/341) [`f962e46`](https://github.com/seanbearden/portfolio/commit/f962e46b99de596ae0d1d7d393161ed714481aa6) Thanks [@seanbearden](https://github.com/seanbearden)! - The GAIA Scrum farm and page now match version 2.3 of the framework: a request that arrives mid-stream is a trade, a Sun that stays too close makes an Endless Summer, and the Scientist holds the Scrum Master's and a tech lead's accountability.
+
+- [#337](https://github.com/seanbearden/portfolio/pull/337) [`d538301`](https://github.com/seanbearden/portfolio/commit/d5383017706a9233f6e4ef69e3c5823cbd461450) Thanks [@seanbearden](https://github.com/seanbearden)! - The Guide ignores a figure command with an absurdly long number instead of failing to answer.
+
+- [#332](https://github.com/seanbearden/portfolio/pull/332) [`d212929`](https://github.com/seanbearden/portfolio/commit/d212929c297d9e5c22aa5ddd80a53567c2347ced) Thanks [@seanbearden](https://github.com/seanbearden)! - Fixes from an audit of the new site: redirects can no longer be pointed at another site, scripts are cached for repeat visits, pictures are far smaller to download and no longer shift the page or get stretched, links keep the spaces around them, screen readers and keyboards can reach every figure, and three evidence entries carry the right dates and sources.
+
+- [#347](https://github.com/seanbearden/portfolio/pull/347) [`d63633c`](https://github.com/seanbearden/portfolio/commit/d63633c45b978bd2797c256f4c8fcb0925c83893) Thanks [@seanbearden](https://github.com/seanbearden)! - The week and context mining figures on the GAIA Scrum page now follow version 2.3 of the framework: the Conveyor and the questions for stakeholders are in the week, and the Scientist checks every ruling against the recording.
+
 ## 0.7.3
 
 ### Patch Changes
