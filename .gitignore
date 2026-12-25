@@ -21,6 +21,7 @@ Thumbs.db
 
 # Build
 build/
+!site/src/pages/build/
 *.log
 
 # Terraform
