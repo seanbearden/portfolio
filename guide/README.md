@@ -34,7 +34,9 @@ A LangGraph with three steps (`guide_service/graph.py`):
 The corpus is written by the site build (`site/src/integrations/guide-corpus.ts`
 -> `site/dist/guide/corpus.json`) from what the pages render: public ledger
 claims, page text and figure summaries. Private ledger entries never reach it,
-and the ledger's leak scan covers the file.
+and the ledger's leak scan covers the file. If the file is missing or cannot be
+read as a corpus, the service still starts, every question is declined
+(`no_corpus`) and `/api/guide/health` fails.
 
 ## Run it
 

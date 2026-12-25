@@ -19,7 +19,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from .corpus import Corpus, Passage, tokenize
-from .model import Answerer, Draft, ToolSpec
+from .model import Answerer, Draft, ToolCallDraft, ToolSpec
 
 DECLINE_TEXT = (
     "I can't answer that from what's on this site. The evidence page lists everything the site claims, "
@@ -35,7 +35,8 @@ _ABOUT_PAGE = re.compile(
     r"summar(?:y|ize|ise)|tl;?dr|overview|where am i|what can i do here|what is here)",
     re.IGNORECASE,
 )
-_NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
+# ".95" is a number too; "F9" and the parts of "v1.2.3" are not.
+_NUMBER = re.compile(r"(?<![\w.])\.\d+%?|(?<!\w)(?<!\d\.)\d[\d,]*(?:\.\d+)?%?")
 
 
 class GuideState(TypedDict, total=False):
@@ -50,7 +51,22 @@ class GuideState(TypedDict, total=False):
 
 
 def _norm_number(s: str) -> str:
-    return s.replace(",", "").rstrip("%")
+    s = s.replace(",", "").rstrip("%")
+    return f"0{s}" if s.startswith(".") else s
+
+
+def _utf8(s: str) -> str:
+    """``s`` with lone surrogates replaced: a model can emit one, and the JSON reply cannot carry it."""
+    return s.encode("utf-8", "replace").decode("utf-8")
+
+
+def _clean(d: Draft) -> Draft:
+    calls = [ToolCallDraft(name=_utf8(t.name), args_json=_utf8(t.args_json)) for t in d.tool_calls]
+    return Draft(kind=d.kind, text=_utf8(d.text), cites=[_utf8(c) for c in d.cites], tool_calls=calls)
+
+
+def decline(declined_by: str, tool_calls: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    return {"kind": "decline", "text": DECLINE_TEXT, "citations": [], "tool_calls": tool_calls or [], "declined_by": declined_by}
 
 
 def unsourced_numbers(text: str, sources: list[Passage]) -> list[str]:
@@ -66,7 +82,7 @@ def check_tool_call(name: str, args_json: str, tools: list[ToolSpec]) -> tuple[d
         return None, f"{name} is not offered on this page"
     try:
         args = json.loads(args_json)
-    except ValueError:  # bad JSON, or an integer past Python's digit limit
+    except (ValueError, RecursionError):  # bad JSON, an integer past Python's digit limit, or nesting too deep
         return None, f"{name}: arguments are not JSON"
     if not isinstance(args, dict):
         return None, f"{name}: arguments must be an object"
@@ -75,7 +91,8 @@ def check_tool_call(name: str, args_json: str, tools: list[ToolSpec]) -> tuple[d
             return None, f"{name}: missing {key}"
         v = args[key]
         if p["type"] == "string":
-            if not isinstance(v, str) or ("enum" in p and v not in p["enum"]):
+            # An escaped surrogate in args_json only appears once parsed.
+            if not isinstance(v, str) or v != _utf8(v) or ("enum" in p and v not in p["enum"]):
                 return None, f"{name}: bad {key}"
         else:
             if isinstance(v, bool) or not isinstance(v, (int, float)):
@@ -138,6 +155,7 @@ def build_graph(corpus: Corpus, answerer: Answerer, k: int = 6):
         d, meta = answerer.draft(
             state["question"], state.get("history", []), state["passages"], state.get("tools", []), state.get("page", "/")
         )
+        d = _clean(d)
         step = {"step": "draft", "ms": round((time.perf_counter() - t0) * 1000, 1), "kind": d.kind, "cites": d.cites, **meta}
         return {"draft": d, "trace": [*state["trace"], step]}
 
@@ -170,7 +188,7 @@ def build_graph(corpus: Corpus, answerer: Answerer, k: int = 6):
                 declined_by = "unsourced_number"
 
         if declined_by:
-            result = {"kind": "decline", "text": DECLINE_TEXT, "citations": [], "tool_calls": tool_calls, "declined_by": declined_by}
+            result = decline(declined_by, tool_calls)
         else:
             result = {
                 "kind": "answer",
@@ -182,7 +200,7 @@ def build_graph(corpus: Corpus, answerer: Answerer, k: int = 6):
         return {"result": result, "trace": [*state["trace"], step]}
 
     def nothing_found(state: GuideState) -> GuideState:
-        result = {"kind": "decline", "text": DECLINE_TEXT, "citations": [], "tool_calls": [], "declined_by": "no_passages"}
+        result = decline("no_passages")
         return {"result": result, "trace": [*state["trace"], {"step": "verify", "outcome": "decline", "declined_by": "no_passages"}]}
 
     g = StateGraph(GuideState)
