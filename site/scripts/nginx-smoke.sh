@@ -50,6 +50,8 @@ check "/a%0d%0aX-Injected:1/"           404
 check "/a%0dX-Injected:1.html"          404
 check /404                              404 "content-type: text/html"
 check /index                            301 "location: /"
+check /here                             302 "location: https://avatar-video-[0-9]+\.us-central1\.run\.app/here"
+check /here                             302 "content-security-policy: default-src 'none'"
 check /sitemap.xml                      301 "content-security-policy: default-src 'none'"
 news="$(cd "$here/dist" && find news -name '*.html' | head -1)"
 check "/${news%.html}"                  200 "content-security-policy: default-src 'none'"
