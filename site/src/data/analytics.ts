@@ -3,7 +3,7 @@
  * that uses it. Empty means no tag, no Google address in any page's CSP, and a privacy page
  * that says so.
  */
-export const GA_MEASUREMENT_ID: string = "";
+export const GA_MEASUREMENT_ID: string = "G-K2GGJSX86D";
 
 /** Google's documented CSP hosts for Analytics without any Ads feature. */
 export const GA_SCRIPT = "https://www.googletagmanager.com";

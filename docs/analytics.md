@@ -7,6 +7,15 @@ Two sources, for two questions:
 | What do people do on the site? | Google Analytics 4 (this file) |
 | Which AI crawlers and bots read it, and who blocks Analytics? | Cloud Run request logs, read weekly by the avatar (`docs/presence.md` in `seanbearden/avatar`) |
 
+## One tag, loaded by the measurement ID
+
+Since late 2026 Google also hands out a Tag Manager snippet (`gtm.js?id=GTM-...`) for a new
+property. The site does not use it. `gtag/js` with the `G-` ID and a `config` line is the
+[install Google documents for settings kept in the page](https://support.google.com/tagmanager/answer/17231523),
+and this site needs them there: the consent regions, the hidden Fit Brief address and the ads
+switches are then in this repository, reviewed and tested. Don't add the `GTM-` snippet beside
+it: two tags would count each page twice.
+
 ## How the tag works
 
 - `site/src/data/analytics.ts` holds the measurement ID (`G-...`). It is public, so it is committed.
