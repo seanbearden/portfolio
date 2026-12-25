@@ -84,6 +84,25 @@ Answer "publish" only when the entry is a harmless greeting, remark or sign-off 
 DONE = ("end_turn", "stop", "STOP")  # a finished reply, as Anthropic and Gemini name it
 
 
+def _each_key_once(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    found = dict(pairs)
+    if len(found) != len(pairs):
+        raise ValueError("a key is repeated")
+    return found
+
+
+def _strict_verdict(text: str) -> _ModelVerdict:
+    """The whole reply must be the one object asked for.
+
+    LangChain's own parser is too lenient for a gate: it takes an object out of surrounding
+    text, closes a cut-off one, and ignores extra and repeated keys.
+    """
+    data = json.loads(text, object_pairs_hook=_each_key_once)
+    if set(data) != set(_ModelVerdict.model_fields):
+        raise ValueError("not the two keys asked for")
+    return _ModelVerdict.model_validate(data)
+
+
 class HaikuScreener:
     """Named for its default model. It uses the same LangChain chat model as the Guide (GUIDE_BACKEND, GUIDE_MODEL)."""
 
@@ -101,9 +120,7 @@ class HaikuScreener:
             stop = call_meta(out["raw"])["stop_reason"]
             if stop not in DONE:
                 return Verdict(False, f"held:model:{stop}")
-            v = out.get("parsed")
-            if not isinstance(v, _ModelVerdict):
-                raise ValueError(f"unusable verdict: {out.get('parsing_error')!r}")
+            v = _strict_verdict(out["raw"].text)
         except Exception as e:  # fail closed: quota, timeout, bad output all mean a person decides
             log.warning("guestbook screen failed, holding: %r", e)
             return Verdict(False, "held:error")
