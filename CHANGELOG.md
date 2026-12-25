@@ -1,5 +1,17 @@
 # portfolio
 
+## 0.10.0
+
+### Minor Changes
+
+- [#359](https://github.com/seanbearden/portfolio/pull/359) [`bf9eea0`](https://github.com/seanbearden/portfolio/commit/bf9eea0a77f7263770a27930bd1168f56becbaeb) Thanks [@ai-seanbearden](https://github.com/ai-seanbearden)! - Add a free, openly written page about the chair sensor at /build/sensor.
+
+### Patch Changes
+
+- [#360](https://github.com/seanbearden/portfolio/pull/360) [`ec50e19`](https://github.com/seanbearden/portfolio/commit/ec50e198d0ce3ed013e8298eb751c0d6f9a56588) Thanks [@seanbearden](https://github.com/seanbearden)! - The Guide's live eval can run a small sample first, and it keeps every model reply so a stopped run can resume.
+
+- [#361](https://github.com/seanbearden/portfolio/pull/361) [`9c86716`](https://github.com/seanbearden/portfolio/commit/9c867169af581e9ae48a7c078a08f1fd41bbe42f) Thanks [@seanbearden](https://github.com/seanbearden)! - seanbearden.com/here also works with capital letters, which some TV keyboards add.
+
 ## 0.9.1
 
 ### Patch Changes
