@@ -36,6 +36,26 @@ export interface ClaimDetail {
 
 const BODY_CAP = 1500;
 
+/** Claim ids start with the job they came from. The names are the ones /about shows (content/home.json). */
+export const EMPLOYERS: Record<string, string> = { bayview: "Bayview Solutions", cashlane: "Cash Lane", valmar: "Valmar Holdings LLC" };
+
+/**
+ * Whose work a passage describes. On the page a reader sees Sean's name in the header and the title;
+ * a passage is read alone, so without this line nothing in it supports "Sean did this".
+ */
+export function provenance(p: Pick<CorpusPassage, "id" | "kind" | "url">): string {
+  if (p.kind === "claim") {
+    const employer = EMPLOYERS[p.id.slice("claim:".length).split("-")[0]];
+    return `This is a claim about Sean Bearden's own work${employer ? `, at ${employer}` : ""}.`;
+  }
+  const site = "seanbearden.com, the personal site of Sean Bearden, Ph.D.";
+  if (p.kind === "figure") return `This figure is on ${site}`;
+  if (p.url.startsWith("/blog/")) return `This is a blog post by Sean Bearden on ${site}`;
+  if (p.url.startsWith("/portfolio/publication-")) return `Sean Bearden is an author of this paper. This page is on ${site}`;
+  if (p.url.startsWith("/portfolio/")) return `This is a project by Sean Bearden on ${site}`;
+  return `This page is on ${site}`;
+}
+
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', nearr: "", rarr: "", larr: "" };
 
 /** Strips tags, then decodes entities in ONE pass, so "&amp;lt;" stays "&lt;" and is never unescaped twice. */
@@ -170,6 +190,8 @@ export function guideCorpus(): AstroIntegration {
         const corpus = buildCorpus(out);
         const bare = pagesWithoutPassage(htmlFiles(out).map((f) => routeOf(out, f)), corpus.passages);
         if (bare.length) throw new Error(`guide-corpus: no usable page passage for ${bare.join(", ")}. Give each page a meta description (Base "description" prop) so the Guide can answer "what is this?" there.`);
+        // After the check above, so the added line cannot make an empty page look described.
+        for (const p of corpus.passages) p.text = `${p.text} ${provenance(p)}`;
         mkdirSync(path.join(out, "guide"), { recursive: true });
         writeFileSync(path.join(out, "guide", "corpus.json"), JSON.stringify(corpus, null, 1));
         logger.info(`${corpus.passages.length} passages written to guide/corpus.json`);

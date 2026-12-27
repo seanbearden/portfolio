@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { decode, markQuotedClaims, MIN_PAGE_TEXT, pagePassages, pagesWithoutPassage, routeOf } from "./guide-corpus";
+import home from "../../../content/home.json";
+import { decode, EMPLOYERS, markQuotedClaims, MIN_PAGE_TEXT, pagePassages, pagesWithoutPassage, provenance, routeOf } from "./guide-corpus";
 
 const page = (main: string) =>
   `<html><head><title>Work | Sean Bearden, Ph.D.</title><meta name="description" content="Projects &amp; films."></head>` +
@@ -56,6 +57,20 @@ describe("visibility marks", () => {
     ];
     markQuotedClaims(passages);
     expect(passages.map((p) => p.visibility)).toEqual(["synthetic-only", "public", "synthetic-only", "public"]);
+  });
+});
+
+describe("whose work a passage describes", () => {
+  it("names Sean, and the employer where the claim comes from a job", () => {
+    expect(provenance({ id: "claim:valmar-lead-forecast", kind: "claim", url: "/evidence#x" })).toBe("This is a claim about Sean Bearden's own work, at Valmar Holdings LLC.");
+    expect(provenance({ id: "claim:pub-sat", kind: "claim", url: "/evidence#x" })).toBe("This is a claim about Sean Bearden's own work.");
+    expect(provenance({ id: "page:/blog/a", kind: "page", url: "/blog/a" })).toContain("blog post by Sean Bearden on seanbearden.com");
+    expect(provenance({ id: "page:/portfolio/publication-a", kind: "page", url: "/portfolio/publication-a" })).toContain("an author of this paper");
+  });
+
+  it("uses only employers /about already names", () => {
+    const shown = home.experience.map((e) => e.company);
+    for (const name of Object.values(EMPLOYERS)) expect(shown).toContain(name);
   });
 });
 

@@ -202,6 +202,17 @@ def test_tool_calls_are_checked_against_the_page_schema(name: str, args: str, er
         assert got is None and error in (err or "")
 
 
+def test_only_the_first_good_tool_call_is_kept(corpus: Corpus) -> None:
+    calls = [
+        ToolCallDraft(name="rm", args_json="{}"),
+        *(ToolCallDraft(name="set_months_on_book", args_json=f'{{"n": {n}}}') for n in (18, 6)),
+    ]
+    d = Draft(kind="answer", text="It looks worse.", cites=["figure:F9"], tool_calls=calls)
+    out = run(corpus, d, "cohorts at 18 months on book", page="/figures", tools=[F9_TOOL])
+    assert out["result"]["tool_calls"] == [{"name": "set_months_on_book", "args": {"n": 18}}]
+    assert any("only one tool call" in c.get("error", "") for c in out["trace"][-1]["checks"])
+
+
 def test_valid_tool_call_survives_and_invalid_is_traced(corpus: Corpus) -> None:
     d = Draft(
         kind="answer",

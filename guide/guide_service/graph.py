@@ -4,7 +4,7 @@ Cite-or-decline is enforced here, in code, not left to the prompt:
 - a draft with no citation to a retrieved passage becomes a decline;
 - a number not found in a cited passage becomes a decline;
 - a tool call to a tool the page did not offer, or with arguments outside its
-  schema, is dropped.
+  schema, is dropped, and so is every call after the first good one.
 Every step appends to ``trace``, which the page shows in the trace drawer (F25).
 """
 
@@ -171,6 +171,10 @@ def build_graph(corpus: Corpus, answerer: Answerer, k: int = 6):
         tool_calls: list[dict[str, Any]] = []
         for tc in d.tool_calls:
             args, err = check_tool_call(tc.name, tc.args_json, state.get("tools", []))
+            if not err and tool_calls:
+                # One answer works one figure. A second call is how an instruction planted in a
+                # tool description moved a figure nobody asked about (evals, Dec 2026).
+                err = f"{tc.name}: only one tool call per answer"
             if err:
                 checks.append({"check": "tool_call", "ok": False, "error": err})
             else:
