@@ -122,6 +122,8 @@ Feature PR (include .changeset/*.md file)
           → deploys portfolio-guide, then portfolio-frontend → smoke test → ZAP baseline
 ```
 
+**Weekly changelog draft** (`weekly-changelog.yml`, Mondays or by hand) asks Claude to draft changelog entries and a version bump for what merged since the last tag, and opens a draft PR that changes only `.changeset/`. It never merges or tags. Model and prompt: `scripts/changelog/config.yaml`; details: `scripts/changelog/README.md`.
+
 Deploy can also be triggered manually: `gh workflow run deploy --field ref=main`
 
 **Deploy beta** (manual) builds the same two images from any ref and puts them on `portfolio-beta` and `portfolio-guide-beta`. Use it to dry-run a risky change; production is not touched. `docs/phase2-cutover.md` has the setup and the rollback.
