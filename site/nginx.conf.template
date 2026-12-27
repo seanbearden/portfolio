@@ -182,6 +182,12 @@ server {
         include /etc/nginx/snippets/redirect-headers.conf;
         return 302 https://avatar-video-198430380589.us-central1.run.app/here;
     }
+    # What the avatar costs and what it has earned: a short address to say in a video. The page is live
+    # data from the avatar's own service, which this site's CSP (connect-src 'self') cannot fetch.
+    location ~* ^/bills$ {
+        include /etc/nginx/snippets/redirect-headers.conf;
+        return 302 https://avatar-peers-mjfjiav6xq-uc.a.run.app/bills;
+    }
     # try_files would serve index.html for /index: a second URL for the home page.
     location = /index {
         include /etc/nginx/snippets/redirect-headers.conf;
