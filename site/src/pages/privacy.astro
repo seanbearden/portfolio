@@ -3,7 +3,7 @@ import Base from "@/layouts/Base.astro";
 import { GA_MEASUREMENT_ID } from "@/data/analytics";
 const link = "text-primary underline-offset-4 hover:underline";
 ---
-<Base title="Privacy" description="What seanbearden.com records about a visit, who processes it, and how to opt out.">
+<Base title="Privacy" description="What seanbearden.com records about a visit, who processes it, how to opt out, and how Sean's avatar uses YouTube data.">
   <div class="mx-auto max-w-3xl px-4 py-12">
     <h1 class="text-4xl font-bold tracking-tight">Privacy</h1>
     <p class="mt-4 leading-relaxed text-muted-foreground">What this site records about a visit, and how to opt out.</p>
@@ -34,6 +34,22 @@ const link = "text-primary underline-offset-4 hover:underline";
       <p class="mt-4 leading-relaxed">
         The site runs on Google Cloud, which logs each request: the time, the page, the address it came from, the page that linked here, and the browser or bot that asked.
         The logs are used to keep the site running and to count visits.
+      </p>
+    </section>
+
+    <section class="mt-10" aria-labelledby="youtube">
+      <h2 id="youtube" class="text-2xl font-semibold">Sean's avatar and YouTube</h2>
+      <p class="mt-4 leading-relaxed">
+        <a class={link} href="/avatar">Sean's AI avatar</a> uses YouTube API Services to read the statistics of Sean's own YouTube channel, once Sean has signed in with Google.
+        The access is read-only and for Sean's channel alone. Visitors to this site are never asked to sign in, and nothing about them is read from YouTube.
+      </p>
+      <p class="mt-4 leading-relaxed">
+        The avatar uses the figures to advise Sean on his next videos. They are stored on Google Cloud, are processed by the AI models that write the advice, and are not sold.
+        Sean can end the access and delete the figures at any time from the avatar, or end the access on <a class={link} href="https://myaccount.google.com/connections">Google's connections page</a>. Encrypted backups can hold older copies for longer.
+      </p>
+      <p class="mt-4 leading-relaxed">
+        <a class={link} href="https://www.youtube.com/t/terms">YouTube's terms of service</a> and <a class={link} href="https://policies.google.com/privacy">Google's privacy policy</a> apply.
+        Questions: <a class={link} href="/contact">contact Sean</a>.
       </p>
     </section>
   </div>
