@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { monthIndex, slugOf, timeline, type Brief } from "./brief";
 import { BriefView, FitBrief } from "./FitBrief";
@@ -54,7 +54,8 @@ describe("Fit Brief", () => {
     render(<FitBrief path="/fit/acme-ai-23456789bcdf" />);
     expect(await screen.findByRole("heading", { level: 1, name: "Head of AI" })).toBeTruthy();
     expect(f.mock.calls[0][0]).toBe("/api/fit/acme-ai-23456789bcdf");
-    expect(document.title).toContain("Head of AI, Acme");
+    // React sets the title in an effect, which can run just after the heading appears.
+    await waitFor(() => expect(document.title).toContain("Head of AI, Acme"));
   });
 
   it.each([[404, "There is no brief at this address"], [500, "The brief could not be loaded"]])("says so on a %i", async (status, text) => {
