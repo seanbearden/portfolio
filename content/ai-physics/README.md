@@ -23,3 +23,10 @@ Sean decided on 2026-12-27 that of our own work only finished math gym results g
 Rules: `check` never claims more than the source says. A result can move up or down, and an update says
 why. Words marked as a quote are copied from the source. Nothing is written as Sean's opinion unless he wrote it.
 Every change needs a changeset (`minor` for a new entry, `patch` for an update).
+
+## Sean's view
+
+`views/*.md` holds Sean's own view, shown above the log under "Sean's view". The page shows the newest file.
+The body is his sentences, taken from what he said or wrote, with only spoken filler removed: no new claims,
+and none of the AI's arguments. `reading` names what he was reading and `quote` is a pull quote copied from
+its source. A new view is a `minor` changeset.

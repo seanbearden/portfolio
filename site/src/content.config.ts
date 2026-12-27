@@ -64,4 +64,17 @@ const aiPhysics = defineCollection({
   }),
 });
 
-export const collections = { blog, portfolio, gaiaScrum, aiPhysics };
+// Sean's own view, in his words (content/ai-physics/views/*.md). Kept apart from the log so that
+// nothing the AI wrote is ever read as his opinion.
+const aiPhysicsViews = defineCollection({
+  loader: glob({ base: "../content/ai-physics/views", pattern: "*.md", generateId: ({ data }) => String(data.slug) }),
+  schema: z.object({
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    date: z.coerce.date(),
+    title: z.string().max(80),
+    reading: z.object({ title: z.string(), url: z.url({ protocol: /^https$/ }) }).optional(),
+    quote: z.object({ text: z.string(), by: z.string(), source: z.string(), url: z.url({ protocol: /^https$/ }) }).optional(),
+  }),
+});
+
+export const collections = { blog, portfolio, gaiaScrum, aiPhysics, aiPhysicsViews };

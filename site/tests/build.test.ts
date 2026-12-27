@@ -88,6 +88,11 @@ describe.skipIf(!built)("built site", () => {
     expect(rungs.length).toBe(6);
     for (const r of rungs) expect(css, r).toMatch(new RegExp(`:not\\(\\[data-check="?${r}"?\\]`));
     expect(page).toContain("Nothing is published until Sean approves it.");
+    // Sean's own view sits apart from the log and says whose words it is.
+    const view = page.match(/<section id="view"[\s\S]*?<\/section>/)?.[0] ?? "";
+    expect(view).toContain("Sean's own sentences");
+    expect(view).toContain("other kids were doing homework and I was doing exercise");
+    expect(view).not.toContain('data-check=');
     for (const p of ["publications.html", "blog.html", "llms.txt"]) expect(read(p), p).toContain("/ai-physics");
   });
 
