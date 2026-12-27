@@ -94,6 +94,10 @@ describe.skipIf(!built)("built site", () => {
     expect(view).toContain("other kids were doing homework and I was doing exercise");
     expect(view).not.toContain('data-check=');
     for (const p of ["publications.html", "blog.html", "llms.txt"]) expect(read(p), p).toContain("/ai-physics");
+    // The homepage carries Sean's view and the newest entries, each linked to its place on the page.
+    const homeBlock = read("index.html").match(/<section[^>]*aria-labelledby="physics-heading"[\s\S]*?<\/section>/)?.[0] ?? "";
+    expect(homeBlock).toContain('href="/ai-physics#view"');
+    expect(homeBlock.match(/href="\/ai-physics#[a-z0-9-]+"/g)?.length).toBe(3);
   });
 
   it("builds the pool stroke case study with chapters, transcript and a click-to-load player", () => {
