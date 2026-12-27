@@ -72,6 +72,7 @@ export const SKILL_FAMILY: Record<string, FamilyKey> = {
 
   Kaggle: "ml",
   "machine learning": "ml",
+  statistics: "ml",
   "computer vision": "ml",
   "video analysis": "ml",
   "signal processing": "ml",
