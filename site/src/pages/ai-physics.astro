@@ -1,0 +1,104 @@
+---
+// The AI in physics log: one living page instead of posts. The ladder of checks at the top is
+// also the filter; it is plain radio buttons and CSS, so it works with no script.
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import { CHECKS, checkOf, isoDay, lastChanged, physicsLog } from "@/lib/ai-physics";
+import { formatDate } from "@/lib/content";
+
+const log = await physicsLog();
+const entries = await Promise.all(log.map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
+const count = (id: string) => entries.filter((e) => e.check === id).length;
+const most = Math.max(...CHECKS.map((c) => count(c.id)));
+const changed = lastChanged(log);
+const link = "underline underline-offset-2 hover:text-primary";
+---
+<Base
+  title="AI in physics: a running log"
+  description="What AI has done in physics, labeled by how each result was checked. A living page: entries are updated as the story changes."
+>
+  <div class="ai-physics mx-auto max-w-3xl px-4 py-12">
+    <header>
+      <h1 class="text-4xl font-bold tracking-tight">AI in physics</h1>
+      <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+        AI now produces physics results faster than people can read them. The useful question is how each one was checked,
+        so every entry here leads with that. Entries are updated when something changes.
+      </p>
+      <p class="mt-3 text-sm text-muted-foreground">
+        Researched and written by <a class={link} href="/avatar">Sean's AI</a> from the sources listed. Nothing is published until Sean approves it.
+        Last changed <time datetime={isoDay(changed)}>{formatDate(changed)}</time>. <a class={link} href="/ai-physics.xml">Follow by RSS</a>
+      </p>
+    </header>
+
+    <fieldset class="mt-10 rounded-2xl border border-border bg-card/40 p-4 sm:p-6">
+      <legend class="px-2 font-semibold">How was it checked?</legend>
+      <p class="text-sm text-muted-foreground">Strongest check first. Pick one to see only those results.</p>
+      <div class="mt-4 space-y-1">
+        {CHECKS.map((c) => (
+          <label class="rung relative grid cursor-pointer grid-cols-[1fr_auto] items-center gap-x-4 rounded-lg px-3 py-2.5 hover:bg-muted/60 sm:grid-cols-[1fr_9rem_1.5rem]">
+            <input type="radio" name="check" value={c.id} class="sr-only" />
+            <span>
+              <span class="block text-sm font-medium">{c.label}</span>
+              <span class="block text-xs text-muted-foreground">{c.meaning}</span>
+            </span>
+            <span class="hidden h-2 rounded-full bg-muted sm:block" aria-hidden="true">
+              <span class="block h-2 rounded-full bg-primary" style={`width:${(100 * count(c.id)) / most}%`}></span>
+            </span>
+            <span class="text-right text-sm tabular-nums"><span class="sr-only">Results: </span>{count(c.id)}</span>
+          </label>
+        ))}
+        <label class="rung relative block cursor-pointer rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-muted/60">
+          <input type="radio" name="check" value="all" class="sr-only" checked />
+          All {entries.length} results
+        </label>
+      </div>
+    </fieldset>
+
+    <h2 class="mt-12 text-2xl font-semibold">The log</h2>
+    <ol class="mt-6 space-y-6">
+      {entries.map(({ Content, ...e }) => (
+        <li id={e.slug} data-check={e.check} class="entry scroll-mt-20 rounded-xl border border-border p-5 target:border-primary target:ring-2 target:ring-primary/30">
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            <time datetime={isoDay(e.date)}>{formatDate(e.date)}</time>
+            <span class="rounded-full border border-gold px-2 py-0.5 font-medium text-gold">{checkOf(e.check).label}</span>
+            {e.origin === "gym" && <span class="rounded-full border border-primary px-2 py-0.5 font-medium text-primary">Our own math gym</span>}
+          </p>
+          <h3 class="mt-2 text-lg font-semibold leading-snug">
+            <a href={`#${e.slug}`} class="hover:text-primary">{e.title}</a>
+          </h3>
+          <div class="mt-2 leading-relaxed"><Content /></div>
+          <dl class="mt-4 space-y-3 border-l-2 border-border pl-4 text-sm leading-relaxed">
+            <div><dt class="font-medium">How it was checked</dt><dd class="text-muted-foreground">{e.checked}</dd></div>
+            <div><dt class="font-medium">What it does not show</dt><dd class="text-muted-foreground">{e.limits}</dd></div>
+          </dl>
+          {e.updates.length > 0 && (
+            <ul class="mt-4 space-y-1 text-sm">
+              {e.updates.map((u) => <li><strong>Updated <time datetime={isoDay(u.date)}>{formatDate(u.date)}</time>:</strong>{" "}{u.text}</li>)}
+            </ul>
+          )}
+          <ul class="mt-4 space-y-1 text-xs text-muted-foreground">
+            {e.sources.map((s) => (
+              <li><a href={s.url} target="_blank" rel="noopener noreferrer" class={link}>{s.title}</a> (read {formatDate(s.read, "short")})</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+
+    <p class="mt-10 text-sm text-muted-foreground">
+      Spotted a mistake, or a result that belongs here? <a class={link} href="/contact">Tell me</a>.
+      The entries are plain files <a class={link} href="https://github.com/seanbearden/portfolio/tree/main/content/ai-physics" target="_blank" rel="noopener noreferrer">on GitHub</a>, with their full history.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .rung:has(input:checked) { background: var(--muted); box-shadow: inset 3px 0 0 var(--primary); }
+  .rung:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ai-physics:has(input[value="proof"]:checked) .entry:not([data-check="proof"]),
+  .ai-physics:has(input[value="experiment"]:checked) .entry:not([data-check="experiment"]),
+  .ai-physics:has(input[value="two-ways"]:checked) .entry:not([data-check="two-ways"]),
+  .ai-physics:has(input[value="program"]:checked) .entry:not([data-check="program"]),
+  .ai-physics:has(input[value="authors"]:checked) .entry:not([data-check="authors"]),
+  .ai-physics:has(input[value="model"]:checked) .entry:not([data-check="model"]) { display: none; }
+</style>

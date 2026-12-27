@@ -72,6 +72,25 @@ describe.skipIf(!built)("built site", () => {
     expect(read("gaia-scrum.html")).toContain('href="/gaia-scrum/framework"');
   });
 
+  it("keeps the AI in physics log whole: every entry checked, sourced, filterable and in the feed", () => {
+    const page = read("ai-physics.html");
+    const feed = read("ai-physics.xml");
+    const slugs = readdirSync(path.resolve(__dirname, "../../content/ai-physics")).filter((n) => n.endsWith(".md") && n !== "README.md").map((n) => n.slice(0, -3));
+    const css = page + readdirSync(path.join(DIST, "_astro")).filter((n) => n.endsWith(".css")).map((n) => read(`_astro/${n}`)).join("");
+    expect(slugs.length).toBeGreaterThanOrEqual(11);
+    for (const slug of slugs) {
+      const entry = page.match(new RegExp(`<li id="${slug}"[\\s\\S]*?</dl>[\\s\\S]*?</li>`))?.[0] ?? "";
+      expect(entry, slug).toContain("What it does not show");
+      expect(feed, slug).toContain(`/ai-physics#${slug}</link>`);
+    }
+    // Every rung of the ladder needs its own CSS rule, or picking it hides nothing.
+    const rungs = [...page.matchAll(/<input type="radio" name="check" value="([^"]+)"/g)].map((m) => m[1]).filter((v) => v !== "all");
+    expect(rungs.length).toBe(6);
+    for (const r of rungs) expect(css, r).toMatch(new RegExp(`:not\\(\\[data-check="?${r}"?\\]`));
+    expect(page).toContain("Nothing is published until Sean approves it.");
+    for (const p of ["publications.html", "blog.html", "llms.txt"]) expect(read(p), p).toContain("/ai-physics");
+  });
+
   it("builds the pool stroke case study with chapters, transcript and a click-to-load player", () => {
     const html = read("portfolio/pool-stroke-analysis.html");
     expect(html).toContain("What the camera found");

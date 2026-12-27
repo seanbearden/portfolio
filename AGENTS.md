@@ -86,6 +86,7 @@ content/publications.json  → site/src/lib/content.ts
 content/home.json          → site/src/lib/content.ts (also the source of the resume PDF)
 content/image-sizes.json   → site/src/lib/content.ts (pixel size of each post and project image in the bucket; add a line with every new image)
 content/gaia-scrum/*.md    → Astro content collection → /gaia-scrum/framework (a public copy: no names or internal figures)
+content/ai-physics/*.md     → Astro content collection → /ai-physics and /ai-physics.xml (a running log; rules in its README)
 content/ledger/*.yaml      → site/src/lib/ledger (the evidence ledger; build gates in site/src/integrations/ledger.ts)
 ```
 

@@ -6,6 +6,10 @@ import { publications } from "@/lib/content";
   <div class="mx-auto max-w-3xl px-4 py-12">
     <h1 class="text-4xl font-bold tracking-tight">Research</h1>
     <p class="mt-2 text-muted-foreground">Peer-reviewed research in computational physics, dynamical systems, and machine learning.</p>
+    <a href="/ai-physics" class="group mt-8 block rounded-xl border border-gold/60 bg-card/40 p-5 transition-colors hover:bg-muted/60">
+      <span class="font-semibold group-hover:text-primary">AI in physics: a running log &rarr;</span>
+      <span class="mt-1 block text-sm text-muted-foreground">What AI has done in physics, labeled by how each result was checked. Entries change as the story does.</span>
+    </a>
     <ol class="mt-8 space-y-6">
       {publications.map((p) => (
         <li class="rounded-xl border border-border p-5">
