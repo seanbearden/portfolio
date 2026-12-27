@@ -1,0 +1,5095 @@
+[
+ {
+  "n": "Arkansas State University, Newport",
+  "s": "AR",
+  "f": 2,
+  "t": "Public",
+  "w": "Newport (2)",
+  "p": [
+   {
+    "n": "McPherson Unit",
+    "c": "Newport",
+    "s": "AR",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "General Education"
+     ],
+     [
+      "Certificate",
+      "Welding"
+     ],
+     [
+      "Certificate",
+      "Energy Control Technology"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ],
+    "v": [
+     "Dec 10, 2026",
+     "december-2026-actions"
+    ]
+   },
+   {
+    "n": "Grimes Unit",
+    "c": "Newport",
+    "s": "AR",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "General Education"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ],
+    "v": [
+     "Dec 10, 2026",
+     "december-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "East Arkansas Community College",
+  "s": "AR",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Federal Correctional Complex Forrest City",
+    "c": "Forrest City",
+    "s": "AR",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "General Studies"
+     ]
+    ],
+    "a": [
+     "Jan 12-13, 2026",
+     "january-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Philander Smith University",
+  "s": "AR",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Brickeys & Tucker",
+  "p": [
+   {
+    "n": "East Arkansas Regional Unit",
+    "c": "Brickeys",
+    "s": "AR",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Criminal Justice"
+     ],
+     [
+      "Bachelor",
+      "Philosophy and Religion"
+     ],
+     [
+      "Bachelor",
+      "Liberal Studies"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ],
+    "v": [
+     "Nov 16, 2026",
+     "november-2026-actions"
+    ]
+   },
+   {
+    "n": "Tucker Unit",
+    "c": "Tucker",
+    "s": "AR",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Criminal Justice"
+     ],
+     [
+      "Bachelor",
+      "Philosophy and Religion"
+     ],
+     [
+      "Bachelor",
+      "Liberal Studies"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ],
+    "v": [
+     "Nov 16, 2026",
+     "november-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Shorter College",
+  "s": "AR",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Texarkana, West Memphis, Wrightsville, Pine Bluff, Malvern, Osceola, Little Rock, Benton, Luxora, Springdale, and Texarkana",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Southeast Arkansas College",
+  "s": "AR",
+  "f": 2,
+  "t": "Public",
+  "w": "Gould (2)",
+  "p": [
+   {
+    "n": "Varner Unit",
+    "c": "Gould",
+    "s": "AR",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ]
+    ],
+    "a": [
+     "Jan 12-13, 2026",
+     "january-2026-actions"
+    ],
+    "v": [
+     "Apr 28, 2026",
+     "april-2026-actions"
+    ]
+   },
+   {
+    "n": "Cummins Unit",
+    "c": "Gould",
+    "s": "AR",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ]
+    ],
+    "a": [
+     "Jan 12-13, 2026",
+     "january-2026-actions"
+    ],
+    "v": [
+     "Apr 28, 2026",
+     "april-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "University of Arkansas Community College at Hope-Texarkana",
+  "s": "AR",
+  "f": 2,
+  "t": "Public",
+  "w": "Texarkana",
+  "p": [
+   {
+    "n": "Southwest Arkansas Community Correction Center",
+    "c": "Texarkana",
+    "s": "AR",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Basic Welding"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Arizona Western College",
+  "s": "AZ",
+  "f": 1,
+  "t": "Public",
+  "w": "San Luis",
+  "p": [
+   {
+    "n": "Arizona State Prison Complex Yuma",
+    "c": "Yuma",
+    "s": "AZ",
+    "m": "D",
+    "g": [
+     [
+      "Certificate",
+      "Arizona General Education Curriculum, Arts"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ],
+    "v": [
+     "May 13, 2025",
+     "may-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Central Arizona College",
+  "s": "AZ",
+  "f": 2,
+  "t": "Public",
+  "w": "Florence & Winslow",
+  "p": [
+   {
+    "n": "Eyman State Prison",
+    "c": "Florence",
+    "s": "AZ",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "General Studies"
+     ],
+     [
+      "Associate",
+      "Associate of Arts"
+     ],
+     [
+      "Associate",
+      "Business"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ]
+   },
+   {
+    "n": "Winslow Prison",
+    "c": "Winslow",
+    "s": "AZ",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "General Studies"
+     ],
+     [
+      "Associate",
+      "Associate of Arts"
+     ],
+     [
+      "Associate",
+      "Business"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Pima County Community College",
+  "s": "AZ",
+  "f": 1,
+  "t": "Public",
+  "w": "Tucson",
+  "p": [
+   {
+    "n": "Arizona State Prison Complex Tucson",
+    "c": "Tucson",
+    "s": "AZ",
+    "m": "D",
+    "g": [
+     [
+      "Certificate",
+      "Basic Business"
+     ]
+    ],
+    "a": [
+     "Jan 6-7, 2025",
+     "january-2025"
+    ],
+    "v": [
+     "May 6, 2025",
+     "may-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Rio Salado College",
+  "s": "AZ",
+  "f": 1,
+  "t": "Public",
+  "w": "Goodyear and Buckeye",
+  "p": [
+   {
+    "n": "Arizona State Prison Complex Perryville",
+    "c": "Goodyear",
+    "s": "AZ",
+    "m": "D",
+    "g": [
+     [
+      "Certificate",
+      "Addictions and Substance Use Disorders, Level I"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ],
+    "v": [
+     "Apr 28, 2025",
+     "april-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Yavapai College",
+  "s": "AZ",
+  "f": 2,
+  "t": "Public",
+  "w": "Yuma",
+  "p": [
+   {
+    "n": "Arizona State Prison Complex Yuma",
+    "c": "Yuma",
+    "s": "AZ",
+    "m": "D",
+    "g": [
+     [
+      "Bachelor",
+      "Business"
+     ]
+    ],
+    "a": [
+     "Nov 18-19, 2024",
+     "november-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "California State Polytechnic University, Humboldt",
+  "s": "CA",
+  "f": 1,
+  "t": "Public",
+  "w": "Crescent City",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "California State University, Fresno",
+  "s": "CA",
+  "f": 1,
+  "t": "Public",
+  "w": "Chowchilla, CA",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "California State University, Los Angeles",
+  "s": "CA",
+  "f": 1,
+  "t": "Public",
+  "w": "Lancaster, Chino, and Corona",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "California State University, Sacramento",
+  "s": "CA",
+  "f": 1,
+  "t": "Public",
+  "w": "Represa, Ione, and Vacaville",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "San Diego State University",
+  "s": "CA",
+  "f": 1,
+  "t": "Public",
+  "w": "San Diego, CA",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of California, Irvine",
+  "s": "CA",
+  "f": 1,
+  "t": "Public",
+  "w": "Irvine, CA",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Adams State University",
+  "s": "CO",
+  "f": 2,
+  "t": "Public",
+  "w": "Denver & Canon City",
+  "p": [
+   {
+    "n": "Colorado Territorial Correctional Facility",
+    "c": "Cañon City",
+    "s": "CO",
+    "m": "IDC",
+    "g": [
+     [
+      "Bachelor",
+      "Interdisciplinary Studies"
+     ],
+     [
+      "Associate",
+      "General Business"
+     ],
+     [
+      "Bachelor",
+      "Sociology"
+     ],
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ],
+    "v": [
+     "May 4, 2026",
+     "may-2026-actions"
+    ]
+   },
+   {
+    "n": "Denver Women's Correctional Facility",
+    "c": "Denver",
+    "s": "CO",
+    "m": "IDC",
+    "g": [
+     [
+      "Bachelor",
+      "Interdisciplinary Studies"
+     ],
+     [
+      "Associate",
+      "General Business"
+     ],
+     [
+      "Bachelor",
+      "Sociology"
+     ],
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ]
+   },
+   {
+    "n": "Four Mile Correctional Facility",
+    "c": "Cañon City",
+    "s": "CO",
+    "l": [
+     "Aug 3-4, 2026",
+     "august-2026-actions"
+    ]
+   },
+   {
+    "n": "Fremont Correctional Facility",
+    "c": "Florence",
+    "s": "CO",
+    "l": [
+     "Aug 3-4, 2026",
+     "august-2026-actions"
+    ]
+   },
+   {
+    "n": "Limon Correctional Facility",
+    "c": "Limon",
+    "s": "CO",
+    "l": [
+     "Aug 3-4, 2026",
+     "august-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Pueblo Community College",
+  "s": "CO",
+  "f": 2,
+  "t": "Public",
+  "w": "Crowley & Pueblo",
+  "p": [
+   {
+    "n": "Arkansas Valley Correctional Facility",
+    "c": "Crowley",
+    "s": "CO",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Behavioral Health"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ],
+    "v": [
+     "Jul 29, 2025",
+     "july-2025"
+    ]
+   },
+   {
+    "n": "La Vista Correctional Facility",
+    "c": "Pueblo",
+    "s": "CO",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Business Ownership"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ],
+    "v": [
+     "Jul 29, 2025",
+     "july-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Regis University",
+  "s": "CO",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Limon, CO.,",
+  "p": [
+   {
+    "n": "Limon Correctional Facility",
+    "c": "Limon",
+    "s": "CO",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Liberal Arts"
+     ]
+    ],
+    "a": [
+     "Apr 29-30, 2024",
+     "april-2024"
+    ],
+    "v": [
+     "Apr 22, 2025",
+     "april-2025"
+    ]
+   },
+   {
+    "n": "La Vista Correctional Facility",
+    "c": "Pueblo",
+    "s": "CO",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Liberal Arts"
+     ]
+    ],
+    "a": [
+     "Apr 29-30, 2024",
+     "april-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Trinidad State College",
+  "s": "CO",
+  "f": 2,
+  "t": "Public",
+  "w": "Cannon City X 7, Pueblo X 2, Denver X 2, Limon, Sterling, Buena Vista, Ordway, Delta, and Rifle",
+  "p": [
+   {
+    "n": "Youthful Offender System",
+    "c": "Pueblo",
+    "s": "CO",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ],
+     [
+      "Associate",
+      "Applied Technology"
+     ],
+     [
+      "Associate",
+      "General Studies"
+     ]
+    ],
+    "a": [
+     "Jan 6-7, 2025",
+     "january-2025"
+    ],
+    "v": [
+     "May 27, 2025",
+     "may-2025"
+    ]
+   },
+   {
+    "n": "Sterling Correctional Facility",
+    "c": "Sterling",
+    "s": "CO",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ],
+     [
+      "Associate",
+      "Applied Technology"
+     ],
+     [
+      "Associate",
+      "General Studies"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ],
+    "v": [
+     "Jul 8, 2025",
+     "july-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "University of Colorado Denver",
+  "s": "CO",
+  "f": 1,
+  "t": "Public",
+  "w": "Sterling and Canon City",
+  "p": [
+   {
+    "n": "Sterling Correctional Facility",
+    "c": "Sterling",
+    "s": "CO",
+    "m": "ID",
+    "g": [
+     [
+      "Certificate",
+      "Applied Skills for Democracy"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ],
+    "v": [
+     "Feb 11, 2026",
+     "february-2026-actions"
+    ]
+   },
+   {
+    "n": "Colorado Territorial Correctional Facility",
+    "c": "Cañon City",
+    "s": "CO",
+    "m": "ID",
+    "g": [
+     [
+      "Certificate",
+      "Applied Skills for Democracy"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ],
+    "v": [
+     "Mar 9, 2026",
+     "march-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Connecticut State Community College",
+  "s": "CT",
+  "f": 2,
+  "t": "Public",
+  "w": "",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of New Haven",
+  "s": "CT",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "West Haven",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Wesleyan University",
+  "s": "CT",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Middletown",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Georgetown University",
+  "s": "DC",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Washington",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Delaware Technical Community College",
+  "s": "DE",
+  "f": 2,
+  "t": "Public",
+  "w": "Dover",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Florida Gateway College",
+  "s": "FL",
+  "f": 2,
+  "t": "Public",
+  "w": "",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Brewton Parker Christian University",
+  "s": "GA",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Mount Vernon",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Central Georgia Technical College",
+  "s": "GA",
+  "f": 2,
+  "t": "Public",
+  "w": "warner robins",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "College of Athens",
+  "s": "GA",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Watkinsville",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of West Georgia",
+  "s": "GA",
+  "f": 1,
+  "t": "Public",
+  "w": "Carollton; Atlanta",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Chaminade University of Honolulu",
+  "s": "HI",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Aiea; Eloy",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Windward Community College",
+  "s": "HI",
+  "f": 1,
+  "t": "Public",
+  "w": "Eloy; Kailua & Aiea",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Des Moines Area Community College",
+  "s": "IA",
+  "f": 1,
+  "t": "Public",
+  "w": "Mitchellville and Newton",
+  "p": [
+   {
+    "n": "Iowa Correctional Institution for Women",
+    "c": "Mitchellville",
+    "s": "IA",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Associate in Arts"
+     ]
+    ],
+    "a": [
+     "Jan 6-7, 2025",
+     "january-2025"
+    ],
+    "v": [
+     "Apr 1, 2025",
+     "april-2025"
+    ]
+   },
+   {
+    "n": "Newton Correctional Facility",
+    "c": "Newton",
+    "s": "IA",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Associate in Arts"
+     ]
+    ],
+    "a": [
+     "Jan 6-7, 2025",
+     "january-2025"
+    ],
+    "v": [
+     "Apr 1, 2025",
+     "april-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Iowa Central Community College",
+  "s": "IA",
+  "f": 2,
+  "t": "Public",
+  "w": "Fort Dodge & Rockwell City",
+  "p": [
+   {
+    "n": "Fort Dodge Correctional Facility",
+    "c": "Fort Dodge",
+    "s": "IA",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ],
+     [
+      "Diploma",
+      "Welding Technology"
+     ],
+     [
+      "Associate",
+      "Business Transfer"
+     ],
+     [
+      "Associate",
+      "Human and Family Services Transfer"
+     ],
+     [
+      "Diploma",
+      "Carpentry"
+     ]
+    ],
+    "a": [
+     "Feb 18-19, 2025",
+     "february-2025"
+    ],
+    "v": [
+     "Nov 10, 2025",
+     "november-2025-actions"
+    ]
+   },
+   {
+    "n": "North Central Correctional Facility",
+    "c": "Rockwell City",
+    "s": "IA",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ],
+     [
+      "Associate",
+      "Business Transfer"
+     ],
+     [
+      "Associate",
+      "Human and Family Services Transfer"
+     ]
+    ],
+    "a": [
+     "Feb 18-19, 2025",
+     "february-2025"
+    ],
+    "v": [
+     "Nov 10, 2025",
+     "november-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Iowa Western Community College",
+  "s": "IA",
+  "f": 1,
+  "t": "Public",
+  "w": "Clarinda, IA",
+  "p": [
+   {
+    "n": "Clarinda Correctional Facility",
+    "c": "Clarinda",
+    "s": "IA",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "General Studies"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Upper Iowa University",
+  "s": "IA",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Kinder and Angola",
+  "p": [
+   {
+    "n": "Fort Dodge Correctional Facility",
+    "c": "Fort Dodge",
+    "s": "IA",
+    "m": "D",
+    "g": [
+     [
+      "Bachelor",
+      "Business Administration, General"
+     ]
+    ],
+    "a": [
+     "Aug 26-27, 2024",
+     "august-2024"
+    ]
+   },
+   {
+    "n": "Iowa Correctional Institution for Women",
+    "c": "Mitchellville",
+    "s": "IA",
+    "m": "D",
+    "g": [
+     [
+      "Bachelor",
+      "Business Administration, General"
+     ]
+    ],
+    "a": [
+     "Aug 26-27, 2024",
+     "august-2024"
+    ]
+   },
+   {
+    "n": "Allen Correctional Center",
+    "c": "Kinder",
+    "s": "LA",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "General Business"
+     ],
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Feb 18-19, 2025",
+     "february-2025"
+    ],
+    "v": [
+     "Jul 27, 2026",
+     "july-2026-actions"
+    ]
+   },
+   {
+    "n": "Louisiana State Penitentiary",
+    "c": "Angola",
+    "s": "LA",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "General Business"
+     ],
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Feb 18-19, 2025",
+     "february-2025"
+    ],
+    "v": [
+     "Jul 27, 2026",
+     "july-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Lewis-Clark State College",
+  "s": "ID",
+  "f": 1,
+  "t": "Public",
+  "w": "Orofino, ID and Pocatello, ID and Kuna, ID",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of Idaho",
+  "s": "ID",
+  "f": 1,
+  "t": "Public",
+  "w": "Moscow",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Augustana College",
+  "s": "IL",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "East Moline",
+  "p": [
+   {
+    "n": "East Moline Correctional Center",
+    "c": "East Moline",
+    "s": "IL",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Communication Studies"
+     ],
+     [
+      "Bachelor",
+      "American Studies"
+     ]
+    ],
+    "a": [
+     "Jan 12-13, 2026",
+     "january-2026-actions"
+    ],
+    "v": [
+     "Apr 28, 2026",
+     "april-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Illinois Central College",
+  "s": "IL",
+  "f": 1,
+  "t": "Public",
+  "w": "Pekin",
+  "p": [
+   {
+    "n": "Federal Correctional Institution Pekin",
+    "c": "Pekin",
+    "s": "IL",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Business Management and Administration"
+     ]
+    ],
+    "a": [
+     "Apr 29-30, 2024",
+     "april-2024"
+    ],
+    "v": [
+     "Oct 10, 2024",
+     "october-2024"
+    ],
+    "l": [
+     "Oct 9-10, 2023",
+     "october-2023"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Lewis University",
+  "s": "IL",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Kewanee and Sheridan; Los Lunas",
+  "p": [
+   {
+    "n": "Kewanee Life Skills Re-Entry Center",
+    "c": "Kewanee",
+    "s": "IL",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Professional Studies"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ],
+    "v": [
+     "Apr 16, 2025",
+     "april-2025"
+    ]
+   },
+   {
+    "n": "Sheridan Correctional Center",
+    "c": "Sheridan",
+    "s": "IL",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Professional Studies"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ],
+    "v": [
+     "Apr 16, 2025",
+     "april-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Northwestern University",
+  "s": "IL",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Logan Correctional Center",
+    "c": "Lincoln",
+    "s": "IL",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "General Studies in Social Science"
+     ]
+    ],
+    "a": [
+     "Sep 14-15, 2026",
+     "september-2026"
+    ]
+   },
+   {
+    "n": "Sheridan Correctional Center",
+    "c": "Sheridan",
+    "s": "IL",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "General Studies in Social Science"
+     ]
+    ],
+    "a": [
+     "Sep 14-15, 2026",
+     "september-2026"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Holy Cross College",
+  "s": "IN",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Westville",
+  "p": [
+   {
+    "n": "Westville Correctional Facility",
+    "c": "Westville",
+    "s": "IN",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Liberal Studies"
+     ],
+     [
+      "Bachelor",
+      "Liberal Studies"
+     ]
+    ],
+    "a": [
+     "Feb 18-19, 2025",
+     "february-2025"
+    ],
+    "v": [
+     "May 8, 2025",
+     "may-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Indiana Wesleyan University",
+  "s": "IN",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Plainfield",
+  "p": [
+   {
+    "n": "Plainfield Correctional Facility",
+    "c": "Plainfield",
+    "s": "IN",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Essential Business Practices"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ],
+    "v": [
+     "Feb 17, 2026",
+     "february-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Ivy Tech Community College",
+  "s": "IN",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Putnamville Correctional Facility",
+    "c": "Greencastle",
+    "s": "IN",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Automotive Technology"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ]
+   },
+   {
+    "n": "Madison Correctional Facility",
+    "c": "Madison",
+    "s": "IN",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Marian University",
+  "s": "IN",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Indianapolis",
+  "p": [
+   {
+    "n": "Indiana Women's Prison",
+    "c": "Indianapolis",
+    "s": "IN",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ],
+     [
+      "Bachelor",
+      "Liberal Arts"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Barton County Community College",
+  "s": "KS",
+  "f": 1,
+  "t": "Public",
+  "w": "Ellsworth & Larned; Larned",
+  "p": [
+   {
+    "n": "Ellsworth Correctional Facility",
+    "c": "Ellsworth",
+    "s": "KS",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "General Studies"
+     ],
+     [
+      "Associate",
+      "Business Management and Leadership"
+     ],
+     [
+      "Certificate",
+      "Business Management and Leadership"
+     ],
+     [
+      "Certificate",
+      "Welding Technology"
+     ],
+     [
+      "Certificate",
+      "Plumbing"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ],
+    "v": [
+     "Oct 28, 2025",
+     "october-2025-actions"
+    ]
+   },
+   {
+    "n": "Larned State Correctional Facility",
+    "c": "Larned",
+    "s": "KS",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Business Management and Leadership"
+     ],
+     [
+      "Certificate",
+      "Business Management and Leadership"
+     ],
+     [
+      "Certificate",
+      "Construction Technology"
+     ],
+     [
+      "Certificate",
+      "Welding Technology"
+     ],
+     [
+      "Certificate",
+      "Plumbing"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ],
+    "v": [
+     "Oct 28, 2025",
+     "october-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Butler County Community College",
+  "s": "KS",
+  "f": 1,
+  "t": "Public",
+  "w": "El Dorado",
+  "p": [
+   {
+    "n": "El Dorado Correctional Facility",
+    "c": "El Dorado",
+    "s": "KS",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Business Administration"
+     ],
+     [
+      "Certificate",
+      "Entrepreneurship"
+     ],
+     [
+      "Associate",
+      "Liberal Arts (AA)"
+     ],
+     [
+      "Associate",
+      "Liberal Arts (AS)"
+     ],
+     [
+      "Associate",
+      "Liberal Arts (General Studies)"
+     ],
+     [
+      "Associate",
+      "Marketing"
+     ],
+     [
+      "Associate",
+      "Construction Technology"
+     ],
+     [
+      "Certificate",
+      "Construction Technology"
+     ],
+     [
+      "Certificate",
+      "Masonry and Construction Technology"
+     ]
+    ],
+    "a": [
+     "Feb 18-19, 2025",
+     "february-2025"
+    ],
+    "v": [
+     "Jun 2, 2025",
+     "june-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Colby Community College",
+  "s": "KS",
+  "f": 2,
+  "t": "Public",
+  "w": "Norton",
+  "p": [
+   {
+    "n": "Norton Correctional Facility",
+    "c": "Norton",
+    "s": "KS",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Sustainable Renewable Energy"
+     ],
+     [
+      "Certificate",
+      "Telecommunications Technology"
+     ],
+     [
+      "Certificate",
+      "Welding"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ],
+    "v": [
+     "Apr 6, 2026",
+     "april-2026-actions"
+    ]
+   },
+   {
+    "n": "Hutchinson Correctional Facility",
+    "c": "Hutchinson",
+    "s": "KS",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Welding"
+     ]
+    ],
+    "a": [
+     "Mar 30-31, 2026",
+     "march-2026-actions"
+    ],
+    "v": [
+     "Dec 14, 2026",
+     "december-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Cowley College",
+  "s": "KS",
+  "f": 1,
+  "t": "Public",
+  "w": "Winfield",
+  "p": [
+   {
+    "n": "Winfield Correctional Facility",
+    "c": "Winfield",
+    "s": "KS",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Electromechanical Maintenance"
+     ]
+    ],
+    "a": [
+     "Aug 26-27, 2024",
+     "august-2024"
+    ],
+    "v": [
+     "Mar 10, 2025",
+     "march-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Donnelly College",
+  "s": "KS",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Lansing",
+  "p": [
+   {
+    "n": "Lansing Correctional Facility",
+    "c": "Lansing",
+    "s": "KS",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Business"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ],
+    "v": [
+     "Feb 6, 2026",
+     "february-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Hutchinson Community College",
+  "s": "KS",
+  "f": 2,
+  "t": "Public",
+  "w": "Hutchinson",
+  "p": [
+   {
+    "n": "Hutchinson Correctional Facility, East Unit",
+    "c": "Hutchinson",
+    "s": "KS",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Applied Technologies"
+     ],
+     [
+      "Certificate",
+      "Business Management and Entrepreneurship Supervision"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ],
+    "v": [
+     "Jun 3, 2026",
+     "june-2026-actions"
+    ]
+   },
+   {
+    "n": "Hutchinson Correctional Facility",
+    "c": "Hutchinson",
+    "s": "KS",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Applied Technologies"
+     ],
+     [
+      "Certificate",
+      "Construction Technology"
+     ],
+     [
+      "Certificate",
+      "Business Management and Entrepreneurship Supervision"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ],
+    "v": [
+     "Jun 3, 2026",
+     "june-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Kansas City Kansas Community College",
+  "s": "KS",
+  "f": 2,
+  "t": "Public",
+  "w": "Lansing",
+  "p": [
+   {
+    "n": "Lansing Correctional Facility",
+    "c": "Lansing",
+    "s": "KS",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Welding Technology (A)"
+     ],
+     [
+      "Certificate",
+      "Welding Technology (B)"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "University of Saint Mary",
+  "s": "KS",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Lansing and Fort Leavenworth; Leavenworth",
+  "p": [
+   {
+    "n": "United States Penitentiary Leavenworth",
+    "c": "Leavenworth",
+    "s": "KS",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ],
+    "v": [
+     "May 23, 2025",
+     "may-2025"
+    ]
+   },
+   {
+    "n": "Lansing Correctional Facility",
+    "c": "Lansing",
+    "s": "KS",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Business Administration, Management"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ],
+    "v": [
+     "Feb 17, 2026",
+     "february-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Washburn University",
+  "s": "KS",
+  "f": 1,
+  "t": "Public",
+  "w": "Topeka",
+  "p": [
+   {
+    "n": "Topeka Correctional Facility",
+    "c": "Topeka",
+    "s": "KS",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Liberal Studies"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ],
+    "v": [
+     "Aug 27, 2025",
+     "august-2025"
+    ]
+   }
+  ],
+  "m": [
+   [
+    "I",
+    "May 12-13, 2025",
+    "may-2025"
+   ]
+  ]
+ },
+ {
+  "n": "Ashland Community and Technical College",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "Sandy Hook",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Big Sandy Community and Technical College",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "Wheelwright",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Bluegrass Community and Technical College",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "Lexington, KY and Burgin, KY",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Hazard Community and Technical College",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "Beattyville",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Jefferson Community and Technical College",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "LaGrange (2) and Pewee Valley",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Kentucky Christian University",
+  "s": "KY",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Little Sandy",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Madisonville Community College",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "Central City",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Maysville Community and Technical College",
+  "s": "KY",
+  "f": 2,
+  "t": "Public",
+  "w": "West Liberty",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Simmons College of Kentucky",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "La Grange, Burgin & Pewee Valley",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Southeast Kentucky Community and Technical College",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "Cumberland",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "West Kentucky Community and Technical College",
+  "s": "KY",
+  "f": 1,
+  "t": "Public",
+  "w": "Eddyville & Fredonia",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Baton Rouge Community College",
+  "s": "LA",
+  "f": 2,
+  "t": "Public",
+  "w": "Jackson and Baker",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Louisiana Delta Community College",
+  "s": "LA",
+  "f": 1,
+  "t": "Public",
+  "w": "Monroe",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Loyola University New Orleans",
+  "s": "LA",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "New Orleans",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Northshore Technical Community College",
+  "s": "LA",
+  "f": 2,
+  "t": "Public",
+  "w": "Angie",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Benjamin Franklin Cummings Institute",
+  "s": "MA",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Milford",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Boston College",
+  "s": "MA",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Chestnut Hill",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Massasoit Community College",
+  "s": "MA",
+  "f": 1,
+  "t": "Public",
+  "w": "Brockton",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Middlesex Community College",
+  "s": "MA",
+  "f": 2,
+  "t": "Public",
+  "w": "Bedford",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Mount Wachusett Community College",
+  "s": "MA",
+  "f": 2,
+  "t": "Public",
+  "w": "Garder",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Bowie State University",
+  "s": "MD",
+  "f": 2,
+  "t": "Public",
+  "w": "Bowie",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Goucher College",
+  "s": "MD",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Baltimore",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of Baltimore",
+  "s": "MD",
+  "f": 2,
+  "t": "Public",
+  "w": "Baltimore",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of Maine- Augusta",
+  "s": "ME",
+  "f": 1,
+  "t": "Public",
+  "w": "",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Washington County Community College",
+  "s": "ME",
+  "f": 1,
+  "t": "Public",
+  "w": "Calais",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Calvin University",
+  "s": "MI",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Grand Rapids",
+  "p": [
+   {
+    "n": "Richard A. Handlon Correctional Facility",
+    "c": "Ionia",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Liberal Arts and Sciences"
+     ],
+     [
+      "Certificate",
+      "Faith and Community Leadership"
+     ],
+     [
+      "Associate",
+      "Faith and Community Leadership"
+     ],
+     [
+      "Bachelor",
+      "Faith and Community Leadership"
+     ],
+     [
+      "Bachelor",
+      "Human Services"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "Nov 18, 2025",
+     "november-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Charles Stewart Mott Community College",
+  "s": "MI",
+  "f": 2,
+  "t": "Public",
+  "w": "Lapeer",
+  "p": [
+   {
+    "n": "Thumb Correctional Facility",
+    "c": "Lapeer",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ],
+     [
+      "Associate",
+      "Business Administration"
+     ],
+     [
+      "Certificate",
+      "Substance Abuse Services"
+     ],
+     [
+      "Associate",
+      "Social Work Technician"
+     ],
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ],
+    "v": [
+     "Feb 17, 2026",
+     "february-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Delta College",
+  "s": "MI",
+  "f": 2,
+  "t": "Public",
+  "w": "Freeland",
+  "p": [
+   {
+    "n": "Saginaw Correctional Facility",
+    "c": "Freeland",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Management Entrepreneurship"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "Nov 3, 2025",
+     "november-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Eastern Michigan University",
+  "s": "MI",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Women's Huron Valley Correctional Facility",
+    "c": "Ypsilanti",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "General Studies"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ],
+    "v": [
+     "Sep 25, 2025",
+     "september-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Ferris State University",
+  "s": "MI",
+  "f": 1,
+  "t": "Public",
+  "w": "Lapeer",
+  "p": [
+   {
+    "n": "Thumb Correctional Facility",
+    "c": "Lapeer",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Nov 18-19, 2024",
+     "november-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Grand Valley State University",
+  "s": "MI",
+  "f": 1,
+  "t": "Public",
+  "w": "Allendale",
+  "p": [
+   {
+    "n": "Bellamy Creek Correctional Facility",
+    "c": "Ionia",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Public and Nonprofit Administration"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ],
+    "v": [
+     "Mar 6, 2025",
+     "march-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Hope College",
+  "s": "MI",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Muskegon",
+  "p": [
+   {
+    "n": "Muskegon Correctional Facility",
+    "c": "Muskegon",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Faith, Leadership, and Service"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ],
+    "v": [
+     "Oct 28, 2024",
+     "october-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Jackson College",
+  "s": "MI",
+  "f": 1,
+  "t": "Public",
+  "w": "Jackson, MI",
+  "p": [
+   {
+    "n": "Cooper Street Correctional Facility",
+    "c": "Jackson",
+    "s": "MI",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ],
+    "v": [
+     "Feb 25, 2025",
+     "february-2025"
+    ]
+   },
+   {
+    "n": "Women's Huron Valley Correctional Facility",
+    "c": "Ypsilanti",
+    "s": "MI",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Kellogg Community College",
+  "s": "MI",
+  "f": 1,
+  "t": "Public",
+  "w": "Cold Water",
+  "p": [
+   {
+    "n": "Lakeland Correctional Facility",
+    "c": "Coldwater",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Apr 29-30, 2024",
+     "april-2024"
+    ],
+    "v": [
+     "Mar 27, 2025",
+     "march-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Lake Superior State University",
+  "s": "MI",
+  "f": 1,
+  "t": "Public",
+  "w": "Kincheloe, MI; Kincheloe",
+  "p": [
+   {
+    "n": "Chippewa Correctional Facility",
+    "c": "Kincheloe",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Small Business Administration"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ],
+    "v": [
+     "Feb 13, 2025",
+     "february-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Rochester Christian University",
+  "s": "MI",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Thumb Correctional Facility",
+    "c": "Lapeer",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Behavioral Science, social work track"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ],
+    "v": [
+     "Jun 16, 2026",
+     "june-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Siena Heights University",
+  "s": "MI",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Cooper Street Correctional Facility",
+    "c": "Jackson",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ]
+   },
+   {
+    "n": "Cotton Correctional Facility",
+    "c": "Jackson",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Wayne State University",
+  "s": "MI",
+  "f": 2,
+  "t": "Public",
+  "w": "Detroit",
+  "p": [
+   {
+    "n": "Macomb Correctional Facility",
+    "c": "Lenox",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Sociology"
+     ]
+    ],
+    "a": [
+     "Feb 18-19, 2025",
+     "february-2025"
+    ],
+    "v": [
+     "Feb 2, 2026",
+     "february-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Western Michigan University",
+  "s": "MI",
+  "f": 1,
+  "t": "Public",
+  "w": "Coldwater, MI",
+  "p": [
+   {
+    "n": "Lakeland Correctional Facility",
+    "c": "Coldwater",
+    "s": "MI",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Student Planned Major"
+     ]
+    ],
+    "a": [
+     "Feb 20-21, 2024",
+     "february-2024"
+    ],
+    "v": [
+     "Feb 13, 2025",
+     "february-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Metropolitan State University",
+  "s": "MN",
+  "f": 2,
+  "t": "Public",
+  "w": "Bayport, Lino Lakes, and Faribault",
+  "p": [
+   {
+    "n": "Minnesota Correctional Facility Stillwater",
+    "c": "Bayport",
+    "s": "MN",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Individualized Studies"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "May 11, 2026",
+     "may-2026-actions"
+    ]
+   },
+   {
+    "n": "Minnesota Correctional Facility Faribault",
+    "c": "Faribault",
+    "s": "MN",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Individualized Studies"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "Jan 20, 2026",
+     "january-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Minneapolis Community and Technical College",
+  "s": "MN",
+  "f": 1,
+  "t": "Public",
+  "w": "Lino Lakes, Bayport, and Faribault",
+  "p": [
+   {
+    "n": "Minnesota Correctional Facility Stillwater",
+    "c": "Bayport",
+    "s": "MN",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ],
+    "v": [
+     "Oct 15, 2025",
+     "october-2025-actions"
+    ]
+   },
+   {
+    "n": "Minnesota Correctional Facility Lino Lakes",
+    "c": "Lino Lakes",
+    "s": "MN",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ],
+     [
+      "Associate",
+      "Business"
+     ],
+     [
+      "Certificate",
+      "Entrepreneurship"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ],
+    "v": [
+     "Oct 15, 2025",
+     "october-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Minnesota State University, Mankato",
+  "s": "MN",
+  "f": 2,
+  "t": "Public",
+  "w": "Shakopee",
+  "p": [
+   {
+    "n": "Minnesota Correctional Facility Shakopee",
+    "c": "Shakopee",
+    "s": "MN",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts and Sciences"
+     ]
+    ],
+    "a": [
+     "Jan 12-13, 2026",
+     "january-2026-actions"
+    ],
+    "v": [
+     "Apr 6, 2026",
+     "april-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "North Hennepin Community College",
+  "s": "MN",
+  "f": 1,
+  "t": "Public",
+  "w": "Shakopee",
+  "p": [
+   {
+    "n": "Minnesota Correctional Facility Shakopee",
+    "c": "Shakopee",
+    "s": "MN",
+    "m": "D",
+    "g": [
+     [
+      "Certificate",
+      "Paralegal"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ],
+    "v": [
+     "Oct 23, 2025",
+     "october-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Pine Technical and Community College",
+  "s": "MN",
+  "f": 2,
+  "t": "Public",
+  "w": "Moose Lake & Rush City",
+  "p": [
+   {
+    "n": "Minnesota Correctional Facility Moose Lake",
+    "c": "Moose Lake",
+    "s": "MN",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Business Essentials"
+     ],
+     [
+      "Diploma",
+      "Business Administration"
+     ],
+     [
+      "Associate",
+      "Business Transfer Pathway"
+     ]
+    ],
+    "a": [
+     "Mar 30-31, 2026",
+     "march-2026-actions"
+    ],
+    "v": [
+     "Nov 30, 2026",
+     "november-2026-actions"
+    ]
+   },
+   {
+    "n": "Minnesota Correctional Facility Rush City",
+    "c": "Rush City",
+    "s": "MN",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Business Essentials"
+     ],
+     [
+      "Diploma",
+      "Business Administration"
+     ],
+     [
+      "Associate",
+      "Business Transfer Pathway"
+     ]
+    ],
+    "a": [
+     "Mar 30-31, 2026",
+     "march-2026-actions"
+    ],
+    "v": [
+     "Nov 30, 2026",
+     "november-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Riverland Community College",
+  "s": "MN",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Federal Correctional Institution Waseca",
+    "c": "Waseca",
+    "s": "MN",
+    "v": [
+     "Aug 6, 2025",
+     "august-2025"
+    ]
+   },
+   {
+    "n": "Federal Medical Center Rochester",
+    "c": "Rochester",
+    "s": "MN",
+    "v": [
+     "Aug 6, 2025",
+     "august-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Central Methodist University",
+  "s": "MO",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Jefferson City & Boonville",
+  "p": [
+   {
+    "n": "Boonville Correctional Center",
+    "c": "Boonville",
+    "s": "MO",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Business"
+     ],
+     [
+      "Bachelor",
+      "Business"
+     ],
+     [
+      "Associate",
+      "Interdisciplinary Studies"
+     ],
+     [
+      "Bachelor",
+      "Interdisciplinary Studies"
+     ],
+     [
+      "Bachelor",
+      "Management"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "Dec 9, 2025",
+     "december-2025-actions"
+    ]
+   },
+   {
+    "n": "Algoa Correctional Center",
+    "c": "Jefferson City",
+    "s": "MO",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Business"
+     ],
+     [
+      "Bachelor",
+      "Business"
+     ],
+     [
+      "Associate",
+      "Interdisciplinary Studies"
+     ],
+     [
+      "Bachelor",
+      "Interdisciplinary Studies"
+     ],
+     [
+      "Bachelor",
+      "Management"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "Dec 9, 2025",
+     "december-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Hannibal - LaGrange University",
+  "s": "MO",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Jefferson City",
+  "p": [
+   {
+    "n": "Jefferson City Correctional Center",
+    "c": "Jefferson City",
+    "s": "MO",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Biblical Studies"
+     ]
+    ],
+    "a": [
+     "Feb 20-21, 2024",
+     "february-2024"
+    ],
+    "v": [
+     "Mar 25, 2025",
+     "march-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Lincoln University",
+  "s": "MO",
+  "f": 2,
+  "t": "Public",
+  "w": "Jefferson City",
+  "p": [
+   {
+    "n": "Jefferson City Correctional Center",
+    "c": "Jefferson City",
+    "s": "MO",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Liberal Studies"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ],
+    "v": [
+     "Nov 18, 2025",
+     "november-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Ozarks Technical Community College",
+  "s": "MO",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Ozark Correctional Center",
+    "c": "Fordland",
+    "s": "MO",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "General Studies"
+     ],
+     [
+      "Associate",
+      "Business"
+     ],
+     [
+      "Certificate",
+      "Business and Marketing"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Three Rivers College",
+  "s": "MO",
+  "f": 1,
+  "t": "Public",
+  "w": "Cameron; St. Charles",
+  "p": [
+   {
+    "n": "Southeast Correctional Center",
+    "c": "Charleston",
+    "s": "MO",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ],
+    "v": [
+     "May 8, 2025",
+     "may-2025"
+    ]
+   },
+   {
+    "n": "Crossroads Correctional Center",
+    "c": "Cameron",
+    "s": "MO",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "General Transfer"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ],
+    "v": [
+     "Jul 31, 2026",
+     "july-2026-actions"
+    ]
+   }
+  ],
+  "m": [
+   [
+    "I",
+    "Nov 18-19, 2024",
+    "november-2024"
+   ]
+  ]
+ },
+ {
+  "n": "Washington University in St. Louis",
+  "s": "MO",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Pacific and Vandalia",
+  "p": [
+   {
+    "n": "Missouri Eastern Correctional Center",
+    "c": "Pacific",
+    "s": "MO",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ],
+     [
+      "Bachelor",
+      "Integrated Studies (Liberal Arts)"
+     ]
+    ],
+    "a": [
+     "Nov 18-19, 2024",
+     "november-2024"
+    ],
+    "v": [
+     "May 14, 2025",
+     "may-2025"
+    ]
+   },
+   {
+    "n": "Women's Eastern Reception, Diagnostic and Correctional Center",
+    "c": "Vandalia",
+    "s": "MO",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ],
+     [
+      "Bachelor",
+      "Integrated Studies (Liberal Arts)"
+     ]
+    ],
+    "a": [
+     "Nov 18-19, 2024",
+     "november-2024"
+    ],
+    "v": [
+     "May 14, 2025",
+     "may-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Mississippi Gulf Coast Community College",
+  "s": "MS",
+  "f": 2,
+  "t": "Public",
+  "w": "Perkinston",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Mississippi Valley State University",
+  "s": "MS",
+  "f": 2,
+  "t": "Public",
+  "w": "Greenwood",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Northeast Mississippi Community College",
+  "s": "MS",
+  "f": 2,
+  "t": "Public",
+  "w": "Corinth",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Montana State University - Billings",
+  "s": "MT",
+  "f": 1,
+  "t": "Public",
+  "w": "Dear Lodge & Billings",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Asheville Buncombe Technical Community College",
+  "s": "NC",
+  "f": 2,
+  "t": "Public",
+  "w": "Asheville, NC",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Campbell University",
+  "s": "NC",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Buies Creek",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Southeastern Baptist Theological Seminary",
+  "s": "NC",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Wake Forest",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Bismarck State College",
+  "s": "ND",
+  "f": 1,
+  "t": "Public",
+  "w": "Bismarck and Mandan",
+  "p": [
+   {
+    "n": "Heart River Correctional Center",
+    "c": "Mandan",
+    "s": "ND",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts Transfer"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ]
+   },
+   {
+    "n": "North Dakota State Penitentiary",
+    "c": "Bismarck",
+    "s": "ND",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts Transfer"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Valley City State University",
+  "s": "ND",
+  "f": 1,
+  "t": "Public",
+  "w": "Jamestown",
+  "p": [
+   {
+    "n": "James River Correctional Center",
+    "c": "Jamestown",
+    "s": "ND",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ],
+    "v": [
+     "Apr 22, 2025",
+     "april-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Metropolitan Community College",
+  "s": "NE",
+  "f": 2,
+  "t": "Public",
+  "w": "Tecumseh and Omaha (3)",
+  "p": [
+   {
+    "n": "Omaha Correctional Center",
+    "c": "Omaha",
+    "s": "NE",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "IT Generalist"
+     ],
+     [
+      "Associate",
+      "Information Technology"
+     ],
+     [
+      "Associate",
+      "Manufacturing, Power and Process Operations Technology"
+     ],
+     [
+      "Certificate",
+      "Manufacturing Pre-Apprenticeship"
+     ],
+     [
+      "Certificate",
+      "Manufacturing Process Operations"
+     ],
+     [
+      "Certificate",
+      "Residential Carpentry"
+     ],
+     [
+      "Associate",
+      "Construction Technology"
+     ],
+     [
+      "Certificate",
+      "Building Electrical"
+     ],
+     [
+      "Associate",
+      "Electrical Technology"
+     ],
+     [
+      "Certificate",
+      "Human Services"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ]
+   },
+   {
+    "n": "Tecumseh State Correctional Institution",
+    "c": "Tecumseh",
+    "s": "NE",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "IT Generalist"
+     ],
+     [
+      "Associate",
+      "Information Technology"
+     ],
+     [
+      "Associate",
+      "Manufacturing, Power and Process Operations Technology"
+     ],
+     [
+      "Certificate",
+      "Manufacturing Pre-Apprenticeship"
+     ],
+     [
+      "Certificate",
+      "Manufacturing Process Operations"
+     ],
+     [
+      "Certificate",
+      "Residential Carpentry"
+     ],
+     [
+      "Associate",
+      "Construction Technology"
+     ],
+     [
+      "Certificate",
+      "Building Electrical"
+     ],
+     [
+      "Associate",
+      "Electrical Technology"
+     ],
+     [
+      "Certificate",
+      "Human Services"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Southeast Community College",
+  "s": "NE",
+  "f": 1,
+  "t": "Public",
+  "w": "Lincoln for both locations; Lincoln",
+  "p": [
+   {
+    "n": "Nebraska State Penitentiary",
+    "c": "Lincoln",
+    "s": "NE",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Business"
+     ]
+    ],
+    "a": [
+     "Apr 29-30, 2024",
+     "april-2024"
+    ],
+    "v": [
+     "Jan 3, 2025",
+     "january-2025"
+    ]
+   },
+   {
+    "n": "Community Corrections Center Lincoln",
+    "c": "Lincoln",
+    "s": "NE",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Academic Transfer"
+     ]
+    ],
+    "a": [
+     "Apr 29-30, 2024",
+     "april-2024"
+    ],
+    "v": [
+     "Jan 3, 2025",
+     "january-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "York University",
+  "s": "NE",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "York",
+  "p": [
+   {
+    "n": "Nebraska Correctional Center for Women",
+    "c": "York",
+    "s": "NE",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ]
+    ],
+    "a": [
+     "Aug 26-27, 2024",
+     "august-2024"
+    ],
+    "v": [
+     "Mar 3, 2025",
+     "march-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "White Mountain Community College",
+  "s": "NH",
+  "f": 2,
+  "t": "Public",
+  "w": "Berlin",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Mercer County Community College",
+  "s": "NJ",
+  "f": 2,
+  "t": "Public",
+  "w": "",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Raritan Valley Community College",
+  "s": "NJ",
+  "f": 2,
+  "t": "Public",
+  "w": "North Branch",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Rutgers University",
+  "s": "NJ",
+  "f": 1,
+  "t": "Public",
+  "w": "Newark",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Eastern New Mexico University-Roswell",
+  "s": "NM",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Roswell Correctional Center",
+    "c": "Hagerman",
+    "s": "NM",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "College of Southern Nevada",
+  "s": "NV",
+  "f": 1,
+  "t": "Public",
+  "w": "Las Vegas & Indian Springs; Indian Springs (3) and Las Vegas",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Great Basin College",
+  "s": "NV",
+  "f": 1,
+  "t": "Public",
+  "w": "Lovelock",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Western Nevada College",
+  "s": "NV",
+  "f": 1,
+  "t": "Public",
+  "w": "Carson City",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Bard College",
+  "s": "NY",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Borough of Manhattan Community College",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "New York",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Cayuga Community College",
+  "s": "NY",
+  "f": 1,
+  "t": "Public",
+  "w": "Fulton, Auburn, and Cayuga",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Columbia Greene Community College",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "Coxsackie; Stormville",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Herkimer County Community College",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "Herkimer",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Jamestown Community College",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "Collins",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "John Jay College of Criminal Justice",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "New York",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Marymount Manhattan College",
+  "s": "NY",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "New York",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Mercy University",
+  "s": "NY",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Dobbs Ferry",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "North Country Community College",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "SUNY Adirondack",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "Queensbury",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "SUNY Corning Community College",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "Corning",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "State University of New York College at Potsdam",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "Potsdam",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "State University of New York at Buffalo",
+  "s": "NY",
+  "f": 1,
+  "t": "Public",
+  "w": "Alden, NY",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "State University of New York at New Paltz",
+  "s": "NY",
+  "f": 2,
+  "t": "Public",
+  "w": "Stormville",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Ulster County Community College",
+  "s": "NY",
+  "f": 1,
+  "t": "Public",
+  "w": "Stone Ridge",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Ashland University",
+  "s": "OH",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Multiple city and states",
+  "p": [
+   {
+    "n": "Mansfield Correctional Institution",
+    "c": "Mansfield",
+    "s": "OH",
+    "m": "D",
+    "g": [
+     [
+      "Bachelor",
+      "Communication"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ],
+    "v": [
+     "Apr 10, 2025",
+     "april-2025"
+    ]
+   },
+   {
+    "n": "Kentucky Correctional Institution for Women",
+    "c": "Pewee Valley",
+    "s": "KY",
+    "m": "D",
+    "g": [
+     [
+      "Bachelor",
+      "Communication"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ]
+   },
+   {
+    "n": "B.B. Rayburn Correctional Center",
+    "c": "Angie",
+    "s": "LA",
+    "m": "D",
+    "g": [
+     [
+      "Bachelor",
+      "Communication"
+     ],
+     [
+      "Associate",
+      "General Studies"
+     ],
+     [
+      "Bachelor",
+      "Interdisciplinary Studies"
+     ],
+     [
+      "Bachelor",
+      "Organizational Leadership and Development"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ],
+    "v": [
+     "Jul 30, 2026",
+     "july-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Franklin University",
+  "s": "OH",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "London",
+  "p": [
+   {
+    "n": "London Correctional Institution",
+    "c": "London",
+    "s": "OH",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ],
+    "v": [
+     "Apr 1, 2025",
+     "april-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Kent State University",
+  "s": "OH",
+  "f": 2,
+  "t": "Public",
+  "w": "(FCI Elkton) Lisbon, OH & (TCI) Leavittsburg, OH",
+  "p": [
+   {
+    "n": "Federal Correctional Institution Elkton",
+    "c": "Lisbon",
+    "s": "OH",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Technical and Applied Studies"
+     ],
+     [
+      "Associate",
+      "Business Management Technology"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ],
+    "v": [
+     "Nov 13, 2025",
+     "november-2025-actions"
+    ]
+   },
+   {
+    "n": "Trumbull Correctional Institution",
+    "c": "Leavittsburg",
+    "s": "OH",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Technical and Applied Studies"
+     ],
+     [
+      "Associate",
+      "Business Management Technology"
+     ],
+     [
+      "Associate",
+      "Electrical/Electronic Engineering Technology"
+     ],
+     [
+      "Certificate",
+      "Entrepreneurship"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ],
+    "v": [
+     "Nov 13, 2025",
+     "november-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Marion Technical College",
+  "s": "OH",
+  "f": 1,
+  "t": "Public",
+  "w": "Marion & Marion",
+  "p": [
+   {
+    "n": "Marion Correctional Institution",
+    "c": "Marion",
+    "s": "OH",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ],
+    "v": [
+     "May 1, 2025",
+     "may-2025"
+    ]
+   },
+   {
+    "n": "North Central Correctional Complex",
+    "c": "Marion",
+    "s": "OH",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ],
+    "v": [
+     "May 1, 2025",
+     "may-2025"
+    ]
+   }
+  ],
+  "m": [
+   [
+    "D",
+    "Nov 18-19, 2024",
+    "november-2024"
+   ]
+  ]
+ },
+ {
+  "n": "Sinclair Community College",
+  "s": "OH",
+  "f": 1,
+  "t": "Public",
+  "w": "Dayton, Orient X 2, Marysville, Lima X 2, Columbus, Lebanon X 2, London X 2, Chillicothe X 2, Lancaster, Lucasville, and Youngstown; Dayton and Marysville",
+  "p": [
+   {
+    "n": "Dayton Correctional Institution",
+    "c": "Dayton",
+    "s": "OH",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ],
+    "v": [
+     "May 5, 2025",
+     "may-2025"
+    ]
+   },
+   {
+    "n": "Ohio Reformatory for Women",
+    "c": "Marysville",
+    "s": "OH",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Nov 18-19, 2024",
+     "november-2024"
+    ],
+    "v": [
+     "May 5, 2025",
+     "may-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "The Ohio State University",
+  "s": "OH",
+  "f": 2,
+  "t": "Public",
+  "w": "",
+  "p": [
+   {
+    "n": "Ohio Reformatory for Women",
+    "c": "Marysville",
+    "s": "OH",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Women's, Gender and Sexuality Studies"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ],
+    "v": [
+     "Apr 25, 2025",
+     "april-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Wilmington College",
+  "s": "OH",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Dayton, Lebanon, Lebanon",
+  "p": [
+   {
+    "n": "Warren Correctional Institution",
+    "c": "Lebanon",
+    "s": "OH",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Jan 8-9, 2024",
+     "january-2024"
+    ],
+    "v": [
+     "Nov 20, 2024",
+     "november-2024"
+    ]
+   },
+   {
+    "n": "Lebanon Correctional Institution",
+    "c": "Lebanon",
+    "s": "OH",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Jan 8-9, 2024",
+     "january-2024"
+    ],
+    "v": [
+     "Nov 20, 2024",
+     "november-2024"
+    ]
+   },
+   {
+    "n": "Dayton Correctional Institution",
+    "c": "Dayton",
+    "s": "OH",
+    "l": [
+     "Jan 8-9, 2024",
+     "january-2024"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Connors State College",
+  "s": "OK",
+  "f": 2,
+  "t": "Public",
+  "w": "Taft",
+  "p": [
+   {
+    "n": "Eddie Warrior Correctional Center",
+    "c": "Taft",
+    "s": "OK",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Multidisciplinary Studies"
+     ],
+     [
+      "Associate",
+      "Business Administration"
+     ],
+     [
+      "Certificate",
+      "Small Business Management"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ],
+    "v": [
+     "Apr 1, 2026",
+     "april-2026-actions"
+    ]
+   },
+   {
+    "n": "Jess Dunn Correctional Center",
+    "c": "Taft",
+    "s": "OK",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Multidisciplinary Studies"
+     ],
+     [
+      "Associate",
+      "Business Administration"
+     ],
+     [
+      "Certificate",
+      "Small Business Management"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ],
+    "v": [
+     "Apr 1, 2026",
+     "april-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Oklahoma Baptist University",
+  "s": "OK",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Lexington",
+  "p": [
+   {
+    "n": "Lexington Correctional Center",
+    "c": "Lexington",
+    "s": "OK",
+    "m": "I",
+    "g": [
+     [
+      "Bachelor",
+      "Christian Studies"
+     ]
+    ],
+    "a": [
+     "Aug 26-27, 2024",
+     "august-2024"
+    ],
+    "v": [
+     "Mar 26, 2025",
+     "march-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Redlands Community College",
+  "s": "OK",
+  "f": 1,
+  "t": "Public",
+  "w": "El Reno",
+  "p": [
+   {
+    "n": "Federal Correctional Institution El Reno",
+    "c": "El Reno",
+    "s": "OK",
+    "m": "I",
+    "g": [
+     [
+      "Associate",
+      "Liberal Studies"
+     ],
+     [
+      "Associate",
+      "Business Administration"
+     ],
+     [
+      "Associate",
+      "Psychology"
+     ]
+    ],
+    "a": [
+     "Nov 18-19, 2024",
+     "november-2024"
+    ],
+    "v": [
+     "Nov 6, 2026",
+     "november-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Western Oklahoma State College",
+  "s": "OK",
+  "f": 1,
+  "t": "Public",
+  "w": "Granite",
+  "p": [
+   {
+    "n": "Great Plains Correctional Center",
+    "c": "Hinton",
+    "s": "OK",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ],
+     [
+      "Associate",
+      "Business Administration"
+     ],
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ],
+    "v": [
+     "Apr 20, 2026",
+     "april-2026-actions"
+    ]
+   },
+   {
+    "n": "Oklahoma State Reformatory",
+    "c": "Granite",
+    "s": "OK",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ],
+     [
+      "Associate",
+      "Business Administration"
+     ],
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Sep 29, 2025",
+     "september-2025"
+    ],
+    "v": [
+     "Apr 20, 2026",
+     "april-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Central Oregon Community College",
+  "s": "OR",
+  "f": 1,
+  "t": "Public",
+  "w": "Madras, OR",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Chemeketa Community College",
+  "s": "OR",
+  "f": 1,
+  "t": "Public",
+  "w": "all in Salem",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Eastern Oregon University",
+  "s": "OR",
+  "f": 2,
+  "t": "Public",
+  "w": "Ontario",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Portland State University",
+  "s": "OR",
+  "f": 1,
+  "t": "Public",
+  "w": "Wilsonville, OR",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Treasure Valley Community College",
+  "s": "OR",
+  "f": 2,
+  "t": "Public",
+  "w": "Ontario & Pendleton",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Commonwealth University of Pennsylvania",
+  "s": "PA",
+  "f": 2,
+  "t": "Public",
+  "w": "Bloomsburg",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Community College of Beaver County",
+  "s": "PA",
+  "f": 1,
+  "t": "Public",
+  "w": "Aliquippa",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Harrisburg Area Community College",
+  "s": "PA",
+  "f": 2,
+  "t": "Public",
+  "w": "Camp Hill",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Pennsylvania College of Technology",
+  "s": "PA",
+  "f": 1,
+  "t": "Public",
+  "w": "Muncy",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of Scranton",
+  "s": "PA",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Dallas",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Caribbean University",
+  "s": "PR",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Bayamon",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "College Unbound",
+  "s": "RI",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Cranston",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Community College of Rhode Island",
+  "s": "RI",
+  "f": 1,
+  "t": "Public",
+  "w": "Warwick",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Roger Williams University",
+  "s": "RI",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Bristol",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Technical College of the Lowcountry",
+  "s": "SC",
+  "f": 2,
+  "t": "Public",
+  "w": "Ridgeland",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Southeast Technical College",
+  "s": "SD",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "South Dakota State Penitentiary, Jameson Annex",
+    "c": "Sioux Falls",
+    "s": "SD",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Welding Technology"
+     ]
+    ],
+    "a": [
+     "Mar 30-31, 2026",
+     "march-2026-actions"
+    ],
+    "v": [
+     "Nov 20, 2026",
+     "november-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Western Dakota Technical College",
+  "s": "SD",
+  "f": 2,
+  "t": "Public",
+  "w": "Rapid City",
+  "p": [
+   {
+    "n": "Taught at the college's main campus; prison not named",
+    "c": "Rapid City",
+    "s": "SD",
+    "m": "I",
+    "g": [
+     [
+      "Certificate",
+      "Plumbing Technology UpSkill"
+     ]
+    ],
+    "a": [
+     "Nov 17-18, 2025",
+     "november-2025-actions"
+    ]
+   },
+   {
+    "n": "Rapid City Correctional Facility",
+    "c": "Rapid City",
+    "s": "SD",
+    "m": "ID",
+    "g": [
+     [
+      "Certificate",
+      "Business-Entrepreneurship"
+     ]
+    ],
+    "a": [
+     "Oct 19, 2026",
+     "october-2026"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Alvin Community College",
+  "s": "TX",
+  "f": 1,
+  "t": "Public",
+  "w": "Rosharon and Brazoria",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Central Texas College District",
+  "s": "TX",
+  "f": 1,
+  "t": "Public",
+  "w": "Gatesville",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Clarendon College",
+  "s": "TX",
+  "f": 2,
+  "t": "Public",
+  "w": "Childress & Pampa",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Lamar State College - Orange",
+  "s": "TX",
+  "f": 2,
+  "t": "Public",
+  "w": "Livingston",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Lamar State College- Port Arthur",
+  "s": "TX",
+  "f": 2,
+  "t": "Public",
+  "w": "Beaumont",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Lee College",
+  "s": "TX",
+  "f": 1,
+  "t": "Public",
+  "w": "Lovelady, Huntsville X 4, Midway, Navasota X 2, and Dayton; Lovelady & Huntsville; Lovelady, Huntsville, Midway, Navasota (2), Huntsville (3), and Dayton",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Texarkana College",
+  "s": "TX",
+  "f": 1,
+  "t": "Public",
+  "w": "New Boston & Texarkana",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Trinity Valley Community College",
+  "s": "TX",
+  "f": 2,
+  "t": "Public",
+  "w": "Tennessee Colony",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of Houston - Clear Lake",
+  "s": "TX",
+  "f": 2,
+  "t": "Public",
+  "w": "Rosharon",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Western Texas College",
+  "s": "TX",
+  "f": 2,
+  "t": "Public",
+  "w": "Colorado City, Snyder, and Lamesa",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Salt Lake Community College",
+  "s": "UT",
+  "f": 2,
+  "t": "Public",
+  "w": "Salt Lake City",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Snow College",
+  "s": "UT",
+  "f": 1,
+  "t": "Public",
+  "w": "Gunnison",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Western Governors University",
+  "s": "UT",
+  "f": 2,
+  "t": "Non-Profit",
+  "w": "Warren",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Piedmont Virginia Community College",
+  "s": "VA",
+  "f": 1,
+  "t": "Public",
+  "w": "Charlottesville",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of Virginia",
+  "s": "VA",
+  "f": 2,
+  "t": "Public",
+  "w": "Troy",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Virginia Wesleyan University",
+  "s": "VA",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Virginia Beach, VA",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Community College of Vermont",
+  "s": "VT",
+  "f": 1,
+  "t": "Public",
+  "w": "Waterbury; Montpelier",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Evergreen State College",
+  "s": "WA",
+  "f": 1,
+  "t": "Public",
+  "w": "Aberdeen, WA",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Grays Harbor College",
+  "s": "WA",
+  "f": 1,
+  "t": "Public",
+  "w": "Aberdeen",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Spokane Community College",
+  "s": "WA",
+  "f": 1,
+  "t": "Public",
+  "w": "Airway Heights",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "University of Puget Sound",
+  "s": "WA",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "Tacoma",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Walla Walla Community College",
+  "s": "WA",
+  "f": 2,
+  "t": "Public",
+  "w": "Connell & Walla Walla",
+  "p": [],
+  "m": []
+ },
+ {
+  "n": "Madison Area Technical College",
+  "s": "WI",
+  "f": 1,
+  "t": "Public",
+  "w": "Redgranite; Stanley, Redgranite, Black River Falls, Racine, Deerfield, Portage, Milwaukee, and Oregon",
+  "p": [
+   {
+    "n": "Redgranite Correctional Institution",
+    "c": "Redgranite",
+    "s": "WI",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Small Business Entrepreneur"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ],
+    "v": [
+     "Apr 14, 2025",
+     "april-2025"
+    ]
+   },
+   {
+    "n": "Stanley Correctional Institution",
+    "c": "Stanley",
+    "s": "WI",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Small Business Entrepreneur"
+     ]
+    ],
+    "a": [
+     "Jul 15-16, 2024",
+     "july-2024"
+    ],
+    "v": [
+     "Apr 14, 2025",
+     "april-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Marquette University",
+  "s": "WI",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Racine Correctional Institution",
+    "c": "Sturtevant",
+    "s": "WI",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Peace Studies"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Milwaukee Area Technical College",
+  "s": "WI",
+  "f": 2,
+  "t": "Public",
+  "w": "Milwaukee and Sturtevant",
+  "p": [
+   {
+    "n": "Felmers Chaney Correctional Center",
+    "c": "Milwaukee",
+    "s": "WI",
+    "m": "D",
+    "g": [
+     [
+      "Diploma",
+      "Welding"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "Dec 3, 2026",
+     "december-2026-actions"
+    ]
+   },
+   {
+    "n": "Racine Correctional Institution",
+    "c": "Sturtevant",
+    "s": "WI",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Associate of Arts"
+     ],
+     [
+      "Associate",
+      "Associate of Science"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "Dec 3, 2026",
+     "december-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Moraine Park Technical College",
+  "s": "WI",
+  "f": 1,
+  "t": "Public",
+  "w": "Fond du Lac and Plymouth+; Fond du Lac, Plymouth, Waupun, Fox Lake, Oshkosh, Union Grove, Stanley Redgranite, And Milwaukee",
+  "p": [
+   {
+    "n": "Kettle Moraine Correctional Institution",
+    "c": "Plymouth",
+    "s": "WI",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Aug 26-27, 2024",
+     "august-2024"
+    ],
+    "v": [
+     "Feb 25, 2025",
+     "february-2025"
+    ]
+   },
+   {
+    "n": "Taycheedah Correctional Institution",
+    "c": "Fond du Lac",
+    "s": "WI",
+    "m": "D",
+    "g": [
+     [
+      "Associate",
+      "Business Management"
+     ]
+    ],
+    "a": [
+     "Aug 26-27, 2024",
+     "august-2024"
+    ],
+    "v": [
+     "Feb 25, 2025",
+     "february-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "University of Wisconsin - Eau Claire",
+  "s": "WI",
+  "f": 1,
+  "t": "Public",
+  "w": "Stanley",
+  "p": [
+   {
+    "n": "Stanley Correctional Institution",
+    "c": "Stanley",
+    "s": "WI",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Professional Studies"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ],
+    "v": [
+     "Oct 28, 2025",
+     "october-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "University of Wisconsin - Green Bay",
+  "s": "WI",
+  "f": 1,
+  "t": "Public",
+  "w": "Oregon",
+  "p": [
+   {
+    "n": "Oakhill Correctional Institution",
+    "c": "Oregon",
+    "s": "WI",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Liberal Arts"
+     ]
+    ],
+    "a": [
+     "Jun 3-4, 2024",
+     "june-2024"
+    ],
+    "v": [
+     "Feb 21, 2025",
+     "february-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "University of Wisconsin - Stout",
+  "s": "WI",
+  "f": 1,
+  "t": "Public",
+  "w": "Stanley",
+  "p": [
+   {
+    "n": "Stanley Correctional Institution",
+    "c": "Stanley",
+    "s": "WI",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Management and Leadership"
+     ]
+    ],
+    "a": [
+     "Aug 11-12, 2025",
+     "august-2025"
+    ],
+    "v": [
+     "Jan 5, 2026",
+     "january-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "University of Wisconsin-Milwaukee",
+  "s": "WI",
+  "f": 0,
+  "t": "",
+  "w": "",
+  "p": [
+   {
+    "n": "Racine Correctional Institution",
+    "c": "Sturtevant",
+    "s": "WI",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "Community Engagement and Education"
+     ]
+    ],
+    "a": [
+     "May 11-12, 2026",
+     "may-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Ameritas College",
+  "s": "WV",
+  "f": 1,
+  "t": "Non-Profit",
+  "w": "South Bay, FL",
+  "p": [
+   {
+    "n": "South Bay Correctional and Rehabilitation Facility",
+    "c": "South Bay",
+    "s": "FL",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Business Management with a certificate in Civics"
+     ]
+    ],
+    "a": [
+     "Oct 7-8, 2024",
+     "october-2024"
+    ],
+    "v": [
+     "May 8, 2025",
+     "may-2025"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "Glenville State University",
+  "s": "WV",
+  "f": 1,
+  "t": "Public",
+  "w": "Glenville",
+  "p": [
+   {
+    "n": "Huttonsville Correctional Center",
+    "c": "Huttonsville",
+    "s": "WV",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Business"
+     ]
+    ],
+    "a": [
+     "May 12-13, 2025",
+     "may-2025"
+    ],
+    "v": [
+     "Jan 5, 2026",
+     "january-2026-actions"
+    ]
+   },
+   {
+    "n": "Federal Correctional Institution Gilmer",
+    "c": "Glenville",
+    "s": "WV",
+    "m": "ID",
+    "g": [
+     [
+      "Associate",
+      "Business"
+     ],
+     [
+      "Bachelor",
+      "Business Administration"
+     ]
+    ],
+    "a": [
+     "Jun 30-Jul 1, 2025",
+     "june-2025"
+    ],
+    "v": [
+     "Jan 5, 2026",
+     "january-2026-actions"
+    ]
+   }
+  ],
+  "m": []
+ },
+ {
+  "n": "University of Wyoming",
+  "s": "WY",
+  "f": 1,
+  "t": "Public",
+  "w": "Lusk & Torrington",
+  "p": [
+   {
+    "n": "Wyoming Medium Correctional Institution",
+    "c": "Torrington",
+    "s": "WY",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "General Studies"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ],
+    "v": [
+     "Oct 23, 2025",
+     "october-2025-actions"
+    ]
+   },
+   {
+    "n": "Wyoming Women's Center",
+    "c": "Lusk",
+    "s": "WY",
+    "m": "ID",
+    "g": [
+     [
+      "Bachelor",
+      "General Studies"
+     ]
+    ],
+    "a": [
+     "Mar 31-Apr 1, 2025",
+     "march-2025"
+    ],
+    "v": [
+     "Oct 23, 2025",
+     "october-2025-actions"
+    ]
+   }
+  ],
+  "m": []
+ }
+]

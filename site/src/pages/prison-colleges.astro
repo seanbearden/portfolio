@@ -1,0 +1,310 @@
+---
+// Prison college tracker and the Workforce Pell release calculator. The list is plain HTML, so it
+// reads and searches without script; the script only filters it and runs the calculator.
+import Base from "@/layouts/Base.astro";
+import { actionPage, colleges, credentials, isPrison, modes, prisonKey, program, searchText, STATES, totals } from "@/lib/prison-colleges";
+
+const TILES = [
+  "AK.........ME", ".........VTNH", "WAIDMTNDMNILWIMINYRIMA", "ORNVWYSDIAINOHPANJCT.", "CAUTCONEMOKYWVVAMDDE.",
+  ".AZNMKSARTNNCSCDC..", "...OKLAMSALGA...", "HI..TX....FL.PR",
+].flatMap((row, y) => (row.match(/\.|[A-Z]{2}/g) ?? []).map((s, x) => ({ s, x, y }))).filter((t) => t.s !== ".");
+const LISTED = ["Not on the September 2026 federal list", "On the federal list since March 2026 or earlier", "New on the federal list since March 2026"];
+const link = "underline hover:text-primary";
+const field = "mt-1 block min-h-11 w-full rounded-lg border border-muted-foreground bg-card px-3 text-base font-normal text-foreground";
+const FED = "https://studentaid.gov/sites/default/files/Prison%20Education%20Program%20Approval%20List_";
+const SAMPLE = ["2027-05-20", "2027-06-30", "2027-07-12", "2027-08-02", "2027-08-15", "2027-09-01", "2027-09-20", "2027-10-05", "2027-10-18", "2027-11-01", "2027-11-20", "2027-12-10", "2028-01-15", "2028-03-01", "2028-06-10"].join("\n");
+const parts = [["colleges", "Colleges"], ["calculator", "Release calculator"], ["sources", "Sources and limits"]];
+---
+<Base
+  title="College in prison: who teaches where"
+  description="Search the colleges approved to offer Pell-funded programs in prison, and see how release dates change a short job program's odds under Workforce Pell."
+>
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <header>
+      <h1 class="text-4xl font-bold tracking-tight">College in prison: who teaches where</h1>
+      <p class="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        {totals.federal} colleges are on the federal list of approved Pell programs in prison. For the central states this page adds the
+        prison, the program and the dates, each with a link to its source.
+      </p>
+      <nav aria-label="On this page" class="mt-5 flex flex-wrap gap-2">
+        {parts.map(([id, name]) => <a href={`#${id}`} class="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm hover:border-gold">{name}</a>)}
+      </nav>
+    </header>
+
+    <section class="mt-12" aria-labelledby="colleges">
+      <h2 id="colleges" class="scroll-mt-20 text-2xl font-bold tracking-tight">Colleges</h2>
+      <div id="pc-tools" class="mt-5 grid gap-8 md:grid-cols-2" hidden>
+        <div>
+          <div id="pc-map" role="group" aria-label="Pick a state" class="grid grid-cols-11 gap-[3px]">
+            {TILES.map((t) => <button type="button" data-s={t.s} data-name={STATES[t.s]} style={`grid-area:${t.y + 1}/${t.x + 1}`} class="tile aspect-square rounded text-[13px] font-semibold leading-tight">{t.s}<span class="block font-normal"></span></button>)}
+          </div>
+          <p class="mt-3 text-sm text-muted-foreground">How many colleges in each state match. A college is filed under its own state, even when it teaches in a prison elsewhere.</p>
+        </div>
+        <div>
+          <label class="text-sm font-medium" for="pc-q">Search a college, prison, city or program<input id="pc-q" type="search" autocomplete="off" class={field} /></label>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+            <label class="text-sm font-medium" for="pc-state">State
+              <select id="pc-state" class={field}><option value="">All states</option>{Object.entries(STATES).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+            </label>
+            <label class="text-sm font-medium" for="pc-cred">Credential
+              <select id="pc-cred" class={field}><option value="">Any</option>{["Certificate", "Diploma", "Associate", "Bachelor"].map((c) => <option>{c}</option>)}</select>
+            </label>
+          </div>
+          <label class="mt-3 block text-sm font-medium" for="pc-show">Show
+            <select id="pc-show" class={field}>
+              <option value="">Every college</option>
+              <option value="detail">With prison and program details</option>
+              <option value="2">New on the federal list since March 2026</option>
+              <option value="0">Approved by the accreditor, not on the federal list</option>
+            </select>
+          </label>
+          <p class="mt-4 flex flex-wrap items-center gap-3 font-medium"><span id="pc-count" role="status"></span><button id="pc-clear" type="button" class="min-h-11 rounded-full border border-border px-4 text-sm hover:border-gold">Clear</button></p>
+        </div>
+      </div>
+      <div class="mt-5 rounded-lg border border-border bg-secondary/40 p-4 text-sm leading-relaxed">
+        <p><strong>Prison and program details cover one region only.</strong> They come from the Higher Learning Commission, which accredits most colleges in 19 central and mountain states. Where a college shows no prison, no record was found here. It does not mean nothing is taught.</p>
+        <p class="mt-2">Being listed does not prove a program is running today. Ask the college before you count on it.</p>
+      </div>
+      <ul id="pc-list" class="mt-6">
+        {colleges.map((c) => (
+          <li class="border-t border-border py-4" data-college data-s={c.s} data-f={c.f} data-c={credentials(c).join(" ")} data-x={searchText(c)} data-p={c.p.filter(isPrison).map(prisonKey).join("|")} data-d={c.p.length ? "1" : undefined}>
+            <h3 class="font-sans text-base font-semibold">{c.n} <span class="font-normal text-muted-foreground">{STATES[c.s]}</span></h3>
+            <p class="text-sm text-muted-foreground">
+              <span class:list={[c.f === 0 && "text-destructive"]}>{LISTED[c.f]}.</span>{c.t && ` ${c.t === "Public" ? "Public" : "Nonprofit"}.`}{c.w && ` Teaching places in the federal list: ${c.w}.`}
+              {c.m.map(([m, date, page]) => <Fragment> Approved to teach {modes(m)} in its prison programs, <a class={link} href={actionPage(page)}>{date}</a>.</Fragment>)}
+            </p>
+            {c.p.length > 0 && (
+              <ul class="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                {c.p.map((p) => (
+                  <li class="text-sm">
+                    <p class="font-medium">{p.n}<span class="font-normal">, {p.c}, {p.s}</span></p>
+                    {p.g && <ul>{p.g.map((g) => <li>{program(g)}</li>)}</ul>}
+                    <p class="text-muted-foreground">
+                      {p.a && <span class="block">Approved <a class={link} href={actionPage(p.a[1])}>{p.a[0]}</a>{p.m && `, ${modes(p.m)}`}</span>}
+                      {p.l && <span class="block">Location approved <a class={link} href={actionPage(p.l[1])}>{p.l[0]}</a>, no program named</span>}
+                      {p.v && <span class="block">Site report accepted <a class={link} href={actionPage(p.v[1])}>{p.v[0]}</a></span>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p id="pc-none" class="py-6" hidden>No college matches. Clear a filter or try fewer words.</p>
+      <button id="pc-more" type="button" class="min-h-11 rounded-full border border-border px-5 text-sm font-medium hover:border-gold" hidden>Show more</button>
+    </section>
+
+    <section class="mt-16" aria-labelledby="calculator">
+      <h2 id="calculator" class="scroll-mt-20 text-2xl font-bold tracking-tight">Will a short job program in prison pass the 70% rules?</h2>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted-foreground">Workforce Pell asks that 70% of students finish and 70% have a job soon after. Students who are still inside cannot take one, so release dates change the odds.</p>
+      <noscript><p class="mt-4">The calculator needs JavaScript.</p></noscript>
+      <div class="mt-6 grid gap-8 md:grid-cols-2">
+        <form id="rc" class="space-y-4">
+          <div class="grid items-end gap-3 sm:grid-cols-2">
+            <label class="text-sm font-medium" for="rc-n">Students who start<input id="rc-n" type="number" min="1" max="200" value="20" class={field} /></label>
+            <label class="text-sm font-medium" for="rc-finish">Chance a student finishes, %<input id="rc-finish" type="number" min="0" max="100" value="85" class={field} /></label>
+          </div>
+          <label class="block text-sm font-medium" for="rc-hired">Chance a released graduate has a job when it is measured, %<input id="rc-hired" type="number" min="0" max="100" value="85" class={field} /></label>
+          <fieldset>
+            <legend class="text-sm font-medium">Release</legend>
+            <label class="flex min-h-11 items-center gap-3 text-sm" for="rc-share"><input id="rc-share" type="radio" name="rc-mode" checked class="h-5 w-5" />I know roughly what share will be out in time</label>
+            <label class="flex min-h-11 items-center gap-3 text-sm" for="rc-bydate"><input id="rc-bydate" type="radio" name="rc-mode" class="h-5 w-5" />I have projected release dates</label>
+          </fieldset>
+          <label id="rc-sharebox" class="block text-sm font-medium" for="rc-released">Released in time to be working, %<input id="rc-released" type="number" min="0" max="100" value="80" class={field} /></label>
+          <div id="rc-datebox" class="space-y-3" hidden>
+            <div class="grid items-end gap-3 sm:grid-cols-2">
+              <label class="text-sm font-medium" for="rc-end">Program ends<input id="rc-end" type="date" value="2027-06-15" class={field} /></label>
+              <label class="text-sm font-medium" for="rc-search">Days to find a job after release<input id="rc-search" type="number" min="0" max="365" value="45" class={field} /></label>
+              <label class="text-sm font-medium" for="rc-slip">Chance a release date slips, %<input id="rc-slip" type="number" min="0" max="100" value="20" class={field} /></label>
+              <label class="text-sm font-medium" for="rc-slipdays">Days it slips by<input id="rc-slipdays" type="number" min="0" max="730" value="90" class={field} /></label>
+            </div>
+            <label class="block text-sm font-medium" for="rc-dates">Projected release dates, one per line, no names. They stay in this browser.<textarea id="rc-dates" rows="7" class={`${field} py-2`} set:text={SAMPLE} /></label>
+            <p id="rc-note" class="text-sm text-muted-foreground"></p>
+          </div>
+          <fieldset>
+            <legend class="text-sm font-medium">Who is counted for the job rate</legend>
+            <label class="flex min-h-11 items-center gap-3 text-sm" for="rc-grads"><input id="rc-grads" type="radio" name="rc-who" checked class="h-5 w-5 shrink-0" />Graduates only, the rule's wording from award year 2029-30</label>
+            <label class="flex min-h-11 items-center gap-3 text-sm" for="rc-all"><input id="rc-all" type="radio" name="rc-who" class="h-5 w-5 shrink-0" />Everyone who left the program, one way to read the wording for 2026-27 to 2028-29. People who did not finish count here as not hired.</label>
+          </fieldset>
+          <p class="text-sm text-muted-foreground">The starting numbers are placeholders, not measurements. Put in your own.</p>
+        </form>
+        <div>
+          <h3 class="text-lg font-semibold">Chance the class passes both rules</h3>
+          <div id="rc-odds" class="mt-4 space-y-5" role="status"></div>
+        </div>
+      </div>
+      <h3 class="mt-10 text-lg font-semibold">How the chance moves with the share released</h3>
+      <ul class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold">
+        <li style="color:var(--chart-2)">Still inside leaves the job count only (dashed)</li>
+        <li style="color:var(--chart-1)">Still inside leaves both counts</li>
+        <li style="color:var(--chart-4)">Still inside counts as a failure</li>
+      </ul>
+      <svg id="rc-chart" class="mt-3 block h-72 w-full text-[13px]" role="img" aria-label="Chance of passing against the share of students released in time, for three readings of the rule"></svg>
+      <div class="mt-8 grid gap-8 leading-relaxed md:grid-cols-2">
+        <div>
+          <h3 class="text-lg font-semibold">What the rule says</h3>
+          <p class="mt-2">At least 70% of students must finish within 150% of the normal time, and at least 70% must be employed in the second quarter after they leave. A student who “becomes incarcerated” is left out of both counts (<a class={link} href="https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-690/subpart-H">34 CFR 690.94</a>).</p>
+          <p class="mt-2">The text does not say what happens to a student who was already in prison and is still there when jobs are counted. That gap is why there are three answers. This page does not know which one the Department of Education will use.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold">What this leaves out</h3>
+          <p class="mt-2">It treats students as independent. One change in release policy moves many dates together, so real classes swing more than this shows.</p>
+          <p class="mt-2">It leaves out the test of price against graduates' earnings, and whether a program qualifies at all. Open Campus reported in July 2026 that <a class={link} href="https://www.opencampus.org/2026/07/17/workforce-pell-is-here-prison-education-is-still-waiting/">prison programs were still waiting</a>. It is not legal advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-16 max-w-3xl space-y-4 leading-relaxed" aria-labelledby="sources">
+      <h2 id="sources" class="scroll-mt-20 text-2xl font-bold tracking-tight">Sources and limits</h2>
+      <p><strong>The federal list.</strong> The Department of Education's lists of approved prison education programs for <a class={link} href={`${FED}March%202026%20APPROVED.xlsx`}>March 2026</a> and <a class={link} href={`${FED}Sept%202026%20APPROVED.xlsx`}>September 2026</a>, from <a class={link} href="https://studentaid.gov/data-center/school/pep">its data page</a>. The September file has 212 rows for {totals.federal} colleges, because some appear more than once. All 105 colleges in the March file are still there, and {totals.added} are new. “New” means new to the list: neither file gives an approval date. Teaching places are copied as the file spells them, and some colleges gave their own town, not the prison's.</p>
+      <p><strong>Prisons and programs.</strong> The Higher Learning Commission's <a class={link} href={actionPage("december-2026-actions")}>monthly action pages</a>, October 2023 to December 2026: {totals.prisons} prisons and {totals.programs} programs. “Approved” is the accreditor's approval, which is separate from the federal one. “Site report accepted” means a reviewer reported on the place and the accreditor accepted it.</p>
+      <p>Software read those pages on December 27, 2026, some from copies up to ten weeks old, and read 14 of the 39 twice. Mistakes are possible, so check the linked page before you rely on a line. Colleges also teach in prisons without Pell money, and those programs are not here.</p>
+      <p><strong>Approved by the accreditor, but not on the September list:</strong> {totals.notListed.map((c) => `${c.n} (${c.s})`).join(", ")}. The list may not have caught up, the federal request may still be open, or the college may have stopped. The pages do not say which. Siena Heights University <a class={link} href="https://www.highereddive.com/news/siena-heights-university-closure/752126/">announced it would close</a> after the 2025-26 year.</p>
+      <p><strong>The calculator.</strong> The number released follows a binomial distribution, or the exact distribution for a list of dates. Given that number, finishing and being hired are binomial too, and the page adds up every combination that clears both 70% lines. If nobody is left to count, it is scored as not passing. A date counts as in time if release plus the job search falls by the end of the second calendar quarter after the program ends.</p>
+    </section>
+  </div>
+
+  <script>
+    import { curve, givenReleased, lastJobDay, mix, type Odds, parseDay, pmf, READINGS, releaseChances, showDay } from "@/lib/release-odds";
+
+    const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as unknown as T;
+
+    // The list
+    const rows = [...document.querySelectorAll<HTMLElement>("[data-college]")];
+    const tiles = [...document.querySelectorAll<HTMLButtonElement>("#pc-map button")];
+    const [q, state, cred, show] = ["pc-q", "pc-state", "pc-cred", "pc-show"].map((id) => $(id));
+    const STEP = 40;
+    let limit = STEP;
+    function filter() {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const match = rows.filter((r) => {
+        const d = r.dataset;
+        return words.every((w) => d.x!.includes(w)) && (!cred.value || d.c!.split(" ").includes(cred.value))
+          && (!show.value || (show.value === "detail" ? d.d === "1" : d.f === show.value));
+      });
+      const per = new Map<string, number>();
+      for (const r of match) per.set(r.dataset.s!, (per.get(r.dataset.s!) ?? 0) + 1);
+      const most = Math.max(1, ...per.values());
+      for (const t of tiles) {
+        const n = per.get(t.dataset.s!) ?? 0;
+        t.lastElementChild!.textContent = n ? String(n) : "";
+        t.dataset.level = n === 0 ? "0" : n < most / 4 ? "1" : n < most / 2 ? "2" : "3";
+        t.setAttribute("aria-pressed", String(state.value === t.dataset.s));
+        t.setAttribute("aria-label", `${t.dataset.name}, ${n} ${n === 1 ? "college" : "colleges"}`);
+      }
+      const shown = match.filter((r) => !state.value || r.dataset.s === state.value);
+      const prisons = new Set(shown.flatMap((r) => (r.dataset.p ? r.dataset.p.split("|") : [])));
+      const visible = new Set(shown.slice(0, limit));
+      for (const r of rows) r.hidden = !visible.has(r);
+      $("pc-count").textContent = `${shown.length} ${shown.length === 1 ? "college" : "colleges"}, ${prisons.size} named ${prisons.size === 1 ? "prison" : "prisons"}`;
+      $("pc-none").hidden = shown.length > 0;
+      $("pc-more").hidden = shown.length <= limit;
+    }
+    const restart = () => { limit = STEP; filter(); };
+    for (const el of [q, state, cred, show]) el.addEventListener("input", restart);
+    for (const t of tiles) t.addEventListener("click", () => { state.value = state.value === t.dataset.s ? "" : t.dataset.s!; restart(); });
+    $("pc-clear").addEventListener("click", () => { for (const el of [q, state, cred, show]) el.value = ""; restart(); });
+    $("pc-more").addEventListener("click", () => { limit += STEP * 2; filter(); });
+    $("pc-tools").hidden = false;
+    filter();
+
+    // The calculator
+    const COLORS = ["var(--chart-4)", "var(--chart-2)", "var(--chart-1)"];
+    const DASH = ["", "7 4", ""];
+    const num = (id: string) => {
+      const el = $(id);
+      return Math.min(Number(el.max), Math.max(Number(el.min), Number(el.value) || 0));
+    };
+    const percent = (x: number) => (x > 0.995 && x < 1 ? "over 99%" : x < 0.005 && x > 0 ? "under 1%" : `${Math.round(x * 100)}%`);
+    const node = (tag: string, cls: string, text = "") => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+    let last: { line: Odds[]; share: number; odds: Odds } | null = null;
+
+    function calculate() {
+      const byDate = $("rc-bydate").checked;
+      $("rc-sharebox").hidden = byDate;
+      $("rc-datebox").hidden = !byDate;
+      $("rc-n").disabled = byDate;
+      let n = Math.round(num("rc-n"));
+      let share = num("rc-released") / 100;
+      let chances = Array<number>(n).fill(share);
+      if (byDate) {
+        const lines = $("rc-dates").value.split("\n").filter((l) => l.trim());
+        const dates = lines.map(parseDay).filter((d) => !Number.isNaN(d)).slice(0, 200);
+        const end = parseDay($("rc-end").value);
+        if (!dates.length || Number.isNaN(end)) {
+          $("rc-note").textContent = "Enter the program end date and at least one release date, such as 2027-08-15.";
+          $("rc-odds").replaceChildren();
+          last = null;
+          return draw();
+        }
+        const search = num("rc-search");
+        chances = releaseChances(dates, { end, search, slipChance: num("rc-slip") / 100, slipDays: num("rc-slipdays") });
+        n = dates.length;
+        share = chances.reduce((a, b) => a + b) / n;
+        const cut = lastJobDay(end);
+        const lost = lines.length - n;
+        $("rc-note").textContent = `${n} students. Jobs are counted through ${showDay(cut)}, so a release after ${showDay(cut - search)} is too late. On average ${Math.round(share * 100)}% are out in time.${lost ? ` Lines not used: ${lost}. Each needs one date, and 200 is the most.` : ""}`;
+      }
+      const given = givenReleased(n, num("rc-finish") / 100, num("rc-hired") / 100, $("rc-all").checked);
+      const odds = mix(pmf(chances), given);
+      const line = curve(n, given);
+      $("rc-odds").replaceChildren(...READINGS.map((r, j) => {
+        const need = line.findIndex((o) => o[j] >= 0.8);
+        const box = node("div", "");
+        const top = node("div", "flex items-end justify-between gap-3");
+        top.append(node("p", "font-medium", r.name), node("p", "shrink-0 font-heading text-3xl leading-none", percent(odds[j])));
+        const track = node("div", "mt-2 h-3 overflow-hidden rounded bg-muted");
+        const bar = node("div", "h-full rounded");
+        bar.style.width = `${odds[j] * 100}%`;
+        bar.style.background = COLORS[j];
+        track.append(bar);
+        const more = need < 0 ? "Even with everyone released, this class stays under an 80% chance." : need > 0 ? `An 80% chance needs about ${need}% released in time.` : "";
+        box.append(top, track, node("p", "mt-1 text-sm text-muted-foreground", `${r.text} ${more}`));
+        return box;
+      }));
+      last = { line, share, odds };
+      draw();
+    }
+
+    const svg = $<HTMLElement>("rc-chart");
+    function draw() {
+      const W = svg.clientWidth, H = svg.clientHeight;
+      if (!last || !W) return svg.replaceChildren();
+      const { line, share, odds } = last;
+      const X = (p: number) => 44 + (W - 58) * p, Y = (p: number) => 12 + (H - 56) * (1 - p);
+      const put = (tag: string, attrs: Record<string, string | number>, text = "") => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+        el.textContent = text;
+        return el;
+      };
+      const quiet = "var(--muted-foreground)";
+      svg.replaceChildren(
+        ...[0, 0.5, 0.8, 1].flatMap((p) => [
+          put("line", { x1: X(0), x2: X(1), y1: Y(p), y2: Y(p), stroke: "var(--border)" }),
+          put("text", { x: X(0) - 6, y: Y(p) + 4, "text-anchor": "end", fill: quiet }, `${p * 100}%`),
+        ]),
+        ...[0, 0.25, 0.5, 0.75, 1].map((p) => put("text", { x: X(p), y: H - 26, "text-anchor": p === 1 ? "end" : "middle", fill: quiet }, `${p * 100}%`)),
+        put("text", { x: X(0.5), y: H - 6, "text-anchor": "middle", fill: quiet }, "Share released in time to be working"),
+        put("line", { x1: X(share), x2: X(share), y1: Y(1), y2: Y(0), stroke: "var(--foreground)", "stroke-dasharray": "3 4" }),
+        ...READINGS.flatMap((_, j) => [
+          put("polyline", { fill: "none", stroke: COLORS[j], "stroke-width": 3, "stroke-dasharray": DASH[j], points: line.map((o, i) => `${X(i / 100)},${Y(o[j])}`).join(" ") }),
+          put("circle", { r: 5, cx: X(share), cy: Y(odds[j]), fill: COLORS[j] }),
+        ]),
+      );
+    }
+    $("rc").addEventListener("input", calculate);
+    $("rc").addEventListener("submit", (e) => e.preventDefault());
+    new ResizeObserver(draw).observe(svg);
+    calculate();
+  </script>
+</Base>
+
+<style>
+  .tile { background: var(--muted); color: var(--foreground); }
+  .tile:global([data-level="1"]) { background: color-mix(in oklch, var(--primary) 16%, var(--card)); }
+  .tile:global([data-level="2"]) { background: color-mix(in oklch, var(--primary) 34%, var(--card)); }
+  .tile:global([data-level="3"]) { background: var(--primary); color: var(--primary-foreground); }
+  .tile[aria-pressed="true"] { outline: 3px solid var(--gold); outline-offset: 1px; }
+</style>
