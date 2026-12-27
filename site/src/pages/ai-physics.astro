@@ -3,14 +3,16 @@
 // also the filter; it is plain radio buttons and CSS, so it works with no script.
 import { render } from "astro:content";
 import Base from "@/layouts/Base.astro";
-import { CHECKS, checkOf, isoDay, lastChanged, physicsLog } from "@/lib/ai-physics";
+import { CHECKS, checkOf, isoDay, lastChanged, physicsLog, physicsViews } from "@/lib/ai-physics";
 import { formatDate } from "@/lib/content";
 
 const log = await physicsLog();
 const entries = await Promise.all(log.map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
 const count = (id: string) => entries.filter((e) => e.check === id).length;
 const most = Math.max(...CHECKS.map((c) => count(c.id)));
-const changed = lastChanged(log);
+const [view] = await physicsViews();
+const View = view ? (await render(view)).Content : null;
+const changed = new Date(Math.max(lastChanged(log).getTime(), view?.data.date.getTime() ?? 0));
 const link = "underline underline-offset-2 hover:text-primary";
 ---
 <Base
@@ -29,6 +31,27 @@ const link = "underline underline-offset-2 hover:text-primary";
         Last changed <time datetime={isoDay(changed)}>{formatDate(changed)}</time>. <a class={link} href="/ai-physics.xml">Follow by RSS</a>
       </p>
     </header>
+
+    {view && View && (
+      <section id="view" aria-labelledby="view-title" class="mt-10 scroll-mt-20 border-l-4 border-gold pl-5">
+        <p class="text-xs font-medium uppercase tracking-wide text-gold">Sean's view</p>
+        <h2 id="view-title" class="mt-1 text-2xl font-semibold">{view.data.title}</h2>
+        <div class="view mt-4 space-y-4 leading-relaxed"><View /></div>
+        {view.data.quote && (
+          <figure class="mt-6 rounded-xl bg-muted/50 p-4">
+            <blockquote class="italic leading-relaxed">“{view.data.quote.text}”</blockquote>
+            <figcaption class="mt-2 text-sm text-muted-foreground">
+              {view.data.quote.by}, <a class={link} href={view.data.quote.url} target="_blank" rel="noopener noreferrer">{view.data.quote.source}</a>
+            </figcaption>
+          </figure>
+        )}
+        <p class="mt-4 text-sm text-muted-foreground">
+          Sean's own sentences, dictated on <time datetime={isoDay(view.data.date)}>{formatDate(view.data.date)}</time>
+          {view.data.reading && <>{" "}while reading <a class={link} href={view.data.reading.url} target="_blank" rel="noopener noreferrer">{view.data.reading.title}</a></>}.
+          His AI put them in order and trimmed the spoken filler.
+        </p>
+      </section>
+    )}
 
     <fieldset class="mt-10 rounded-2xl border border-border bg-card/40 p-4 sm:p-6">
       <legend class="px-2 font-semibold">How was it checked?</legend>

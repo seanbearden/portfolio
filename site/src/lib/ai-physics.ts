@@ -31,3 +31,9 @@ export function lastChanged(entries: Dated[]): Date {
   const days = entries.flatMap((e) => [e.data.added, ...e.data.updates.map((u) => u.date)]);
   return new Date(Math.max(...days.map((d) => d.getTime())));
 }
+
+/** Sean's own views, newest first. The page shows the newest. */
+export async function physicsViews(): Promise<CollectionEntry<"aiPhysicsViews">[]> {
+  const views = await getCollection("aiPhysicsViews");
+  return views.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || b.data.slug.localeCompare(a.data.slug));
+}
