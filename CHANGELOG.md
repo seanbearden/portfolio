@@ -1,5 +1,17 @@
 # portfolio
 
+## 0.11.0
+
+### Minor Changes
+
+- [#371](https://github.com/seanbearden/portfolio/pull/371) [`588bc02`](https://github.com/seanbearden/portfolio/commit/588bc0226bcbc700031f90e64549903bb1575ade) Thanks [@seanbearden](https://github.com/seanbearden)! - The homepage now has an AI in physics section with Sean's view and the two newest entries of the log.
+
+- [#368](https://github.com/seanbearden/portfolio/pull/368) [`5b21771`](https://github.com/seanbearden/portfolio/commit/5b21771ee4f775ba712c9e489826bce5d5829da2) Thanks [@seanbearden](https://github.com/seanbearden)! - New post: four published results, rerun from their authors' own code and data, and what changed.
+
+- [#367](https://github.com/seanbearden/portfolio/pull/367) [`cad029f`](https://github.com/seanbearden/portfolio/commit/cad029f144be7c62d2fde2e48defde8ca4b15716) Thanks [@seanbearden](https://github.com/seanbearden)! - Add "AI in physics", a running log of physics results made with AI, labeled by how each one was checked, with its own feed.
+
+- [#370](https://github.com/seanbearden/portfolio/pull/370) [`53da5fb`](https://github.com/seanbearden/portfolio/commit/53da5fb49eb6fdcc6fe525236ef46cacc23946f6) Thanks [@seanbearden](https://github.com/seanbearden)! - The AI in physics page now opens with Sean's own view, in his words, on what matters as AI takes on physics.
+
 ## 0.10.0
 
 ### Minor Changes
