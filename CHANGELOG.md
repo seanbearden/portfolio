@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.12.0
+
+### Minor Changes
+
+- [#374](https://github.com/seanbearden/portfolio/pull/374) [`92f68f8`](https://github.com/seanbearden/portfolio/commit/92f68f8bb6d6376b86b77b19729128fc14e12b3f) Thanks [@seanbearden](https://github.com/seanbearden)! - New page, College in prison: search the colleges approved to offer Pell-funded programs in prison, with the prison, the program and the dates where they are known, and a calculator for how release dates change a short job program's odds under Workforce Pell.
+
 ## 0.11.1
 
 ### Patch Changes
