@@ -11,6 +11,15 @@ claims:
       - { value: "180", source: yt-pool-stroke, as_of: 2026-12-12 }
     notes: Filmed 28 and 30 November 2026 (the film page states both sessions); film published December 2026. Repo access not checked from this session (Sean says public).
 
+  - id: checked-claims
+    claim: Directed AI agents to rerun published results from their authors' own code and data, and published the corrections with open scripts.
+    period: { start: 2026-12, end: 2026-12 }
+    skills: [statistics, machine learning, AI coding agents]
+    strength: shipped-demo
+    visibility: public
+    evidence: [repo-checked-claims]
+    notes: Four results, in the post four-published-results-checked-again. Claude ran the scripts; Sean approved the draft's publication by merging it.
+
   - id: kaggle-gold
     claim: Won a first Kaggle gold medal after shifting to notebooks and discussions, with the Santa 2023 competition as the turning point.
     period: { start: 2023-12, end: 2023-12 }

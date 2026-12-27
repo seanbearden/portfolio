@@ -6,7 +6,7 @@ import { parse } from "yaml";
 import { findNumbers, loadLedger, validateLedger, type LedgerFile } from "./validate";
 
 const ledgerDir = path.resolve(__dirname, "../../../../content/ledger");
-const TODAY = "2026-12-24";
+const TODAY = "2026-12-27";
 
 const sources: LedgerFile = {
   name: "sources.yaml",

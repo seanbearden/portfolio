@@ -67,6 +67,11 @@ sources:
     title: seanbearden/portfolio (this site)
     ref: https://github.com/seanbearden/portfolio
     retrieved: 2026-12-13
+  repo-checked-claims:
+    kind: repo
+    title: "Checked claims: the scripts that rerun each result (seanbearden/portfolio)"
+    ref: https://github.com/seanbearden/portfolio/tree/main/scripts/checked-claims
+    retrieved: 2026-12-27
   pub-sat-2020:
     kind: publication
     title: Efficient solution of Boolean satisfiability problems with digital memcomputing, Scientific Reports (2020)
