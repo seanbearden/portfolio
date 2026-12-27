@@ -35,6 +35,11 @@ jobs:
       # the data shows what each figure's caption claims.
       - run: pip install pytest && python -m pytest -q ../scripts/synth
 
+      # The weekly changelog draft: its parser on a fixture of merged pull requests. No model calls.
+      - name: Changelog script tests
+        working-directory: .
+        run: npm ci --ignore-scripts && node --test scripts/changelog/*.test.mjs
+
       - run: npm ci
       # tsc (types, .astro files included) then astro build; the tests below read dist/.
       - run: npm run build

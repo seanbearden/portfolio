@@ -1,0 +1,91 @@
+name: Weekly changelog draft
+
+# Drafts changelog entries and a version bump for what merged since the last release tag, and opens
+# them as a draft pull request. It never merges or tags. Model and prompt: scripts/changelog/config.yaml.
+on:
+  schedule:
+    - cron: "23 14 * * 1" # Mondays, 14:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-changelog
+
+env:
+  BRANCH: changelog/weekly
+  BOT: 41898282+github-actions[bot]@users.noreply.github.com
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  draft:
+    name: Draft the changelog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0 # the tags, and the commits since the last one
+
+      # A draft that a person has edited is theirs: stop before spending anything.
+      - name: Look for an open draft
+        id: open
+        run: |
+          set -euo pipefail
+          number=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not))[0].number // empty')
+          edited=false
+          if [[ -n "$number" ]]; then
+            git fetch --quiet origin "$BRANCH"
+            people=$(git log --format=%ae origin/main..FETCH_HEAD | grep -vxF "$BOT" || true)
+            if [[ -n "$people" ]]; then
+              edited=true
+              echo "Draft #$number has edits by a person, so it was left alone." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "edited=$edited" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v6
+        if: steps.open.outputs.edited == 'false'
+        with:
+          node-version: 22
+
+      - run: npm ci --ignore-scripts
+        if: steps.open.outputs.edited == 'false'
+
+      - name: Draft the entries
+        id: draft
+        if: steps.open.outputs.edited == 'false'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/changelog/draft.mjs --body "$RUNNER_TEMP/body.md"
+
+      - name: Open or refresh the draft pull request
+        if: steps.draft.outputs.status == 'drafted'
+        env:
+          NUMBER: ${{ steps.open.outputs.number }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "$BOT"
+          git switch --force-create "$BRANCH"
+          git add .changeset
+          git commit --quiet -m "draft the changelog since the last release"
+          git push --force origin "$BRANCH"
+          if [[ -n "$NUMBER" ]]; then
+            gh pr edit "$NUMBER" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --draft --base main --head "$BRANCH" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              --title "draft the weekly changelog" --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      # Everything it covered has been released, so merging it now would list those changes twice.
+      - name: Close a draft that a release has overtaken
+        if: steps.draft.outputs.status == 'none' && steps.open.outputs.number != ''
+        env:
+          NUMBER: ${{ steps.open.outputs.number }}
+        run: gh pr close "$NUMBER" --comment "The changes in this draft have been released, so it is out of date."
