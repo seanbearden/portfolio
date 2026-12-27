@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.11.1
+
+### Patch Changes
+
+- [#372](https://github.com/seanbearden/portfolio/pull/372) [`e93c245`](https://github.com/seanbearden/portfolio/commit/e93c2450f8ac0e22a363c5d0613327e652a37969) Thanks [@seanbearden](https://github.com/seanbearden)! - Security update: the build tools now use a patched version of an XML-reading library.
+
 ## 0.11.0
 
 ### Minor Changes
