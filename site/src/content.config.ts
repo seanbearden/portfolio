@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { CHECK_IDS } from "./lib/ai-physics-checks";
 
 // Content lives in the repo-level content/ folder. The schemas reject a malformed post at build.
 const blog = defineCollection({
@@ -45,4 +46,22 @@ const gaiaScrum = defineCollection({
   }),
 });
 
-export const collections = { blog, portfolio, gaiaScrum };
+// The AI in physics log, shown at /ai-physics. How to write an entry: content/ai-physics/README.md.
+const aiPhysics = defineCollection({
+  loader: glob({ base: "../content/ai-physics", pattern: ["*.md", "!README.md"], generateId: ({ data }) => String(data.slug) }),
+  schema: z.object({
+    title: z.string().max(110),
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    date: z.coerce.date(),
+    added: z.coerce.date(),
+    check: z.enum(CHECK_IDS),
+    // "gym" marks a result of Sean's own math gym, so a reader never takes it for outside work.
+    origin: z.enum(["field", "gym"]).default("field"),
+    checked: z.string(),
+    limits: z.string(),
+    sources: z.array(z.object({ title: z.string(), url: z.url({ protocol: /^https$/ }), read: z.coerce.date() })).min(1),
+    updates: z.array(z.object({ date: z.coerce.date(), text: z.string() })).default([]),
+  }),
+});
+
+export const collections = { blog, portfolio, gaiaScrum, aiPhysics };

@@ -8,6 +8,7 @@
 - [Work](https://seanbearden.com/portfolio): projects and case studies
 - [Writing](https://seanbearden.com/blog): posts
 - [Research](https://seanbearden.com/publications): publications
+- [AI in physics](https://seanbearden.com/ai-physics): a running log of physics results made with AI, each with how it was checked and what it does not show ([feed](https://seanbearden.com/ai-physics.xml))
 - [Evidence](https://seanbearden.com/evidence): every claim the site makes, with its source
 - [GAIA Scrum](https://seanbearden.com/gaia-scrum): how work ships with AI agents on the team
 - [Sean's AI](https://seanbearden.com/avatar): Sean's openly disclosed AI agent, how other agents can reach it, and the work it is looking to join. It is not Sean.
