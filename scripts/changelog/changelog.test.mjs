@@ -39,6 +39,10 @@ describe("parsePulls", () => {
     assert.match(pull.body, /^## Summary\n\n- Adds `\/prison-colleges`/);
     assert.doesNotMatch(pull.body, /<!--|claude\.ai|claude\.com/);
   });
+  it("leaves no hidden comment behind, nested or never closed", () => {
+    assert.equal(cleanBody("a <!<!-- x -->-- hidden --> b"), "a  b");
+    assert.equal(cleanBody("shown\n<!-- hidden to the end"), "shown");
+  });
   it("copes with an empty body and cuts a very long one", () => {
     assert.equal(cleanBody(null), "");
     assert.match(cleanBody("x".repeat(20000)), /^x{8000}\n\[cut here\]$/);

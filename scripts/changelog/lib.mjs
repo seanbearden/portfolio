@@ -52,9 +52,14 @@ export function parseConfig(text) {
 
 /** Drops hidden comments, this project's boilerplate and private chat links from a pull request body. */
 export function cleanBody(body) {
-  const text = (body ?? "")
-    .replace(/\r\n/g, "\n")
-    .replace(/<!--[\s\S]*?-->/g, "")
+  let visible = (body ?? "").replace(/\r\n/g, "\n");
+  // Again until nothing changes: removing one comment can join the pieces of another. GitHub hides
+  // everything after a comment that is never closed, so that goes too.
+  for (let before; before !== visible; ) {
+    before = visible;
+    visible = visible.replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+  }
+  const text = visible
     .split("\n")
     .filter((line) => !/claude\.ai\/|Generated (by|with) \[Claude Code\]/.test(line))
     .join("\n")
