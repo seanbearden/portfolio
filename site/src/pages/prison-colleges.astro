@@ -100,7 +100,8 @@ const parts = [["colleges", "Colleges"], ["calculator", "Release calculator"], [
       <p class="mt-2 max-w-2xl leading-relaxed text-muted-foreground">Workforce Pell asks that 70% of students finish and 70% have a job soon after. Students who are still inside cannot take one, so release dates change the odds.</p>
       <noscript><p class="mt-4">The calculator needs JavaScript.</p></noscript>
       <div class="mt-6 grid gap-8 md:grid-cols-2">
-        <form id="rc" class="space-y-4">
+        {/* A div, not a form: nothing is sent anywhere, and a form with radios invites a crawler to submit it (ZAP 10031). */}
+        <div id="rc" role="group" aria-label="Calculator inputs" class="space-y-4">
           <div class="grid items-end gap-3 sm:grid-cols-2">
             <label class="text-sm font-medium" for="rc-n">Students who start<input id="rc-n" type="number" min="1" max="200" value="20" class={field} /></label>
             <label class="text-sm font-medium" for="rc-finish">Chance a student finishes, %<input id="rc-finish" type="number" min="0" max="100" value="85" class={field} /></label>
@@ -128,7 +129,7 @@ const parts = [["colleges", "Colleges"], ["calculator", "Release calculator"], [
             <label class="flex min-h-11 items-center gap-3 text-sm" for="rc-all"><input id="rc-all" type="radio" name="rc-who" class="h-5 w-5 shrink-0" />Everyone who left the program, one way to read the wording for 2026-27 to 2028-29. People who did not finish count here as not hired.</label>
           </fieldset>
           <p class="text-sm text-muted-foreground">The starting numbers are placeholders, not measurements. Put in your own.</p>
-        </form>
+        </div>
         <div>
           <h3 class="text-lg font-semibold">Chance the class passes both rules</h3>
           <div id="rc-odds" class="mt-4 space-y-5" role="status"></div>
@@ -295,7 +296,6 @@ const parts = [["colleges", "Colleges"], ["calculator", "Release calculator"], [
       );
     }
     $("rc").addEventListener("input", calculate);
-    $("rc").addEventListener("submit", (e) => e.preventDefault());
     new ResizeObserver(draw).observe(svg);
     calculate();
   </script>

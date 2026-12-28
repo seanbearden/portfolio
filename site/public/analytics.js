@@ -9,7 +9,7 @@
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
 
-  // No analytics cookie where the law asks for consent first: EU, Iceland, Liechtenstein,
+  // No analytics cookie in regions whose law asks for consent first: EU, Iceland, Liechtenstein,
   // Norway, the UK and Switzerland. Ads storage is off everywhere. The last line is EU
   // territory with a code of its own: Åland and the French outermost regions.
   gtag("consent", "default", {
