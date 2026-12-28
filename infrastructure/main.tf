@@ -50,7 +50,26 @@ resource "google_artifact_registry_repository" "portfolio" {
     id     = "keep-recent"
     action = "KEEP"
     most_recent_versions {
-      keep_count = 5
+      keep_count = 10 # production and beta share the repository
+    }
+  }
+
+  cleanup_policies {
+    id     = "keep-latest"
+    action = "KEEP"
+    condition {
+      tag_state    = "TAGGED"
+      tag_prefixes = ["latest"]
+    }
+  }
+
+  # A KEEP policy only protects images from a DELETE policy. Without this one nothing is ever removed.
+  cleanup_policies {
+    id     = "delete-old"
+    action = "DELETE"
+    condition {
+      tag_state  = "ANY"
+      older_than = "2592000s" # 30 days
     }
   }
 

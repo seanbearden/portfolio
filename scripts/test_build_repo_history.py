@@ -112,6 +112,27 @@ class TestGroupRuns(unittest.TestCase):
         self.assertEqual(len(grouped[7]), 1)
 
 
+class CappedGitHub(brh.GitHub):
+    """GitHub's run list: with an event, branch or date filter it stops after 1,000 runs, without one it does not."""
+
+    def __init__(self, runs: list[dict]) -> None:
+        self.runs = runs
+
+    def get(self, path: str, **params: str | int) -> dict:
+        found = self.runs
+        if "event" in params:
+            found = [r for r in found if r["event"] == params["event"]][:1000]
+        start = (int(params["page"]) - 1) * 100
+        return {"workflow_runs": found[start : start + 100]}
+
+
+class TestFetchRuns(unittest.TestCase):
+    def test_every_run_is_read_past_githubs_limit_of_a_filtered_list(self):
+        runs = [run(f"{i:05d}", "success") for i in range(1500)]
+        runs.insert(700, {**run("push", "success"), "event": "push"})
+        self.assertEqual(len(brh.fetch_runs(CappedGitHub(runs), "o/r")), 1500)
+
+
 class TestReleasePr(unittest.TestCase):
     def test_changeset_branch(self):
         self.assertTrue(brh.is_release_pr({"head": {"ref": "changeset-release/main"}}))

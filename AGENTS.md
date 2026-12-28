@@ -69,7 +69,7 @@ terraform plan
 terraform apply
 
 # Content conversion and asset upload (one-time, from repo root; done in May 2026)
-python3 scripts/convert_content.py    # site-data/ → content/
+python3 scripts/convert_content.py    # site-data/ → content/; refuses once content/ exists
 ./scripts/upload-assets.sh            # site-data/assets → GCS bucket
 ```
 
@@ -138,7 +138,7 @@ Managed by Terraform in `infrastructure/`. Project: `bearden-portfolio`, region:
 - **Cloud Run** `portfolio-guide`: the Guide and guestbook, runs as the `portfolio-guide` service account (Vertex AI user, Firestore user, and accessor of the one secret it reads).
 - **Cloud Storage** (`seanbearden-assets`): public bucket for images and PDFs
 - **Firestore** database `guestbook`: guestbook entries and rate-limit counters
-- **Artifact Registry** (`portfolio`): Docker images (`site`, `guide`), keeps 5 recent
+- **Artifact Registry** (`portfolio`): Docker images (`site`, `guide`), keeps the 10 most recent and anything under 30 days old
 - **Workload Identity Federation**: GitHub Actions authenticates to GCP via OIDC (no static keys)
 - **Domain mappings** not in Terraform — created out-of-band via `gcloud beta run domain-mappings create`. Three mappings: `seanbearden.com` (apex, A/AAAA records), `www.seanbearden.com` (CNAME → `ghs.googlehosted.com`), and `beta.seanbearden.com` (CNAME, for dry-runs). All use Google Trust Services certs.
 

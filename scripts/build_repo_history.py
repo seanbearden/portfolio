@@ -239,17 +239,19 @@ def fetch_tags(gh: GitHub, repo: str) -> list[tuple[str, str]]:
     return sorted(out, key=lambda t: t[1])
 
 
+def fetch_runs(gh: GitHub, repo: str) -> list[Json]:
+    """Every pull_request run. Filtered here: with ``event=`` GitHub stops after the newest 1,000 and says nothing."""
+    runs = gh.paginate(f"/repos/{repo}/actions/runs", key="workflow_runs")
+    return [r for r in runs if r["event"] == "pull_request"]
+
+
 def build(gh: GitHub, repo: str) -> Json:
     pulls = list(
         gh.paginate(
             f"/repos/{repo}/pulls", state="all", sort="created", direction="asc"
         )
     )
-    runs = list(
-        gh.paginate(
-            f"/repos/{repo}/actions/runs", key="workflow_runs", event="pull_request"
-        )
-    )
+    runs = fetch_runs(gh, repo)
     tags = fetch_tags(gh, repo)
 
     branch_to_prs: dict[str, list[Json]] = defaultdict(list)

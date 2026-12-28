@@ -2,6 +2,7 @@
 
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -409,7 +410,14 @@ def convert_home():
     print(f"  Home: wrote structured data to content/home.json")
 
 
+def already_converted(content: Path) -> bool:
+    """True once content/ holds a converted site. It has been edited by hand since, and site-data/ is the old text."""
+    return (content / "home.json").exists()
+
+
 if __name__ == "__main__":
+    if already_converted(CONTENT) and "--overwrite" not in sys.argv[1:]:
+        sys.exit("content/ is already converted and has newer text. Pass --overwrite to replace it with site-data/.")
     CONTENT.mkdir(parents=True, exist_ok=True)
     print("Converting site-data/ → content/")
     convert_blog_posts()

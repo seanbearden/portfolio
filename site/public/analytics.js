@@ -10,11 +10,13 @@
   window.gtag = gtag;
 
   // No analytics cookie where the law asks for consent first: EU, Iceland, Liechtenstein,
-  // Norway, the UK and Switzerland. Ads storage is off everywhere.
+  // Norway, the UK and Switzerland. Ads storage is off everywhere. The last line is EU
+  // territory with a code of its own: Åland and the French outermost regions.
   gtag("consent", "default", {
     analytics_storage: "denied",
     region: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU",
-      "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"],
+      "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+      "AX", "GF", "GP", "MF", "MQ", "RE", "YT"],
   });
   gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
 
