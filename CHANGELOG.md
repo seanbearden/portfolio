@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.12.3
+
+### Patch Changes
+
+- [#382](https://github.com/seanbearden/portfolio/pull/382) [`7c969e3`](https://github.com/seanbearden/portfolio/commit/7c969e3a9ab4f62f86bbc503700e1bc81c13ef0c) Thanks [@seanbearden](https://github.com/seanbearden)! - Correct the post "Four Published Results, Checked Again": not every speed gain in the voice assistant project survives on first passes, and its current speed is 133.5 tokens per second.
+
 ## 0.12.2
 
 ### Patch Changes
