@@ -212,6 +212,8 @@ Fixed rather than accepted (keep them fixed):
 - **10015 Re-examine Cache-control Directives**: pages, the 404 page, `.txt`/`.xml`/`.json` files and the proxied API (`/api/guide`, `/api/guestbook`, `/mcp`) send `no-cache, no-store, must-revalidate`. The rule wants all three on text responses other than JS and CSS.
 - **10055 on redirects**: a 301 has no page, so no meta CSP completes the open header policy, and ZAP reports wildcard directives and `unsafe-inline`. Redirects and the `/news/` meta-refresh stubs include `site/nginx-redirect-headers.conf`, whose CSP is `default-src 'none'`. A new redirect in `site/nginx.conf.template` must include it too.
 - **10110, 10027**: gone with `frontend/` (the gray-matter `eval`). The `/assets/` `OUTOFSCOPE` entries that covered them are deleted.
+- **10027 Suspicious Comments in a `site/public/*.js` file** (Dec 2026, `analytics.js`): the rule matches whole words in comments, any case: TODO, FIXME, BUG, BUGS, XXX, QUERY, DB, ADMIN, ADMINISTRATOR, USER, USERNAME, SELECT, WHERE, FROM, LATER, DEBUG. The hit was "where" in a sentence. Files in `site/public/` are served as written, so word a comment there around those words.
+- **10031 User Controllable HTML Element Attribute** (Dec 2026, `/prison-colleges`): a false positive. ZAP's spider submitted the calculator's `<form>` as a GET (`?rc-mode=on&rc-who=on`), then matched the value `on` against `aria-label="On this page"`. The page is static and identical with or without the query. The calculator is now a `<div role="group">`. A control that sends nothing should not sit in a `<form>`.
 
 Anything **not** listed here is new and needs triage.
 
