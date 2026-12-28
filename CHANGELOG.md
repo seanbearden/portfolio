@@ -1,5 +1,15 @@
 # portfolio
 
+## 0.12.1
+
+### Patch Changes
+
+- [#379](https://github.com/seanbearden/portfolio/pull/379) [`f7411a9`](https://github.com/seanbearden/portfolio/commit/f7411a9eae682bf1e4c061e89b534c430fdea07b) Thanks [@seanbearden](https://github.com/seanbearden)! - No analytics cookie is set in Åland, French Guiana, Guadeloupe, Martinique, Mayotte, Réunion or Saint-Martin, where EU law applies as it does on the mainland.
+
+- [#378](https://github.com/seanbearden/portfolio/pull/378) [`61401f8`](https://github.com/seanbearden/portfolio/commit/61401f8130a668be1a9817974f810c066798aeee) Thanks [@seanbearden](https://github.com/seanbearden)! - The Guide's button comes back when its panel can't load, an answer survives closing the panel, the phone menu closes with a tap outside it, the System theme follows the device, and one visitor can no longer use up the Guide's or the guestbook's whole day.
+
+- [#376](https://github.com/seanbearden/portfolio/pull/376) [`1a9bf04`](https://github.com/seanbearden/portfolio/commit/1a9bf04b740a4691f0a430ba0b88e8c869e660ce) Thanks [@seanbearden](https://github.com/seanbearden)! - One of the site's automated tests no longer fails at random, so it cannot hold up a release.
+
 ## 0.12.0
 
 ### Minor Changes
