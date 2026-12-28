@@ -6,9 +6,15 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Git ref to deploy (tag, branch, or SHA)"
+        # No default: the release starts this on its tag without naming a ref, and must get that tag.
+        description: "Git ref to deploy (tag, branch, or SHA). Empty: the one this run is started on"
         required: false
-        default: "main"
+        default: ""
+
+# One at a time, so an older deploy can never finish after a newer one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -51,11 +57,15 @@ jobs:
 
       - name: Determine version tag
         id: version
+        env:
+          REF_INPUT: ${{ github.event.inputs.ref }}
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          # The version only when the tag itself was checked out; otherwise the commit that was.
+          tag="${GITHUB_REF#refs/tags/}"
+          if [[ "$GITHUB_REF" == refs/tags/v* && ( -z "$REF_INPUT" || "$REF_INPUT" == "$tag" ) ]]; then
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
           else
-            echo "tag=sha-${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
+            echo "tag=sha-$(git rev-parse --short=8 HEAD)" >> "$GITHUB_OUTPUT"
           fi
 
       # The site build runs the type check, the ledger gates and writes the Guide's corpus.

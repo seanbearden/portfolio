@@ -31,6 +31,7 @@ TOTAL_PER_DAY = 200
 # UTC day. With at most 5 store operations per attempt, one instance costs at most
 # 3,000 Firestore operations a day from signing, whatever the request rate.
 ATTEMPTS_PER_INSTANCE_PER_DAY = 3 * TOTAL_PER_DAY
+ADDRESS_DONE = f"This address has signed {PER_ADDRESS_PER_DAY} times today. Try again tomorrow."
 READ_LIMIT = 200
 COUNTER_TTL = timedelta(days=30)
 REJECTED_TTL = timedelta(days=30)
@@ -251,11 +252,16 @@ class Guestbook:
         self._day = ""
         self._attempts = 0
         self._full = False  # the store said today's total is reached; no need to ask again
+        self._done: set[str] = set()  # hashed addresses the store has refused today; ATTEMPTS bounds its size
 
-    def _spend(self, day: str) -> None:
+    def _spend(self, day: str, who: str) -> None:
         """Counts one attempt that will reach the store, or refuses without touching it."""
         if day != self._day:
             self._day, self._attempts, self._full = day, 0, False
+            self._done.clear()
+        # First, so that an address that keeps trying never spends the attempts everybody shares.
+        if who in self._done:
+            raise TooMany(ADDRESS_DONE)
         if self._full or self._attempts >= ATTEMPTS_PER_INSTANCE_PER_DAY:
             raise TooMany("The guestbook has taken all the entries it accepts today. Try again tomorrow.")
         self._attempts += 1
@@ -280,11 +286,12 @@ class Guestbook:
         if not self._answer_ok(req.challenge, now):
             raise WrongChallenge(f"Wrong answer to today's challenge. The question is: {self.challenge(now).question}")
         day = now.date().isoformat()
-        self._spend(day)
         who = hashlib.sha256(f"{self.salt}|{day}|{client}".encode()).hexdigest()[:32]
+        self._spend(day, who)
         expire = now + COUNTER_TTL
         if not self.store.hit(f"{day}_{who}", PER_ADDRESS_PER_DAY, expire):
-            raise TooMany(f"This address has signed {PER_ADDRESS_PER_DAY} times today. Try again tomorrow.")
+            self._done.add(who)
+            raise TooMany(ADDRESS_DONE)
         if not self.store.hit(f"{day}_total", TOTAL_PER_DAY, expire):
             self._full = True
             raise TooMany("The guestbook has taken all the entries it accepts today. Try again tomorrow.")

@@ -180,7 +180,9 @@ commands and gates: `docs/fit-brief.md`.
 
 20 questions per visitor per 10 minutes and 2,000 a day per instance
 (`GUIDE_PER_10MIN`, `GUIDE_DAILY_CAP`); Cloud Run's max instances bounds the
-total. Questions are capped at 500 characters, history at 6 turns.
+total. One visitor can use at most a fifth of the day's questions. A visitor is
+an IPv4 address or an IPv6 /64 network (`guide_service/client.py`). Questions
+are capped at 500 characters, history at 6 turns, the whole request at 32 KB.
 
 ## Evals (F26)
 

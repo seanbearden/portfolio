@@ -1,13 +1,16 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { chipsFor, guidePage } from "./chips";
-import { ask, GuideError, loadState, runTools, saveState, warmUp, type GuideState, type TraceStep, type Turn } from "./client";
+import { ask, GuideError, keepLateAnswer, loadState, runTools, saveState, warmUp, type GuideReply, type GuideState, type TraceStep, type Turn } from "./client";
+
+/** Sent on window when an answer was filed after its panel closed, so that a reopened one shows it. */
+const LATE_ANSWER = "guide:late-answer";
 
 /**
  * The Guide panel. Opens only when the reader asks; answers cite the
  * evidence ledger or decline; each answer has a trace (F25) showing what was
  * retrieved, what the model drafted and what the checks decided.
  */
-export function GuidePanel({ onClose }: { onClose: () => void }) {
+export function GuidePanel({ onClose, takeFocus = true }: { onClose: () => void; takeFocus?: boolean }) {
   const [state, setState] = useState<GuideState>(() => ({ ...loadState(), open: true }));
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -15,11 +18,21 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
   const [model, setModel] = useState<string | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLOListElement>(null);
+  // The question being answered; null once the reader clears it or closes the panel.
+  const pending = useRef<Turn | null>(null);
   const id = useId();
   const page = guidePage(location.pathname);
 
   useEffect(() => saveState(state), [state]);
-  useEffect(() => input.current?.focus(), []);
+  useEffect(() => { if (takeFocus) input.current?.focus(); }, []);
+  useEffect(() => {
+    const late = () => setState((s) => ({ ...s, turns: loadState().turns }));
+    addEventListener(LATE_ANSWER, late);
+    return () => {
+      removeEventListener(LATE_ANSWER, late);
+      pending.current = null;
+    };
+  }, []);
   useEffect(() => {
     let live = true;
     void warmUp().then((m) => live && setModel(m));
@@ -39,24 +52,40 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
     onClose();
   }
 
+  function clear() {
+    pending.current = null;
+    setBusy(false);
+    setState({ open: true, turns: [] });
+  }
+
   async function submit(q: string) {
     const text = q.trim();
     if (!text || busy) return;
     const mine: Turn = { role: "visitor", text, page };
+    pending.current = mine;
     setState((s) => ({ ...s, turns: [...s.turns, mine] }));
     setQuestion("");
     setBusy(true);
+    let answer: Turn;
+    let calls: GuideReply["tool_calls"] = [];
     try {
       const r = await ask(text, page, state.turns);
-      const tools = runTools(r.tool_calls);
-      setState((s) => ({ ...s, turns: [...s.turns, { role: "guide", text: r.text, page, kind: r.kind, citations: r.citations, tools, trace: r.trace, ms: r.ms }] }));
+      calls = r.tool_calls;
+      answer = { role: "guide", text: r.text, page, kind: r.kind, citations: r.citations, trace: r.trace, ms: r.ms };
     } catch (e) {
       const msg = e instanceof GuideError ? e.message : "The Guide is offline right now. Everything it knows is on the evidence page.";
-      setState((s) => ({ ...s, turns: [...s.turns, { role: "guide", text: msg, page, kind: "error" }] }));
-    } finally {
-      setBusy(false);
-      input.current?.focus();
+      answer = { role: "guide", text: msg, page, kind: "error" };
     }
+    if (pending.current !== mine) {
+      // Cleared: nobody wants it. Closed: keep it for when the panel opens again, and don't move the page under the reader.
+      if (keepLateAnswer(mine, answer)) dispatchEvent(new Event(LATE_ANSWER));
+      return;
+    }
+    pending.current = null;
+    if (calls.length) answer.tools = runTools(calls);
+    setState((s) => ({ ...s, turns: [...s.turns, answer] }));
+    setBusy(false);
+    input.current?.focus();
   }
 
   const chips = state.turns.length === 0 ? chipsFor(page) : [];
@@ -70,7 +99,7 @@ export function GuidePanel({ onClose }: { onClose: () => void }) {
         </div>
         <div className="guide-head-actions">
           {state.turns.length > 0 && (
-            <button type="button" onClick={() => setState({ open: true, turns: [] })} className="guide-text-btn">Clear</button>
+            <button type="button" onClick={clear} className="guide-text-btn">Clear</button>
           )}
           <button type="button" onClick={close} className="guide-icon-btn" aria-label="Close the Guide">×</button>
         </div>

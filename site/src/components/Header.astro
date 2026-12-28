@@ -52,3 +52,8 @@ const active = (href: string) => path === href || path.startsWith(`${href}/`);
     </div>
   </div>
 </header>
+
+<script>
+  import { bindMobileMenu } from "@/lib/mobile-menu";
+  bindMobileMenu(document.querySelector<HTMLDetailsElement>("[data-mobile-nav]")!);
+</script>

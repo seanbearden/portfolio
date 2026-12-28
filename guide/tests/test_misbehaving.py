@@ -200,7 +200,7 @@ def test_a_model_that_cannot_be_built_is_a_bare_500(client: TestClient) -> None:
 def test_empty_blank_and_huge_questions_never_reach_the_model(client: TestClient, question: str) -> None:
     model = use(Model(draft()))
     r = client.post("/api/guide", json={"question": question, "page": "/about"})
-    assert r.status_code == 422 and model.sent == []
+    assert r.status_code in (413, 422) and model.sent == []
 
 
 @pytest.mark.parametrize(

@@ -44,6 +44,15 @@ export function saveState(s: GuideState, store: Storage | undefined = globalThis
   }
 }
 
+/** Files an answer under its question in the saved conversation. False when the question is gone or answered. */
+export function keepLateAnswer(question: Turn, answer: Turn): boolean {
+  const { open, turns } = loadState();
+  const i = turns.findLastIndex((t) => t.role === "visitor" && t.text === question.text && t.page === question.page);
+  if (i < 0 || turns[i + 1]?.role === "guide") return false;
+  saveState({ open, turns: [...turns.slice(0, i + 1), answer, ...turns.slice(i + 1)] });
+  return true;
+}
+
 /** The last few turns, as the service accepts them. Errors are not history. */
 export function historyFor(turns: Turn[]): { role: "visitor" | "guide"; text: string }[] {
   return turns.filter((t) => t.kind !== "error").slice(-6).map((t) => ({ role: t.role, text: t.text.slice(0, 1200) }));

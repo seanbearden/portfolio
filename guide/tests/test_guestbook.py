@@ -150,15 +150,17 @@ def test_a_flood_stops_reaching_the_store() -> None:
     """Spend ceiling: refused requests must not keep costing store operations."""
     store = CountingStore()
     b = book(store)
-    for _i in range(5000):  # one address, correct challenge every time
+    store.hit = lambda key, limit, expire_at: setattr(store, "ops", store.ops + 1)  # another instance has seen them all
+    for i in range(5000):  # correct challenge every time, from ever new addresses
         with contextlib.suppress(TooMany):
-            b.sign(req(b), "203.0.113.7", now=NOW)
-    assert len(store.entries) == PER_ADDRESS_PER_DAY
+            b.sign(req(b), f"10.0.{i // 250}.{i % 250}", now=NOW)
+    assert not store.entries
     assert store.ops <= 3 * ATTEMPTS_PER_INSTANCE_PER_DAY
     at_ceiling = store.ops
     with pytest.raises(TooMany):
         b.sign(req(b), "198.51.100.77", now=NOW)  # even a new address waits for tomorrow
     assert store.ops == at_ceiling
+    del store.hit
     tomorrow = NOW + timedelta(days=1)
     b.sign(req(b, when=tomorrow), "198.51.100.77", now=tomorrow)
     assert store.ops > at_ceiling

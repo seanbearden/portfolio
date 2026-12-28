@@ -1,9 +1,10 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { registerFigureTool } from "@/lib/figure-tools";
 import { ask, GuideError, historyFor, loadState, pageFor, resetWarmUp, runTools, saveState, warmUp, type Turn } from "./client";
 import { describeStep, GuidePanel } from "./GuidePanel";
+import { startLauncher } from "./launcher";
 
 const reply = (over: Record<string, unknown> = {}) => ({
   kind: "answer",
@@ -150,5 +151,98 @@ describe("GuidePanel", () => {
     await userEvent.keyboard("{Escape}");
     expect(onClose).toHaveBeenCalled();
     expect(loadState().open).toBe(false);
+  });
+
+  /** A fetch whose answer to the question arrives when the test says so. */
+  function slowFetch() {
+    const waiting: ((body: unknown) => void)[] = [];
+    const f = vi.fn((url: string) =>
+      url.endsWith("/health")
+        ? Promise.resolve(new Response("{}"))
+        : new Promise<Response>((done) => waiting.push((body) => done(new Response(JSON.stringify(body))))),
+    );
+    vi.stubGlobal("fetch", f);
+    return (body: unknown) => act(async () => { waiting.shift()!(body); await new Promise((r) => setTimeout(r)); });
+  }
+
+  it("drops an answer that arrives after Clear, and can be asked again at once", async () => {
+    const answer = slowFetch();
+    render(<GuidePanel onClose={() => {}} />);
+    await userEvent.type(screen.getByRole("textbox"), "first{Enter}");
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.queryByText("Checking the evidence…")).toBeNull();
+    await userEvent.type(screen.getByRole("textbox"), "second{Enter}");
+    await answer(reply({ text: "Answer to the first." }));
+    expect(screen.queryByText("Answer to the first.")).toBeNull();
+    expect(screen.getByText("Checking the evidence…")).toBeInTheDocument();
+    await answer(reply({ text: "Answer to the second." }));
+    expect(loadState().turns.map((t) => t.text)).toEqual(["second", "Answer to the second."]);
+  });
+
+  it("keeps an answer that arrives after the panel was closed, and leaves the page alone", async () => {
+    const run = vi.fn(() => "moved");
+    const off = registerFigureTool({ figure: "F9", name: "set_months_on_book", description: "d", parameters: {}, run });
+    const answer = slowFetch();
+    const { unmount } = render(<GuidePanel onClose={() => unmount()} />);
+    await userEvent.type(screen.getByRole("textbox"), "hello{Enter}");
+    await userEvent.click(screen.getByRole("button", { name: "Close the Guide" }));
+    await answer(reply({ tool_calls: [{ name: "set_months_on_book", args: {} }] }));
+    expect(run).not.toHaveBeenCalled();
+    expect(loadState()).toMatchObject({ open: false, turns: [{ text: "hello" }, { text: "125 of 211 pull requests were merged." }] });
+    off();
+  });
+
+  it("shows a late answer in a panel that was closed and opened again", async () => {
+    const answer = slowFetch();
+    const first = render(<GuidePanel onClose={() => first.unmount()} />);
+    await userEvent.type(screen.getByRole("textbox"), "hello{Enter}");
+    await userEvent.click(screen.getByRole("button", { name: "Close the Guide" }));
+    render(<GuidePanel onClose={() => {}} />);
+    await answer(reply());
+    expect(screen.getByText("125 of 211 pull requests were merged.")).toBeInTheDocument();
+    expect(loadState().open).toBe(true);
+  });
+
+  it("takes the cursor when the reader opens it, not when it is restored on the next page", () => {
+    vi.stubGlobal("fetch", okFetch({}));
+    render(<GuidePanel onClose={() => {}} takeFocus={false} />);
+    expect(screen.getByRole("textbox")).not.toHaveFocus();
+    cleanup();
+    render(<GuidePanel onClose={() => {}} />);
+    expect(screen.getByRole("textbox")).toHaveFocus();
+  });
+});
+
+describe("the Guide's button", () => {
+  beforeEach(() => {
+    resetWarmUp();
+    vi.stubGlobal("fetch", okFetch({}));
+    document.body.innerHTML = '<a href="#guide">Ask</a><div id="host"></div><button id="open">Ask the Guide</button>';
+  });
+  afterEach(() => { document.body.innerHTML = ""; });
+  const parts = () => ({ host: document.getElementById("host")!, btn: document.getElementById("open") as HTMLButtonElement });
+
+  it("comes back, and says what to do, when the panel cannot be loaded", async () => {
+    // A tab left open over a release asks for a file that no longer exists.
+    const { host, btn } = parts();
+    startLauncher(host, btn, () => Promise.reject(new TypeError("Failed to fetch dynamically imported module")));
+    btn.click();
+    await waitFor(() => expect(host).toHaveTextContent(/Reload the page/));
+    expect(btn.hidden).toBe(false);
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("opens one panel however often it is pressed while loading", async () => {
+    const { host, btn } = parts();
+    const mount = vi.fn(() => () => {});
+    startLauncher(host, btn, async () => ({ mount }));
+    const link = document.querySelector("a")!;
+    link.click();
+    link.click();
+    btn.click();
+    await waitFor(() => expect(mount).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r));
+    expect(mount).toHaveBeenCalledTimes(1);
+    expect(btn.hidden).toBe(true);
   });
 });

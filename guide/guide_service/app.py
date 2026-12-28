@@ -11,7 +11,7 @@ import logging
 import os
 import threading
 import time
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from functools import lru_cache
@@ -23,6 +23,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from .body_limit import BodyLimit
+from .client import client_key
 from .corpus import Corpus, CorpusError, load_corpus
 from .evidence_mcp import EvidenceMount
 from .fit.api import FitMount
@@ -66,14 +68,18 @@ class RateLimiter:
     """Sliding window per client plus a daily cap. Per instance: Cloud Run's
     max-instances bounds the total, so the cap is approximate by design.
 
+    ``per_day`` is one client's share of the daily cap, so nobody can use up everybody's day.
+
     Requests run on a thread pool, hence the lock. Idle clients are dropped once
     MAX_CLIENTS are held, so a stream of new addresses cannot grow memory without bound."""
 
     MAX_CLIENTS = 5000
 
-    def __init__(self, per_window: int, window_s: float, daily_cap: int) -> None:
+    def __init__(self, per_window: int, window_s: float, daily_cap: int, per_day: int | None = None) -> None:
         self.per_window, self.window_s, self.daily_cap = per_window, window_s, daily_cap
+        self.per_day = per_day
         self.hits: dict[str, deque[float]] = defaultdict(deque)
+        self.shares: Counter[str] = Counter()  # answered today, by client; the daily cap bounds its size
         self.day = time.strftime("%Y-%m-%d", time.gmtime())
         self.today = 0
         self._lock = threading.Lock()
@@ -86,7 +92,8 @@ class RateLimiter:
         day = time.strftime("%Y-%m-%d", time.gmtime(now))
         if day != self.day:
             self.day, self.today = day, 0
-        if self.today >= self.daily_cap:
+            self.shares.clear()
+        if self.today >= self.daily_cap or (self.per_day is not None and self.shares[key] >= self.per_day):
             return False
         if len(self.hits) >= self.MAX_CLIENTS and key not in self.hits:
             for k in [k for k, seen in self.hits.items() if not seen or now - seen[-1] > self.window_s]:
@@ -98,6 +105,8 @@ class RateLimiter:
             return False
         q.append(now)
         self.today += 1
+        if self.per_day is not None:
+            self.shares[key] += 1
         return True
 
 
@@ -111,16 +120,26 @@ def get_answerer() -> Answerer:
     return ChatAnswerer()
 
 
+GUIDE_DAILY_CAP = int(os.environ.get("GUIDE_DAILY_CAP", "2000"))
 limiter = RateLimiter(
     per_window=int(os.environ.get("GUIDE_PER_10MIN", "20")),
     window_s=600,
-    daily_cap=int(os.environ.get("GUIDE_DAILY_CAP", "2000")),
+    daily_cap=GUIDE_DAILY_CAP,
+    per_day=max(1, GUIDE_DAILY_CAP // 5),
 )
 
 
 def figure_titles() -> list[tuple[str, str, str]]:
-    """Figure ids, titles and URLs for the guestbook's daily challenge. Public page text only."""
-    return [(p.id.removeprefix("figure:"), p.title, p.url) for p in get_corpus().passages if p.kind == "figure"]
+    """Figure ids, titles and URLs for the guestbook's daily challenge. Public page text only.
+
+    None without a corpus: the guestbook then asks its fallback question and stays open.
+    """
+    try:
+        corpus = get_corpus()
+    except CorpusError:
+        log.exception("guestbook: no corpus, so the challenge is the fallback question")
+        return []
+    return [(p.id.removeprefix("figure:"), p.title, p.url) for p in corpus.passages if p.kind == "figure"]
 
 
 # The agent guestbook (/api/guestbook, /mcp) shares this service and nothing else:
@@ -189,6 +208,9 @@ fit_limiter = RateLimiter(per_window=60, window_s=600, daily_cap=20_000)
 fit = FitMount(lambda request: fit_limiter.allow(client_key(request)))
 app.include_router(fit.router)
 
+# The size the site's nginx lets through (site/nginx.conf.template).
+app.add_middleware(BodyLimit, path="/api/guide", max_bytes=32 * 1024)
+
 
 @app.middleware("http")
 async def time_request(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
@@ -226,14 +248,6 @@ async def no_corpus(request: Request, exc: CorpusError) -> Response:
     log.error("guide has no corpus", exc_info=exc)
     trace = [{"step": "verify", "outcome": "decline", "declined_by": "no_corpus"}]
     return JSONResponse({**decline("no_corpus"), "trace": trace, "ms": 0})
-
-
-def client_key(request: Request) -> str:
-    # The site's nginx sends the visitor's address (the one Google Front End
-    # appended) as X-Guide-Client. A caller that skips nginx can set this header
-    # to dodge the per-visitor window; the daily cap and max instances still bound spend.
-    seen = request.headers.get("x-guide-client") or request.headers.get("x-forwarded-for", "").split(",")[-1]
-    return seen.strip() or (request.client.host if request.client else "unknown")
 
 
 @app.get("/api/guide/health")
