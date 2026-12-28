@@ -26,7 +26,7 @@ const COLOR = {
 // The build always runs from site/ (astro.config.mjs reads ../content the same way).
 const fromSite = (p: string) => readFile(path.join(process.cwd(), p));
 const font = (family: string, weight: number) =>
-  fromSite(`node_modules/@fontsource/${family}/files/${family}-latin-${weight}-normal.woff`);
+  fromSite(`node_modules/@fontsource/${family}/files/${family}-latin-${weight}-normal.woff2`);
 
 async function loadAssets() {
   const [heading, body, photo] = await Promise.all([
