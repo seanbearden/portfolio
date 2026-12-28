@@ -15,7 +15,7 @@ The [scripts are public](https://github.com/seanbearden/portfolio/tree/main/scri
 | [SPY intraday momentum](https://github.com/PazSheimy/spy-intraday-momentum-oos) | Decline in Sharpe ratio, p < 0.001 | p = 0.23 |
 | [Wi-Fi presence detection](https://github.com/Tahmid-Mahmud-Fahim/esp32-based-presence-and-motion-detection-using-wifi-csi) | 99.82% accuracy | 57.9% to 66.7% when trained on only one end of the session |
 | [AI monitors](https://github.com/scaleapi/mrt) | o3 scores 0.807 with the project's code | 0.917 without the unanswered cases |
-| [A voice assistant on a Jetson](https://github.com/tweedge/smalltalk) | 111.7 tokens per second | 94.7 on the first pass |
+| [A voice assistant on a Jetson](https://github.com/tweedge/smalltalk) | 133.5 tokens per second | 116.0 on the first pass |
 
 ## Check the units before the p-value
 
@@ -51,10 +51,14 @@ A monitor that does not answer in the required format is a real fault. It deserv
 
 The last project is an impressive one: a full voice assistant on a small Jetson computer, with every benchmark file published. Its speed test sends the same 14 requests five times to one running server. That server speeds itself up by remembering word sequences it has already seen.
 
-So the first pass is slower, in all 146 of the five-pass blocks, by 17.1% on average. With the speed-up feature off, the difference is 0.24%.
+So the first pass is slower. It was slower in all 146 of the five-pass blocks in the main results folder, by 17.1% on average, and in all 40 behind the current version. With the speed-up feature off, the difference is 0.24%.
 
-The author's main comparison survives. The new drafting model is 19.7% faster over all passes and 19.6% faster on first passes alone. The repeats inflate the headline speed, not the improvement. Nobody has measured new requests on the Jetson yet, so I can't say what the true speed is.
+Do the improvements survive? It depends on which one. A new drafting model is 19.7% faster over all passes and 19.6% faster on first passes alone. A change to how the server looks up remembered words gained 7.1% over all passes but only 1.6% on the first. The latest change goes the other way, 3.1% against 7.5%.
+
+The author took the report the same day and now [publishes first-pass and repeated speeds separately](https://github.com/tweedge/smalltalk/blob/main/docs/PERFORMANCE.md), for every change. Nobody has measured new requests on the Jetson yet, so I can't say what the true speed is.
 
 ## What I take from this
 
 Three of these four are not about models at all. They are about what goes into the last line of the analysis: a unit, a default value, a repeated input. The fourth is about how the test set was chosen. A quick way to catch most of them is to run the analysis on a case where you already know the answer.
+
+*Corrected on December 28, 2026. The first version said that the repeats inflate the headline speed and not the improvement. That came from checking one improvement, and the author's own recalculation showed it is not true of the others. The table also used an older speed than the project's current one.*

@@ -47,9 +47,22 @@ offs = {n: b for n, b in blocks.items() if ("nospec" in n or "spec-off" in n) an
 r = [b[1] / np.mean([v for k, v in b.items() if k > 1]) - 1 for b in offs.values()]
 print(f"speculation off: {len(r)} blocks, {np.mean(r):+.2%}, each {[f'{x:+.1%}' for x in r]}")
 
-# PR #18: the published gain, over all repeats and on first passes only.
-base = [b for n, b in blocks.items() if "W-pair-base" in n]
-cand = [b for n, b in blocks.items() if "W-pair-cand" in n]
-for word, pick in (("all repeats", lambda b: np.mean(list(b.values()))), ("repeat 1 only", lambda b: b[1])):
-    x, y = np.mean([pick(b) for b in base]), np.mean([pick(b) for b in cand])
-    print(f"PR #18, {word}: {x:.1f} to {y:.1f} tok/s, {y / x - 1:+.1%} ({len(base)} vs {len(cand)} blocks)")
+# Published gains, over all repeats and on first passes only. The first version of this script had PR #18
+# alone, and the post said from that one that every gain survives. The blocks of PR #23, the version that
+# ships, are in subfolders.
+latest = defaultdict(dict)
+for f in (Path(sys.argv[1]) / "bench/results").glob("ha_AB-hq-*/*-r[0-9]*.json"):
+    name, k = re.fullmatch(r"(.+)-r(\d+)", f.stem).groups()
+    speeds = [c["tok_s"] for c in (json.loads(f.read_text()) or {}).get("cases", []) if c.get("tok_s")]
+    if speeds:
+        latest[name][int(k)] = np.mean(speeds)
+show("PR #23, five-repeat blocks", latest)
+gains = {
+    "PR #12": ([blocks["ha_Q-llama-q4few-spec"]], [blocks["ha_Q-llama-q4few-spec-ngmatch8"]]),
+    "PR #18": ([b for n, b in blocks.items() if "W-pair-base" in n], [b for n, b in blocks.items() if "W-pair-cand" in n]),
+    "PR #23": ([b for n, b in latest.items() if "hq-A" in n], [b for n, b in latest.items() if "hq-B" in n]),
+}
+for pr, (base, cand) in gains.items():
+    for word, pick in (("all repeats", lambda b: np.mean(list(b.values()))), ("repeat 1 only", lambda b: b[1])):
+        x, y = np.mean([pick(b) for b in base]), np.mean([pick(b) for b in cand])
+        print(f"{pr}, {word}: {x:.1f} to {y:.1f} tok/s, {y / x - 1:+.1%} ({len(base)} vs {len(cand)} blocks)")
