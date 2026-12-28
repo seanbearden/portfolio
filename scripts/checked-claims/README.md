@@ -23,3 +23,7 @@ python smalltalk_repeats.py smalltalk
 
 Not checked: the SPY backtest itself (its price data is licensed), the Wi-Fi project's live calibration,
 and smalltalk's speed on new requests on a Jetson.
+
+Corrected on 2026-12-28: `smalltalk_repeats.py` compared first passes for one improvement only, and the post
+generalised from it. It now does three. The author's own table covers all ten
+(`docs/PERFORMANCE.md` in tweedge/smalltalk).
