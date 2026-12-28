@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.12.2
+
+### Patch Changes
+
+- [#380](https://github.com/seanbearden/portfolio/pull/380) [`b5d2a57`](https://github.com/seanbearden/portfolio/commit/b5d2a5764ac1eb5b3460348ae972d611f18caeb0) Thanks [@seanbearden](https://github.com/seanbearden)! - The release calculator on the prison college page no longer offers a form that a crawler can submit, which had raised a false cross-site scripting warning in the security scan.
+
 ## 0.12.1
 
 ### Patch Changes
