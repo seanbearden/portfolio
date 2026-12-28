@@ -12,36 +12,8 @@
 </div>
 
 <script>
-  import { loadState, warmUp } from "./client";
-
-  const host = document.getElementById("guide-host")!;
-  const btn = document.getElementById("guide-open") as HTMLButtonElement;
-  let close: (() => void) | null = null;
-
-  async function open() {
-    if (close) return;
-    btn.hidden = true;
-    btn.setAttribute("aria-expanded", "true");
-    const { mount } = await import("./mount");
-    close = mount(host, () => {
-      close = null;
-      btn.hidden = false;
-      btn.setAttribute("aria-expanded", "false");
-      btn.focus();
-    });
-  }
-
-  btn.addEventListener("click", open);
-  // A link to #guide opens the panel, on this page or arriving from another site.
-  document.addEventListener("click", (e) => {
-    if (!(e.target as Element).closest?.('a[href="#guide"]')) return;
-    e.preventDefault();
-    void open();
-  });
-  // Reaching for the button is the earliest sign a question is coming: wake the service now.
-  // Not on page load, which would keep an instance running for every visitor and crawler.
-  for (const ev of ["pointerenter", "focus", "touchstart"]) btn.addEventListener(ev, () => void warmUp(), { once: true, passive: true });
-  if (loadState().open || location.hash === "#guide") open();
+  import { startLauncher } from "./launcher";
+  startLauncher(document.getElementById("guide-host")!, document.getElementById("guide-open") as HTMLButtonElement, () => import("./mount"));
 </script>
 
 <style is:global>
@@ -53,5 +25,9 @@
   }
   .guide-launch:hover { border-color: var(--gold); }
   .guide-launch svg { width: 1.1rem; height: 1.1rem; color: var(--gold); }
+  .guide-load-error {
+    max-width: 18rem; margin: 0; padding: 0.6rem 0.9rem; border: 1px solid var(--border); border-radius: 0.75rem;
+    background: var(--card); color: var(--foreground); font-size: 0.85rem;
+  }
   @media print { .guide-dock { display: none; } }
 </style>

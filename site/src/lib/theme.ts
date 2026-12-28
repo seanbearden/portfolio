@@ -31,6 +31,13 @@ export function applyThemePref(p: ThemePref): void {
   document.documentElement.classList.toggle("dark", resolveTheme(p) === "dark");
 }
 
+/** Repaints an open page when the device changes between light and dark, as phones do in the evening. */
+export function followSystemTheme(): void {
+  window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    document.documentElement.classList.toggle("dark", resolveTheme(readThemePref()) === "dark");
+  });
+}
+
 function paint(btn: HTMLElement, pref: ThemePref): void {
   for (const icon of btn.querySelectorAll<SVGElement>("[data-icon]")) {
     icon.classList.toggle("hidden", icon.dataset.icon !== pref);

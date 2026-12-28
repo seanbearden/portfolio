@@ -3,12 +3,12 @@ import { createRoot } from "react-dom/client";
 import { GuidePanel } from "./GuidePanel";
 import "./guide.css";
 
-export function mount(host: HTMLElement, onClose: () => void): () => void {
+export function mount(host: HTMLElement, onClose: () => void, takeFocus: boolean): () => void {
   const root = createRoot(host);
   const unmount = () => {
     root.unmount();
     onClose();
   };
-  root.render(<GuidePanel onClose={unmount} />);
+  root.render(<GuidePanel onClose={unmount} takeFocus={takeFocus} />);
   return unmount;
 }

@@ -20,6 +20,7 @@ from pydantic import ValidationError
 from starlette.routing import Route
 from starlette.types import Receive, Scope, Send
 
+from ..client import client_key
 from .core import (
     INVITATION,
     LABELS,
@@ -47,12 +48,16 @@ def _receipt(entry: Entry) -> dict[str, Any]:
 
 
 def screener_from_env() -> Any:
-    """GUESTBOOK_PUBLISH=screen publishes entries the automatic screen passes. Anything else: a person approves each one."""
+    """GUESTBOOK_PUBLISH=screen publishes entries the automatic screen passes. "review", the default: a person approves each one."""
     mode = os.environ.get("GUESTBOOK_PUBLISH", "review").strip().lower() or "review"
     if mode == "screen":
         from .screen import HaikuScreener
 
-        return HaikuScreener()
+        try:
+            return HaikuScreener()
+        except Exception:  # fail closed, not down: with no key or a bad backend, a person decides
+            log.exception("guestbook: the screen cannot start, so every entry waits for a person")
+            return None
     if mode != "review":
         raise ValueError(f"GUESTBOOK_PUBLISH must be 'screen' or 'review', not {mode!r}")
     return None
@@ -74,12 +79,6 @@ def store_from_env() -> Store | None:
     if kind and kind != "off":
         raise ValueError(f"GUESTBOOK_STORE must be 'firestore', 'memory', 'off' or unset, not {kind!r}")
     return None
-
-
-def client_key(request: Request) -> str:
-    # Same rule as the Guide: the site's nginx passes the visitor's address as X-Guide-Client.
-    seen = request.headers.get("x-guide-client") or request.headers.get("x-forwarded-for", "").split(",")[-1]
-    return seen.strip() or (request.client.host if request.client else "unknown")
 
 
 def _problems(e: ValidationError) -> list[str]:
