@@ -49,7 +49,7 @@ jobs:
           echo "number=$number" >> "$GITHUB_OUTPUT"
           echo "edited=$edited" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         if: steps.open.outputs.edited == 'false'
         with:
           node-version: 22
