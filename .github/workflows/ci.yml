@@ -32,8 +32,8 @@ jobs:
         with:
           python-version: "3.12"
       # Synthetic-data generators: deterministic, committed output matches, and
-      # the data shows what each figure's caption claims.
-      - run: pip install pytest && python -m pytest -q ../scripts/synth
+      # the data shows what each figure's caption claims. And the scripts that write content/data.
+      - run: pip install pytest && python -m pytest -q ../scripts/synth ../scripts/test_*.py
 
       # The weekly changelog draft: its parser on a fixture of merged pull requests. No model calls.
       - name: Changelog script tests

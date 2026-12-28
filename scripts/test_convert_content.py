@@ -107,5 +107,16 @@ class TestConvertPublications(unittest.TestCase):
         self.assertNotIn("type", parsed_json[1])
         self.assertEqual(parsed_json[1]["link"], "")
 
+class TestOverwriteGuard(unittest.TestCase):
+    def test_a_second_run_does_not_replace_edited_content(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(convert_content.already_converted(Path(d) / "content"))
+            (Path(d) / "home.json").write_text("{}")
+            self.assertTrue(convert_content.already_converted(Path(d)))
+
+
 if __name__ == '__main__':
     unittest.main()
