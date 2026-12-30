@@ -2,7 +2,7 @@
 title: "Resume Chatbot"
 subtitle: "Harnessing ChatGPT for the job search"
 slug: resume-chatbot-harnessing-chatgpt-for-the-job-search
-order: 1
+order: 4
 skills: ["Python", "LangChain", "LLM (ChatGPT)", "AWS SAM", "DynamoDB", "Heroku", "Dashboards"]
 link: "#guide"
 cta: "Ask the Guide"

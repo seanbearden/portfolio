@@ -2,7 +2,7 @@
 title: "PhD Research"
 subtitle: "The Search For King Turing's Stolen Treasure"
 slug: understanding-my-phd-research-the-search-for-king-turings-stolen-treasure
-order: 3
+order: 6
 skills: ["Keynote", "Non-Technical Presentation", "Graphic Design"]
 link: "https://youtu.be/wvPlTin-Nto"
 cta: "Watch The Video"

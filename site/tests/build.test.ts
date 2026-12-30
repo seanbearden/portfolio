@@ -200,6 +200,12 @@ describe.skipIf(!built)("built site", () => {
     for (const href of links) expect(href).not.toMatch(/paypal|stripe|gumroad|patreon|ko-fi|buymeacoffee|venmo/i);
   });
 
+  it("features the three newest projects on the home page", () => {
+    const hrefs = [...read("index.html").matchAll(/href="(\/portfolio\/[^"]+)"/g)].map((m) => m[1]);
+    for (const slug of ["seans-ai", "agent-guards", "spinsat"]) expect(hrefs).toContain(`/portfolio/${slug}`);
+    expect(hrefs.join(" ")).not.toMatch(/resume-chatbot|ufc-investigation/);
+  });
+
   it("sends resume chatbot visitors to the Guide, not the retired Heroku app", () => {
     const html = read("portfolio/resume-chatbot-harnessing-chatgpt-for-the-job-search.html");
     expect(html.match(/<a href="#guide"[^>]*>([^<]*)</)?.[1]).toBe("Ask the Guide");

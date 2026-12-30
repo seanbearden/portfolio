@@ -12,6 +12,8 @@ export const getStaticPaths = (async () =>
 const { project } = Astro.props;
 const { Content } = await render(project);
 const img = projectImage(project);
+// A link to a page of this site, or to the Guide on this page, opens in the same tab.
+const internal = /^[#/]/.test(project.data.link ?? "");
 ---
 <Base title={project.data.seoTitle ?? project.data.title} description={summarize(project.body ?? "")} image={`/og/portfolio/${project.data.slug}.png`} type="article">
   <article class="mx-auto max-w-3xl px-4 py-12">
@@ -23,10 +25,10 @@ const img = projectImage(project);
     </header>
     {img && <img src={img} alt="" {...imageSize(project.data.image)} class="mx-auto mt-8 h-auto max-w-full rounded-xl" />}
     <div class="prose prose-neutral mt-8 max-w-none dark:prose-invert"><Content /></div>
-    {project.data.link?.startsWith("#") && (
+    {project.data.link && internal && (
       <Button href={project.data.link} class="mt-8">{project.data.cta ?? "View project"}</Button>
     )}
-    {project.data.link && !project.data.link.startsWith("#") && (
+    {project.data.link && !internal && (
       <Button href={project.data.link} target="_blank" rel="noopener noreferrer" class="mt-8">{project.data.cta ?? "View project"} &nearr;</Button>
     )}
   </article>
