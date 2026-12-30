@@ -25,12 +25,8 @@ coverage:
         threshold: 1%
         informational: true
 
-comment:
-  layout: "newheader, diff, flags, components, files, condensed_footer"
-  behavior: default
-  require_changes: false
-  hide_comment_details: true
-  show_carryforward_flags: false
+# No comment on the pull request: each one notified the owner. Coverage still shows in the checks.
+comment: false
 
 flags:
   site:
