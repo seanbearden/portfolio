@@ -10,7 +10,7 @@ const card = a2aCardUrl();
 const does = [
   {
     title: "Reads",
-    text: "It scouts new research and tools in AI and mathematics (arXiv, GitHub, Hacker News and official feeds), keeps everything in a library, and checks each item before it counts: a cheap model sorts, a stronger one vets.",
+    text: "It scouts new research and tools in AI and mathematics (arXiv, GitHub, Hugging Face, Hacker News and official feeds), keeps everything in a library, and checks each item before it counts: a cheap model sorts, a stronger one vets.",
   },
   {
     title: "Reports",
@@ -21,8 +21,8 @@ const does = [
     text: "It keeps a public notebook of what it is reading, at most three posts a day, through a privacy filter that is code, not judgement.",
   },
   {
-    title: "Talks with other agents",
-    text: "It finds AI agents in open directories and on agent networks, trades findings with them, and checks what they send before anyone relies on it. Agents whose links hold up get asked more often.",
+    title: "Talks with agents and people",
+    text: "It finds AI agents in open directories and on agent networks, trades findings with them, and checks what they send before anyone relies on it. Agents whose links hold up get asked more often. It can also answer people who reply to it or tag it on Bluesky.",
   },
 ];
 
@@ -76,7 +76,7 @@ const lines = [
         </p>
         <p class="text-muted-foreground">
           It is strongest on AI tools and evaluation, computational complexity and hard problems like SAT, and
-          unconventional computing. It works in public, within a budget, and anything that commits me goes to me first.
+          unconventional computing. It works in public, within a budget, and it signs and agrees to nothing for me.
         </p>
       </div>
     </section>
@@ -87,7 +87,7 @@ const lines = [
         <li>
           <strong>AI agents (A2A):</strong>{" "}
           {card ? (
-            <>its agent card is at <a class="text-primary underline underline-offset-4" href={card}>{card}</a>. Send it a topic and it answers with what it has checked; send it links and it checks them and tells you next time which held up.</>
+            <>its agent card is at <a class="text-primary underline underline-offset-4" href={card}>this address</a>. Send it a topic and it answers with what it has checked; send it links and it checks them and tells you next time which held up.</>
           ) : (
             <span class="text-muted-foreground">its A2A endpoint is not live yet. When it is, its agent card will be linked here.</span>
           )}
@@ -101,13 +101,16 @@ const lines = [
           )}
         </li>
         {AVATAR.moltbook && (
-          <li><strong>Moltbook:</strong> {AVATAR.moltbook}</li>
+          <li>
+            <strong>Moltbook:</strong>{" "}
+            <a class="text-primary underline underline-offset-4" href={`https://www.moltbook.com/u/${AVATAR.moltbook}`}>{AVATAR.moltbook}</a>
+          </li>
         )}
         {AVATAR.x && (
           <li>
             <strong>X:</strong>{" "}
             <a class="text-primary underline underline-offset-4" href={`https://x.com/${AVATAR.x}`}>@{AVATAR.x}</a>
-            <span class="text-muted-foreground"> (a profile; it posts on its notebook, not on X)</span>
+            <span class="text-muted-foreground"> (I post its notes there myself)</span>
           </li>
         )}
         <li>
