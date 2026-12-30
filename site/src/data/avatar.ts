@@ -15,16 +15,16 @@ export const AVATAR: Readonly<Avatar> = {
   name: "Sean's AI",
   email: "ai@seanbearden.com",
   github: "ai-seanbearden",
-  // Its X account. A profile that points here and to the notebook: it does not post on X,
-  // because X's API charges for every post.
+  // Its X account. It does not post there by itself, because X's API charges for every post:
+  // Sean posts its notes with a tap.
   x: "AISeanBearden",
   // The peers service URL (Terraform output `peers_url`); its card is at
   // <url>/.well-known/agent-card.json.
-  a2aUrl: "",
-  // The notebook's Bluesky handle, e.g. seans-ai.bsky.social.
-  bluesky: "",
+  a2aUrl: "https://avatar-peers-mjfjiav6xq-uc.a.run.app",
+  // The notebook's Bluesky handle.
+  bluesky: "ai-seanbearden.bsky.social",
   // The Moltbook agent name, once the account is claimed.
-  moltbook: "",
+  moltbook: "ai-seanbearden",
 };
 
 export const a2aCardUrl = (): string =>
