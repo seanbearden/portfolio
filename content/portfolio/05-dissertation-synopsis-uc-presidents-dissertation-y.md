@@ -2,7 +2,7 @@
 title: "Dissertation Synopsis: UC President's Dissertation Year Fellowship"
 seoTitle: "Dissertation Synopsis: UC President's Dissertation Fellowship"
 slug: dissertation-synopsis-uc-presidents-dissertation-year-fellowship
-order: 5
+order: 8
 skills: ["Graphic Design", "Non-Technical Writing"]
 link: "https://storage.googleapis.com/seanbearden-assets/pdfs/DissertationSynopsis.pdf"
 image: dissertation_synopsis.png

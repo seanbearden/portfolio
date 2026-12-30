@@ -1,7 +1,7 @@
 ---
 title: "Stochastic Resonance in Bistable and Excitable Systems"
 slug: stochastic-resonance-in-bistable-and-excitable-systems
-order: 8
+order: 11
 skills: ["Mathematica", "Stochastic Methods"]
 link: "https://storage.googleapis.com/seanbearden-assets/pdfs/SM_Project_Final_Online.pdf"
 image: stochastic_resonance-web.webp

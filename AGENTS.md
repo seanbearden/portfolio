@@ -92,7 +92,7 @@ content/ledger/*.yaml      → site/src/lib/ledger (the evidence ledger; build g
 
 The collection schemas reject a malformed post at build. Every number the site states about Sean's work must be a ledger claim with a source; the build fails on a `private` claim or an unresolved `{claim:id}` marker in `dist/`.
 
-Images and PDFs are **not** bundled, except the resume (`site/public/resume/`) and the hero photo. They live in a GCS bucket (`seanbearden-assets`). Content references assets by filename only; `assetUrl()` in `site/src/lib/content.ts` prepends the `PUBLIC_ASSETS_BASE_URL` build argument.
+Images and PDFs are **not** bundled, except the resume (`site/public/resume/`), the hero photo and the drawn project pictures (`site/public/images/projects/`, made by `scripts/project-art/build_project_art.mjs`). They live in a GCS bucket (`seanbearden-assets`). The home page features the first three projects by `order`. Content references bucket assets by filename only; `assetUrl()` in `site/src/lib/content.ts` prepends the `PUBLIC_ASSETS_BASE_URL` build argument.
 
 ### Site stack
 
