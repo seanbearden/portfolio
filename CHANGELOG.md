@@ -1,5 +1,19 @@
 # portfolio
 
+## 0.13.0
+
+### Minor Changes
+
+- [#395](https://github.com/seanbearden/portfolio/pull/395) [`ef7fb6b`](https://github.com/seanbearden/portfolio/commit/ef7fb6b7e481680d17eeb3a5f014700bde40b02a) Thanks [@seanbearden](https://github.com/seanbearden)! - The home page features newer projects: Sean's AI, open-source guards for AI agents, and SpinSAT. The older projects stay on the Work page.
+
+### Patch Changes
+
+- [#384](https://github.com/seanbearden/portfolio/pull/384) [`a7959bc`](https://github.com/seanbearden/portfolio/commit/a7959bca274ed183d801a850bc9d4beffc773f06) Thanks [@seanbearden](https://github.com/seanbearden)! - The APS March Meeting link in the 2020 presentation post opens an archived copy, because the original site no longer loads.
+
+- [#388](https://github.com/seanbearden/portfolio/pull/388) [`09a8d30`](https://github.com/seanbearden/portfolio/commit/09a8d30d420ed13d90059d67a0cc61295ff309bf) Thanks [@dependabot](https://github.com/apps/dependabot)! - Updates the variable Fraunces font to version 6.
+
+- [#393](https://github.com/seanbearden/portfolio/pull/393) [`43e2f40`](https://github.com/seanbearden/portfolio/commit/43e2f4014178aabba69e2ee88e8cbf88691127f4) Thanks [@seanbearden](https://github.com/seanbearden)! - Updates the site's Geist and Fraunces fonts to version 6.
+
 ## 0.12.3
 
 ### Patch Changes
