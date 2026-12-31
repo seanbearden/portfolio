@@ -1,5 +1,13 @@
 # portfolio
 
+## 0.13.1
+
+### Patch Changes
+
+- [#398](https://github.com/seanbearden/portfolio/pull/398) [`29a644c`](https://github.com/seanbearden/portfolio/commit/29a644cc2d3b8663164bffee96e79d1e0bfee014) Thanks [@seanbearden](https://github.com/seanbearden)! - The page about Sean's AI links to its live Bluesky, Moltbook and agent addresses, and describes what it does today.
+
+- [#396](https://github.com/seanbearden/portfolio/pull/396) [`e47a583`](https://github.com/seanbearden/portfolio/commit/e47a583e4e235102e78e19d7e2524f12206b5835) Thanks [@seanbearden](https://github.com/seanbearden)! - The page about Sean's AI drops its draft badge and says accurately when the AI may spend money.
+
 ## 0.13.0
 
 ### Minor Changes
