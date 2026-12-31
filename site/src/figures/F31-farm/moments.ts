@@ -1,10 +1,11 @@
 /**
  * F31: the farm GAIA Scrum is explained with, as a small game screen.
  *
- * The words. Sean's own: the Sun scorches the farm when the lead stakeholder
- * gets too involved; someone who comes down from the Sun to work the farm is an
- * alien, and leaves a crop circle. The roles, the canopy, the pale crops and
- * the weather come from his GAIA Scrum framework document, version 2.3.
+ * The words. Sean's own: the Sun too close scorches the farm (first told as the
+ * lead stakeholder getting too involved; framework 5.7 says it is agreed work
+ * changing before it is done); someone who comes down from the Sun to work the
+ * farm is an alien, and leaves a crop circle. The roles, the canopy, the pale
+ * crops and the weather come from his GAIA Scrum framework document, version 2.3.
  */
 export type RoleId = "sun" | "seedkeeper" | "scientist" | "stewards" | "farmers" | "weatherkeeper";
 export type SceneId = "sun" | "alien" | "weather";
@@ -57,7 +58,7 @@ export const MOMENTS: Record<MomentId, Moment> = {
     scene: "sun",
     title: "The Sun is too close",
     farm: "It scorches the farm.",
-    team: "The lead stakeholder gets too involved. Agreed work keeps changing before it is done, and the team slows down.",
+    team: "Agreed work keeps changing before it is done, so dates stop holding and the team slows down.",
     remedy: "Make it a trade. The stakeholder names what the new request pushes out, or moves the date knowing the cost.",
   },
   alien: {
@@ -66,7 +67,7 @@ export const MOMENTS: Record<MomentId, Moment> = {
     title: "An alien lands",
     farm: "Someone comes down from the Sun and starts working the field. What they leave behind is a crop circle.",
     team: "A stakeholder does the team's work for them. Then the team finds it: \"What is this? I didn't build this, and it makes no sense to me.\"",
-    remedy: "The Sun says what matters. The farm works out how to grow it.",
+    remedy: "Treat it as a sample of what the Sun wants. Ask what it is for, give it an owner, then grow it properly or clear it.",
   },
   drought: {
     id: "drought",
@@ -82,7 +83,7 @@ export const MOMENTS: Record<MomentId, Moment> = {
     title: "Steady rain",
     farm: "Rain is normal, and the farm needs it.",
     team: "Bugs turn up at a steady pace and get fixed. Each fix leaves a test behind, so the soil gets richer.",
-    remedy: "Nothing to do. This is a healthy farm.",
+    remedy: "Keep fixing and keep testing. This is a healthy farm.",
   },
   "heavy-rain": {
     id: "heavy-rain",
