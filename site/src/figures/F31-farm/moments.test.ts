@@ -31,7 +31,8 @@ describe("F31 the farm", () => {
 
   it("keeps Sean's two analogies in his terms", () => {
     expect(MOMENTS["sun-close"].farm).toMatch(/scorches the farm/);
-    expect(MOMENTS["sun-close"].team).toMatch(/lead stakeholder gets too involved/);
+    // Framework 5.7: closeness is agreed work changing before it is done, not contact with the team.
+    expect(MOMENTS["sun-close"].team).toMatch(/Agreed work keeps changing .* the team slows down/);
     expect(MOMENTS.alien.farm).toMatch(/comes down from the Sun .* crop circle/);
     expect(MOMENTS.alien.team).toMatch(/I didn't build this, and it makes no sense to me/);
   });

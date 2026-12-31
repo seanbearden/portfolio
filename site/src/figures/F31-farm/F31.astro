@@ -8,7 +8,7 @@ const summary =
   "The GAIA Scrum farm. Who is who: " + ROLES.map((r) => `${r.name} is ${r.scrum.toLowerCase()}`).join("; ") + ". " +
   MOMENT_IDS.map(describeMoment).join(" ");
 ---
-<Figure id="F31" title="The GAIA Scrum farm" summary={summary} draft>
+<Figure id="F31" title="The GAIA Scrum farm" summary={summary}>
   <Farm client:visible />
   <Fragment slot="caption">
     <p>
