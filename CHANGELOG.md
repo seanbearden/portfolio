@@ -1,5 +1,13 @@
 # portfolio
 
+## 0.13.2
+
+### Patch Changes
+
+- [#402](https://github.com/seanbearden/portfolio/pull/402) [`82b90d8`](https://github.com/seanbearden/portfolio/commit/82b90d82cd24998cf9df716c771e0bff133712cd) Thanks [@seanbearden](https://github.com/seanbearden)! - The privacy page says how Sean's avatar reads YouTube comments and drafts replies that Sean approves.
+
+- [#400](https://github.com/seanbearden/portfolio/pull/400) [`8742058`](https://github.com/seanbearden/portfolio/commit/8742058743f84e3622d9db4233acfb509e4268e2) Thanks [@seanbearden](https://github.com/seanbearden)! - The GAIA Scrum farm now says what "too close" means (agreed work that keeps changing, not contact with the team) and what to do with a crop circle, and is no longer marked as a draft.
+
 ## 0.13.1
 
 ### Patch Changes
