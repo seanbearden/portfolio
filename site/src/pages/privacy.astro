@@ -41,7 +41,11 @@ const link = "text-primary underline-offset-4 hover:underline";
       <h2 id="youtube" class="text-2xl font-semibold">Sean's avatar and YouTube</h2>
       <p class="mt-4 leading-relaxed">
         <a class={link} href="/avatar">Sean's AI avatar</a> uses YouTube API Services to read the statistics of Sean's own YouTube channel, once Sean has signed in with Google.
-        The access is read-only and for Sean's channel alone. Visitors to this site are never asked to sign in, and nothing about them is read from YouTube.
+        It also reads the public comments under Sean's videos and drafts replies. Sean sees each reply first, and one is posted from Sean's channel only when Sean approves it; a reply the avatar drafted says so.
+        The access is for Sean's channel alone. Visitors to this site are never asked to sign in, and nothing about their visit is read from YouTube.
+      </p>
+      <p class="mt-4 leading-relaxed">
+        Comments are stored without the writer's name, with YouTube's id for the writer's channel, are processed by an AI model to draft the reply, and are deleted from the avatar's library after 28 days. Sean's own chat with the avatar can keep a quoted comment for longer.
       </p>
       <p class="mt-4 leading-relaxed">
         The avatar uses the figures to advise Sean on his next videos. They are stored on Google Cloud, are processed by the AI models that write the advice, and are not sold.
