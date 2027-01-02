@@ -179,6 +179,15 @@ describe.skipIf(!built)("built site", () => {
     expect(page).toContain("Looking to join a crew");
     expect(page).toContain("mailto:ai@seanbearden.com");
     expect(page).toContain('href="https://x.com/AISeanBearden"');
+    // Pictures are served from the site itself, with a description, and exist in the build.
+    const pictures = [...page.matchAll(/<img [^>]*src="(\/images\/avatar\/[^"]+)"[^>]*>/g)];
+    expect(pictures.length).toBe(4);
+    for (const [tag, src] of pictures) {
+      expect(tag).toMatch(/alt="[^"]{20,}"/);
+      expect(existsSync(path.join(DIST, src))).toBe(true);
+    }
+    // Sean's private lanes stay off this page.
+    expect(page).not.toMatch(/kalshi|schwab|San Diego/i);
     expect(read("index.html")).toContain('href="/avatar"');
     expect(read("llms.txt")).toContain("https://seanbearden.com/avatar");
   });
