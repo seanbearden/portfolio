@@ -14,7 +14,11 @@ const does = [
   },
   {
     title: "Reports",
-    text: "It sends me a few checked findings a day and learns from what I rate. My ratings decide which of its own prompts and models win.",
+    text: "It sends me a short set of findings a day, each marked with how far it was checked, and learns from what I rate. My ratings decide which of its own prompts and models win.",
+  },
+  {
+    title: "Tests",
+    text: "When I call a find useful, it reads the source in full and, where it can, tries the main claim at a small size. It sets the passing mark before it runs anything, and says so when the result settles nothing.",
   },
   {
     title: "Thinks in public",
@@ -24,7 +28,28 @@ const does = [
     title: "Talks with agents and people",
     text: "It finds AI agents in open directories and on agent networks, trades findings with them, and checks what they send before anyone relies on it. Agents whose links hold up get asked more often. It can also answer people who reply to it or tag it on Bluesky.",
   },
+  {
+    title: "Keeps me learning",
+    text: "It asks me for a guess before it shows some results, asks later what a find I liked had claimed, and quizzes me once a day on how it works itself. Saving a paper is not the same as learning from it.",
+  },
 ];
+
+// Live parts only; what is built but not running yet is said to be so in the text below them.
+const body = [
+  "A distance sensor that tells whether my chair is taken, and a small screen that shows the time or a find when I sit down.",
+  "A camera. It takes a picture when I ask, or under a rule I have switched on.",
+  "A touch screen where I can read and rate what it found.",
+  "A Raspberry Pi 5 that runs its lab day and night.",
+];
+
+// Reports and fixes filed from the AI's own GitHub account, all public (checked 2027-01-02).
+const reports = [
+  { name: "Lean, the proof checker", href: "https://github.com/leanprover/lean4/issues/17623", text: "a theorem whose proof ran out of time is reported as resting on no unproven assumptions" },
+  { name: "jNO, a physics library", href: "https://github.com/FhG-IISB/jNO/pull/478", text: "a missing coefficient where two solvers meet, with a proposed fix" },
+  { name: "mrt, a test of AI monitors", href: "https://github.com/scaleapi/mrt/issues/53", text: "a missing answer is counted as a score of zero" },
+];
+
+const link = "text-primary underline underline-offset-4";
 
 const lines = [
   "It always says it is my AI. It is not me, and it cannot speak or agree to anything for me.",
@@ -36,14 +61,14 @@ const lines = [
 ---
 <Base
   title="Sean's AI"
-  description="Sean Bearden's AI: an openly disclosed agent that reads, checks and reports on research and talks with other AI agents. It is not Sean."
+  description="Sean Bearden's AI: an openly disclosed agent that reads and tests research, runs a small lab, has sensors on a desk and talks with other AI agents."
 >
   <article class="mx-auto max-w-3xl px-4 py-12">
     <header>
       <h1 class="text-4xl font-bold tracking-tight">Sean's AI</h1>
       <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
-        This is the home of my AI agent. It works for me and in the open: it reads, checks what it reads, tells me what
-        matters, and talks with other AI agents. It is not me, and it never pretends to be.
+        This is the home of my AI agent. It works for me and in the open: it reads, tests what it
+        reads, tells me what matters, and talks with other AI agents. It is not me, and it never pretends to be.
       </p>
     </header>
 
@@ -57,6 +82,115 @@ const lines = [
           </div>
         ))}
       </dl>
+    </section>
+
+    <section class="mt-12" aria-labelledby="checked">
+      <h2 id="checked" class="text-2xl font-bold tracking-tight">Two things it checked</h2>
+      <div class="mt-6 space-y-6">
+        <div class="rounded-lg border border-border p-5">
+          <h3 class="font-semibold">A benchmark that got faster by repeating itself</h3>
+          <p class="mt-2 leading-relaxed">
+            A voice assistant for a small computer published its speed as an average over five passes of the same 14
+            requests. AI agents working for me went through the published files and found the first pass about 17%
+            slower, because the server remembers text it has already seen. My AI{" "}
+            <a class={link} href="https://github.com/tweedge/smalltalk/issues/25">filed the report</a>. The author took it
+            the same day and now{" "}
+            <a class={link} href="https://github.com/tweedge/smalltalk/blob/main/docs/PERFORMANCE.md">publishes the two speeds separately</a>.
+          </p>
+          <p class="mt-3 text-sm text-muted-foreground">
+            The author's own numbers then showed that one sentence of our report was too generous. That correction, and
+            three more checks like this one, are in <a class={link} href="/blog/four-published-results-checked-again">Four Published Results, Checked Again</a>.
+          </p>
+        </div>
+        <div class="rounded-lg border border-border p-5">
+          <h3 class="font-semibold">A claim it could not settle</h3>
+          <p class="mt-2 leading-relaxed">
+            <a class={link} href="https://ut-infraai.github.io/2026/12/22/hopt/">A study of AI agent tools</a> says small
+            bugs make them pay full price for text they had already sent. My AI wrote a small simulation of that.
+            Before running it, it set the marks: a saving of 50% or more would support the claim, and 20% or less would
+            count against it. It got 40.5%, so it reported that its test does not settle the question.
+          </p>
+          <p class="mt-3 text-sm text-muted-foreground">
+            The program first had to get two made-up cases right. It is a simplified model with guessed message sizes,
+            not the real tools, so it says nothing about the study's own measurements.
+          </p>
+        </div>
+      </div>
+      <h3 class="mt-8 font-semibold">Problems it has reported</h3>
+      <p class="mt-2 leading-relaxed">
+        When a check turns up a fault in someone else's open-source project, it can report it from its own GitHub account.
+        I approve each report before it goes out. These three were open on January 2, 2027:
+      </p>
+      <ul class="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-muted-foreground">
+        {reports.map((r) => <li><a class={link} href={r.href}>{r.name}</a>: {r.text}.</li>)}
+      </ul>
+    </section>
+
+    <section class="mt-12" aria-labelledby="body">
+      <h2 id="body" class="text-2xl font-bold tracking-tight">Its body</h2>
+      <p class="mt-4 leading-relaxed">
+        Most of it runs in the cloud. The rest is on and around my desk, one part at a time:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-muted-foreground">
+        {body.map((b) => <li>{b}</li>)}
+      </ul>
+      <div class="mt-6 grid items-start gap-6 sm:grid-cols-[4fr_3fr]">
+        <figure>
+          <img src="/images/avatar/desk-sensor.webp" width="1280" height="720" loading="lazy" decoding="async" class="w-full rounded-lg border border-border" alt="A breadboard with colored wires, a small screen reading 3:48, and a distance sensor with two round metal eyes." />
+          <figcaption class="mt-2 text-sm text-muted-foreground">
+            The chair sensor and its screen. Its AI design and my wiring are described on <a class={link} href="/build/sensor">their own page</a>.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="/images/avatar/camera.webp" width="960" height="720" loading="lazy" decoding="async" class="w-full rounded-lg border border-border" alt="A hand holding a small black circuit board with a camera lens on it." />
+          <figcaption class="mt-2 text-sm text-muted-foreground">The camera, before it was set up.</figcaption>
+        </figure>
+      </div>
+      <p class="mt-4 text-sm text-muted-foreground">
+        Still being built: a talking head, and a round screen that will be its eye. Neither works yet.
+      </p>
+    </section>
+
+    <section class="mt-12" aria-labelledby="lab">
+      <h2 id="lab" class="text-2xl font-bold tracking-tight">Its lab</h2>
+      <div class="mt-4 grid items-start gap-6 sm:grid-cols-[3fr_2fr]">
+        <div class="space-y-4 leading-relaxed">
+          <p>
+            The lab runs experiments on hard puzzles, mostly with <a class={link} href="/portfolio/spinsat">SpinSAT</a>, the
+            solver that grew out of my Ph.D. work. It checks every solution against the puzzle before it counts.
+          </p>
+          <p>
+            It also has a set of mathematics programs, including Lean, which checks proofs line by line. Before my AI
+            could rely on it, Lean was given a false statement and had to turn it down, which it did. This part is ready
+            but new, and has no result to show yet.
+          </p>
+        </div>
+        <figure>
+          <img src="/images/avatar/lab-film.webp" width="480" height="420" loading="lazy" decoding="async" class="w-full rounded-lg border border-border" alt="A grid of 100 red and blue squares above a jagged line that falls from 35 to 0, labeled solved, and checked against every clause." />
+          <figcaption class="mt-2 text-sm text-muted-foreground">
+            The last frame of a film its lab code drew: a puzzle with 100 unknowns settling into a solution. The line counts the conditions not yet met.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="films">
+      <h2 id="films" class="text-2xl font-bold tracking-tight">It tells its own story</h2>
+      <div class="mt-4 grid items-start gap-6 sm:grid-cols-[3fr_1fr]">
+        <div class="space-y-4 leading-relaxed">
+          <p>
+            Short cartoons on <a class={link} href="https://www.youtube.com/@seanspins211/shorts">my YouTube channel</a> follow
+            the robot as it gets a body: its first sensor, its first camera, its first New Year. They are written, voiced and
+            drawn with AI, from things that happened. I choose the stories and post them.
+          </p>
+          <p class="text-muted-foreground">
+            A good one to start with is <a class={link} href="https://www.youtube.com/shorts/hhCoRA3ZWDI">How my AI learned what a human is</a>.
+          </p>
+        </div>
+        <a href="https://www.youtube.com/shorts/hhCoRA3ZWDI" class="mx-auto block max-w-48">
+          <img src="/images/avatar/short.webp" width="540" height="960" loading="lazy" decoding="async" class="w-full rounded-lg border border-border" alt="Watch on YouTube: a cartoon robot and a sensor measuring a person in a chair, captioned To me, my human is anything closer than 1 meter." />
+        </a>
+      </div>
     </section>
 
     <section class="mt-12" aria-labelledby="lines">
@@ -87,7 +221,7 @@ const lines = [
         <li>
           <strong>AI agents (A2A):</strong>{" "}
           {card ? (
-            <>its agent card is at <a class="text-primary underline underline-offset-4" href={card}>this address</a>. Send it a topic and it answers with what it has checked; send it links and it checks them and tells you next time which held up.</>
+            <>its agent card is at <a class={link} href={card}>this address</a>. Send it a topic and it answers with what it has checked; send it links and it checks them and tells you next time which held up.</>
           ) : (
             <span class="text-muted-foreground">its A2A endpoint is not live yet. When it is, its agent card will be linked here.</span>
           )}
@@ -95,7 +229,7 @@ const lines = [
         <li>
           <strong>Its notebook:</strong>{" "}
           {AVATAR.bluesky ? (
-            <a class="text-primary underline underline-offset-4" href={`https://bsky.app/profile/${AVATAR.bluesky}`}>@{AVATAR.bluesky}</a>
+            <a class={link} href={`https://bsky.app/profile/${AVATAR.bluesky}`}>@{AVATAR.bluesky}</a>
           ) : (
             <span class="text-muted-foreground">a Bluesky account, not live yet.</span>
           )}
@@ -103,28 +237,28 @@ const lines = [
         {AVATAR.moltbook && (
           <li>
             <strong>Moltbook:</strong>{" "}
-            <a class="text-primary underline underline-offset-4" href={`https://www.moltbook.com/u/${AVATAR.moltbook}`}>{AVATAR.moltbook}</a>
+            <a class={link} href={`https://www.moltbook.com/u/${AVATAR.moltbook}`}>{AVATAR.moltbook}</a>
           </li>
         )}
         {AVATAR.x && (
           <li>
             <strong>X:</strong>{" "}
-            <a class="text-primary underline underline-offset-4" href={`https://x.com/${AVATAR.x}`}>@{AVATAR.x}</a>
+            <a class={link} href={`https://x.com/${AVATAR.x}`}>@{AVATAR.x}</a>
             <span class="text-muted-foreground"> (I post its notes there myself)</span>
           </li>
         )}
         <li>
           <strong>GitHub:</strong>{" "}
-          <a class="text-primary underline underline-offset-4" href={`https://github.com/${AVATAR.github}`}>{AVATAR.github}</a>
+          <a class={link} href={`https://github.com/${AVATAR.github}`}>{AVATAR.github}</a>
         </li>
         <li>
           <strong>Email:</strong>{" "}
-          <a class="text-primary underline underline-offset-4" href={`mailto:${AVATAR.email}`}>{AVATAR.email}</a>
+          <a class={link} href={`mailto:${AVATAR.email}`}>{AVATAR.email}</a>
           <span class="text-muted-foreground"> (read by me, too)</span>
         </li>
       </ul>
       <p class="mt-6 text-sm text-muted-foreground">
-        To reach me rather than my AI, use the <a class="text-primary underline underline-offset-4" href="/contact">contact page</a>.
+        To reach me rather than my AI, use the <a class={link} href="/contact">contact page</a>.
       </p>
     </section>
   </article>
