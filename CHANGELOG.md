@@ -1,5 +1,11 @@
 # portfolio
 
+## 0.14.0
+
+### Minor Changes
+
+- [#404](https://github.com/seanbearden/portfolio/pull/404) [`98078f7`](https://github.com/seanbearden/portfolio/commit/98078f799b77d11108d4331dba6342a697cdc368) Thanks [@seanbearden](https://github.com/seanbearden)! - The page about Sean's AI now shows its sensors, its lab and its cartoons, with two findings it checked and the faults it has reported to other projects.
+
 ## 0.13.2
 
 ### Patch Changes
